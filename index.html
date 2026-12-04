@@ -169,7 +169,7 @@ const CONFIG = {
 const I18N = {
 ko:{
   nav:{survey:"관직 신청",results:"관직 결과"},
-  day:{mon:"월요일",tue:"화요일",thu:"목요일"},
+  day:{mon:"월요일",tue:"화요일",wed:"수요일",thu:"목요일",fri:"금요일",sat:"토요일",sun:"일요일"},
   pos:{con:"내무부장관 (건설)",res:"내무부장관 (연구)",tra:"교육부 장관 (훈련)"},
   svs:{title:"SvS 준비전 관직 신청",lead:"실수했거나 상황이 바뀌면 다시 제출하세요. 가장 마지막 응답만 사용됩니다.",
     deadline:"⏰ 마감: 상대 서버 발표 전 금요일 23:59 UTC · 스케줄은 토요일 23:59 UTC까지 공지됩니다.",
@@ -191,7 +191,7 @@ ko:{
 },
 en:{
   nav:{survey:"Apply",results:"Schedule"},
-  day:{mon:"Monday",tue:"Tuesday",thu:"Thursday"},
+  day:{mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"},
   pos:{con:"Vice President (Construction)",res:"Vice President (Research)",tra:"Minister of Education (Training)"},
   svs:{title:"SvS Prep Position Survey",lead:"Made a mistake or your situation changed? Just submit again. Only your latest response is used.",
     deadline:"⏰ Deadline: Friday 23:59 UTC before the opponent announcement · Schedule is posted by Saturday 23:59 UTC.",
@@ -213,7 +213,7 @@ en:{
 },
 zh:{
   nav:{survey:"職位申請",results:"職位結果"},
-  day:{mon:"星期一",tue:"星期二",thu:"星期四"},
+  day:{mon:"星期一",tue:"星期二",wed:"星期三",thu:"星期四",fri:"星期五",sat:"星期六",sun:"星期日"},
   pos:{con:"副總統（建築）",res:"副總統（研究）",tra:"教育部長（訓練）"},
   svs:{title:"SvS 準備期職位申請",lead:"填錯或情況有變，請重新提交。只採用最後一次的回覆。",
     deadline:"⏰ 截止：公布對手前的星期五 23:59 UTC · 排程將於星期六 23:59 UTC 前公布。",
@@ -235,7 +235,7 @@ zh:{
 },
 ar:{
   nav:{survey:"طلب منصب",results:"الجدول"},
-  day:{mon:"الإثنين",tue:"الثلاثاء",thu:"الخميس"},
+  day:{mon:"الإثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة",sat:"السبت",sun:"الأحد"},
   pos:{con:"نائب الرئيس (البناء)",res:"نائب الرئيس (البحث)",tra:"وزير التعليم (التدريب)"},
   svs:{title:"استبيان مناصب تحضير SvS",lead:"إذا أخطأت أو تغيّر وضعك، أرسل النموذج مرة أخرى. يُستخدم آخر رد فقط.",
     deadline:"⏰ الموعد النهائي: الجمعة 23:59 UTC قبل إعلان الخصم · يُنشر الجدول قبل السبت 23:59 UTC.",
@@ -503,7 +503,10 @@ async function loadSchedule(){
   }catch(e){ clearTimeout(timer); schedState="error"; }
   renderResults();
 }
-function dayTitle(k){ return `${t("day."+k)} · ${t({mon:"pos.con",tue:"pos.res",thu:"pos.tra"}[k])}`; }
+const POS = {mon:"pos.con",tue:"pos.res",thu:"pos.tra"};
+const DAY_ORDER = ["mon","tue","wed","thu","fri","sat","sun"];
+function dayTitle(k){ return POS[k] ? `${t("day."+k)} · ${t(POS[k])}` : t("day."+k); }
+function schedDays(){ return DAY_ORDER.filter(k=>schedule && schedule.days && schedule.days[k] && schedule.days[k].length); }
 function parseTime(s){ const [h,m]=String(s).split(":").map(Number); return {h,m}; }
 function blocksFor(day){
   const rows = (schedule.days[day]||[]);
@@ -512,7 +515,7 @@ function blocksFor(day){
 }
 function blockText(day,rows){
   const first=rows[0].time, last=rows[rows.length-1].time;
-  const head = `[${t("day."+day)} ${t({mon:"pos.con",tue:"pos.res",thu:"pos.tra"}[day])}] ${first} ~ ${last} UTC`;
+  const head = `[${dayTitle(day)}] ${first} ~ ${last} UTC`;
   const lines = rows.map(r=> r.name ? `${r.time} ${r.name}${r.alliance?` [${r.alliance}]`:""}${r.id?` ${r.id}`:""}` : `${r.time} — ${t("res.gapShort")}`);
   return [head,...lines].join("\n");
 }
@@ -528,7 +531,9 @@ function renderResults(){
   if(schedState==="empty"){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
   if(schedState==="error"){ box.innerHTML=`<div class="card state">${esc(t("res.fail"))}<div style="margin-top:12px"><button class="btn ghost small" id="retry">${esc(t("res.refresh"))}</button></div></div>`; box.querySelector("#retry").onclick=loadSchedule; return; }
 
-  const days=["mon","tue","thu"];
+  const days=schedDays();
+  if(!days.length){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
+  if(!days.includes(activeDay)) activeDay=days[0];
   const tabs = `<div class="tabs" role="tablist">${days.map(d=>`<button role="tab" data-day="${d}" class="${d===activeDay?"on":""}">${esc(t("day."+d))}</button>`).join("")}</div>`;
   const meta = `<div class="meta"><span>${esc(t("res.sheet"))}: <b>${esc(schedule.sheet)}</b></span>
     <span>${esc(t("res.updated"))}: ${esc(schedule.loadedAt.toLocaleString(lang,{dateStyle:"short",timeStyle:"short"}))}</span>
