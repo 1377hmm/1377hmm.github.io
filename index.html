@@ -727,18 +727,33 @@ async function loadSchedule(){
   renderResults();
 }
 const POSKEY = {mon:"pos.con",tue:"pos.res",thu:"pos.tra"};
+// 탭 이름이 'Schedule 2027-01-02' 이면 그 토요일(서버전)이 있는 주의 날짜를 계산
+const DAY_OFF = {mon:-5,tue:-4,wed:-3,thu:-2,fri:-1,sat:0,sun:-6};
+function dayDate(k){
+  const s = schedule && schedule.svsDate;
+  if(!s || !/^\d{4}-\d{2}-\d{2}$/.test(s) || DAY_OFF[k]===undefined) return null;
+  return new Date(Date.parse(s+"T00:00:00Z") + DAY_OFF[k]*86400000);
+}
+function dayDateText(k, lng){
+  const d = dayDate(k); if(!d) return "";
+  try{ return d.toLocaleDateString(lng||lang,{month:"short",day:"numeric",timeZone:"UTC"}); }catch(e){ return d.toISOString().slice(5,10); }
+}
 function dayTitle(k){
   // 시트 1행 제목(예: "Research Monday …")에서 관직을 읽어 요일이 바뀌어도 맞게 표시
   const title = (schedule && schedule.titles && schedule.titles[k]) || "";
   const pk = /Construction/i.test(title) ? "pos.con" : /Research/i.test(title) ? "pos.res" : /Troops|Training/i.test(title) ? "pos.tra" : POSKEY[k];
-  return pk ? `${t("day."+k)} · ${t(pk)}` : t("day."+k);
+  const dt = dayDateText(k);
+  const day = dt ? `${t("day."+k)} (${dt})` : t("day."+k);
+  return pk ? `${day} · ${t(pk)}` : day;
 }
 function dayTitleEn(k){
   const title = (schedule && schedule.titles && schedule.titles[k]) || "";
   const D={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"};
   const P={"pos.con":"Construction","pos.res":"Research","pos.tra":"Training"};
   const pk = /Construction/i.test(title) ? "pos.con" : /Research/i.test(title) ? "pos.res" : /Troops|Training/i.test(title) ? "pos.tra" : POSKEY[k];
-  return pk ? `${D[k]} (${P[pk]})` : D[k];
+  const dt = dayDateText(k,"en-US");
+  const day = dt ? `${D[k]} ${dt}` : D[k];
+  return pk ? `${day} (${P[pk]})` : day;
 }
 function schedDays(){ return DAY_ORDER.filter(k=>schedule && schedule.days && schedule.days[k] && schedule.days[k].length); }
 function blocksFor(day){ const rows=(schedule.days[day]||[]); const out=[]; for(let i=0;i<rows.length;i+=8) out.push(rows.slice(i,i+8)); return out; }
@@ -760,8 +775,9 @@ function renderResults(){
   const days=schedDays();
   if(!days.length){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
   if(!days.includes(activeDay)) activeDay=days[0];
-  const tabs = `<div class="tabs" role="tablist">${days.map(d=>`<button role="tab" data-day="${d}" class="${d===activeDay?"on":""}">${esc(t("day."+d))}</button>`).join("")}</div>`;
-  const meta = `<div class="meta"><span>${esc(t("res.sheet"))}: <b>${esc(schedule.sheet)}</b></span>
+  const tabs = `<div class="tabs" role="tablist">${days.map(d=>`<button role="tab" data-day="${d}" class="${d===activeDay?"on":""}">${esc(t("day."+d))}${dayDateText(d)?` <small>${esc(dayDateText(d))}</small>`:""}</button>`).join("")}</div>`;
+  const svsTxt = dayDateText("sat");
+  const meta = `<div class="meta"><span>${esc(t("res.sheet"))}: <b>${esc(schedule.sheet)}</b></span>${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}
     <span>${esc(t("res.updated"))}: ${esc(schedule.loadedAt.toLocaleString(lang,{dateStyle:"short",timeStyle:"short"}))}</span>
     <span class="legend"><i></i>${esc(t("res.gapShort"))}</span><span>🌐 ${esc(tzName())}</span>
     <button class="btn ghost small" id="reload">${esc(t("res.refresh"))}</button></div>`;
