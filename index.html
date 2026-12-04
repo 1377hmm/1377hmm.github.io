@@ -105,6 +105,21 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#052513;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
   .toast.on{opacity:1}
 
+  .ocr{border-color:#3a6aa3;background:linear-gradient(180deg,#17325a 0%,var(--bg2) 100%)}
+  .ocr ol{margin:4px 0 10px;padding-inline-start:20px;font-size:14px;color:var(--text)}
+  .ocr ol small{color:var(--muted)}
+  .ocr .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ocr input[type=file]{font:inherit;font-size:14px;color:var(--muted);max-width:100%}
+  .ocr .status{font-size:13px;margin-top:8px;color:var(--ice2)}
+  .ocr .status.bad{color:var(--err)}
+  .q.auto{border-color:var(--ice)}
+  .q.auto label.t::after{content:attr(data-auto);margin-inline-start:8px;font-size:11px;font-weight:600;color:#06213b;background:var(--ice);padding:1px 7px;border-radius:99px;vertical-align:middle}
+  .overlay{position:fixed;inset:0;background:rgba(3,8,15,.72);z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+  .overlay .card{max-width:560px;width:100%}
+  .sum{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}
+  .sum th{width:42%;color:var(--muted);font-weight:600;font-size:13px;vertical-align:top}
+  .sum td,.sum th{padding:6px 8px;border-bottom:1px solid rgba(36,69,111,.6);text-align:start}
+  .sum td{overflow-wrap:anywhere}
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:18px 0;text-align:center}
 </style>
 </head>
@@ -182,6 +197,8 @@ ko:{
     sheet:"기준 시트",updated:"불러온 시각",gap:"빈 슬롯 · 해당 요일 00:00 UTC부터 자유 신청",gapShort:"빈 슬롯",
     time:"시간 (UTC)",local:"내 시간",name:"닉네임",alliance:"연맹",id:"ID",copy:"공지용 복사",copied:"복사했어요",refresh:"새로고침",
     empty:"아직 공개된 스케줄이 없어요.",fail:"스케줄을 불러오지 못했어요. 잠시 후 새로고침해 주세요.",preview:"미리보기 모드: 시트가 아직 연결되지 않았습니다."},
+  ocr:{title:"📷 캡처로 자동 입력 (선택)",help:"아래 화면을 캡처해서 올리면 숫자가 자동으로 채워져요. 직접 입력해도 됩니다.",s1:"영주 정보 화면 (닉네임·ID·연맹이 보이게)",s2:"가방 → 오른쪽 위 통계 → 가속 탭",s2tip:"아래 \"분\"에 체크하고 캡처하면 더 정확해요",s3:"가방 → 자원 탭 (불의 수정 3종이 보이게)",pick:"캡처 선택 (최대 3장)",read:"읽기",reading:"읽는 중… (10초 정도 걸려요)",done:"{n}개 항목을 채웠어요. 아래 파란 표시 칸을 확인하고 틀린 곳은 고쳐 주세요. 원하는 관직과 접속 시간은 직접 골라 주세요.",none:"숫자를 찾지 못했어요. 캡처를 확인하거나 직접 입력해 주세요.",fail:"자동 입력에 실패했어요. 직접 입력해 주세요.",limit:"오늘 자동 입력 한도가 찼어요. 직접 입력해 주세요.",tooMany:"최대 3장까지 올릴 수 있어요.",badge:"자동 입력됨 · 확인"},
+  confirm:{title:"이대로 제출할까요?",lead:"자동 입력된 숫자가 맞는지 마지막으로 확인해 주세요.",edit:"수정하기",ok:"이대로 제출",positions:"신청 관직",none:"없음",times:"접속 가능 시간",count:"{n}개 시간대"},
   form:{required:"필수 항목입니다.",number:"숫자만 입력하세요.",pickOne:"하나 이상 선택하세요.",sending:"전송 중…",fail:"전송에 실패했어요. 잠시 후 다시 시도해 주세요.",preview:"미리보기 모드: 시트가 아직 연결되지 않아 제출 내용이 저장되지 않습니다.",badFix:"빨간 표시된 항목을 확인해 주세요."},
   footer:"State #1377 · Whiteout Survival 팬 커뮤니티 페이지 (게임사 공식 아님)"
 },
@@ -204,6 +221,8 @@ en:{
     sheet:"Sheet",updated:"Loaded",gap:"Open slot · free sign-up from 00:00 UTC that day",gapShort:"Open slot",
     time:"Time (UTC)",local:"Your time",name:"Name",alliance:"Alliance",id:"ID",copy:"Copy for chat",copied:"Copied",refresh:"Refresh",
     empty:"No schedule has been posted yet.",fail:"Couldn't load the schedule. Please refresh in a moment.",preview:"Preview mode: the sheet isn't connected yet."},
+  ocr:{title:"📷 Auto-fill from screenshots (optional)",help:"Upload these screenshots and the numbers fill in automatically. You can also type them yourself.",s1:"Chief Profile (name, ID and alliance visible)",s2:"Backpack → stats icon (top right) → Speedup tab",s2tip:"Tick \"Min\" at the bottom before capturing for best accuracy",s3:"Backpack → Resources tab (all 3 Fire Crystal items visible)",pick:"Choose screenshots (up to 3)",read:"Read",reading:"Reading… (about 10 seconds)",done:"Filled {n} fields. Check the fields marked in blue and fix anything wrong. Pick your positions and available times yourself.",none:"Couldn't find the numbers. Check your screenshots or type them in.",fail:"Auto-fill failed. Please type the numbers in.",limit:"Today's auto-fill limit is reached. Please type the numbers in.",tooMany:"You can upload up to 3 screenshots.",badge:"Auto-filled · check"},
+  confirm:{title:"Submit like this?",lead:"Please make sure the auto-filled numbers are correct.",edit:"Edit",ok:"Submit",positions:"Positions",none:"None",times:"Available time",count:"{n} hours"},
   form:{required:"This field is required.",number:"Numbers only.",pickOne:"Select at least one.",sending:"Sending…",fail:"Couldn't send. Please try again in a moment.",preview:"Preview mode: the sheet isn't connected yet, so submissions are not saved.",badFix:"Please check the fields marked in red."},
   footer:"State #1377 · Whiteout Survival fan community page (not affiliated with the game publisher)"
 },
@@ -226,6 +245,8 @@ zh:{
     sheet:"來源工作表",updated:"載入時間",gap:"空缺 · 當天 00:00 UTC 起開放自由申請",gapShort:"空缺",
     time:"時間 (UTC)",local:"您的時間",name:"名稱",alliance:"聯盟",id:"ID",copy:"複製公告",copied:"已複製",refresh:"重新整理",
     empty:"尚未公布排程。",fail:"無法載入排程，請稍後重新整理。",preview:"預覽模式：尚未連接工作表。"},
+  ocr:{title:"📷 用截圖自動填寫（可選）",help:"上傳以下截圖即可自動填入數字，也可以自行輸入。",s1:"領主資訊畫面（看得到名稱、ID、聯盟）",s2:"背包 → 右上角統計 → 加速分頁",s2tip:"截圖前勾選下方「分」會更準確",s3:"背包 → 資源分頁（看得到三種火晶道具）",pick:"選擇截圖（最多 3 張）",read:"讀取",reading:"讀取中…（約 10 秒）",done:"已填入 {n} 個欄位。請檢查藍色標示的欄位並修正錯誤，職位與上線時間請自行選擇。",none:"找不到數字，請檢查截圖或自行輸入。",fail:"自動填寫失敗，請自行輸入。",limit:"今日自動填寫次數已滿，請自行輸入。",tooMany:"最多可上傳 3 張截圖。",badge:"自動填入 · 請確認"},
+  confirm:{title:"確定這樣提交嗎？",lead:"請最後確認自動填入的數字是否正確。",edit:"修改",ok:"確定提交",positions:"申請職位",none:"無",times:"可上線時間",count:"{n} 個時段"},
   form:{required:"此為必填項目。",number:"請只輸入數字。",pickOne:"請至少選擇一項。",sending:"傳送中…",fail:"傳送失敗，請稍後再試。",preview:"預覽模式：尚未連接工作表，提交內容不會被保存。",badFix:"請檢查標示紅色的欄位。"},
   footer:"State #1377 · Whiteout Survival 玩家社群頁面（非遊戲官方）"
 },
@@ -248,6 +269,8 @@ ar:{
     sheet:"الورقة",updated:"وقت التحميل",gap:"شاغر · التسجيل الحر من 00:00 UTC في ذلك اليوم",gapShort:"شاغر",
     time:"الوقت (UTC)",local:"توقيتك",name:"الاسم",alliance:"التحالف",id:"المعرّف",copy:"نسخ للدردشة",copied:"تم النسخ",refresh:"تحديث",
     empty:"لم يُنشر جدول بعد.",fail:"تعذّر تحميل الجدول. حدّث الصفحة بعد قليل.",preview:"وضع المعاينة: لم يتم ربط الجدول بعد."},
+  ocr:{title:"📷 تعبئة تلقائية من لقطات الشاشة (اختياري)",help:"ارفع لقطات الشاشة التالية وستُملأ الأرقام تلقائيًا. يمكنك أيضًا كتابتها بنفسك.",s1:"ملف القائد (الاسم والمعرّف والتحالف ظاهرة)",s2:"الحقيبة ← أيقونة الإحصاءات (أعلى اليمين) ← تبويب التسريعات",s2tip:"اختر \"دقيقة\" في الأسفل قبل الالتقاط لدقة أفضل",s3:"الحقيبة ← تبويب الموارد (عناصر كريستال النار الثلاثة ظاهرة)",pick:"اختر اللقطات (حتى 3)",read:"قراءة",reading:"جارٍ القراءة… (حوالي 10 ثوانٍ)",done:"تمت تعبئة {n} حقول. راجع الحقول المعلّمة بالأزرق وصحّح أي خطأ. اختر المناصب والأوقات بنفسك.",none:"لم نجد الأرقام. تحقق من اللقطات أو اكتبها يدويًا.",fail:"فشلت التعبئة التلقائية. يرجى كتابة الأرقام.",limit:"تم بلوغ حد التعبئة التلقائية لليوم. يرجى كتابة الأرقام.",tooMany:"يمكنك رفع 3 لقطات كحد أقصى.",badge:"تعبئة تلقائية · تحقّق"},
+  confirm:{title:"هل تريد الإرسال هكذا؟",lead:"تأكد أخيرًا من صحة الأرقام المعبأة تلقائيًا.",edit:"تعديل",ok:"إرسال",positions:"المناصب",none:"لا شيء",times:"الأوقات المتاحة",count:"{n} ساعات"},
   form:{required:"هذا الحقل مطلوب.",number:"أرقام فقط.",pickOne:"اختر خيارًا واحدًا على الأقل.",sending:"جارٍ الإرسال…",fail:"تعذّر الإرسال. حاول مرة أخرى بعد قليل.",preview:"وضع المعاينة: لم يتم ربط الجدول بعد، لذلك لا تُحفظ الردود.",badFix:"يرجى مراجعة الحقول المحددة بالأحمر."},
   footer:"State #1377 · صفحة مجتمع لاعبي Whiteout Survival (غير تابعة للناشر)"
 }
@@ -259,6 +282,7 @@ let PFX = "s_";
 let schedule = null, schedState = "idle", activeDay = "mon";
 // 관직별 요일: 시트 Form Responses 1행(F/J/N) 질문 제목에서 읽어옴. 못 읽으면 기본값
 let POSDAY = {construction:"Monday", research:"Tuesday", training:"Thursday"};
+let OCR_ON = false;
 const POSINFO = [
   {pos:"construction", want:"wantMon", pkey:"pos.con", gen:"Construction"},
   {pos:"research",     want:"wantTue", pkey:"pos.res", gen:"Research"},
@@ -369,6 +393,14 @@ function buildSurvey(){
     `<div class="group" data-branch="${p.want}"><h3>${esc(head(p))}</h3>${details[p.pos]()}</div>`).join("");
   return `
   ${CONFIG.endpoint ? "" : `<div class="banner">ℹ️ ${esc(t("form.preview"))}</div>`}
+  ${OCR_ON ? `<div class="card q ocr" id="ocrBox">
+    <label class="t">${esc(t("ocr.title"))}</label>
+    <p class="help">${esc(t("ocr.help"))}</p>
+    <ol><li>${esc(t("ocr.s1"))}</li><li>${esc(t("ocr.s2"))}<br><small>💡 ${esc(t("ocr.s2tip"))}</small></li><li>${esc(t("ocr.s3"))}</li></ol>
+    <div class="row"><input type="file" id="ocrFiles" accept="image/*" multiple aria-label="${esc(t("ocr.pick"))}">
+      <button type="button" class="btn primary small" id="ocrGo">${esc(t("ocr.read"))}</button></div>
+    <div class="status" id="ocrStatus" aria-live="polite"></div>
+  </div>` : ""}
   <form id="svs" novalidate>
     ${field.radio("alliance",t("svs.alliance"),allianceOpts)}
     <div class="card q hidden" data-q="allianceOther" data-req="false" id="allianceOtherWrap">
@@ -409,7 +441,87 @@ function wireSurvey(root){
   f.addEventListener("change",sync); sync();
   f.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.all}"]`).forEach(i=>i.checked=true);});
   f.querySelectorAll("[data-none]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.none}"]`).forEach(i=>i.checked=false);});
-  f.addEventListener("submit",e=>{ e.preventDefault(); submitSurvey(f,root); });
+  f.addEventListener("submit",e=>{ e.preventDefault(); confirmSurvey(f,root); });
+  f.addEventListener("input",e=>{ const q=e.target.closest(".q"); if(q) q.classList.remove("auto"); });
+  const go=root.querySelector("#ocrGo"); if(go) go.onclick=()=>runOcr(root);
+}
+
+/* ---------- screenshot auto-fill ---------- */
+function fileToB64(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file); const img=new Image();
+    img.onload=()=>{ const max=1600, k=Math.min(1, max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg",0.85).split(",")[1]); };
+    img.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error("img")); };
+    img.src=url;
+  });
+}
+async function runOcr(root){
+  const st=root.querySelector("#ocrStatus"), btn=root.querySelector("#ocrGo"), files=[...root.querySelector("#ocrFiles").files];
+  const say=(msg,bad)=>{ st.textContent=msg; st.classList.toggle("bad",!!bad); };
+  if(!files.length) return;
+  if(files.length>3){ say(t("ocr.tooMany"),true); return; }
+  btn.disabled=true; say(t("ocr.reading"));
+  try{
+    const images = await Promise.all(files.map(fileToB64));
+    const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ocr",images})});
+    const j = await r.json();
+    if(!j.ok){ say(t(j.error==="ocr_limit"?"ocr.limit":"ocr.fail"),true); return; }
+    const n = applyOcr(root.querySelector("form"), j.data);
+    say(n ? t("ocr.done").replace("{n}",n) : t("ocr.none"), !n);
+  }catch(e){ say(t("ocr.fail"),true); }
+  finally{ btn.disabled=false; }
+}
+function applyOcr(f,d){
+  let n=0;
+  const mark=name=>{ const q=f.querySelector(`.q[data-q="${name}"]`); if(q){ q.classList.add("auto"); q.querySelector("label.t").dataset.auto=t("ocr.badge"); } };
+  const setText=(name,v)=>{ if(v==null||v==="") return; const el=f.querySelector(`[name="${name}"]`); if(!el) return; el.value=String(v); mark(name); n++; };
+  const setRadio=(name,v)=>{ const el=[...f.querySelectorAll(`input[name="${name}"]`)].find(i=>i.value===v); if(!el) return false; el.checked=true; mark(name); n++; return true; };
+  setText("name",d.name); setText("gameId",d.gameId);
+  if(d.furnace) setRadio("furnace",d.furnace);
+  if(d.alliance){
+    const opts=[...f.querySelectorAll('input[name="alliance"]')].map(i=>i.value).filter(v=>v!=="__other");
+    const hit = opts.find(v=>v===d.alliance) || opts.find(v=>v.split(" ")[0]===d.alliance) || opts.find(v=>v.toLowerCase()===d.alliance.toLowerCase());
+    if(hit) setRadio("alliance",hit);
+    else { setRadio("alliance","__other"); f.dispatchEvent(new Event("change")); setText("allianceOther",d.alliance); n--; }
+  }
+  setText("genSpeedups",d.genSpeedups);
+  setText("conSpeedups",d.conSpeedups); setText("resSpeedups",d.resSpeedups); setText("traSpeedups",d.traSpeedups);
+  setText("fireCrystals",d.fireCrystals); setText("shards",d.shards);
+  setText("refinedCon",d.refined); if(d.refined!=null){ setText("refinedRes",d.refined); n--; }
+  f.dispatchEvent(new Event("change"));
+  return n;
+}
+
+/* ---------- final check before submit ---------- */
+function confirmSurvey(f,root){
+  const badMsg = root.querySelector("#svsBad");
+  if(!validate(f)){ badMsg.style.display="block"; const first=f.querySelector(".q.bad"); first&&first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  badMsg.style.display="none";
+  const d=collect(f);
+  const posLabel = p => `${dayLabel(POSDAY[p.pos])} · ${t(p.pkey)}`;
+  const chosen = posInDayOrder().filter(p=>d[p.want]==="yes");
+  const rows = [
+    [t("svs.alliance"), d.alliance], [t("svs.name"), d.name], [t("svs.gameId"), d.gameId], [t("svs.furnace"), d.furnace],
+    [t("confirm.positions"), chosen.length ? chosen.map(posLabel).join(", ") : t("confirm.none")],
+    ...(d.wantMon==="yes" ? [[t("svs.fc"),d.fireCrystals],[t("svs.refinedCon"),d.refinedCon],[t("svs.conSpd"),d.conSpeedups]] : []),
+    ...(d.wantTue==="yes" ? [[t("svs.shards"),d.shards],[t("svs.refinedRes"),d.refinedRes],[t("svs.resSpd"),d.resSpeedups]] : []),
+    ...(d.wantThu==="yes" ? [[t("svs.traSpd"),d.traSpeedups]] : []),
+    [t("svs.genSpd"), d.genSpeedups],
+    [t("confirm.times"), t("confirm.count").replace("{n}", d.times.length) + " · " + d.times.map(h=>`${h}–${h+1}`).join(", ") + " UTC"]
+  ];
+  const ov=document.createElement("div"); ov.className="overlay";
+  ov.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h2>${esc(t("confirm.title"))}</h2><p class="help">${esc(t("confirm.lead"))}</p>
+    <table class="sum"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="cfEdit">${esc(t("confirm.edit"))}</button><button class="btn primary" id="cfOk">${esc(t("confirm.ok"))}</button></div></div>`;
+  document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.querySelector("#cfEdit").onclick=close;
+  ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
+  ov.querySelector("#cfOk").onclick=()=>{ close(); submitSurvey(f,root); };
+  ov.querySelector("#cfOk").focus();
 }
 
 function validate(f){
@@ -574,6 +686,7 @@ async function loadConfig(){
     const j = await (await fetch(CONFIG.endpoint+"?action=config")).json();
     if(j.ok && j.days){
       POSDAY = {...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))};
+      OCR_ON = !!j.ocr;
       renderPosDays(); renderSurvey(false);
     }
   }catch(e){ /* keep defaults */ }
