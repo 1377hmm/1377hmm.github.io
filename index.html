@@ -951,7 +951,7 @@ async function renderR5(){
       box.innerHTML = `
         <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.email)}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
         <div class="homeLinks">
-          <a class="card homeLink" href="#r5sched"><span class="ic">📋</span><div><b>${esc(t("r5.schedT"))}</b><span>${esc(t("r5.schedD"))}</span></div><span class="arr">›</span></a>
+          <a class="card homeLink" href="#r5sched"><span class="ic">🗓️</span><div><b>${esc(t("r5.schedT"))}</b><span>${esc(t("r5.schedD"))}</span></div><span class="arr">›</span></a>
           <a class="card homeLink" href="#r5edit"><span class="ic">✏️</span><div><b>${esc(t("r5.editT"))}</b><span>${esc(t("r5.editD"))}</span></div><span class="arr">›</span></a>
         </div>`;
       box.querySelector("#r5out").onclick = async ()=>{ const tk=R5.token; r5Clear(); R5.msg=""; R5.step="email"; renderR5(); try{ await r5Call({type:"r5_logout",token:tk}); }catch(e){} };
