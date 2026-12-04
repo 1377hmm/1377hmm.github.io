@@ -825,8 +825,7 @@ function renderResults(){
   const svsTxt = dayDateText("sat");
   const meta = `<div class="meta"><span>${esc(t("res.sheet"))}: <b>${esc(schedule.sheet)}</b></span>${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}
     <span>${esc(t("res.updated"))}: ${esc(schedule.loadedAt.toLocaleString(lang,{dateStyle:"short",timeStyle:"short"}))}</span>
-    <span class="legend"><i></i>${esc(t("res.gapShort"))}</span><span>🌐 ${esc(tzName())}</span>
-    <button class="btn ghost small" id="reload">${esc(t("res.refresh"))}</button></div>`;
+    <span class="legend"><i></i>${esc(t("res.gapShort"))}</span><span>🌐 ${esc(tzName())}</span></div>`;
   const blocks = blocksFor(activeDay).map((rows,bi)=>`
     <div class="card block">
       <div class="block-head"><h3>${(([d,p])=>`${p?`<span class="bd">${esc(p)}</span><span class="bsep"> · </span>`:""}<span class="bt">${esc(rows[0].time)} ~ ${esc(rows[rows.length-1].time)} UTC</span>`)(dayTitleParts(activeDay))}</h3>
@@ -838,7 +837,6 @@ function renderResults(){
     </div>`).join("");
   box.innerHTML = tabs + meta + blocks;
   box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ activeDay=b.dataset.day; renderResults(); });
-  box.querySelector("#reload").onclick=loadSchedule;
   const bl = blocksFor(activeDay);
   box.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(blockText(activeDay, bl[Number(b.dataset.copy)])));
 }
