@@ -21,16 +21,16 @@
 
   header{position:sticky;top:0;z-index:10;background:rgba(9,20,34,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:10px;min-height:60px;flex-wrap:wrap;padding:8px 0}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap;color:var(--text);text-decoration:none}
   .logo .flake{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ice),#3b7dd8);display:grid;place-items:center;color:#06213b;font-size:18px}
   nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-  nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:40px}
+  nav button{background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:40px}
   nav button:hover{color:var(--text);background:var(--card)}
   nav button.on{color:#06213b;background:var(--ice);font-weight:700}
   .lang{position:relative}
   .lang select{appearance:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 30px 8px 12px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
   .lang::after{content:"▾";position:absolute;inset-inline-end:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:12px}
-  @media (max-width:640px){ nav{order:3;width:100%;margin:0} nav button{flex:1;padding:9px 8px;font-size:14px} .lang{margin-inline-start:auto} }
+  @media (max-width:640px){ nav button{padding:8px 12px;font-size:14px} }
 
   main.wrap{padding-top:28px;padding-bottom:60px}
   section.page{display:none}
@@ -169,7 +169,7 @@
 
 <header>
   <div class="wrap bar">
-    <div class="logo"><span class="flake">❄</span><span>State #1377</span></div>
+    <a class="logo" href="#home"><span class="flake">❄</span><span>State #1377</span></a>
     <nav id="nav"></nav>
     <div class="lang"><select id="langSel" aria-label="Language"></select></div>
   </div>
@@ -422,7 +422,10 @@ function currentPage(){ const h=location.hash.slice(1); if(h==="survey"||h==="ph
 function go(page){
   document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on", s.id==="p-"+page));
   const prev = document.body.dataset.page;
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.page===(page==="manual"?"apply":page)));
+  // 상단에는 홈 버튼만 (홈 화면에서는 없음) — 페이지가 늘어나도 메인 화면 버튼으로 이동
+  const nav = document.getElementById("nav");
+  nav.innerHTML = page==="home" ? "" : `<button data-page="home">🏠 ${esc(t("nav.home"))}</button>`;
+  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   if(location.hash.slice(1)!==page) history.replaceState(null,"","#"+page);
   if(prev && prev!==page) window.scrollTo(0,0);
   document.body.dataset.page = page;
@@ -893,8 +896,6 @@ async function loadConfig(){
   renderPosDays(); renderManual(false); renderPhoto(false); renderHome();
 }
 function render(){
-  document.getElementById("nav").innerHTML = PAGES.map(p=>`<button data-page="${p}">${esc(t("nav."+p))}</button>`).join("");
-  document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
   renderPosDays();
   renderHome();
