@@ -41,6 +41,7 @@
   .lead{color:var(--muted);margin:0 0 18px}
   .card{background:linear-gradient(180deg,var(--card) 0%,var(--bg2) 100%);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
   .card.info{background:rgba(3,9,16,.55);border-color:rgba(36,69,111,.55)}
+  .card.how h3{margin:0 0 8px;font-size:15px} .card.how p{margin:0 0 6px;color:var(--muted);font-size:14px;line-height:1.6} .card.how p:last-child{margin:0}
   .card.info .sched div{background:transparent;border-color:rgba(36,69,111,.5)}
   .sched{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
   .sched div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
@@ -179,6 +180,7 @@
   <section class="page" id="p-results">
     <h1 data-i="res.title"></h1>
     <p class="lead" data-i="res.lead"></p>
+    <div class="card info how"><h3 data-i="res.howT"></h3><p data-i="res.how1"></p><p data-i="res.how2"></p></div>
     <div id="resBox"><div class="card state" data-i="res.loading"></div></div>
   </section>
 </main>
@@ -229,8 +231,8 @@ ko:{
     rvTitle:"이렇게 제출할게요",rvLead:"캡처에서 읽은 값이에요. 맞는지 확인하고, 틀린 곳은 고친 뒤 제출해 주세요.",
     missing:"빨간 칸은 읽지 못한 값이에요. 직접 채워 주세요.",retry:"닫기",submit:"이대로 제출"},
   confirm:{title:"이대로 제출할까요?",lead:"입력한 내용이 맞는지 마지막으로 확인해 주세요.",edit:"수정하기",ok:"이대로 제출",positions:"신청 관직",times:"접속 가능 시간",count:"{n}개 시간대"},
-  res:{title:"관직 결과",lead:"시트에서 확정된 스케줄이 자동으로 표시됩니다. 노란 칸은 빈 슬롯입니다.",loading:"불러오는 중…",
-    sheet:"기준 시트",updated:"불러온 시각",gap:"빈 슬롯 · 해당 요일 00:00 UTC부터 자유 신청",gapShort:"빈 슬롯",
+  res:{title:"관직 결과",lead:"시트에서 확정된 스케줄이 자동으로 표시됩니다.",howT:"📌 우리 주(#1377) 관직 예약 방식",how1:"우리 주는 게임의 관직 [정시 예약제]를 사용합니다. 관직을 30분 단위로 시간을 정해 예약할 수 있어서, 원하는 시간대를 신청할 수 있어요.",how2:"노란 칸(빈 슬롯)은 배정된 사람이 없는 시간입니다. 게임에서는 지금부터 24시간 안의 슬롯이 보이니, 원하는 빈 슬롯에 자유롭게 신청하세요.",loading:"불러오는 중…",
+    sheet:"기준 시트",updated:"불러온 시각",gap:"빈 슬롯 · 게임에서 자유 신청",gapShort:"빈 슬롯",
     time:"시간 (UTC)",local:"내 시간",name:"닉네임",alliance:"연맹",id:"ID",copy:"공지용 복사",copied:"복사했어요",refresh:"새로고침",
     empty:"아직 공개된 스케줄이 없어요.",fail:"스케줄을 불러오지 못했어요. 잠시 후 새로고침해 주세요."},
   form:{required:"필수 항목입니다.",number:"숫자만 입력하세요.",pickOne:"하나 이상 선택하세요.",sending:"전송 중…",fail:"전송에 실패했어요. 잠시 후 다시 시도해 주세요.",badFix:"빨간 표시된 항목을 확인해 주세요."},
@@ -258,8 +260,8 @@ en:{
     rvTitle:"Here's what we'll submit",rvLead:"These values were read from your screenshots. Check them, fix anything wrong, then submit.",
     missing:"Red fields couldn't be read. Please fill them in.",retry:"Close",submit:"Submit"},
   confirm:{title:"Submit like this?",lead:"Please check everything one last time.",edit:"Edit",ok:"Submit",positions:"Positions",times:"Available time",count:"{n} hours"},
-  res:{title:"Position Schedule",lead:"The confirmed schedule from our sheet shows here automatically. Yellow rows are open slots.",loading:"Loading…",
-    sheet:"Sheet",updated:"Loaded",gap:"Open slot · free sign-up from 00:00 UTC that day",gapShort:"Open slot",
+  res:{title:"Position Schedule",lead:"The confirmed schedule from our sheet shows here automatically.",howT:"📌 How position booking works in #1377",how1:"Our state uses the in-game [Scheduled Reservation] system for positions. Positions are booked in 30-minute slots, so you can request the times you want.",how2:"Yellow rows are open slots with no one assigned. The game shows slots for the next 24 hours, so just book any open slot you like in-game.",loading:"Loading…",
+    sheet:"Sheet",updated:"Loaded",gap:"Open slot · free to book in-game",gapShort:"Open slot",
     time:"Time (UTC)",local:"Your time",name:"Name",alliance:"Alliance",id:"ID",copy:"Copy for chat",copied:"Copied",refresh:"Refresh",
     empty:"No schedule has been posted yet.",fail:"Couldn't load the schedule. Please refresh in a moment."},
   form:{required:"This field is required.",number:"Numbers only.",pickOne:"Select at least one.",sending:"Sending…",fail:"Couldn't send. Please try again in a moment.",badFix:"Please check the fields marked in red."},
@@ -287,8 +289,8 @@ zh:{
     rvTitle:"將以此內容提交",rvLead:"以下是從截圖讀取的數值，請確認並修正錯誤後提交。",
     missing:"紅色欄位無法讀取，請自行填寫。",retry:"關閉",submit:"確定提交"},
   confirm:{title:"確定這樣提交嗎？",lead:"請最後確認一次內容。",edit:"修改",ok:"確定提交",positions:"申請職位",times:"可上線時間",count:"{n} 個時段"},
-  res:{title:"職位排程",lead:"表單中確定的排程會自動顯示在這裡。黃色列為空缺時段。",loading:"載入中…",
-    sheet:"來源工作表",updated:"載入時間",gap:"空缺 · 當天 00:00 UTC 起開放自由申請",gapShort:"空缺",
+  res:{title:"職位排程",lead:"表單中確定的排程會自動顯示在這裡。",howT:"📌 #1377 的職位預約方式",how1:"本州使用遊戲內職位的【定時預約制】。職位以 30 分鐘為單位預約，因此可以申請想要的時段。",how2:"黃色列是沒有安排人的空缺時段。遊戲內會顯示從現在起 24 小時內的時段，直接在遊戲中自由預約想要的空缺即可。",loading:"載入中…",
+    sheet:"來源工作表",updated:"載入時間",gap:"空缺 · 可在遊戲內自由預約",gapShort:"空缺",
     time:"時間 (UTC)",local:"您的時間",name:"名稱",alliance:"聯盟",id:"ID",copy:"複製公告",copied:"已複製",refresh:"重新整理",
     empty:"尚未公布排程。",fail:"無法載入排程，請稍後重新整理。"},
   form:{required:"此為必填項目。",number:"請只輸入數字。",pickOne:"請至少選擇一項。",sending:"傳送中…",fail:"傳送失敗，請稍後再試。",badFix:"請檢查標示紅色的欄位。"},
@@ -316,8 +318,8 @@ ar:{
     rvTitle:"سنرسل هذه البيانات",rvLead:"هذه القيم مقروءة من لقطاتك. تحقق منها وصحّح أي خطأ ثم أرسل.",
     missing:"الحقول الحمراء لم تُقرأ. يرجى تعبئتها.",retry:"إغلاق",submit:"إرسال"},
   confirm:{title:"هل تريد الإرسال هكذا؟",lead:"تحقق من كل شيء للمرة الأخيرة.",edit:"تعديل",ok:"إرسال",positions:"المناصب",times:"الأوقات المتاحة",count:"{n} ساعات"},
-  res:{title:"جدول المناصب",lead:"يظهر هنا الجدول المؤكد تلقائيًا. الصفوف الصفراء أوقات شاغرة.",loading:"جارٍ التحميل…",
-    sheet:"الورقة",updated:"وقت التحميل",gap:"شاغر · التسجيل الحر من 00:00 UTC في ذلك اليوم",gapShort:"شاغر",
+  res:{title:"جدول المناصب",lead:"يظهر هنا الجدول المؤكد تلقائيًا.",howT:"📌 كيف يعمل حجز المناصب في #1377",how1:"تستخدم ولايتنا نظام [الحجز في الموعد المحدد] للمناصب داخل اللعبة. تُحجز المناصب بفترات مدتها 30 دقيقة، لذلك يمكنك طلب الأوقات التي تريدها.",how2:"الصفوف الصفراء أوقات شاغرة لم يُعيَّن لها أحد. تعرض اللعبة المواعيد خلال الـ24 ساعة القادمة، فاحجز أي موعد شاغر تريده داخل اللعبة بحرية.",loading:"جارٍ التحميل…",
+    sheet:"الورقة",updated:"وقت التحميل",gap:"شاغر · احجزه بحرية داخل اللعبة",gapShort:"شاغر",
     time:"الوقت (UTC)",local:"توقيتك",name:"الاسم",alliance:"التحالف",id:"المعرّف",copy:"نسخ للدردشة",copied:"تم النسخ",refresh:"تحديث",
     empty:"لم يُنشر جدول بعد.",fail:"تعذّر تحميل الجدول. حدّث الصفحة بعد قليل."},
   form:{required:"هذا الحقل مطلوب.",number:"أرقام فقط.",pickOne:"اختر خيارًا واحدًا على الأقل.",sending:"جارٍ الإرسال…",fail:"تعذّر الإرسال. حاول مرة أخرى بعد قليل.",badFix:"يرجى مراجعة الحقول المحددة بالأحمر."},
