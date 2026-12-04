@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State #1377 · Whiteout Survival</title>
+<style>
+  :root{
+    --bg:#0b1624; --bg2:#10223a; --card:#13294a; --card2:#183257;
+    --line:#24456f; --text:#e8f1fb; --muted:#9db3cc; --ice:#7fd3ff; --ice2:#bfe9ff;
+    --fire:#ff8a3d; --ok:#4fd18b; --err:#ff6b6b; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans TC","Noto Sans Arabic",sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#1d3f6b 0%,transparent 60%),linear-gradient(180deg,var(--bg) 0%,#07101b 100%);
+    color:var(--text); min-height:100vh; line-height:1.6;
+  }
+  a{color:var(--ice)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(9,20,34,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:12px;height:60px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+  .logo .flake{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ice),#3b7dd8);display:grid;place-items:center;color:#06213b;font-size:18px}
+  nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+  nav button:hover{color:var(--text);background:var(--card)}
+  nav button.on{color:#06213b;background:var(--ice);font-weight:700}
+  .lang{position:relative}
+  .lang select{appearance:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 28px 7px 10px;font:inherit;font-size:14px;cursor:pointer}
+  .lang::after{content:"▾";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:12px}
+  @media (max-width:720px){
+    .bar{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:8px}
+    nav{order:3;width:100%;margin:0}
+    .lang{margin-inline-start:auto}
+  }
+
+  main{padding:28px 0 60px}
+  section.page{display:none;animation:fade .25s ease}
+  section.page.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:22px;margin:0 0 6px}
+  h3{font-size:16px;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 22px}
+  .card{background:linear-gradient(180deg,var(--card) 0%,var(--bg2) 100%);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+  /* hero */
+  .hero{padding:34px 26px;position:relative;overflow:hidden}
+  .hero::after{content:"❄";position:absolute;inset-inline-end:-10px;top:-30px;font-size:180px;opacity:.06}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ice2);background:rgba(127,211,255,.12);border:1px solid rgba(127,211,255,.3);padding:3px 10px;border-radius:99px;margin-bottom:12px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn.primary{background:var(--ice);color:#06213b}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.discord{background:#5865F2;color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .tile{cursor:pointer;transition:transform .15s,border-color .15s}
+  .tile:hover{transform:translateY(-2px);border-color:var(--ice)}
+  .tile .ico{font-size:24px;margin-bottom:6px}
+  .tile p{color:var(--muted);margin:0;font-size:14px}
+
+  .sched{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:6px}
+  .sched div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+  .sched b{display:block;color:var(--ice2);font-size:13px}
+
+  /* rules */
+  .rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .rules li{counter-increment:r;display:flex;gap:14px;align-items:flex-start}
+  .rules li::before{content:counter(r);flex:0 0 30px;height:30px;border-radius:8px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--ice)}
+  .rules li div{padding-top:3px}
+  .rules li p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .note{font-size:13px;color:var(--muted);background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:10px 12px;margin-top:16px}
+
+  /* forms */
+  form .q{padding:18px 20px;margin-bottom:12px}
+  .q label.t{display:block;font-weight:700;margin-bottom:4px}
+  .q .req{color:var(--err);margin-inline-start:3px}
+  .q .help{color:var(--muted);font-size:13px;margin:0 0 10px}
+  input[type=text],input[type=number],textarea,select.f{
+    width:100%;background:#0a1828;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;outline:none
+  }
+  input:focus,textarea:focus,select.f:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(127,211,255,.15)}
+  textarea{min-height:90px;resize:vertical}
+  .opts{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .opts.wide{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .opt{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:#0a1828;user-select:none}
+  .opt:hover{border-color:#3a6aa3}
+  .opt input{accent-color:var(--ice);width:16px;height:16px;margin:0}
+  .opt:has(input:checked){border-color:var(--ice);background:rgba(127,211,255,.08)}
+  .opt small{color:var(--muted);display:block;font-size:12px}
+  .yn{display:flex;gap:8px}
+  .yn .opt{flex:1;justify-content:center}
+  .group{border-inline-start:3px solid var(--fire);padding-inline-start:14px;margin:8px 0 14px}
+  .group h3{color:var(--fire)}
+  .group ul{margin:0 0 10px;padding-inline-start:18px;color:var(--muted);font-size:14px}
+  .err-msg{color:var(--err);font-size:13px;margin-top:6px;display:none}
+  .q.bad{border-color:var(--err)}
+  .q.bad .err-msg{display:block}
+  .hidden{display:none!important}
+  .tz{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .quick{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .quick button{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .done{text-align:center;padding:40px 20px}
+  .done .big{font-size:48px}
+  .banner{font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:14px;background:rgba(127,211,255,.08);border:1px solid rgba(127,211,255,.3);color:var(--ice2)}
+
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:18px 0;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="flake">❄</span><span id="brand">State #1377</span></div>
+    <nav id="nav"></nav>
+    <div class="lang">
+      <select id="langSel" aria-label="Language"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section class="page" id="p-home">
+    <div class="card hero">
+      <span class="tag" data-i="home.tag"></span>
+      <h1 data-i="home.title"></h1>
+      <p class="lead" data-i="home.lead"></p>
+      <div class="btns">
+        <button class="btn primary" data-go="survey" data-i="home.ctaSurvey"></button>
+        <a class="btn discord" id="discordBtn1" target="_blank" rel="noopener" data-i="discord.join"></a>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card tile" data-go="discord"><div class="ico">💬</div><h3 data-i="nav.discord"></h3><p data-i="home.tDiscord"></p></div>
+      <div class="card tile" data-go="rules"><div class="ico">📜</div><h3 data-i="nav.rules"></h3><p data-i="home.tRules"></p></div>
+      <div class="card tile" data-go="migration"><div class="ico">🧳</div><h3 data-i="nav.migration"></h3><p data-i="home.tMigration"></p></div>
+      <div class="card tile" data-go="survey"><div class="ico">⚔️</div><h3 data-i="nav.survey"></h3><p data-i="home.tSurvey"></p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 data-i="svs.schedTitle"></h3>
+      <div class="sched">
+        <div><b data-i="svs.d.sun"></b><span data-i="svs.s.sun"></span></div>
+        <div><b data-i="svs.d.monfri"></b><span data-i="svs.s.prep"></span></div>
+        <div><b data-i="svs.d.sat"></b><span data-i="svs.s.battle"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCORD -->
+  <section class="page" id="p-discord">
+    <h1 data-i="discord.title"></h1>
+    <p class="lead" data-i="discord.lead"></p>
+    <div class="grid">
+      <div class="card"><div class="ico" style="font-size:22px">📢</div><h3 data-i="discord.c1t"></h3><p class="help" data-i="discord.c1"></p></div>
+      <div class="card"><div class="ico" style="font-size:22px">🌐</div><h3 data-i="discord.c2t"></h3><p class="help" data-i="discord.c2"></p></div>
+      <div class="card"><div class="ico" style="font-size:22px">🛡️</div><h3 data-i="discord.c3t"></h3><p class="help" data-i="discord.c3"></p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 data-i="discord.howTitle"></h3>
+      <ol style="margin:6px 0 0;padding-inline-start:20px;color:var(--muted)">
+        <li data-i="discord.how1"></li><li data-i="discord.how2"></li><li data-i="discord.how3"></li>
+      </ol>
+      <div class="btns"><a class="btn discord" id="discordBtn2" target="_blank" rel="noopener" data-i="discord.join"></a></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="page" id="p-rules">
+    <h1 data-i="rules.title"></h1>
+    <p class="lead" data-i="rules.lead"></p>
+    <div class="card"><ol class="rules" id="rulesList"></ol></div>
+    <div class="note" data-i="rules.note"></div>
+  </section>
+
+  <!-- MIGRATION -->
+  <section class="page" id="p-migration">
+    <h1 data-i="mig.title"></h1>
+    <p class="lead" data-i="mig.lead"></p>
+    <div id="migForm"></div>
+  </section>
+
+  <!-- SURVEY -->
+  <section class="page" id="p-survey">
+    <h1 data-i="svs.title"></h1>
+    <p class="lead" data-i="svs.lead"></p>
+    <div class="card" style="margin-bottom:12px">
+      <div class="sched">
+        <div><b data-i="svs.mon"></b><span data-i="pos.con"></span></div>
+        <div><b data-i="svs.tue"></b><span data-i="pos.res"></span></div>
+        <div><b data-i="svs.thu"></b><span data-i="pos.tra"></span></div>
+      </div>
+      <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
+    </div>
+    <div id="svsForm"></div>
+  </section>
+</main>
+
+<footer><span data-i="footer"></span></footer>
+
+<script>
+/* =========================================================
+   설정 — 여기만 고치면 됩니다
+   ========================================================= */
+const CONFIG = {
+  serverNo: "1377",
+  discordUrl: "https://discord.gg/your-invite",   // 디스코드 초대 링크
+  // 구글 Apps Script 웹앱 URL (비워두면 '미리보기 모드'로 동작, 실제 저장 안 됨)
+  endpoint: "",
+  alliances: ["M90","SSS","IMM","NYX","SUS","AcK","RFN","m90 (M90 academy)","sss (SSS academy)","imm (IMM academy)","ASS (NYX academy)","sus (SUS academy)"],
+  furnace: ["Below 30","30","FC1","FC2","FC3","FC4","FC5","FC6","FC7","FC8","FC9","FC10"],
+  languages: [ // 새 언어는 여기 한 줄 + 아래 I18N에 블록 하나 추가
+    {code:"ko", label:"한국어"},
+    {code:"en", label:"English"},
+    {code:"zh", label:"中文"},
+    {code:"ar", label:"العربية", rtl:true}
+  ]
+};
+
+/* =========================================================
+   번역 — 키는 모든 언어가 동일. 빠진 키는 영어로 표시됨
+   ========================================================= */
+const I18N = {
+ko:{
+  nav:{home:"홈",discord:"디스코드",rules:"서버 규칙",migration:"이민 문의",survey:"SvS 설문"},
+  home:{tag:"Whiteout Survival · State #1377",title:"1377 서버에 오신 걸 환영합니다",lead:"공지, 서버 규칙, 이민 문의, SvS 관직 신청을 한 곳에서. 오른쪽 위에서 언어를 고르면 모든 내용이 그 언어로만 표시됩니다.",ctaSurvey:"SvS 관직 신청하기",tDiscord:"서버 공식 디스코드 안내",tRules:"모두가 지켜야 할 서버 규칙",tMigration:"우리 서버로 이민 오고 싶다면",tSurvey:"준비 기간 관직 신청서"},
+  discord:{title:"공식 디스코드",lead:"서버 공지, SvS 일정, 연맹 간 소통은 모두 디스코드에서 이뤄집니다.",join:"디스코드 참여하기",c1t:"공지 & 일정",c1:"SvS 상대 서버 발표, 관직 스케줄, 이벤트 일정을 가장 먼저 확인하세요.",c2t:"언어별 채널",c2:"한국어·영어·중국어·아랍어 채널이 따로 있어 편하게 대화할 수 있습니다.",c3t:"연맹 협력",c3:"R4/R5 회의, 전쟁 전략, 분쟁 조율이 이곳에서 진행됩니다.",howTitle:"가입 방법",how1:"아래 버튼으로 디스코드에 들어옵니다.",how2:"#닉네임-설정 채널에서 [연맹] 게임닉네임 형식으로 바꿉니다.",how3:"역할 선택 채널에서 언어와 연맹 역할을 받습니다."},
+  rules:{title:"서버 규칙",lead:"모든 연맹과 플레이어에게 적용됩니다. 위반 시 경고 후 제재될 수 있습니다.",note:"⚠️ 예시 규칙입니다. 실제 서버 규칙으로 바꿔 주세요.",
+    items:[
+      ["NAP(불가침) 준수","SvS 기간 외 서버 내 연맹 간 공격은 금지됩니다. 실수로 공격한 경우 즉시 사과하고 R4/R5에게 알립니다."],
+      ["채집지·곰사냥 시간 존중","다른 연맹의 채집지와 곰 사냥 시간을 방해하지 않습니다."],
+      ["관직 순서 지키기","관직은 스케줄에 따라 배정되며, 시간이 끝나면 바로 다음 사람에게 넘깁니다."],
+      ["SvS 협력","SvS 전투일에는 지정된 집결 시간과 지휘에 따릅니다."],
+      ["존중과 매너","인종·국적·언어 비하, 욕설, 도배는 금지입니다."],
+      ["분쟁은 R4/R5를 통해","개인 간 분쟁은 공개 채팅 대신 각 연맹 R4/R5를 통해 해결합니다."]
+    ]},
+  mig:{title:"이민 문의",lead:"1377 서버로 이민을 희망하시면 아래 내용을 남겨주세요. 담당자가 디스코드로 연락드립니다.",
+    name:"게임 닉네임",curServer:"현재 서버 번호",curServerEx:"예: 1402",furnace:"용광로 레벨",power:"전투력",powerEx:"예: 146M",alliance:"희망 연맹",noPref:"상관없음",discord:"디스코드 아이디",discordEx:"예: coco_1377",when:"이민 희망 시기",msg:"자기소개 / 문의 내용",submit:"문의 보내기",doneT:"문의가 접수됐어요!",doneP:"담당자가 확인 후 디스코드로 연락드립니다."},
+  svs:{title:"SvS 준비전 관직 신청",lead:"실수했거나 상황이 바뀌면 다시 제출하세요. 같은 게임 ID는 가장 마지막 응답만 사용됩니다.",
+    schedTitle:"SvS 일정",d:{sun:"일요일",monfri:"월–금",sat:"토요일"},s:{sun:"상대 서버 발표",prep:"준비 기간",battle:"SvS 전투"},
+    mon:"월요일",tue:"화요일",thu:"목요일",
+    deadline:"⏰ 마감: 상대 서버 발표 전 금요일 23:59 UTC · 스케줄은 토요일 23:59 UTC까지 공지됩니다.",
+    alliance:"연맹 이름",other:"기타 연맹",otherName:"연맹 이름 입력",name:"게임 닉네임",nameEx:"예: 코코CoCo",gameId:"게임 ID",gameIdEx:"예: 204296921",furnace:"현재 용광로 레벨",
+    shotHelp:"프로필 → 아이템 → 가속 요약 화면에서 숫자를 확인할 수 있습니다.",
+    wantMon:"월요일 관직을 원하시나요?",wantTue:"화요일 관직을 원하시나요?",wantThu:"목요일 관직을 원하시나요?",yes:"예",no:"아니오",
+    monDetails:"월요일 상세",tueDetails:"화요일 상세",thuDetails:"목요일 상세",
+    fc:"불의 수정",refinedCon:"제련된 불의 수정 (건설)",conSpd:"건설 가속 (분)",shards:"불의 수정 조각",refinedRes:"제련된 불의 수정 (연구)",resSpd:"연구 가속 (분)",traSpd:"훈련 가속 (분)",
+    finalDetails:"공통 정보",genSpd:"공용 가속 (분)",genUse:"공용 가속을 사용할 관직",genUseHelp:"해당하는 것을 모두 고르세요.",
+    times:"접속 가능 시간",timesHelp:"가능한 시간을 모두 선택하세요. 내 기기 시간대로 자동 표시됩니다.",yourTz:"내 시간대",all:"전체",none:"해제",
+    comments:"추가 의견",commentsHelp:"농장 계정이면 \"farm\"이라고 적어주세요.",
+    submit:"제출하기",doneT:"제출 완료!",doneP:"스케줄은 토요일 23:59 UTC까지 공지됩니다. 수정하려면 다시 제출하면 됩니다.",again:"다시 작성하기"},
+  pos:{con:"내무부장관 (건설)",res:"내무부장관 (연구)",tra:"교육부 장관 (훈련)",conS:"건설",resS:"연구",traS:"훈련"},
+  form:{required:"필수 항목입니다.",number:"숫자만 입력하세요.",pickOne:"하나 이상 선택하세요.",sending:"전송 중…",fail:"전송에 실패했어요. 잠시 후 다시 시도해 주세요.",preview:"미리보기 모드: 관리자가 저장 주소를 아직 연결하지 않아 제출 내용이 실제로 저장되지 않습니다.",badFix:"빨간 표시된 항목을 확인해 주세요."},
+  footer:"State #1377 · Whiteout Survival 팬 커뮤니티 페이지 (게임사 공식 아님)"
+},
+en:{
+  nav:{home:"Home",discord:"Discord",rules:"Rules",migration:"Migration",survey:"SvS Survey"},
+  home:{tag:"Whiteout Survival · State #1377",title:"Welcome to State #1377",lead:"Announcements, server rules, migration inquiries and SvS position requests in one place. Pick a language at the top right and everything shows in that language only.",ctaSurvey:"Apply for SvS positions",tDiscord:"Our official Discord",tRules:"Rules everyone follows",tMigration:"Want to move to our state?",tSurvey:"Prep-phase position form"},
+  discord:{title:"Official Discord",lead:"Server announcements, SvS schedules and cross-alliance talk all happen on Discord.",join:"Join Discord",c1t:"Announcements & schedule",c1:"Be first to see the SvS opponent, position schedule and event times.",c2t:"Language channels",c2:"Separate Korean, English, Chinese and Arabic channels so everyone can chat comfortably.",c3t:"Alliance cooperation",c3:"R4/R5 meetings, war strategy and dispute handling happen here.",howTitle:"How to join",how1:"Enter the server with the button below.",how2:"In #set-nickname, change your name to [Alliance] InGameName.",how3:"Pick your language and alliance roles in the roles channel."},
+  rules:{title:"Server Rules",lead:"These apply to every alliance and player. Violations may lead to a warning, then penalties.",note:"⚠️ These are sample rules. Replace them with your real server rules.",
+    items:[
+      ["Respect the NAP","No attacks between alliances in our state outside SvS. If you hit someone by mistake, apologise and tell your R4/R5 right away."],
+      ["Respect farming & Bear times","Do not disturb other alliances' gathering tiles or Bear Hunt times."],
+      ["Follow the position schedule","Positions are assigned by schedule. Hand over as soon as your slot ends."],
+      ["Cooperate in SvS","On battle day, follow the assigned rally times and the leads' calls."],
+      ["Be respectful","No insults about race, nationality or language, no swearing, no spam."],
+      ["Disputes go through R4/R5","Solve personal disputes through your alliance R4/R5, not public chat."]
+    ]},
+  mig:{title:"Migration Inquiry",lead:"Want to transfer to State #1377? Leave your details and a recruiter will contact you on Discord.",
+    name:"In-game name",curServer:"Current state number",curServerEx:"e.g. 1402",furnace:"Furnace level",power:"Power",powerEx:"e.g. 146M",alliance:"Preferred alliance",noPref:"No preference",discord:"Discord username",discordEx:"e.g. coco_1377",when:"When do you want to move?",msg:"About you / your question",submit:"Send inquiry",doneT:"Inquiry received!",doneP:"A recruiter will review it and reach out on Discord."},
+  svs:{title:"SvS Prep Position Survey",lead:"Made a mistake or your situation changed? Just submit again. Only the latest response per Game ID is used.",
+    schedTitle:"SvS schedule",d:{sun:"Sunday",monfri:"Mon–Fri",sat:"Saturday"},s:{sun:"Opponent announced",prep:"Preparation phase",battle:"SvS battle"},
+    mon:"Monday",tue:"Tuesday",thu:"Thursday",
+    deadline:"⏰ Deadline: Friday 23:59 UTC before the opponent announcement · Schedule is posted by Saturday 23:59 UTC.",
+    alliance:"Alliance name",other:"Other alliance",otherName:"Type alliance name",name:"In-game name",nameEx:"e.g. 코코CoCo",gameId:"Game ID",gameIdEx:"e.g. 204296921",furnace:"Current furnace level",
+    shotHelp:"Find these numbers in Profile → Items → Resource & Speedup Summary.",
+    wantMon:"Do you want the Monday position?",wantTue:"Do you want the Tuesday position?",wantThu:"Do you want the Thursday position?",yes:"Yes",no:"No",
+    monDetails:"Monday details",tueDetails:"Tuesday details",thuDetails:"Thursday details",
+    fc:"Fire Crystals",refinedCon:"Refined Fire Crystals for Construction",conSpd:"Construction speedups (minutes)",shards:"Fire Crystal Shards",refinedRes:"Refined Fire Crystals for Research",resSpd:"Research speedups (minutes)",traSpd:"Training speedups (minutes)",
+    finalDetails:"Final details",genSpd:"General speedups (minutes)",genUse:"Positions you'll use general speedups on",genUseHelp:"Select all that apply.",
+    times:"Available time",timesHelp:"Select every hour you can be online. Shown in your device's time zone.",yourTz:"Your time zone",all:"All",none:"Clear",
+    comments:"Any comments?",commentsHelp:"Write \"farm\" if this is a farm account.",
+    submit:"Submit",doneT:"Submitted!",doneP:"The schedule will be posted by Saturday 23:59 UTC. To change anything, just submit again.",again:"Fill in again"},
+  pos:{con:"Vice President (Construction)",res:"Vice President (Research)",tra:"Minister of Education (Training)",conS:"Construction",resS:"Research",traS:"Training"},
+  form:{required:"This field is required.",number:"Numbers only.",pickOne:"Select at least one.",sending:"Sending…",fail:"Couldn't send. Please try again in a moment.",preview:"Preview mode: the admin hasn't connected a storage address yet, so submissions are not saved.",badFix:"Please check the fields marked in red."},
+  footer:"State #1377 · Whiteout Survival fan community page (not affiliated with the game publisher)"
+},
+zh:{
+  nav:{home:"首頁",discord:"Discord",rules:"伺服器規則",migration:"移民諮詢",survey:"SvS 問卷"},
+  home:{tag:"Whiteout Survival · State #1377",title:"歡迎來到 1377 伺服器",lead:"公告、伺服器規則、移民諮詢與 SvS 職位申請都在這裡。在右上角選擇語言後，所有內容只會以該語言顯示。",ctaSurvey:"申請 SvS 職位",tDiscord:"官方 Discord 介紹",tRules:"所有人都需遵守的規則",tMigration:"想移民到我們的伺服器？",tSurvey:"準備期職位申請表"},
+  discord:{title:"官方 Discord",lead:"伺服器公告、SvS 日程與聯盟間交流都在 Discord 進行。",join:"加入 Discord",c1t:"公告與日程",c1:"第一時間查看 SvS 對手、職位排程與活動時間。",c2t:"語言頻道",c2:"設有韓語、英語、中文、阿拉伯語頻道，交流更輕鬆。",c3t:"聯盟合作",c3:"R4/R5 會議、戰爭策略與糾紛協調都在這裡進行。",howTitle:"加入方式",how1:"點擊下方按鈕進入 Discord。",how2:"在 #暱稱設定 頻道將名稱改為 [聯盟] 遊戲名稱。",how3:"在身分組頻道選擇語言與聯盟身分。"},
+  rules:{title:"伺服器規則",lead:"適用於所有聯盟與玩家。違規者將先警告，之後可能受到處罰。",note:"⚠️ 這是範例規則，請替換成實際的伺服器規則。",
+    items:[
+      ["遵守互不侵犯協議 (NAP)","SvS 以外期間禁止伺服器內聯盟互相攻擊。誤擊時請立即道歉並通知 R4/R5。"],
+      ["尊重採集地與獵熊時間","不得干擾其他聯盟的採集地與獵熊時間。"],
+      ["遵守職位排程","職位依排程分配，時間結束請立即交接給下一位。"],
+      ["SvS 合作","SvS 戰鬥日請遵守指定集結時間與指揮。"],
+      ["互相尊重","禁止種族、國籍、語言歧視、辱罵與洗版。"],
+      ["糾紛透過 R4/R5 處理","個人糾紛請透過各聯盟 R4/R5 解決，而非公開頻道。"]
+    ]},
+  mig:{title:"移民諮詢",lead:"想移民到 1377 伺服器嗎？請留下資料，負責人會透過 Discord 聯絡您。",
+    name:"遊戲名稱",curServer:"目前伺服器編號",curServerEx:"例如：1402",furnace:"熔爐等級",power:"戰力",powerEx:"例如：146M",alliance:"希望加入的聯盟",noPref:"皆可",discord:"Discord 帳號",discordEx:"例如：coco_1377",when:"希望移民時間",msg:"自我介紹 / 諮詢內容",submit:"送出諮詢",doneT:"已收到您的諮詢！",doneP:"負責人確認後會透過 Discord 聯絡您。"},
+  svs:{title:"SvS 準備期職位申請",lead:"填錯或情況有變，請重新提交。同一遊戲 ID 只採用最後一次的回覆。",
+    schedTitle:"SvS 日程",d:{sun:"星期日",monfri:"週一至週五",sat:"星期六"},s:{sun:"公布對手伺服器",prep:"準備期",battle:"SvS 戰鬥"},
+    mon:"星期一",tue:"星期二",thu:"星期四",
+    deadline:"⏰ 截止：公布對手前的星期五 23:59 UTC · 排程將於星期六 23:59 UTC 前公布。",
+    alliance:"聯盟名稱",other:"其他聯盟",otherName:"輸入聯盟名稱",name:"遊戲名稱",nameEx:"例如：코코CoCo",gameId:"遊戲 ID",gameIdEx:"例如：204296921",furnace:"目前熔爐等級",
+    shotHelp:"可在 個人資料 → 道具 → 資源與加速總覽 查看數字。",
+    wantMon:"是否希望擔任星期一職位？",wantTue:"是否希望擔任星期二職位？",wantThu:"是否希望擔任星期四職位？",yes:"是",no:"否",
+    monDetails:"星期一詳細資料",tueDetails:"星期二詳細資料",thuDetails:"星期四詳細資料",
+    fc:"火晶",refinedCon:"精煉火晶（建築）",conSpd:"建築加速（分鐘）",shards:"火晶碎片",refinedRes:"精煉火晶（研究）",resSpd:"研究加速（分鐘）",traSpd:"訓練加速（分鐘）",
+    finalDetails:"共同資料",genSpd:"通用加速（分鐘）",genUse:"使用通用加速的職位",genUseHelp:"請選擇所有適用項目。",
+    times:"可上線時間",timesHelp:"請選擇所有可上線的時段，會自動以您裝置的時區顯示。",yourTz:"您的時區",all:"全選",none:"清除",
+    comments:"其他說明",commentsHelp:"如果是農場帳號，請填寫 \"farm\"。",
+    submit:"提交",doneT:"提交完成！",doneP:"排程將於星期六 23:59 UTC 前公布。如需修改，重新提交即可。",again:"重新填寫"},
+  pos:{con:"副總統（建築）",res:"副總統（研究）",tra:"教育部長（訓練）",conS:"建築",resS:"研究",traS:"訓練"},
+  form:{required:"此為必填項目。",number:"請只輸入數字。",pickOne:"請至少選擇一項。",sending:"傳送中…",fail:"傳送失敗，請稍後再試。",preview:"預覽模式：管理員尚未連接儲存位址，提交內容不會被保存。",badFix:"請檢查標示紅色的欄位。"},
+  footer:"State #1377 · Whiteout Survival 玩家社群頁面（非遊戲官方）"
+},
+ar:{
+  nav:{home:"الرئيسية",discord:"ديسكورد",rules:"القوانين",migration:"الانتقال",survey:"استبيان SvS"},
+  home:{tag:"Whiteout Survival · State #1377",title:"مرحبًا بك في الولاية 1377",lead:"الإعلانات وقوانين الولاية وطلبات الانتقال وطلبات مناصب SvS في مكان واحد. اختر اللغة من الأعلى وسيظهر كل شيء بتلك اللغة فقط.",ctaSurvey:"اطلب منصب SvS",tDiscord:"ديسكورد الرسمي",tRules:"قوانين يلتزم بها الجميع",tMigration:"تريد الانتقال إلى ولايتنا؟",tSurvey:"نموذج مناصب فترة التحضير"},
+  discord:{title:"ديسكورد الرسمي",lead:"إعلانات الولاية وجداول SvS والتواصل بين التحالفات تتم كلها على ديسكورد.",join:"انضم إلى ديسكورد",c1t:"الإعلانات والجدول",c1:"كن أول من يعرف خصم SvS وجدول المناصب ومواعيد الفعاليات.",c2t:"قنوات حسب اللغة",c2:"قنوات منفصلة للكورية والإنجليزية والصينية والعربية ليتحدث الجميع براحة.",c3t:"تعاون التحالفات",c3:"اجتماعات R4/R5 واستراتيجية الحرب وحل النزاعات تتم هنا.",howTitle:"طريقة الانضمام",how1:"ادخل إلى السيرفر من الزر بالأسفل.",how2:"في قناة تغيير الاسم، غيّر اسمك إلى [التحالف] اسم اللعبة.",how3:"اختر لغتك ورتبة تحالفك من قناة الأدوار."},
+  rules:{title:"قوانين الولاية",lead:"تنطبق على جميع التحالفات واللاعبين. المخالفة قد تؤدي إلى تحذير ثم عقوبة.",note:"⚠️ هذه قوانين تجريبية. استبدلها بقوانين ولايتك الحقيقية.",
+    items:[
+      ["احترام اتفاقية عدم الاعتداء (NAP)","يُمنع الهجوم بين تحالفات الولاية خارج SvS. إذا هاجمت أحدًا بالخطأ فاعتذر وأبلغ R4/R5 فورًا."],
+      ["احترام أماكن الجمع ووقت الدب","لا تزعج أماكن جمع التحالفات الأخرى أو أوقات صيد الدب."],
+      ["الالتزام بجدول المناصب","تُوزع المناصب حسب الجدول. سلّم المنصب فور انتهاء وقتك."],
+      ["التعاون في SvS","في يوم المعركة اتبع أوقات التجمع المحددة وتعليمات القادة."],
+      ["الاحترام","يُمنع الإساءة بسبب العرق أو الجنسية أو اللغة، والشتائم، والإزعاج."],
+      ["النزاعات عبر R4/R5","حُل النزاعات الشخصية عبر R4/R5 في تحالفك وليس في الدردشة العامة."]
+    ]},
+  mig:{title:"طلب الانتقال",lead:"تريد الانتقال إلى الولاية 1377؟ اترك بياناتك وسيتواصل معك المسؤول عبر ديسكورد.",
+    name:"الاسم داخل اللعبة",curServer:"رقم ولايتك الحالية",curServerEx:"مثال: 1402",furnace:"مستوى الفرن",power:"القوة",powerEx:"مثال: 146M",alliance:"التحالف المفضل",noPref:"لا يهم",discord:"اسم المستخدم في ديسكورد",discordEx:"مثال: coco_1377",when:"متى تريد الانتقال؟",msg:"نبذة عنك / استفسارك",submit:"إرسال الطلب",doneT:"تم استلام طلبك!",doneP:"سيراجع المسؤول طلبك ويتواصل معك عبر ديسكورد."},
+  svs:{title:"استبيان مناصب تحضير SvS",lead:"إذا أخطأت أو تغيّر وضعك، أرسل النموذج مرة أخرى. يُستخدم آخر رد فقط لكل معرّف لعبة.",
+    schedTitle:"جدول SvS",d:{sun:"الأحد",monfri:"الإثنين–الجمعة",sat:"السبت"},s:{sun:"إعلان الخصم",prep:"فترة التحضير",battle:"معركة SvS"},
+    mon:"الإثنين",tue:"الثلاثاء",thu:"الخميس",
+    deadline:"⏰ الموعد النهائي: الجمعة 23:59 UTC قبل إعلان الخصم · يُنشر الجدول قبل السبت 23:59 UTC.",
+    alliance:"اسم التحالف",other:"تحالف آخر",otherName:"اكتب اسم التحالف",name:"الاسم داخل اللعبة",nameEx:"مثال: 코코CoCo",gameId:"معرّف اللعبة",gameIdEx:"مثال: 204296921",furnace:"مستوى الفرن الحالي",
+    shotHelp:"تجد هذه الأرقام في الملف الشخصي ← العناصر ← ملخص الموارد والتسريعات.",
+    wantMon:"هل تريد منصب يوم الإثنين؟",wantTue:"هل تريد منصب يوم الثلاثاء؟",wantThu:"هل تريد منصب يوم الخميس؟",yes:"نعم",no:"لا",
+    monDetails:"تفاصيل الإثنين",tueDetails:"تفاصيل الثلاثاء",thuDetails:"تفاصيل الخميس",
+    fc:"كريستالات النار",refinedCon:"كريستالات النار المكررة (البناء)",conSpd:"تسريعات البناء (بالدقائق)",shards:"شظايا الكريستال",refinedRes:"كريستالات النار المكررة (البحث)",resSpd:"تسريعات البحث (بالدقائق)",traSpd:"تسريعات التدريب (بالدقائق)",
+    finalDetails:"معلومات عامة",genSpd:"التسريعات العامة (بالدقائق)",genUse:"المناصب التي ستستخدم فيها التسريعات العامة",genUseHelp:"اختر كل ما ينطبق.",
+    times:"الأوقات المتاحة",timesHelp:"اختر كل الساعات التي تكون فيها متصلًا. تُعرض بتوقيت جهازك.",yourTz:"منطقتك الزمنية",all:"الكل",none:"مسح",
+    comments:"أي ملاحظات؟",commentsHelp:"اكتب \"farm\" إذا كان هذا حساب مزرعة.",
+    submit:"إرسال",doneT:"تم الإرسال!",doneP:"سيُنشر الجدول قبل السبت 23:59 UTC. للتعديل، أرسل النموذج مرة أخرى.",again:"املأ من جديد"},
+  pos:{con:"نائب الرئيس (البناء)",res:"نائب الرئيس (البحث)",tra:"وزير التعليم (التدريب)",conS:"البناء",resS:"البحث",traS:"التدريب"},
+  form:{required:"هذا الحقل مطلوب.",number:"أرقام فقط.",pickOne:"اختر خيارًا واحدًا على الأقل.",sending:"جارٍ الإرسال…",fail:"تعذّر الإرسال. حاول مرة أخرى بعد قليل.",preview:"وضع المعاينة: لم يربط المسؤول عنوان الحفظ بعد، لذلك لا تُحفظ الردود.",badFix:"يرجى مراجعة الحقول المحددة بالأحمر."},
+  footer:"State #1377 · صفحة مجتمع لاعبي Whiteout Survival (غير تابعة للناشر)"
+}
+};
+
+/* ========================================================= */
+const PAGES = ["home","discord","rules","migration","survey"];
+let lang = "ko";
+
+function get(obj, path){ return path.split(".").reduce((o,k)=>o==null?undefined:o[k], obj); }
+function t(key){ const v = get(I18N[lang],key); return v!==undefined ? v : (get(I18N.en,key) ?? key); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
+
+/* ---------- language ---------- */
+function pickInitialLang(){
+  const codes = CONFIG.languages.map(l=>l.code);
+  const q = new URLSearchParams(location.search).get("lang");
+  if(q && codes.includes(q)) return q;
+  const saved = store("lang");
+  if(saved && codes.includes(saved)) return saved;
+  const nav = (navigator.language||"en").slice(0,2).toLowerCase();
+  return codes.includes(nav) ? nav : "en";
+}
+function setLang(code){
+  lang = code;
+  store("lang",code);
+  const meta = CONFIG.languages.find(l=>l.code===code);
+  document.documentElement.lang = code;
+  document.documentElement.dir = meta && meta.rtl ? "rtl" : "ltr";
+  document.getElementById("langSel").value = code;
+  render();
+}
+
+/* ---------- navigation ---------- */
+function go(page){
+  if(!PAGES.includes(page)) page="home";
+  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on", s.id==="p-"+page));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.page===page));
+  if(location.hash.slice(1)!==page) history.replaceState(null,"","#"+page);
+  window.scrollTo({top:0});
+}
+
+/* ---------- form builders ---------- */
+let PFX = "";
+const field = {
+  text:(id,label,{req=true,ph="",help=""}={})=>`
+    <div class="card q" data-q="${id}" data-req="${req}">
+      <label class="t" for="${PFX}${id}">${esc(label)}${req?'<span class="req">*</span>':''}</label>
+      ${help?`<p class="help">${esc(help)}</p>`:''}
+      <input type="text" id="${PFX}${id}" name="${id}" placeholder="${esc(ph)}" autocomplete="off">
+      <div class="err-msg">${esc(t("form.required"))}</div>
+    </div>`,
+  num:(id,label,{req=true,ph=""}={})=>`
+    <div class="card q" data-q="${id}" data-req="${req}" data-num="1">
+      <label class="t" for="${PFX}${id}">${esc(label)}${req?'<span class="req">*</span>':''}</label>
+      <input type="text" inputmode="numeric" id="${PFX}${id}" name="${id}" placeholder="${esc(ph)}" autocomplete="off">
+      <div class="err-msg">${esc(t("form.number"))}</div>
+    </div>`,
+  area:(id,label,{req=false,help=""}={})=>`
+    <div class="card q" data-q="${id}" data-req="${req}">
+      <label class="t" for="${PFX}${id}">${esc(label)}${req?'<span class="req">*</span>':''}</label>
+      ${help?`<p class="help">${esc(help)}</p>`:''}
+      <textarea id="${PFX}${id}" name="${id}"></textarea>
+      <div class="err-msg">${esc(t("form.required"))}</div>
+    </div>`,
+  radio:(id,label,opts,{req=true,help="",wide=false}={})=>`
+    <div class="card q" data-q="${id}" data-req="${req}" data-kind="radio">
+      <label class="t">${esc(label)}${req?'<span class="req">*</span>':''}</label>
+      ${help?`<p class="help">${esc(help)}</p>`:''}
+      <div class="opts ${wide?'wide':''}">${opts.map(o=>`<label class="opt"><input type="radio" name="${id}" value="${esc(o.v)}"><span>${esc(o.l)}</span></label>`).join("")}</div>
+      <div class="err-msg">${esc(t("form.required"))}</div>
+    </div>`,
+  check:(id,label,opts,{req=true,help="",wide=false,extra=""}={})=>`
+    <div class="card q" data-q="${id}" data-req="${req}" data-kind="check">
+      <label class="t">${esc(label)}${req?'<span class="req">*</span>':''}</label>
+      ${help?`<p class="help">${esc(help)}</p>`:''}
+      ${extra}
+      <div class="opts ${wide?'wide':''}">${opts.map(o=>`<label class="opt"><input type="checkbox" name="${id}" value="${esc(o.v)}"><span>${esc(o.l)}${o.s?`<small>${esc(o.s)}</small>`:''}</span></label>`).join("")}</div>
+      <div class="err-msg">${esc(t("form.pickOne"))}</div>
+    </div>`,
+  yn:(id,label)=>`
+    <div class="card q" data-q="${id}" data-req="true" data-kind="radio">
+      <label class="t">${esc(label)}<span class="req">*</span></label>
+      <div class="yn">
+        <label class="opt"><input type="radio" name="${id}" value="yes"><span>${esc(t("svs.yes"))}</span></label>
+        <label class="opt"><input type="radio" name="${id}" value="no"><span>${esc(t("svs.no"))}</span></label>
+      </div>
+      <div class="err-msg">${esc(t("form.required"))}</div>
+    </div>`
+};
+
+function previewBanner(){ return CONFIG.endpoint ? "" : `<div class="banner">ℹ️ ${esc(t("form.preview"))}</div>`; }
+
+/* ---------- SvS survey ---------- */
+function tzName(){ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){ return "UTC"; } }
+function localHour(utcH){
+  const d = new Date(Date.UTC(2026,0,5,utcH,0)); // fixed date: no DST jumps inside one render
+  return d.toLocaleTimeString(lang==="ar"?"ar":lang,{hour:"numeric",minute:"2-digit"});
+}
+function timeOpts(){
+  const out=[];
+  for(let h=0;h<24;h++){
+    out.push({v:`${h}-${h+1} UTC`, l:`${h}–${h+1} UTC`, s:`${localHour(h)} – ${localHour((h+1)%24)}`});
+  }
+  return out;
+}
+
+function buildSurvey(){
+  PFX = "s_";
+  const allianceOpts = [...CONFIG.alliances.map(a=>({v:a,l:a})), {v:"__other",l:t("svs.other")}];
+  const furnaceOpts = CONFIG.furnace.map(f=>({v:f,l:f}));
+  const group=(key,posKey,inner)=>`<div class="group" data-branch="${key}"><h3>${esc(t("svs."+key+"Details"))}</h3><ul><li>${esc(t("pos."+posKey))}</li></ul>${inner}</div>`;
+  return `
+  ${previewBanner()}
+  <form id="svs" novalidate>
+    ${field.radio("alliance",t("svs.alliance"),allianceOpts)}
+    <div class="card q hidden" data-q="allianceOther" data-req="false" id="allianceOtherWrap">
+      <label class="t" for="allianceOther">${esc(t("svs.otherName"))}<span class="req">*</span></label>
+      <input type="text" id="allianceOther" name="allianceOther">
+      <div class="err-msg">${esc(t("form.required"))}</div>
+    </div>
+    ${field.text("name",t("svs.name"),{ph:t("svs.nameEx")})}
+    ${field.num("gameId",t("svs.gameId"),{ph:t("svs.gameIdEx")})}
+    ${field.radio("furnace",t("svs.furnace"),furnaceOpts)}
+    <p class="help" style="margin:16px 4px 8px">📷 ${esc(t("svs.shotHelp"))}</p>
+
+    ${field.yn("wantMon",t("svs.wantMon"))}
+    ${group("mon","con",
+      field.num("fireCrystals",t("svs.fc"),{ph:"535"}) +
+      field.num("refinedCon",t("svs.refinedCon"),{ph:"189"}) +
+      field.num("conSpeedups",t("svs.conSpd"),{ph:"10423"}))}
+
+    ${field.yn("wantTue",t("svs.wantTue"))}
+    ${group("tue","res",
+      field.num("shards",t("svs.shards"),{ph:"230"}) +
+      field.num("refinedRes",t("svs.refinedRes"),{ph:"189"}) +
+      field.num("resSpeedups",t("svs.resSpd"),{ph:"10423"}))}
+
+    ${field.yn("wantThu",t("svs.wantThu"))}
+    ${group("thu","tra", field.num("traSpeedups",t("svs.traSpd"),{ph:"10423"}))}
+
+    <h3 style="margin:22px 4px 10px">${esc(t("svs.finalDetails"))}</h3>
+    ${field.num("genSpeedups",t("svs.genSpd"),{ph:"11235"})}
+    ${field.check("genUse",t("svs.genUse"),[{v:"Construction",l:t("pos.conS")},{v:"Research",l:t("pos.resS")},{v:"Training",l:t("pos.traS")}],{help:t("svs.genUseHelp")})}
+    ${field.check("times",t("svs.times"),timeOpts(),{help:t("svs.timesHelp"),wide:true,
+      extra:`<div class="tz">🌐 ${esc(t("svs.yourTz"))}: ${esc(tzName())}</div><div class="quick"><button type="button" data-all="times">${esc(t("svs.all"))}</button><button type="button" data-none="times">${esc(t("svs.none"))}</button></div>`})}
+    ${field.area("comments",t("svs.comments"),{help:t("svs.commentsHelp")})}
+    <div class="err-msg" id="svsBad" style="margin:0 4px 10px">${esc(t("form.badFix"))}</div>
+    <button class="btn primary" type="submit">${esc(t("svs.submit"))}</button>
+  </form>`;
+}
+
+function wireSurvey(root){
+  const f = root.querySelector("form");
+  const sync = ()=>{
+    const v = n => (f.querySelector(`input[name="${n}"]:checked`)||{}).value;
+    [["wantMon","mon"],["wantTue","tue"],["wantThu","thu"]].forEach(([q,b])=>{
+      const g = f.querySelector(`[data-branch="${b}"]`);
+      const show = v(q)==="yes";
+      g.classList.toggle("hidden",!show);
+      g.querySelectorAll(".q").forEach(x=>x.dataset.active = show?"1":"0");
+    });
+    const other = v("alliance")==="__other";
+    const w = f.querySelector("#allianceOtherWrap");
+    w.classList.toggle("hidden",!other); w.dataset.req = other?"true":"false";
+  };
+  f.addEventListener("change",sync); sync();
+  f.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.all}"]`).forEach(i=>i.checked=true);});
+  f.querySelectorAll("[data-none]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.none}"]`).forEach(i=>i.checked=false);});
+  f.addEventListener("submit",e=>{ e.preventDefault(); submitForm("survey",f,root,"svs"); });
+}
+
+/* ---------- Migration ---------- */
+function buildMigration(){
+  PFX = "m_";
+  const allianceOpts = [{v:"",l:"—"},{v:"any",l:t("mig.noPref")},...CONFIG.alliances.filter(a=>!/academy/i.test(a)).map(a=>({v:a,l:a}))];
+  return `
+  ${previewBanner()}
+  <form id="mig" novalidate>
+    <div class="grid" style="gap:0 14px">
+      <div>${field.text("name",t("mig.name"))}</div>
+      <div>${field.num("curServer",t("mig.curServer"),{ph:t("mig.curServerEx")})}</div>
+    </div>
+    ${field.radio("furnace",t("mig.furnace"),CONFIG.furnace.map(x=>({v:x,l:x})))}
+    <div class="grid" style="gap:0 14px">
+      <div>${field.text("power",t("mig.power"),{ph:t("mig.powerEx")})}</div>
+      <div>${field.text("discord",t("mig.discord"),{ph:t("mig.discordEx")})}</div>
+    </div>
+    <div class="card q" data-q="alliance" data-req="false">
+      <label class="t" for="m_alliance">${esc(t("mig.alliance"))}</label>
+      <select class="f" id="m_alliance" name="alliance">${allianceOpts.map(o=>`<option value="${esc(o.v)}">${esc(o.l)}</option>`).join("")}</select>
+    </div>
+    ${field.text("when",t("mig.when"),{req:false})}
+    ${field.area("message",t("mig.msg"))}
+    <div class="err-msg" id="migBad" style="margin:0 4px 10px">${esc(t("form.badFix"))}</div>
+    <button class="btn primary" type="submit">${esc(t("mig.submit"))}</button>
+  </form>`;
+}
+function wireMigration(root){
+  const f = root.querySelector("form");
+  f.addEventListener("submit",e=>{ e.preventDefault(); submitForm("migration",f,root,"mig"); });
+}
+
+/* ---------- validation & submit ---------- */
+function validate(f){
+  let ok = true;
+  f.querySelectorAll(".q").forEach(q=>{
+    if(q.closest(".hidden") || q.dataset.active==="0"){ q.classList.remove("bad"); return; }
+    const req = q.dataset.req==="true";
+    let bad=false;
+    if(q.dataset.kind==="radio"||q.dataset.kind==="check"){
+      bad = req && !q.querySelector("input:checked");
+    }else{
+      const el = q.querySelector("input,textarea,select");
+      const val = (el.value||"").trim();
+      if(req && !val) bad=true;
+      if(q.dataset.num && val && !/^\d[\d,]*$/.test(val)) bad=true;
+    }
+    q.classList.toggle("bad",bad);
+    if(bad) ok=false;
+  });
+  return ok;
+}
+function collect(f){
+  const out={};
+  f.querySelectorAll(".q").forEach(q=>{
+    if(q.closest(".hidden") || q.dataset.active==="0") return;
+    const name=q.dataset.q;
+    if(q.dataset.kind==="check") out[name]=[...q.querySelectorAll("input:checked")].map(i=>i.value).join(", ");
+    else if(q.dataset.kind==="radio") out[name]=(q.querySelector("input:checked")||{}).value||"";
+    else { const el=q.querySelector("input,textarea,select"); out[name]=(el.value||"").trim(); if(q.dataset.num) out[name]=out[name].replace(/,/g,""); }
+  });
+  if(out.alliance==="__other"){ out.alliance = out.allianceOther||"Other"; }
+  delete out.allianceOther;
+  return out;
+}
+async function submitForm(type,f,root,ns){
+  const badMsg = root.querySelector(".err-msg[id$='Bad']");
+  if(!validate(f)){ badMsg.style.display="block"; const first=f.querySelector(".q.bad"); first&&first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  badMsg.style.display="none";
+  const btn=f.querySelector("button[type=submit]"); const label=btn.textContent;
+  btn.disabled=true; btn.textContent=t("form.sending");
+  const payload={type, lang, submittedAt:new Date().toISOString(), ...collect(f)};
+  try{
+    if(CONFIG.endpoint){
+      // text/plain avoids a CORS preflight that Apps Script can't answer
+      await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    }else{
+      console.log("[preview] would submit:",payload);
+      await new Promise(r=>setTimeout(r,500));
+    }
+    root.innerHTML = `<div class="card done"><div class="big">✅</div><h2>${esc(t(ns+".doneT"))}</h2><p class="lead">${esc(t(ns+".doneP"))}</p>
+      ${ns==="svs"?`<button class="btn ghost" id="again">${esc(t("svs.again"))}</button>`:""}</div>`;
+    const a=root.querySelector("#again"); if(a) a.onclick=()=>renderForms(true);
+    root.scrollIntoView({behavior:"smooth"});
+  }catch(err){
+    btn.disabled=false; btn.textContent=label;
+    alertBox(root,t("form.fail"));
+  }
+}
+function alertBox(root,msg){ const d=document.createElement("div"); d.className="note"; d.textContent=msg; root.prepend(d); setTimeout(()=>d.remove(),5000); }
+
+/* ---------- render ---------- */
+let formState = {survey:null, migration:null};
+function snapshot(id){
+  const f=document.querySelector(`#${id} form`); if(!f) return null;
+  const s={}; f.querySelectorAll("input,textarea,select").forEach(el=>{
+    const k=el.name+"|"+(el.type==="radio"||el.type==="checkbox"?el.value:"");
+    s[k]= (el.type==="radio"||el.type==="checkbox") ? el.checked : el.value;
+  }); return s;
+}
+function restore(id,s){
+  const f=document.querySelector(`#${id} form`); if(!f||!s) return;
+  f.querySelectorAll("input,textarea,select").forEach(el=>{
+    const k=el.name+"|"+(el.type==="radio"||el.type==="checkbox"?el.value:"");
+    if(!(k in s)) return;
+    if(el.type==="radio"||el.type==="checkbox") el.checked=s[k]; else el.value=s[k];
+  });
+  f.dispatchEvent(new Event("change"));
+}
+function renderForms(reset){
+  // keep what people already typed when they switch language
+  const ss = reset?null:snapshot("svsForm"), ms = reset?null:snapshot("migForm");
+  const sv=document.getElementById("svsForm"), mg=document.getElementById("migForm");
+  if(reset || sv.querySelector("form") || !sv.innerHTML){ sv.innerHTML=buildSurvey(); wireSurvey(sv); restore("svsForm",ss); }
+  if(mg.querySelector("form") || !mg.innerHTML){ mg.innerHTML=buildMigration(); wireMigration(mg); restore("migForm",ms); }
+}
+
+function render(){
+  document.getElementById("nav").innerHTML = PAGES.map(p=>`<button data-page="${p}">${esc(t("nav."+p))}</button>`).join("");
+  document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+  document.getElementById("brand").textContent = "State #"+CONFIG.serverNo;
+  ["discordBtn1","discordBtn2"].forEach(id=>{ const a=document.getElementById(id); a.href=CONFIG.discordUrl; });
+  document.getElementById("rulesList").innerHTML = t("rules.items").map(([h,p])=>`<li><div><b>${esc(h)}</b><p>${esc(p)}</p></div></li>`).join("");
+  document.title = `State #${CONFIG.serverNo} · ${t("nav."+(location.hash.slice(1)||"home"))}`;
+  renderForms(false);
+  go(location.hash.slice(1)||"home");
+}
+
+/* ---------- init ---------- */
+(function init(){
+  const sel=document.getElementById("langSel");
+  sel.innerHTML = CONFIG.languages.map(l=>`<option value="${l.code}">${esc(l.label)}</option>`).join("");
+  sel.onchange = ()=>setLang(sel.value);
+  document.addEventListener("click",e=>{ const g=e.target.closest("[data-go]"); if(g) go(g.dataset.go); });
+  window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+  setLang(pickInitialLang());
+})();
+</script>
+</body>
+</html>
