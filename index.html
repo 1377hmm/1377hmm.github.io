@@ -124,11 +124,7 @@
     <h1 data-i="svs.title"></h1>
     <p class="lead" data-i="svs.lead"></p>
     <div class="card" style="margin-bottom:12px">
-      <div class="sched">
-        <div><b data-i="day.mon"></b><span data-i="pos.con"></span></div>
-        <div><b data-i="day.tue"></b><span data-i="pos.res"></span></div>
-        <div><b data-i="day.thu"></b><span data-i="pos.tra"></span></div>
-      </div>
+      <div class="sched" id="posDays"></div>
       <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
     </div>
     <div id="svsForm"></div>
@@ -175,7 +171,7 @@ ko:{
     deadline:"⏰ 마감: 상대 서버 발표 전 금요일 23:59 UTC · 스케줄은 토요일 23:59 UTC까지 공지됩니다.",
     alliance:"연맹 이름",other:"기타 연맹",otherName:"연맹 이름 입력",name:"게임 닉네임",nameEx:"예: 코코CoCo",gameId:"게임 ID",gameIdEx:"예: 204296921",furnace:"현재 용광로 레벨",
     shotHelp:"프로필 → 아이템 → 가속 요약 화면에서 숫자를 확인할 수 있습니다.",
-    wantMon:"월요일 관직을 원하시나요?",wantTue:"화요일 관직을 원하시나요?",wantThu:"목요일 관직을 원하시나요?",yes:"예",no:"아니오",
+    want:"{day} · {pos} 관직을 원하시나요?",dayTBD:"요일 미정",yes:"예",no:"아니오",
     monDetails:"월요일 상세",tueDetails:"화요일 상세",thuDetails:"목요일 상세",
     fc:"불의 수정",refinedCon:"제련된 불의 수정 (건설)",conSpd:"건설 가속 (분)",shards:"불의 수정 조각",refinedRes:"제련된 불의 수정 (연구)",resSpd:"연구 가속 (분)",traSpd:"훈련 가속 (분)",
     finalDetails:"공통 정보",genSpd:"공용 가속 (분)",genUse:"공용 가속을 사용할 관직",genUseHelp:"해당하는 것을 모두 고르세요.",
@@ -197,7 +193,7 @@ en:{
     deadline:"⏰ Deadline: Friday 23:59 UTC before the opponent announcement · Schedule is posted by Saturday 23:59 UTC.",
     alliance:"Alliance name",other:"Other alliance",otherName:"Type alliance name",name:"In-game name",nameEx:"e.g. 코코CoCo",gameId:"Game ID",gameIdEx:"e.g. 204296921",furnace:"Current furnace level",
     shotHelp:"Find these numbers in Profile → Items → Resource & Speedup Summary.",
-    wantMon:"Do you want the Monday position?",wantTue:"Do you want the Tuesday position?",wantThu:"Do you want the Thursday position?",yes:"Yes",no:"No",
+    want:"{day} · {pos} — do you want this position?",dayTBD:"Day TBD",yes:"Yes",no:"No",
     monDetails:"Monday details",tueDetails:"Tuesday details",thuDetails:"Thursday details",
     fc:"Fire Crystals",refinedCon:"Refined Fire Crystals for Construction",conSpd:"Construction speedups (minutes)",shards:"Fire Crystal Shards",refinedRes:"Refined Fire Crystals for Research",resSpd:"Research speedups (minutes)",traSpd:"Training speedups (minutes)",
     finalDetails:"Final details",genSpd:"General speedups (minutes)",genUse:"Positions you'll use general speedups on",genUseHelp:"Select all that apply.",
@@ -219,7 +215,7 @@ zh:{
     deadline:"⏰ 截止：公布對手前的星期五 23:59 UTC · 排程將於星期六 23:59 UTC 前公布。",
     alliance:"聯盟名稱",other:"其他聯盟",otherName:"輸入聯盟名稱",name:"遊戲名稱",nameEx:"例如：코코CoCo",gameId:"遊戲 ID",gameIdEx:"例如：204296921",furnace:"目前熔爐等級",
     shotHelp:"可在 個人資料 → 道具 → 資源與加速總覽 查看數字。",
-    wantMon:"是否希望擔任星期一職位？",wantTue:"是否希望擔任星期二職位？",wantThu:"是否希望擔任星期四職位？",yes:"是",no:"否",
+    want:"{day} · {pos}：是否希望擔任此職位？",dayTBD:"日期未定",yes:"是",no:"否",
     monDetails:"星期一詳細資料",tueDetails:"星期二詳細資料",thuDetails:"星期四詳細資料",
     fc:"火晶",refinedCon:"精煉火晶（建築）",conSpd:"建築加速（分鐘）",shards:"火晶碎片",refinedRes:"精煉火晶（研究）",resSpd:"研究加速（分鐘）",traSpd:"訓練加速（分鐘）",
     finalDetails:"共同資料",genSpd:"通用加速（分鐘）",genUse:"使用通用加速的職位",genUseHelp:"請選擇所有適用項目。",
@@ -241,7 +237,7 @@ ar:{
     deadline:"⏰ الموعد النهائي: الجمعة 23:59 UTC قبل إعلان الخصم · يُنشر الجدول قبل السبت 23:59 UTC.",
     alliance:"اسم التحالف",other:"تحالف آخر",otherName:"اكتب اسم التحالف",name:"الاسم داخل اللعبة",nameEx:"مثال: 코코CoCo",gameId:"معرّف اللعبة",gameIdEx:"مثال: 204296921",furnace:"مستوى الفرن الحالي",
     shotHelp:"تجد هذه الأرقام في الملف الشخصي ← العناصر ← ملخص الموارد والتسريعات.",
-    wantMon:"هل تريد منصب يوم الإثنين؟",wantTue:"هل تريد منصب يوم الثلاثاء؟",wantThu:"هل تريد منصب يوم الخميس؟",yes:"نعم",no:"لا",
+    want:"{day} · {pos}: هل تريد هذا المنصب؟",dayTBD:"اليوم غير محدد",yes:"نعم",no:"لا",
     monDetails:"تفاصيل الإثنين",tueDetails:"تفاصيل الثلاثاء",thuDetails:"تفاصيل الخميس",
     fc:"كريستالات النار",refinedCon:"كريستالات النار المكررة (البناء)",conSpd:"تسريعات البناء (بالدقائق)",shards:"شظايا الكريستال",refinedRes:"كريستالات النار المكررة (البحث)",resSpd:"تسريعات البحث (بالدقائق)",traSpd:"تسريعات التدريب (بالدقائق)",
     finalDetails:"معلومات عامة",genSpd:"التسريعات العامة (بالدقائق)",genUse:"المناصب التي ستستخدم فيها التسريعات العامة",genUseHelp:"اختر كل ما ينطبق.",
@@ -261,6 +257,17 @@ const PAGES = ["survey","results"];
 let lang = "ko";
 let PFX = "s_";
 let schedule = null, schedState = "idle", activeDay = "mon";
+// 관직별 요일: 시트 Form Responses 1행(F/J/N) 질문 제목에서 읽어옴. 못 읽으면 기본값
+let POSDAY = {construction:"Monday", research:"Tuesday", training:"Thursday"};
+const POSINFO = [
+  {pos:"construction", want:"wantMon", pkey:"pos.con", gen:"Construction"},
+  {pos:"research",     want:"wantTue", pkey:"pos.res", gen:"Research"},
+  {pos:"training",     want:"wantThu", pkey:"pos.tra", gen:"Training"}
+];
+const WEEK = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const dayLabel = en => en ? t("day."+en.slice(0,3).toLowerCase()) : t("svs.dayTBD");
+const dayIdx = en => { const i = WEEK.indexOf(en); return i<0 ? 99 : i; };
+const posInDayOrder = () => [...POSINFO].sort((a,b)=>dayIdx(POSDAY[a.pos]) - dayIdx(POSDAY[b.pos]));
 
 const get = (o,p)=>p.split(".").reduce((x,k)=>x==null?undefined:x[k],o);
 const t = k=>{ const v=get(I18N[lang],k); return v!==undefined?v:(get(I18N.en,k)??k); };
@@ -349,12 +356,17 @@ const field = {
 function buildSurvey(){
   const allianceOpts = [...CONFIG.alliances.map(a=>({v:a,l:a})), {v:"__other",l:t("svs.other")}];
   const timeOpts = Array.from({length:24},(_,h)=>({v:String(h), l:`${h}–${h+1} UTC`, s:`${fmtLocal(h)} – ${fmtLocal((h+1)%24)}`}));
-  const genOpts = [
-    {v:"Monday",  l:`${t("day.mon")} · ${t("pos.con")}`},
-    {v:"Tuesday", l:`${t("day.tue")} · ${t("pos.res")}`},
-    {v:"Thursday",l:`${t("day.thu")} · ${t("pos.tra")}`}
-  ];
-  const group=(key,posKey,inner)=>`<div class="group" data-branch="${key}"><h3>${esc(t("svs."+key+"Details"))} · ${esc(t("pos."+posKey))}</h3>${inner}</div>`;
+  const genOpts = posInDayOrder().map(p=>({v:p.gen, l:`${dayLabel(POSDAY[p.pos])} · ${t(p.pkey)}`}));
+  const head = p => `${dayLabel(POSDAY[p.pos])} · ${t(p.pkey)}`;
+  const wantQ = p => t("svs.want").replace("{day}",dayLabel(POSDAY[p.pos])).replace("{pos}",t(p.pkey));
+  const details = {
+    construction: ()=>field.num("fireCrystals",t("svs.fc"),{ph:"535"}) + field.num("refinedCon",t("svs.refinedCon"),{ph:"189"}) + field.num("conSpeedups",t("svs.conSpd"),{ph:"10423"}),
+    research:     ()=>field.num("shards",t("svs.shards"),{ph:"230"}) + field.num("refinedRes",t("svs.refinedRes"),{ph:"189"}) + field.num("resSpeedups",t("svs.resSpd"),{ph:"10423"}),
+    training:     ()=>field.num("traSpeedups",t("svs.traSpd"),{ph:"10423"})
+  };
+  const posBlocks = posInDayOrder().map(p=>
+    field.yn(p.want, wantQ(p)) +
+    `<div class="group" data-branch="${p.want}"><h3>${esc(head(p))}</h3>${details[p.pos]()}</div>`).join("");
   return `
   ${CONFIG.endpoint ? "" : `<div class="banner">ℹ️ ${esc(t("form.preview"))}</div>`}
   <form id="svs" novalidate>
@@ -369,12 +381,7 @@ function buildSurvey(){
     ${field.radio("furnace",t("svs.furnace"),CONFIG.furnace.map(f=>({v:f,l:f})))}
     <p class="help" style="margin:16px 4px 8px">📷 ${esc(t("svs.shotHelp"))}</p>
 
-    ${field.yn("wantMon",t("svs.wantMon"))}
-    ${group("mon","con", field.num("fireCrystals",t("svs.fc"),{ph:"535"}) + field.num("refinedCon",t("svs.refinedCon"),{ph:"189"}) + field.num("conSpeedups",t("svs.conSpd"),{ph:"10423"}))}
-    ${field.yn("wantTue",t("svs.wantTue"))}
-    ${group("tue","res", field.num("shards",t("svs.shards"),{ph:"230"}) + field.num("refinedRes",t("svs.refinedRes"),{ph:"189"}) + field.num("resSpeedups",t("svs.resSpd"),{ph:"10423"}))}
-    ${field.yn("wantThu",t("svs.wantThu"))}
-    ${group("thu","tra", field.num("traSpeedups",t("svs.traSpd"),{ph:"10423"}))}
+    ${posBlocks}
 
     <h3 style="margin:22px 4px 10px">${esc(t("svs.finalDetails"))}</h3>
     ${field.num("genSpeedups",t("svs.genSpd"),{ph:"11235"})}
@@ -391,8 +398,8 @@ function wireSurvey(root){
   const f = root.querySelector("form");
   const sync = ()=>{
     const v = n => (f.querySelector(`input[name="${n}"]:checked`)||{}).value;
-    [["wantMon","mon"],["wantTue","tue"],["wantThu","thu"]].forEach(([q,b])=>{
-      const g = f.querySelector(`[data-branch="${b}"]`);
+    ["wantMon","wantTue","wantThu"].forEach(q=>{
+      const g = f.querySelector(`[data-branch="${q}"]`);
       g.classList.toggle("hidden", v(q)!=="yes");
     });
     const other = v("alliance")==="__other";
@@ -557,10 +564,26 @@ function renderResults(){
 }
 
 /* ---------- render ---------- */
+function renderPosDays(){
+  document.getElementById("posDays").innerHTML = posInDayOrder()
+    .map(p=>`<div><b>${esc(dayLabel(POSDAY[p.pos]))}</b><span>${esc(t(p.pkey))}</span></div>`).join("");
+}
+async function loadConfig(){
+  if(!CONFIG.endpoint) return;
+  try{
+    const j = await (await fetch(CONFIG.endpoint+"?action=config")).json();
+    if(j.ok && j.days){
+      POSDAY = {...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))};
+      renderPosDays(); renderSurvey(false);
+    }
+  }catch(e){ /* keep defaults */ }
+}
+
 function render(){
   document.getElementById("nav").innerHTML = PAGES.map(p=>`<button data-page="${p}">${esc(t("nav."+p))}</button>`).join("");
   document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+  renderPosDays();
   renderSurvey(false);
   if(schedState!=="idle") renderResults();
   go(currentPage());
@@ -571,6 +594,7 @@ sel.innerHTML = CONFIG.languages.map(l=>`<option value="${l.code}">${esc(l.label
 sel.onchange = ()=>setLang(sel.value);
 window.addEventListener("hashchange",()=>go(currentPage()));
 setLang(pickInitialLang());
+loadConfig();
 }
 </script>
 </body>
