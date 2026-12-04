@@ -110,6 +110,9 @@
   .rv .pill{display:inline-block;background:rgba(127,211,255,.12);border:1px solid rgba(127,211,255,.35);color:var(--ice2);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
 
   /* home + switch */
+  .titleRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .titleRow h1{margin:0}
+  section.done > .titleRow, section.done > .card.info{display:none}
   .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px dashed rgba(127,211,255,.4);border-radius:12px;background:rgba(127,211,255,.06);font-size:14px}
   .hero{text-align:center;padding:30px 18px;margin-bottom:14px}
   .hero .k{color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.04em}
@@ -178,9 +181,7 @@
 
   <!-- MANUAL -->
   <section class="page" id="p-manual">
-    <h1 data-i="svs.title"></h1>
-    <p class="lead" data-i="svs.lead"></p>
-    <div class="switch"><span data-i="sw.toPhotoQ"></span><a href="#apply" class="btn ghost small" data-i="sw.toPhotoBtn"></a></div>
+    <div class="titleRow"><h1 data-i="svs.title"></h1><a href="#apply" class="btn ghost small" data-i="sw.toPhotoBtn"></a></div>
     <div class="card info" style="margin-bottom:12px">
       <div class="sched posDays"></div>
       <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
@@ -190,9 +191,7 @@
 
   <!-- PHOTO -->
   <section class="page" id="p-apply">
-    <h1 data-i="photo.title"></h1>
-    <p class="lead" data-i="photo.lead"></p>
-    <div class="switch"><span data-i="sw.toManualQ"></span><a href="#manual" class="btn ghost small" data-i="sw.toManualBtn"></a></div>
+    <div class="titleRow"><h1 data-i="photo.title"></h1><a href="#manual" class="btn ghost small" data-i="sw.toManualBtn"></a></div>
     <div class="card info" style="margin-bottom:12px">
       <div class="sched posDays"></div>
       <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
@@ -234,7 +233,7 @@ const CONFIG = {
    ========================================================= */
 const I18N = {
 ko:{
-  sw:{toManualQ:"✍️ 숫자를 직접 입력하고 싶으신가요?",toManualBtn:"직접 입력으로 바꾸기",toPhotoQ:"📸 캡처 3장만 올리면 숫자를 자동으로 읽어 드려요.",toPhotoBtn:"스크린샷 간편 신청으로"},
+  sw:{toManualQ:"✍️ 숫자를 직접 입력하고 싶으신가요?",toManualBtn:"✍️ 직접 입력",toPhotoQ:"📸 캡처 3장만 올리면 숫자를 자동으로 읽어 드려요.",toPhotoBtn:"📸 스크린샷 신청"},
   home:{lead:"화이트아웃 서바이벌 1377 서버 홈페이지입니다.",next:"다음 SvS",today:"오늘!",posT:"관직 일정",applyT:"관직 신청",applyD:"캡처 3장으로 간편하게 신청하세요.",resT:"관직 결과",resD:"확정된 스케줄과 빈 슬롯을 확인하세요."},
   nav:{home:"홈",apply:"관직 신청",manual:"관직 신청",results:"관직 결과"},
   day:{mon:"월요일",tue:"화요일",wed:"수요일",thu:"목요일",fri:"금요일",sat:"토요일",sun:"일요일"},
@@ -259,13 +258,13 @@ ko:{
   confirm:{title:"이대로 제출할까요?",lead:"입력한 내용이 맞는지 마지막으로 확인해 주세요.",edit:"수정하기",ok:"이대로 제출",positions:"신청 관직",times:"접속 가능 시간",count:"{n}개 시간대"},
   res:{title:"관직 결과",lead:"시트에서 확정된 스케줄이 자동으로 표시됩니다.",howT:"📌 우리 주(#1377) 관직 예약 방식",how1:"우리 주는 게임의 관직 [정시 예약제]를 사용합니다. 관직을 30분 단위로 시간을 정해 예약할 수 있어서, 원하는 시간대를 신청할 수 있어요.",how2:"노란 칸(빈 슬롯)은 배정된 사람이 없는 시간입니다. 게임에서 원하는 빈 슬롯에 자유롭게 신청하세요.",loading:"불러오는 중…",
     sheet:"기준 시트",updated:"불러온 시각",gap:"빈 슬롯 · 게임에서 자유 신청",gapShort:"빈 슬롯",
-    time:"시간 (UTC)",local:"내 시간",name:"닉네임",alliance:"연맹",id:"ID",copy:"공지용 복사",copied:"복사했어요",refresh:"새로고침",
+    time:"시간 (UTC)",local:"내 시간",name:"닉네임",alliance:"연맹",id:"ID",copy:"복사",copied:"복사했어요",refresh:"새로고침",
     empty:"아직 공개된 스케줄이 없어요.",fail:"스케줄을 불러오지 못했어요. 잠시 후 새로고침해 주세요."},
   form:{required:"필수 항목입니다.",number:"숫자만 입력하세요.",pickOne:"하나 이상 선택하세요.",sending:"전송 중…",fail:"전송에 실패했어요. 잠시 후 다시 시도해 주세요.",badFix:"빨간 표시된 항목을 확인해 주세요."},
   footer:"State #1377 · Whiteout Survival 팬 커뮤니티 페이지 (게임사 공식 아님)"
 },
 en:{
-  sw:{toManualQ:"✍️ Prefer to type the numbers yourself?",toManualBtn:"Switch to typing",toPhotoQ:"📸 Just upload 3 screenshots and we read the numbers for you.",toPhotoBtn:"Quick screenshot apply"},
+  sw:{toManualQ:"✍️ Prefer to type the numbers yourself?",toManualBtn:"✍️ Type it in",toPhotoQ:"📸 Just upload 3 screenshots and we read the numbers for you.",toPhotoBtn:"📸 Use screenshots"},
   home:{lead:"Home of server #1377 in Whiteout Survival.",next:"Next SvS",today:"Today!",posT:"Position days",applyT:"Apply for positions",applyD:"Apply quickly with 3 screenshots.",resT:"Position schedule",resD:"See the confirmed schedule and open slots."},
   nav:{home:"Home",apply:"Apply",manual:"Apply",results:"Schedule"},
   day:{mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"},
@@ -290,13 +289,13 @@ en:{
   confirm:{title:"Submit like this?",lead:"Please check everything one last time.",edit:"Edit",ok:"Submit",positions:"Positions",times:"Available time",count:"{n} hours"},
   res:{title:"Position Schedule",lead:"The confirmed schedule from our sheet shows here automatically.",howT:"📌 How position booking works in #1377",how1:"Our state uses the in-game [Scheduled Reservation] system for positions. Positions are booked in 30-minute slots, so you can request the times you want.",how2:"Yellow rows are open slots with no one assigned. Feel free to book any open slot you want in-game.",loading:"Loading…",
     sheet:"Sheet",updated:"Loaded",gap:"Open slot · free to book in-game",gapShort:"Open slot",
-    time:"Time (UTC)",local:"Your time",name:"Name",alliance:"Alliance",id:"ID",copy:"Copy for chat",copied:"Copied",refresh:"Refresh",
+    time:"Time (UTC)",local:"Your time",name:"Name",alliance:"Alliance",id:"ID",copy:"Copy",copied:"Copied",refresh:"Refresh",
     empty:"No schedule has been posted yet.",fail:"Couldn't load the schedule. Please refresh in a moment."},
   form:{required:"This field is required.",number:"Numbers only.",pickOne:"Select at least one.",sending:"Sending…",fail:"Couldn't send. Please try again in a moment.",badFix:"Please check the fields marked in red."},
   footer:"State #1377 · Whiteout Survival fan community page (not affiliated with the game publisher)"
 },
 zh:{
-  sw:{toManualQ:"✍️ 想自己輸入數字嗎？",toManualBtn:"改為手動輸入",toPhotoQ:"📸 只要上傳 3 張截圖，數字會自動讀取。",toPhotoBtn:"截圖快速申請"},
+  sw:{toManualQ:"✍️ 想自己輸入數字嗎？",toManualBtn:"✍️ 手動輸入",toPhotoQ:"📸 只要上傳 3 張截圖，數字會自動讀取。",toPhotoBtn:"📸 截圖申請"},
   home:{lead:"Whiteout Survival 1377 伺服器首頁。",next:"下次 SvS",today:"就是今天！",posT:"職位日程",applyT:"職位申請",applyD:"上傳 3 張截圖快速申請。",resT:"職位結果",resD:"查看已確定的排程與空缺時段。"},
   nav:{home:"首頁",apply:"職位申請",manual:"職位申請",results:"職位結果"},
   day:{mon:"星期一",tue:"星期二",wed:"星期三",thu:"星期四",fri:"星期五",sat:"星期六",sun:"星期日"},
@@ -321,13 +320,13 @@ zh:{
   confirm:{title:"確定這樣提交嗎？",lead:"請最後確認一次內容。",edit:"修改",ok:"確定提交",positions:"申請職位",times:"可上線時間",count:"{n} 個時段"},
   res:{title:"職位排程",lead:"表單中確定的排程會自動顯示在這裡。",howT:"📌 #1377 的職位預約方式",how1:"本州使用遊戲內職位的【定時預約制】。職位以 30 分鐘為單位預約，因此可以申請想要的時段。",how2:"黃色列是沒有安排人的空缺時段。請在遊戲中自由預約想要的空缺時段。",loading:"載入中…",
     sheet:"來源工作表",updated:"載入時間",gap:"空缺 · 可在遊戲內自由預約",gapShort:"空缺",
-    time:"時間 (UTC)",local:"您的時間",name:"名稱",alliance:"聯盟",id:"ID",copy:"複製公告",copied:"已複製",refresh:"重新整理",
+    time:"時間 (UTC)",local:"您的時間",name:"名稱",alliance:"聯盟",id:"ID",copy:"複製",copied:"已複製",refresh:"重新整理",
     empty:"尚未公布排程。",fail:"無法載入排程，請稍後重新整理。"},
   form:{required:"此為必填項目。",number:"請只輸入數字。",pickOne:"請至少選擇一項。",sending:"傳送中…",fail:"傳送失敗，請稍後再試。",badFix:"請檢查標示紅色的欄位。"},
   footer:"State #1377 · Whiteout Survival 玩家社群頁面（非遊戲官方）"
 },
 ar:{
-  sw:{toManualQ:"✍️ تفضّل إدخال الأرقام بنفسك؟",toManualBtn:"التبديل إلى الإدخال اليدوي",toPhotoQ:"📸 ارفع 3 لقطات فقط وسنقرأ الأرقام لك.",toPhotoBtn:"التقديم السريع باللقطات"},
+  sw:{toManualQ:"✍️ تفضّل إدخال الأرقام بنفسك؟",toManualBtn:"✍️ إدخال يدوي",toPhotoQ:"📸 ارفع 3 لقطات فقط وسنقرأ الأرقام لك.",toPhotoBtn:"📸 لقطات الشاشة"},
   home:{lead:"الصفحة الرئيسية للخادم 1377 في Whiteout Survival.",next:"SvS القادم",today:"اليوم!",posT:"أيام المناصب",applyT:"طلب المناصب",applyD:"قدّم بسرعة عبر 3 لقطات شاشة.",resT:"جدول المناصب",resD:"اطّلع على الجدول المؤكد والأوقات الشاغرة."},
   nav:{home:"الرئيسية",apply:"طلب المناصب",manual:"طلب المناصب",results:"الجدول"},
   day:{mon:"الإثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة",sat:"السبت",sun:"الأحد"},
@@ -352,7 +351,7 @@ ar:{
   confirm:{title:"هل تريد الإرسال هكذا؟",lead:"تحقق من كل شيء للمرة الأخيرة.",edit:"تعديل",ok:"إرسال",positions:"المناصب",times:"الأوقات المتاحة",count:"{n} ساعات"},
   res:{title:"جدول المناصب",lead:"يظهر هنا الجدول المؤكد تلقائيًا.",howT:"📌 كيف يعمل حجز المناصب في #1377",how1:"تستخدم ولايتنا نظام [الحجز في الموعد المحدد] للمناصب داخل اللعبة. تُحجز المناصب بفترات مدتها 30 دقيقة، لذلك يمكنك طلب الأوقات التي تريدها.",how2:"الصفوف الصفراء أوقات شاغرة لم يُعيَّن لها أحد. احجز بحرية أي موعد شاغر تريده داخل اللعبة.",loading:"جارٍ التحميل…",
     sheet:"الورقة",updated:"وقت التحميل",gap:"شاغر · احجزه بحرية داخل اللعبة",gapShort:"شاغر",
-    time:"الوقت (UTC)",local:"توقيتك",name:"الاسم",alliance:"التحالف",id:"المعرّف",copy:"نسخ للدردشة",copied:"تم النسخ",refresh:"تحديث",
+    time:"الوقت (UTC)",local:"توقيتك",name:"الاسم",alliance:"التحالف",id:"المعرّف",copy:"نسخ",copied:"تم النسخ",refresh:"تحديث",
     empty:"لم يُنشر جدول بعد.",fail:"تعذّر تحميل الجدول. حدّث الصفحة بعد قليل."},
   form:{required:"هذا الحقل مطلوب.",number:"أرقام فقط.",pickOne:"اختر خيارًا واحدًا على الأقل.",sending:"جارٍ الإرسال…",fail:"تعذّر الإرسال. حاول مرة أخرى بعد قليل.",badFix:"يرجى مراجعة الحقول المحددة بالأحمر."},
   footer:"State #1377 · صفحة مجتمع لاعبي Whiteout Survival (غير تابعة للناشر)"
@@ -538,7 +537,8 @@ function doneScreen(box, rebuild, d){
   box.innerHTML = `<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("svs.doneP"))}</p>${sum}
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="again">${esc(t("svs.again"))}</button>
     <button class="btn primary" id="toResults">${esc(t("nav.results"))}</button></div></div>`;
-  box.querySelector("#again").onclick=rebuild;
+  const sec = box.closest("section"); if(sec) sec.classList.add("done");
+  box.querySelector("#again").onclick=()=>{ if(sec) sec.classList.remove("done"); rebuild(); };
   box.querySelector("#toResults").onclick=()=>go("results");
   window.scrollTo({top:0,behavior:"smooth"});
 }
