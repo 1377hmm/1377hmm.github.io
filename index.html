@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-<title>State #1377 · SvS</title>
+<title>WOS #1377 · SvS</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>try{var _t=localStorage.getItem("theme");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;}catch(e){}</script>
@@ -203,13 +203,17 @@
   .sum td{overflow-wrap:anywhere}
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:18px 0;text-align:center}
 
-  /* PC 전용 테마 버튼 (오른쪽 아래) */
+  /* 테마 버튼: 화면 오른쪽 아래에 고정 (스크롤해도 그 자리) */
   .themeBtn{display:none;position:fixed;right:24px;bottom:24px;z-index:25;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);place-items:center;padding:0;transition:transform .15s,background-color .2s}
   .themeBtn:hover{transform:scale(1.06)}
   .themeBtn:focus-visible{outline:3px solid var(--accentLine);outline-offset:2px}
   .themeBtn svg{width:22px;height:22px}
   .themeBtn .sun{display:none} :root[data-dark] .themeBtn .sun{display:block} :root[data-dark] .themeBtn .moon{display:none}
-  @media (hover:hover) and (pointer:fine) and (min-width:900px){ .themeBtn{display:grid} }
+  .themeBtn{display:grid;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+  @media (min-width:900px){ .themeBtn{right:24px;bottom:24px} }
+  @media (max-width:640px){ .themeBtn{width:44px;height:44px} .themeBtn svg{width:20px;height:20px} }
+  footer{padding-bottom:76px}
+  .themeBtn{-webkit-tap-highlight-color:transparent}
   .tabList{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:640px){ .tabList{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .tabList>div{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px}
@@ -223,7 +227,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#home"><span class="flake">❄</span><span>State #1377</span></a>
+    <a class="logo" href="#home"><span class="flake">❄</span><span>WOS #1377</span></a>
     <nav id="nav"></nav>
     <div class="lang"><select id="langSel" aria-label="Language"></select></div>
   </div>
@@ -232,7 +236,7 @@
 <main class="wrap">
   <!-- HOME -->
   <section class="page" id="p-home">
-    <h1>State #1377</h1>
+    <h1>WOS #1377</h1>
     <p class="lead" data-i="home.lead"></p>
     <div id="homeBox"></div>
   </section>
@@ -311,7 +315,7 @@ const CONFIG = {
 const I18N = {
 ko:{
   sw:{toManualQ:"✍️ 숫자를 직접 입력하고 싶으신가요?",toManualBtn:"✍️ 직접 입력",toPhotoQ:"📸 캡처 3장만 올리면 숫자를 자동으로 읽어 드려요.",toPhotoBtn:"📸 스크린샷 신청"},
-  home:{lead:"화이트아웃 서바이벌 #1377 서버 홈페이지예요.",next:"다음 SvS",today:"오늘!",posT:"관직 일정",applyT:"관직 신청",applyD:"캡처 3장으로 간편하게 신청하세요.",resT:"관직 결과",resD:"확정된 스케줄과 빈 슬롯을 확인하세요."},
+  home:{lead:"화이트아웃 서바이벌 #1377 주 홈페이지예요.",next:"다음 SvS",today:"오늘!",posT:"관직 일정",applyT:"관직 신청",applyD:"캡처 3장으로 간편하게 신청하세요.",resT:"관직 결과",resD:"확정된 스케줄과 빈 슬롯을 확인하세요."},
   r5:{title:"🔒 R5 전용",tabsT:"시트 탭",tabSched:"최종 스케줄",tabHere:"여기서 수정",tabPos:"{day} {pos} 신청",pc:"건설",pr:"연구",pt:"훈련",whenNote:"신청 마감(금요일 23:59 UTC) 후에 실행하세요.",replaceNote:"다시 실행하면 시트에서 직접 고친 내용은 사라져요.",s1T:"스케줄 다듬기",s1:"고칠 게 있으면 Schedule 탭에서 바로 수정하세요.",s2T:"공지하기",s2:"관직 결과 페이지를 공유하고 📋 복사로 요일별 공지를 올리세요. 시트를 고치면 결과 페이지도 1분 안에 바뀌어요.",e0:"수정은 스프레드시트의 {tab} 탭에서 하면 돼요.",e1T:"수정하기",e1:"바꿀 게 있으면 Schedule 탭에서 바로 고치세요. 1분 안에 관직 결과 페이지에 반영돼요.",e2T:"공지하기",e2:"관직 결과 페이지를 공유하고 📋 복사로 요일별 공지를 올리세요. 결과 페이지는 늘 최신이라, 수정한 뒤에도 같은 페이지로 공지하면 돼요.",e3T:"빈 슬롯은 프리 오픈",e3:"빈 슬롯은 누구나 게임에서 예약할 수 있어요. 예약한 사람이 NAP 소속인지만 확인해 주세요.",schedD:"마감 후 신청 응답으로 주간 시트와 Schedule 탭을 한 번에 만들어요.",editT:"관직 스케줄 수정하기",editD:"미배정 신청자를 확인하고 빈 슬롯을 채워요.",last:"최근 실행",lastNone:"아직 기록이 없어요",lastBy:"실행한 사람",toEdit:"관직 스케줄 수정하기",toR5:"R5 홈으로",openEdit:"스프레드시트 열기 (편집)",noLink:"편집 링크가 아직 없어요. R5 명단 파일의 Links 탭에 edit 링크를 넣어 주세요.",editWarn:"'관직 스케줄 만들기'를 다시 실행하면 여기서 고친 내용이 지워져요.",infoSvs:"기준 SvS",infoRange:"사용하는 신청",infoRangeV:"{from} ~ {to} (3주)",infoTime:"걸리는 시간",infoTimeV:"약 2~3분",runningT:"스케줄을 만드는 중이에요",runningD:"2~3분 걸려요. 이 화면을 닫지 말고 기다려 주세요.",doneT:"스케줄 완성!",doneD:"{sheet} 탭을 만들었어요. ({sec}초)",tip:"정시 예약제라 빈 슬롯을 억지로 채울 필요 없어요. 빈 슬롯은 누구나 게임에서 자유롭게 예약할 수 있어요(프리 오픈).",again:"처음 화면으로",errT:"실행하지 못했어요",retry:"다시 시도",unknown:"등록되지 않은 이메일이에요. 운영진에게 등록을 요청해 주세요.",homeT:"R5 기능",schedT:"관직 스케줄 만들기",openSheet:"시트 열기",lead:"등록된 이메일로 인증한 R5만 이용할 수 있어요.",email:"이메일",send:"인증 코드 받기",sent:"6자리 인증 코드를 보냈어요. 메일함(스팸함 포함)을 확인해 주세요.",code:"6자리 코드",verify:"확인",back:"이메일 다시 입력",wait:"코드는 1분에 한 번만 받을 수 있어요. 잠시 후 다시 시도해 주세요.",badCode:"코드가 맞지 않아요.",expired:"코드가 만료됐거나 너무 많이 틀렸어요. 코드를 다시 받아 주세요.",badEmail:"이메일 형식을 확인해 주세요.",fail:"연결에 실패했어요. 잠시 후 다시 시도해 주세요.",hello:"로그인됨",logout:"로그아웃",runT:"관직 스케줄 만들기",run:"▶ 한 번에 실행",confirm:"지금 실행할까요? 같은 날짜의 기존 탭은 새 내용으로 바뀌어요.",cancel:"취소",busy:"이미 실행 중이에요. 잠시 후 다시 시도해 주세요.",runFail:"실행 중 오류가 났어요",authLost:"인증이 만료됐어요. 다시 로그인해 주세요.",toRes:"관직 결과 보기",checking:"확인 중…"},
   nav:{home:"홈",r5home:"R5 홈",apply:"관직 신청",manual:"관직 신청",results:"관직 결과"},
   day:{mon:"월요일",tue:"화요일",wed:"수요일",thu:"목요일",fri:"금요일",sat:"토요일",sun:"일요일"},
@@ -339,7 +343,7 @@ ko:{
     time:"시간 (UTC)",local:"내 시간",name:"닉네임",alliance:"연맹",id:"ID",copy:"복사",copied:"복사했어요",refresh:"새로고침",
     empty:"아직 공개된 스케줄이 없어요.",fail:"스케줄을 불러오지 못했어요. 잠시 후 새로고침해 주세요."},
   form:{required:"필수 항목이에요.",number:"숫자만 입력하세요.",pickOne:"하나 이상 선택하세요.",sending:"전송 중…",fail:"전송에 실패했어요. 잠시 후 다시 시도해 주세요.",badFix:"빨간 표시된 항목을 확인해 주세요."},
-  footer:"State #1377 · Whiteout Survival 팬 커뮤니티 페이지 (게임사 공식 아님)"
+  footer:"WOS #1377 · Whiteout Survival 팬 커뮤니티 페이지 (게임사 공식 아님)"
 },
 en:{
   sw:{toManualQ:"✍️ Prefer to type the numbers yourself?",toManualBtn:"✍️ Type it in",toPhotoQ:"📸 Just upload 3 screenshots and we read the numbers for you.",toPhotoBtn:"📸 Use screenshots"},
@@ -371,7 +375,7 @@ en:{
     time:"Time (UTC)",local:"Your time",name:"Name",alliance:"Alliance",id:"ID",copy:"Copy",copied:"Copied",refresh:"Refresh",
     empty:"No schedule has been posted yet.",fail:"Couldn't load the schedule. Please refresh in a moment."},
   form:{required:"This field is required.",number:"Numbers only.",pickOne:"Select at least one.",sending:"Sending…",fail:"Couldn't send. Please try again in a moment.",badFix:"Please check the fields marked in red."},
-  footer:"State #1377 · Whiteout Survival fan community page (not affiliated with the game publisher)"
+  footer:"WOS #1377 · Whiteout Survival fan community page (not affiliated with the game publisher)"
 },
 zh:{
   sw:{toManualQ:"✍️ 想自己輸入數字嗎？",toManualBtn:"✍️ 手動輸入",toPhotoQ:"📸 只要上傳 3 張截圖，數字會自動讀取。",toPhotoBtn:"📸 截圖申請"},
@@ -403,7 +407,7 @@ zh:{
     time:"時間 (UTC)",local:"您的時間",name:"名稱",alliance:"聯盟",id:"ID",copy:"複製",copied:"已複製",refresh:"重新整理",
     empty:"尚未公布排程。",fail:"無法載入排程，請稍後重新整理。"},
   form:{required:"此為必填項目。",number:"請只輸入數字。",pickOne:"請至少選擇一項。",sending:"傳送中…",fail:"傳送失敗，請稍後再試。",badFix:"請檢查標示紅色的欄位。"},
-  footer:"State #1377 · Whiteout Survival 玩家社群頁面（非遊戲官方）"
+  footer:"WOS #1377 · Whiteout Survival 玩家社群頁面（非遊戲官方）"
 },
 ar:{
   sw:{toManualQ:"✍️ تفضّل إدخال الأرقام بنفسك؟",toManualBtn:"✍️ إدخال يدوي",toPhotoQ:"📸 ارفع 3 لقطات فقط وسنقرأ الأرقام لك.",toPhotoBtn:"📸 لقطات الشاشة"},
@@ -435,7 +439,7 @@ ar:{
     time:"الوقت (UTC)",local:"توقيتك",name:"الاسم",alliance:"التحالف",id:"المعرّف",copy:"نسخ",copied:"تم النسخ",refresh:"تحديث",
     empty:"لم يُنشر جدول بعد.",fail:"تعذّر تحميل الجدول. حدّث الصفحة بعد قليل."},
   form:{required:"هذا الحقل مطلوب.",number:"أرقام فقط.",pickOne:"اختر خيارًا واحدًا على الأقل.",sending:"جارٍ الإرسال…",fail:"تعذّر الإرسال. حاول مرة أخرى بعد قليل.",badFix:"يرجى مراجعة الحقول المحددة بالأحمر."},
-  footer:"State #1377 · صفحة مجتمع لاعبي Whiteout Survival (غير تابعة للناشر)"
+  footer:"WOS #1377 · صفحة مجتمع لاعبي Whiteout Survival (غير تابعة للناشر)"
 }
 };
 
@@ -508,7 +512,7 @@ function go(page){
   if(location.hash.slice(1)!==page) history.replaceState(null,"","#"+page);
   if(prev && prev!==page) window.scrollTo(0,0);
   document.body.dataset.page = page;
-  document.title = `State #1377 · ${page.startsWith("r5") ? "R5" : t("nav."+page)}`;
+  document.title = `WOS #1377 · ${page.startsWith("r5") ? "R5" : t("nav."+page)}`;
   if(page==="results" && schedState==="idle") loadSchedule();
   if(page.startsWith("r5")) renderR5();
 }
@@ -1165,7 +1169,7 @@ loadConfig();
   sync();
   if(/[?&]check\b/.test(location.search)){
     const ua=navigator.userAgent, app=/KAKAOTALK/i.test(ua)?"카카오톡":/Discord/i.test(ua)?"디스코드":/Instagram/i.test(ua)?"인스타그램":/NAVER/i.test(ua)?"네이버":/Line\//.test(ua)?"라인":/SamsungBrowser/i.test(ua)?"삼성 인터넷":/CriOS|Chrome/i.test(ua)?"크롬":/Safari/i.test(ua)?"사파리":"기타";
-    const d=document.createElement("div"); d.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5";
+    const d=document.createElement("div"); d.style.cssText="position:fixed;left:12px;right:72px;bottom:16px;z-index:99;background:var(--text);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5";
     d.textContent=`브라우저: ${app} · 브라우저가 알려준 모드: ${mq.matches?"다크":"라이트"}`; document.body.appendChild(d);
     mq.addEventListener&&mq.addEventListener("change",()=>{d.textContent=`브라우저: ${app} · 브라우저가 알려준 모드: ${mq.matches?"다크":"라이트"}`;});
   }
