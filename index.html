@@ -109,6 +109,21 @@
   .rv .missing input,.rv .missing select{border-color:var(--err)}
   .rv .pill{display:inline-block;background:rgba(127,211,255,.12);border:1px solid rgba(127,211,255,.35);color:var(--ice2);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
 
+  /* home + switch */
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px dashed rgba(127,211,255,.4);border-radius:12px;background:rgba(127,211,255,.06);font-size:14px}
+  .hero{text-align:center;padding:30px 18px;margin-bottom:14px}
+  .hero .k{color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.04em}
+  .hero .svsDate{font-size:30px;font-weight:800;margin:6px 0 10px}
+  .dday{display:inline-block;background:var(--fire);color:#1a0a00;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+  .hero .sched{margin-top:18px;text-align:start}
+  .homeLinks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .homeLink{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);transition:border-color .15s}
+  .homeLink:hover{border-color:var(--ice)}
+  .homeLink .ic{font-size:30px}
+  .homeLink b{display:block;font-size:18px;margin-bottom:3px}
+  .homeLink span{color:var(--muted);font-size:14px}
+  .homeLink .arr{margin-inline-start:auto;color:var(--ice);font-size:20px}
+
   /* results */
   .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
   .tabs button{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
@@ -154,10 +169,18 @@
 </header>
 
 <main class="wrap">
+  <!-- HOME -->
+  <section class="page" id="p-home">
+    <h1>State #1377</h1>
+    <p class="lead" data-i="home.lead"></p>
+    <div id="homeBox"></div>
+  </section>
+
   <!-- MANUAL -->
-  <section class="page" id="p-apply">
+  <section class="page" id="p-manual">
     <h1 data-i="svs.title"></h1>
     <p class="lead" data-i="svs.lead"></p>
+    <div class="switch"><span data-i="sw.toPhotoQ"></span><a href="#apply" class="btn ghost small" data-i="sw.toPhotoBtn"></a></div>
     <div class="card info" style="margin-bottom:12px">
       <div class="sched posDays"></div>
       <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
@@ -166,9 +189,10 @@
   </section>
 
   <!-- PHOTO -->
-  <section class="page" id="p-photo">
+  <section class="page" id="p-apply">
     <h1 data-i="photo.title"></h1>
     <p class="lead" data-i="photo.lead"></p>
+    <div class="switch"><span data-i="sw.toManualQ"></span><a href="#manual" class="btn ghost small" data-i="sw.toManualBtn"></a></div>
     <div class="card info" style="margin-bottom:12px">
       <div class="sched posDays"></div>
       <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
@@ -210,10 +234,12 @@ const CONFIG = {
    ========================================================= */
 const I18N = {
 ko:{
-  nav:{apply:"신청 (직접 입력)",photo:"신청 (캡처)",results:"관직 결과"},
+  sw:{toManualQ:"✍️ 숫자를 직접 입력하고 싶으신가요?",toManualBtn:"직접 입력으로 바꾸기",toPhotoQ:"📸 캡처 3장만 올리면 숫자를 자동으로 읽어 드려요.",toPhotoBtn:"스크린샷 간편 신청으로"},
+  home:{lead:"화이트아웃 서바이벌 1377 서버 홈페이지입니다.",next:"다음 SvS",today:"오늘!",posT:"관직 일정",applyT:"관직 신청",applyD:"캡처 3장으로 간편하게 신청하세요.",resT:"관직 결과",resD:"확정된 스케줄과 빈 슬롯을 확인하세요."},
+  nav:{home:"홈",apply:"관직 신청",manual:"관직 신청",results:"관직 결과"},
   day:{mon:"월요일",tue:"화요일",wed:"수요일",thu:"목요일",fri:"금요일",sat:"토요일",sun:"일요일"},
   pos:{con:"내무부장관 (건설)",res:"내무부장관 (연구)",tra:"교육부 장관 (훈련)"},
-  svs:{title:"SvS 준비전 관직 신청",lead:"원하는 관직을 고르면 필요한 자원만 물어봐요. 실수했으면 다시 제출하세요. 가장 마지막 응답만 사용됩니다.",
+  svs:{title:"직접 입력으로 신청",lead:"원하는 관직을 고르면 필요한 자원만 물어봐요. 실수했으면 다시 제출하세요. 가장 마지막 응답만 사용됩니다.",
     deadline:"⏰ 마감: 상대 서버 발표 전 금요일 23:59 UTC · 스케줄은 토요일 23:59 UTC까지 공지됩니다.",dayTBD:"요일 미정",
     alliance:"연맹 이름",allianceEx:"예: SSS",other:"기타 연맹",otherName:"연맹 이름 입력",name:"게임 닉네임",nameEx:"예: 코코CoCo",gameId:"게임 ID",gameIdEx:"예: 204296921",furnace:"현재 용광로 레벨",
     positions:"원하는 관직",positionsHelp:"여러 개 고를 수 있어요.",
@@ -222,7 +248,7 @@ ko:{
     times:"접속 가능 시간",timesHelp:"가능한 시간을 모두 선택하세요. 아래 작은 글씨는 내 기기 시간대입니다.",yourTz:"내 시간대",all:"전체",none:"해제",
     comments:"추가 의견",
     submit:"제출하기",doneT:"제출 완료!",doneP:"스케줄은 토요일 23:59 UTC까지 공지됩니다. 수정하려면 다시 제출하면 됩니다.",again:"다시 작성하기"},
-  photo:{title:"캡처로 관직 신청",lead:"아래 예시처럼 캡처 3장을 올리고 관직과 시간만 고르면, 숫자는 자동으로 읽어요.",
+  photo:{title:"스크린샷으로 간편 신청",lead:"아래 예시처럼 캡처 3장을 올리고 관직과 시간만 고르면, 숫자는 자동으로 읽어요.",
     exTitle:"이렇게 캡처해 주세요",ex1:"① 영주 정보",ex1s:"닉네임·ID·연맹이 보이게",ex2:"② 가방 자원",ex2s:"가방 → 자원 탭, 불의 수정 3종이 보이게",ex3:"③ 가속 통계",ex3s:"가방 → 오른쪽 위 통계 → 가속 탭",zoom:"눌러서 크게 보기",
     upTitle:"캡처 올리기",upHelp:"칸을 눌러 각 캡처를 골라 주세요.",pick:"눌러서 선택",picked:"선택됨",
     analyze:"분석하기",analyzing:"캡처를 읽는 중… (10초 정도 걸려요)",needFiles:"캡처 3장을 모두 올려 주세요.",
@@ -239,10 +265,12 @@ ko:{
   footer:"State #1377 · Whiteout Survival 팬 커뮤니티 페이지 (게임사 공식 아님)"
 },
 en:{
-  nav:{apply:"Apply (type in)",photo:"Apply (screenshots)",results:"Schedule"},
+  sw:{toManualQ:"✍️ Prefer to type the numbers yourself?",toManualBtn:"Switch to typing",toPhotoQ:"📸 Just upload 3 screenshots and we read the numbers for you.",toPhotoBtn:"Quick screenshot apply"},
+  home:{lead:"Home of server #1377 in Whiteout Survival.",next:"Next SvS",today:"Today!",posT:"Position days",applyT:"Apply for positions",applyD:"Apply quickly with 3 screenshots.",resT:"Position schedule",resD:"See the confirmed schedule and open slots."},
+  nav:{home:"Home",apply:"Apply",manual:"Apply",results:"Schedule"},
   day:{mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"},
   pos:{con:"Vice President (Construction)",res:"Vice President (Research)",tra:"Minister of Education (Training)"},
-  svs:{title:"SvS Prep Position Application",lead:"Pick the positions you want and we'll only ask for the resources they need. Made a mistake? Just submit again — only your latest response is used.",
+  svs:{title:"Apply by typing",lead:"Pick the positions you want and we'll only ask for the resources they need. Made a mistake? Just submit again — only your latest response is used.",
     deadline:"⏰ Deadline: Friday 23:59 UTC before the opponent announcement · Schedule is posted by Saturday 23:59 UTC.",dayTBD:"Day TBD",
     alliance:"Alliance name",allianceEx:"e.g. SSS",other:"Other alliance",otherName:"Type alliance name",name:"In-game name",nameEx:"e.g. 코코CoCo",gameId:"Game ID",gameIdEx:"e.g. 204296921",furnace:"Current furnace level",
     positions:"Positions you want",positionsHelp:"You can pick more than one.",
@@ -251,7 +279,7 @@ en:{
     times:"Available time",timesHelp:"Select every hour you can be online. The small text is your device's time zone.",yourTz:"Your time zone",all:"All",none:"Clear",
     comments:"Any comments?",
     submit:"Submit",doneT:"Submitted!",doneP:"The schedule will be posted by Saturday 23:59 UTC. To change anything, just submit again.",again:"Fill in again"},
-  photo:{title:"Apply with screenshots",lead:"Upload 3 screenshots like the examples, pick your positions and times, and we read the numbers for you.",
+  photo:{title:"Quick apply with screenshots",lead:"Upload 3 screenshots like the examples, pick your positions and times, and we read the numbers for you.",
     exTitle:"Take these screenshots",ex1:"① Chief Profile",ex1s:"Name, ID and alliance visible",ex2:"② Backpack resources",ex2s:"Backpack → Resources tab, all 3 Fire Crystal items visible",ex3:"③ Speedup summary",ex3s:"Backpack → stats icon (top right) → Speedup tab",zoom:"Tap to enlarge",
     upTitle:"Upload screenshots",upHelp:"Tap each box to choose the matching screenshot.",pick:"Tap to choose",picked:"Selected",
     analyze:"Analyze",analyzing:"Reading your screenshots… (about 10 seconds)",needFiles:"Please upload all 3 screenshots.",
@@ -268,10 +296,12 @@ en:{
   footer:"State #1377 · Whiteout Survival fan community page (not affiliated with the game publisher)"
 },
 zh:{
-  nav:{apply:"申請（手動輸入）",photo:"申請（截圖）",results:"職位結果"},
+  sw:{toManualQ:"✍️ 想自己輸入數字嗎？",toManualBtn:"改為手動輸入",toPhotoQ:"📸 只要上傳 3 張截圖，數字會自動讀取。",toPhotoBtn:"截圖快速申請"},
+  home:{lead:"Whiteout Survival 1377 伺服器首頁。",next:"下次 SvS",today:"就是今天！",posT:"職位日程",applyT:"職位申請",applyD:"上傳 3 張截圖快速申請。",resT:"職位結果",resD:"查看已確定的排程與空缺時段。"},
+  nav:{home:"首頁",apply:"職位申請",manual:"職位申請",results:"職位結果"},
   day:{mon:"星期一",tue:"星期二",wed:"星期三",thu:"星期四",fri:"星期五",sat:"星期六",sun:"星期日"},
   pos:{con:"副總統（建築）",res:"副總統（研究）",tra:"教育部長（訓練）"},
-  svs:{title:"SvS 準備期職位申請",lead:"選擇想要的職位後，只會詢問所需資源。填錯請重新提交，只採用最後一次的回覆。",
+  svs:{title:"手動輸入申請",lead:"選擇想要的職位後，只會詢問所需資源。填錯請重新提交，只採用最後一次的回覆。",
     deadline:"⏰ 截止：公布對手前的星期五 23:59 UTC · 排程將於星期六 23:59 UTC 前公布。",dayTBD:"日期未定",
     alliance:"聯盟名稱",allianceEx:"例如：SSS",other:"其他聯盟",otherName:"輸入聯盟名稱",name:"遊戲名稱",nameEx:"例如：코코CoCo",gameId:"遊戲 ID",gameIdEx:"例如：204296921",furnace:"目前熔爐等級",
     positions:"想要的職位",positionsHelp:"可以選擇多個。",
@@ -280,7 +310,7 @@ zh:{
     times:"可上線時間",timesHelp:"請選擇所有可上線的時段。小字為您裝置的時區。",yourTz:"您的時區",all:"全選",none:"清除",
     comments:"其他說明",
     submit:"提交",doneT:"提交完成！",doneP:"排程將於星期六 23:59 UTC 前公布。如需修改，重新提交即可。",again:"重新填寫"},
-  photo:{title:"用截圖申請職位",lead:"依範例上傳 3 張截圖，再選擇職位與時間，數字會自動讀取。",
+  photo:{title:"截圖快速申請",lead:"依範例上傳 3 張截圖，再選擇職位與時間，數字會自動讀取。",
     exTitle:"請這樣截圖",ex1:"① 領主資訊",ex1s:"看得到名稱、ID、聯盟",ex2:"② 背包資源",ex2s:"背包 → 資源分頁，看得到三種火晶",ex3:"③ 加速統計",ex3s:"背包 → 右上角統計 → 加速分頁",zoom:"點擊放大",
     upTitle:"上傳截圖",upHelp:"點擊各欄選擇對應的截圖。",pick:"點擊選擇",picked:"已選擇",
     analyze:"分析",analyzing:"讀取截圖中…（約 10 秒）",needFiles:"請上傳全部 3 張截圖。",
@@ -297,10 +327,12 @@ zh:{
   footer:"State #1377 · Whiteout Survival 玩家社群頁面（非遊戲官方）"
 },
 ar:{
-  nav:{apply:"طلب (إدخال يدوي)",photo:"طلب (لقطات شاشة)",results:"الجدول"},
+  sw:{toManualQ:"✍️ تفضّل إدخال الأرقام بنفسك؟",toManualBtn:"التبديل إلى الإدخال اليدوي",toPhotoQ:"📸 ارفع 3 لقطات فقط وسنقرأ الأرقام لك.",toPhotoBtn:"التقديم السريع باللقطات"},
+  home:{lead:"الصفحة الرئيسية للخادم 1377 في Whiteout Survival.",next:"SvS القادم",today:"اليوم!",posT:"أيام المناصب",applyT:"طلب المناصب",applyD:"قدّم بسرعة عبر 3 لقطات شاشة.",resT:"جدول المناصب",resD:"اطّلع على الجدول المؤكد والأوقات الشاغرة."},
+  nav:{home:"الرئيسية",apply:"طلب المناصب",manual:"طلب المناصب",results:"الجدول"},
   day:{mon:"الإثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة",sat:"السبت",sun:"الأحد"},
   pos:{con:"نائب الرئيس (البناء)",res:"نائب الرئيس (البحث)",tra:"وزير التعليم (التدريب)"},
-  svs:{title:"طلب مناصب تحضير SvS",lead:"اختر المناصب التي تريدها وسنسأل فقط عن الموارد اللازمة لها. إذا أخطأت أرسل مرة أخرى؛ يُستخدم آخر رد فقط.",
+  svs:{title:"التقديم بالإدخال اليدوي",lead:"اختر المناصب التي تريدها وسنسأل فقط عن الموارد اللازمة لها. إذا أخطأت أرسل مرة أخرى؛ يُستخدم آخر رد فقط.",
     deadline:"⏰ الموعد النهائي: الجمعة 23:59 UTC قبل إعلان الخصم · يُنشر الجدول قبل السبت 23:59 UTC.",dayTBD:"اليوم غير محدد",
     alliance:"اسم التحالف",allianceEx:"مثال: SSS",other:"تحالف آخر",otherName:"اكتب اسم التحالف",name:"الاسم داخل اللعبة",nameEx:"مثال: 코코CoCo",gameId:"معرّف اللعبة",gameIdEx:"مثال: 204296921",furnace:"مستوى الفرن الحالي",
     positions:"المناصب التي تريدها",positionsHelp:"يمكنك اختيار أكثر من منصب.",
@@ -309,7 +341,7 @@ ar:{
     times:"الأوقات المتاحة",timesHelp:"اختر كل الساعات التي تكون فيها متصلًا. النص الصغير بتوقيت جهازك.",yourTz:"منطقتك الزمنية",all:"الكل",none:"مسح",
     comments:"أي ملاحظات؟",
     submit:"إرسال",doneT:"تم الإرسال!",doneP:"سيُنشر الجدول قبل السبت 23:59 UTC. للتعديل، أرسل النموذج مرة أخرى.",again:"املأ من جديد"},
-  photo:{title:"الطلب بلقطات الشاشة",lead:"ارفع 3 لقطات مثل الأمثلة، ثم اختر المناصب والأوقات فقط، وسنقرأ الأرقام تلقائيًا.",
+  photo:{title:"تقديم سريع بلقطات الشاشة",lead:"ارفع 3 لقطات مثل الأمثلة، ثم اختر المناصب والأوقات فقط، وسنقرأ الأرقام تلقائيًا.",
     exTitle:"التقط هذه اللقطات",ex1:"① ملف القائد",ex1s:"الاسم والمعرّف والتحالف ظاهرة",ex2:"② موارد الحقيبة",ex2s:"الحقيبة ← تبويب الموارد، عناصر كريستال النار الثلاثة ظاهرة",ex3:"③ ملخص التسريعات",ex3s:"الحقيبة ← أيقونة الإحصاءات ← تبويب التسريعات",zoom:"اضغط للتكبير",
     upTitle:"رفع اللقطات",upHelp:"اضغط على كل خانة لاختيار اللقطة المناسبة.",pick:"اضغط للاختيار",picked:"تم الاختيار",
     analyze:"تحليل",analyzing:"جارٍ قراءة اللقطات… (حوالي 10 ثوانٍ)",needFiles:"يرجى رفع اللقطات الثلاث كلها.",
@@ -328,7 +360,8 @@ ar:{
 };
 
 /* ========================================================= */
-const PAGES = ["apply","photo","results"];
+const PAGES = ["home","apply","results"];           // 메뉴에 보이는 페이지
+const ALL_PAGES = ["home","apply","manual","results"];
 let lang = "ko";
 let PFX = "m_";
 let schedule = null, schedState = "idle", activeDay = "mon";
@@ -383,11 +416,14 @@ function setLang(code){
   document.getElementById("langSel").value = code;
   render();
 }
-function currentPage(){ const h=location.hash.slice(1); if(h==="survey") return "apply"; return PAGES.includes(h)?h:"apply"; }
+function currentPage(){ const h=location.hash.slice(1); if(h==="survey"||h==="photo") return "apply"; return ALL_PAGES.includes(h)?h:"home"; }
 function go(page){
   document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on", s.id==="p-"+page));
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.page===page));
+  const prev = document.body.dataset.page;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.page===(page==="manual"?"apply":page)));
   if(location.hash.slice(1)!==page) history.replaceState(null,"","#"+page);
+  if(prev && prev!==page) window.scrollTo(0,0);
+  document.body.dataset.page = page;
   document.title = `State #1377 · ${t("nav."+page)}`;
   if(page==="results" && schedState==="idle") loadSchedule();
 }
@@ -572,7 +608,7 @@ let phoFiles = [null,null,null];
 function buildPhoto(){
   PFX = "p_";
   if(configLoaded && !OCR_ON){
-    return `<div class="card state">${esc(t("photo.off"))}<div style="margin-top:12px"><button class="btn primary" data-goto="apply">${esc(t("photo.toManual"))}</button></div></div>`;
+    return `<div class="card state">${esc(t("photo.off"))}<div style="margin-top:12px"><button class="btn primary" data-goto="manual">${esc(t("photo.toManual"))}</button></div></div>`;
   }
   const ex = [["ex1","ex1s"],["ex2","ex2s"],["ex3","ex3s"]];
   return `
@@ -804,20 +840,58 @@ function renderPosDays(){
   const html = posInDayOrder().map(p=>`<div><b>${esc(dayLabel(POSDAY[p.pos]))}</b><span>${esc(t(p.pkey))}</span></div>`).join("");
   document.querySelectorAll(".posDays").forEach(el=>el.innerHTML=html);
 }
+/* ---------- home ---------- */
+// 다음 서버전: 앱스 스크립트(config.svsNext, SVS_DATE 속성 반영)가 우선, 없으면 28일 주기로 계산
+const SVS_ANCHOR = "2026-12-05", DAY_MS = 86400000;
+let CFG_SVS = null;
+function todayUtcMs(){ return Date.parse(new Date().toISOString().slice(0,10)+"T00:00:00Z"); }
+function svsNext(){
+  if(CFG_SVS && /^\d{4}-\d{2}-\d{2}$/.test(CFG_SVS)) return CFG_SVS;
+  const a = Date.parse(SVS_ANCHOR+"T00:00:00Z");
+  const k = Math.max(0, Math.ceil((todayUtcMs()-a)/DAY_MS/28));
+  return new Date(a+k*28*DAY_MS).toISOString().slice(0,10);
+}
+const WD_OFF = {Monday:-5,Tuesday:-4,Wednesday:-3,Thursday:-2,Friday:-1,Saturday:0,Sunday:-6};
+function fmtDay(ms, opt){ try{ return new Date(ms).toLocaleDateString(lang,{timeZone:"UTC",...opt}); }catch(e){ return new Date(ms).toISOString().slice(0,10); } }
+function renderHome(){
+  const box = document.getElementById("homeBox"); if(!box) return;
+  const svsMs = Date.parse(svsNext()+"T00:00:00Z");
+  const n = Math.round((svsMs - todayUtcMs())/DAY_MS);
+  const dd = n<=0 ? t("home.today") : `D-${n}`;
+  const pos = posInDayOrder().map(p=>{
+    const off = WD_OFF[POSDAY[p.pos]];
+    const d = off===undefined ? "" : fmtDay(svsMs+off*DAY_MS,{month:"short",day:"numeric"});
+    return `<div><b>${esc(dayLabel(POSDAY[p.pos]))}${d?` · ${esc(d)}`:""}</b><span>${esc(t(p.pkey))}</span></div>`;
+  }).join("");
+  box.innerHTML = `
+    <div class="card hero">
+      <div class="k">⚔️ ${esc(t("home.next"))}</div>
+      <div class="svsDate">${esc(fmtDay(svsMs,{year:"numeric",month:"long",day:"numeric",weekday:"short"}))}</div>
+      <span class="dday">${esc(dd)}</span>
+      <div class="sched">${pos}</div>
+    </div>
+    <div class="homeLinks">
+      <a class="card homeLink" href="#apply"><span class="ic">📸</span><div><b>${esc(t("home.applyT"))}</b><span>${esc(t("home.applyD"))}</span></div><span class="arr">›</span></a>
+      <a class="card homeLink" href="#results"><span class="ic">📋</span><div><b>${esc(t("home.resT"))}</b><span>${esc(t("home.resD"))}</span></div><span class="arr">›</span></a>
+    </div>`;
+}
+
 async function loadConfig(){
   try{
     const j = await (await fetch(CONFIG.endpoint+"?action=config")).json();
     if(j.ok && j.days) POSDAY = {...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))};
     OCR_ON = !!(j && j.ok && j.ocr);
+    if(j && j.svsNext) CFG_SVS = j.svsNext;
   }catch(e){ OCR_ON = false; }
   configLoaded = true;
-  renderPosDays(); renderManual(false); renderPhoto(false);
+  renderPosDays(); renderManual(false); renderPhoto(false); renderHome();
 }
 function render(){
   document.getElementById("nav").innerHTML = PAGES.map(p=>`<button data-page="${p}">${esc(t("nav."+p))}</button>`).join("");
   document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
   renderPosDays();
+  renderHome();
   renderManual(false);
   renderPhoto(false);
   if(schedState!=="idle") renderResults();
