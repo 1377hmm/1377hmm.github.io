@@ -7,39 +7,22 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <title>State #1377 · SvS</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>try{var _t=localStorage.getItem("theme");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <style>
-  /* ===== 색 테마: 기기 설정(라이트/다크)을 자동으로 따름 ===== */
-  :root{
-    color-scheme:light;
-    --bg:#ffffff; --card:#ffffff; --surface:#f4f5f7; --surface2:#eceef2;
-    --line:#e3e5e9; --line2:#eceef1; --text:#16181d; --muted:#6b7280;
-    --accent:#2563eb; --onAccent:#ffffff; --accentSoft:#eef3ff; --accentText:#1d4ed8; --accentLine:#bfd0fb;
-    --ok:#15803d; --okSoft:#e9f7ee; --err:#dc2626; --fire:#ea580c;
-    --warnSoft:#fff7ed; --warnLine:#fed7aa;
-    --gap:#fff6d6; --gapText:#8a5a00; --gapLine:#f0d78a;
-    --headerBg:rgba(255,255,255,.9); --overlay:rgba(17,24,39,.45); --zoomBg:rgba(0,0,0,.85);
-    --shadow:0 1px 2px rgba(16,24,40,.05);
-    --radius:14px;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{
-      color-scheme:dark;
-      --bg:#000000; --card:#141416; --surface:#1c1c1f; --surface2:#26262a;
-      --line:#2a2a2e; --line2:#222226; --text:#f2f2f3; --muted:#a1a1aa;
-      --accent:#4d8dff; --onAccent:#ffffff; --accentSoft:#15223b; --accentText:#8db4ff; --accentLine:#2b4a7f;
-      --ok:#34d399; --okSoft:#0f2a1f; --err:#ff6b6b; --fire:#fb923c;
-      --warnSoft:#2a1c0e; --warnLine:#5a3a18;
-      --gap:#2b2410; --gapText:#ffd866; --gapLine:#5b4a17;
-      --headerBg:rgba(0,0,0,.85); --overlay:rgba(0,0,0,.7); --zoomBg:rgba(0,0,0,.92);
-      --shadow:none;
-    }
-  }
+  /* ===== 색 테마: 기기 설정(라이트/다크)을 따르고, PC에선 오른쪽 아래 버튼으로 바꿀 수 있음 ===== */
+  :root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--surface:#f2f4f6;--surface2:#e5e8eb;--line:#e5e8eb;--line2:#f2f4f6;--text:#191f28;--text2:#333d4b;--muted:#6b7684;--accent:#3182f6;--onAccent:#ffffff;--accentSoft:#e8f3ff;--accentText:#1b64da;--accentLine:#c9e2ff;--ok:#03b26c;--okSoft:#e5f8ef;--err:#f04452;--badge:#3182f6;--onBadge:#ffffff;--warnSoft:#fff8e6;--warnLine:#ffe3a3;--gap:#fff8e6;--gapText:#b26b00;--gapLine:#ffd67a;--headerBg:rgba(255,255,255,.92);--overlay:rgba(0,0,0,.45);--shadow:0 1px 3px rgba(0,27,55,.05);--radius:14px;}
+  :root[data-theme=dark]{color-scheme:dark;--bg:#101013;--card:#1b1b1f;--surface:#25252b;--surface2:#303037;--line:#2c2c33;--line2:#24242a;--text:#f2f3f5;--text2:#d6d8dc;--muted:#9ea3ab;--accent:#4593fc;--onAccent:#ffffff;--accentSoft:#1a2a44;--accentText:#7fb4ff;--accentLine:#2a4672;--ok:#2ccb85;--okSoft:#12291f;--err:#fa616d;--badge:#4593fc;--onBadge:#ffffff;--warnSoft:#2b2415;--warnLine:#5a4519;--gap:#2a2414;--gapText:#ffc95c;--gapLine:#5a4519;--headerBg:rgba(16,16,19,.9);--overlay:rgba(0,0,0,.65);--shadow:none;}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){color-scheme:dark;--bg:#101013;--card:#1b1b1f;--surface:#25252b;--surface2:#303037;--line:#2c2c33;--line2:#24242a;--text:#f2f3f5;--text2:#d6d8dc;--muted:#9ea3ab;--accent:#4593fc;--onAccent:#ffffff;--accentSoft:#1a2a44;--accentText:#7fb4ff;--accentLine:#2a4672;--ok:#2ccb85;--okSoft:#12291f;--err:#fa616d;--badge:#4593fc;--onBadge:#ffffff;--warnSoft:#2b2415;--warnLine:#5a4519;--gap:#2a2414;--gapText:#ffc95c;--gapLine:#5a4519;--headerBg:rgba(16,16,19,.9);--overlay:rgba(0,0,0,.65);--shadow:none;} }
   *{box-sizing:border-box;min-width:0}
   html,body{margin:0}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans TC","Noto Sans Arabic",sans-serif;
-    background:var(--bg); color:var(--text); min-height:100vh; line-height:1.6; overflow-x:clip;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Noto Sans TC","Noto Sans Arabic",sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh; font-size:16px; line-height:1.6; letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overflow-x:clip; transition:background-color .2s,color .2s;
   }
+  html[lang=ar] body{letter-spacing:0}
   .wrap{max-width:960px;margin:0 auto;padding:0 16px}
 
   header{position:sticky;top:0;z-index:10;background:var(--headerBg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -58,18 +41,18 @@
   main.wrap{padding-top:28px;padding-bottom:60px}
   section.page{display:none}
   section.page.on{display:block}
-  h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px}
-  h2{font-size:20px;margin:0 0 6px}
-  h3{font-size:16px;margin:0 0 6px}
-  .lead{color:var(--muted);margin:0 0 18px}
+  h1{font-size:clamp(24px,3.6vw,30px);line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-0.025em}
+  h2{font-size:20px;line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:-0.02em}
+  h3{font-size:16px;line-height:1.4;margin:0 0 6px;font-weight:700}
+  .lead{color:var(--muted);font-size:15px;margin:0 0 18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
   .card.info{background:var(--surface);border-color:var(--line);box-shadow:none}
   .card.how{margin-bottom:14px} .card.how h3{margin:0 0 8px;font-size:15px} .card.how p{margin:0 0 6px;color:var(--muted);font-size:14px;line-height:1.6} .card.how p:last-child{margin:0}
   .card.info .sched div{background:var(--card)}
   .sched{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:640px){ .sched div{padding:8px 9px;font-size:13px} .sched b{font-size:12px} }
-  .sched div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
-  .sched b{display:block;color:var(--accentText);font-size:13px}
+  .sched div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--text2);line-height:1.45}
+  .sched b{display:block;color:var(--accentText);font-size:13px;font-weight:700;margin-bottom:2px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none}
   .btn.primary{background:var(--accent);color:var(--onAccent)}
   .btn.primary:hover{filter:brightness(1.06)}
@@ -78,14 +61,14 @@
   .btn.small{padding:6px 12px;min-height:34px;font-size:13px;font-weight:600}
   .btn.wide{width:100%}
   .btn:disabled{opacity:.5;cursor:not-allowed}
-  .help{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .help{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 10px}
   .note{font-size:13px;color:var(--text);background:var(--warnSoft);border:1px solid var(--warnLine);border-radius:10px;padding:10px 12px;margin:12px 0}
   .banner{font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:14px;background:var(--accentSoft);border:1px solid var(--accentLine);color:var(--accentText)}
   .step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--onAccent);font-size:13px;font-weight:800;margin-inline-end:8px;vertical-align:1px}
 
   /* form */
   form .q{padding:16px 18px;margin-bottom:12px}
-  .q label.t{display:block;font-weight:700;margin-bottom:4px}
+  .q label.t{display:block;font-weight:700;font-size:16px;margin-bottom:4px}
   .q .req{color:var(--err);margin-inline-start:3px}
   input[type=text],input[type=email],textarea,select.f{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;outline:none}
   input:focus,textarea:focus,select.f:focus{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accentSoft)}
@@ -130,7 +113,7 @@
   .slot.has{border-style:solid;border-color:var(--ok)}
   .slot.has b,.slot.has small{position:relative;background:var(--card);color:var(--text);padding:2px 8px;border-radius:6px}
   .slot.bad{border-color:var(--err)}
-  .zoom{position:fixed;inset:0;background:var(--zoomBg);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+  .zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
   .zoom img{max-width:100%;max-height:100%;border-radius:10px}
   .rv label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:10px 0 4px}
   .rv .missing input,.rv .missing select{border-color:var(--err);border-width:2px}
@@ -142,15 +125,15 @@
   section.done > .titleRow, section.done > .card.info{display:none}
   .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px dashed var(--accentLine);border-radius:12px;background:var(--accentSoft);font-size:14px}
   .hero{text-align:center;padding:30px 18px;margin-bottom:14px}
-  .hero .k{color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.04em}
-  .hero .svsDate{font-size:30px;font-weight:800;margin:6px 0 10px}
-  .dday{display:inline-block;background:var(--fire);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+  .hero .k{color:var(--muted);font-size:14px;font-weight:600}
+  .hero .svsDate{font-size:clamp(26px,5vw,32px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;margin:6px 0 12px}
+  .dday{display:inline-block;background:var(--badge);color:var(--onBadge);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
   .hero .sched{margin-top:18px;text-align:start}
   .homeLinks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
   .homeLink{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);transition:border-color .15s}
   .homeLink:hover{border-color:var(--accent)}
   .homeLink .ic{font-size:30px}
-  .homeLink b{display:block;font-size:18px;margin-bottom:3px}
+  .homeLink b{display:block;font-size:17px;font-weight:700;margin-bottom:2px}
   .homeLink span{color:var(--muted);font-size:14px}
   .homeLink .arr{margin-inline-start:auto;color:var(--accent);font-size:20px}
 
@@ -198,7 +181,7 @@
   .block{margin-bottom:14px;padding:0;overflow:hidden}
   .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
   .block-head h3{margin:0;font-size:15px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
   th,td{padding:8px 12px;text-align:start;border-bottom:1px solid var(--line2);vertical-align:middle}
   th{color:var(--muted);font-weight:600;font-size:12px}
   tr:last-child td{border-bottom:0}
@@ -219,6 +202,14 @@
   .sum td,.sum th{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:start}
   .sum td{overflow-wrap:anywhere}
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:18px 0;text-align:center}
+
+  /* PC 전용 테마 버튼 (오른쪽 아래) */
+  .themeBtn{display:none;position:fixed;right:24px;bottom:24px;z-index:25;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);place-items:center;padding:0;transition:transform .15s,background-color .2s}
+  .themeBtn:hover{transform:scale(1.06)}
+  .themeBtn:focus-visible{outline:3px solid var(--accentLine);outline-offset:2px}
+  .themeBtn svg{width:22px;height:22px}
+  .themeBtn .sun{display:none} :root[data-dark] .themeBtn .sun{display:block} :root[data-dark] .themeBtn .moon{display:none}
+  @media (hover:hover) and (pointer:fine) and (min-width:900px){ .themeBtn{display:grid} }
 </style>
 </head>
 <body>
@@ -287,6 +278,7 @@
 </main>
 
 <div class="toast" id="toast"></div>
+<button class="themeBtn" id="themeBtn" type="button" aria-label="Light / Dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg></button>
 <footer><span data-i="footer"></span></footer>
 
 <script>
@@ -1142,6 +1134,22 @@ window.addEventListener("hashchange",()=>go(currentPage()));
 setLang(pickInitialLang());
 loadConfig();
 }
+</script>
+<script>
+/* ---------- 테마 (PC 버튼) ---------- */
+(function(){
+  const root=document.documentElement, mq=window.matchMedia("(prefers-color-scheme: dark)"), btn=document.getElementById("themeBtn");
+  const isDark=()=> root.dataset.theme ? root.dataset.theme==="dark" : mq.matches;
+  function sync(){
+    const d=isDark(); root.toggleAttribute("data-dark", d);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim()||(d?"#000":"#fff")));
+    btn.setAttribute("aria-pressed", d?"true":"false");
+    btn.title = d ? "Light mode" : "Dark mode";
+  }
+  btn.onclick=()=>{ const next=isDark()?"light":"dark"; root.dataset.theme=next; try{localStorage.setItem("theme",next);}catch(e){} sync(); };
+  (mq.addEventListener?mq.addEventListener("change",sync):mq.addListener(sync));
+  sync();
+})();
 </script>
 </body>
 </html>
