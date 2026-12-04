@@ -734,10 +734,17 @@ function dayTitle(k){
   const pk = /Construction/i.test(title) ? "pos.con" : /Research/i.test(title) ? "pos.res" : /Troops|Training/i.test(title) ? "pos.tra" : POSKEY[k];
   return pk ? `${t("day."+k)} · ${t(pk)}` : t("day."+k);
 }
+function dayTitleEn(k){
+  const title = (schedule && schedule.titles && schedule.titles[k]) || "";
+  const D={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"};
+  const P={"pos.con":"Construction","pos.res":"Research","pos.tra":"Training"};
+  const pk = /Construction/i.test(title) ? "pos.con" : /Research/i.test(title) ? "pos.res" : /Troops|Training/i.test(title) ? "pos.tra" : POSKEY[k];
+  return pk ? `${D[k]} (${P[pk]})` : D[k];
+}
 function schedDays(){ return DAY_ORDER.filter(k=>schedule && schedule.days && schedule.days[k] && schedule.days[k].length); }
 function blocksFor(day){ const rows=(schedule.days[day]||[]); const out=[]; for(let i=0;i<rows.length;i+=8) out.push(rows.slice(i,i+8)); return out; }
 function blockText(day,rows){
-  const head = `[${dayTitle(day)}]`;
+  const head = `[${dayTitleEn(day)}]`;
   const lines = rows.map(r=> r.name ? `${r.time} ${r.alliance?`[${r.alliance}] `:""}${r.name}` : `${r.time} — ${t("res.gapShort")}`);
   return [head,...lines].join("\n");
 }
