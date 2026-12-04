@@ -133,6 +133,11 @@
   .r5row input{flex:1 1 220px}
   .r5code{letter-spacing:.4em;font-size:22px !important;text-align:center;max-width:220px}
   .r5me{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:12px}
+  .steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:st}
+  .steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+  .steps li::before{counter-increment:st;content:counter(st);width:26px;height:26px;border-radius:50%;background:rgba(127,211,255,.15);color:var(--ice);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .steps b{display:block;margin-bottom:2px}
+  .steps span{color:var(--muted);font-size:14px;line-height:1.55}
   .r5msg{margin-top:10px;font-size:14px;color:var(--muted)}
   .r5msg.err{color:var(--err)} .r5msg.ok{color:var(--ok)}
 
@@ -218,6 +223,12 @@
     <div id="r5Box"></div>
   </section>
 
+  <!-- R5: schedule tool -->
+  <section class="page" id="p-r5sched">
+    <div class="titleRow"><h1 data-i="r5.schedT"></h1><a href="#r5" class="btn ghost small">← R5</a></div>
+    <div id="r5sBox"></div>
+  </section>
+
   <!-- RESULTS -->
   <section class="page" id="p-results">
     <h1 data-i="res.title"></h1>
@@ -253,7 +264,7 @@ const I18N = {
 ko:{
   sw:{toManualQ:"✍️ 숫자를 직접 입력하고 싶으신가요?",toManualBtn:"✍️ 직접 입력",toPhotoQ:"📸 캡처 3장만 올리면 숫자를 자동으로 읽어 드려요.",toPhotoBtn:"📸 스크린샷 신청"},
   home:{lead:"화이트아웃 서바이벌 1377 서버 홈페이지입니다.",next:"다음 SvS",today:"오늘!",posT:"관직 일정",applyT:"관직 신청",applyD:"캡처 3장으로 간편하게 신청하세요.",resT:"관직 결과",resD:"확정된 스케줄과 빈 슬롯을 확인하세요."},
-  r5:{title:"🔒 R5 전용",lead:"등록된 이메일로 인증한 R5만 이용할 수 있어요.",email:"이메일",send:"인증 코드 받기",sent:"등록된 이메일이면 6자리 인증 코드를 보냈어요. 메일함(스팸함 포함)을 확인해 주세요.",code:"6자리 코드",verify:"확인",back:"이메일 다시 입력",wait:"잠시 후 다시 시도해 주세요. (1분에 1번)",badCode:"코드가 맞지 않아요.",expired:"코드가 만료됐거나 너무 많이 틀렸어요. 코드를 다시 받아 주세요.",badEmail:"이메일 형식을 확인해 주세요.",fail:"연결에 실패했어요. 잠시 후 다시 시도해 주세요.",hello:"로그인됨",logout:"로그아웃",runT:"관직 스케줄 만들기",runD:"다음 SvS({svs}) 기준으로, 그 전 3주 안에 들어온 응답으로 주간 시트와 Schedule 탭을 새로 만들어요. 2~3분 걸려요.",run:"▶ 한 번에 실행",confirm:"지금 실행할까요? 같은 날짜의 기존 탭은 새 내용으로 바뀌어요.",cancel:"취소",running:"실행 중이에요… 이 화면을 닫지 말고 기다려 주세요. (2~3분)",done:"완료! {sheet} 탭을 만들었어요. ({sec}초)",busy:"이미 실행 중이에요. 잠시 후 다시 시도해 주세요.",runFail:"실행 중 오류가 났어요",authLost:"인증이 만료됐어요. 다시 로그인해 주세요.",toRes:"관직 결과 보기",checking:"확인 중…"},
+  r5:{title:"🔒 R5 전용",unknown:"등록되지 않은 이메일이에요. 운영진에게 등록을 요청해 주세요.",homeT:"R5 기능",schedT:"관직 스케줄 만들기",schedD:"신청 응답으로 주간 시트와 Schedule 탭을 한 번에 만들어요.",back:"R5",afterT:"실행이 끝나면",a1T:"시트에서 다듬기",a1:"수정할 게 있으면 시트에서 직접 고치세요. 처음이라면 링크에서 편집 권한을 요청하세요.",openSheet:"시트 열기",a2T:"결과 페이지에 자동 반영",a2:"시트에서 고친 내용은 1분 안에 관직 결과 페이지에 보여요.",a3T:"공지는 복사 한 번으로",a3:"관직 결과 페이지의 📋 복사 버튼을 누르면 인게임 채팅용 공지가 복사돼요. 결과 페이지에는 시간·연맹·닉네임·ID가 정리돼 있어 예약할 때도 보기 편해요.",a4T:"빈 슬롯은 그대로 두세요",a4:"정시 예약제라 빈 슬롯을 억지로 채우지 않아도 돼요. 빈 슬롯은 누구나 게임에서 자유롭게 신청할 수 있어요(프리 오픈).",lead:"등록된 이메일로 인증한 R5만 이용할 수 있어요.",email:"이메일",send:"인증 코드 받기",sent:"6자리 인증 코드를 보냈어요. 메일함(스팸함 포함)을 확인해 주세요.",code:"6자리 코드",verify:"확인",back:"이메일 다시 입력",wait:"잠시 후 다시 시도해 주세요. (1분에 1번)",badCode:"코드가 맞지 않아요.",expired:"코드가 만료됐거나 너무 많이 틀렸어요. 코드를 다시 받아 주세요.",badEmail:"이메일 형식을 확인해 주세요.",fail:"연결에 실패했어요. 잠시 후 다시 시도해 주세요.",hello:"로그인됨",logout:"로그아웃",runT:"관직 스케줄 만들기",runD:"다음 SvS({svs}) 기준으로, 그 전 3주 안에 들어온 응답으로 주간 시트와 Schedule 탭을 새로 만들어요. 2~3분 걸려요.",run:"▶ 한 번에 실행",confirm:"지금 실행할까요? 같은 날짜의 기존 탭은 새 내용으로 바뀌어요.",cancel:"취소",running:"실행 중이에요… 이 화면을 닫지 말고 기다려 주세요. (2~3분)",done:"완료! {sheet} 탭을 만들었어요. ({sec}초)",busy:"이미 실행 중이에요. 잠시 후 다시 시도해 주세요.",runFail:"실행 중 오류가 났어요",authLost:"인증이 만료됐어요. 다시 로그인해 주세요.",toRes:"관직 결과 보기",checking:"확인 중…"},
   nav:{home:"홈",apply:"관직 신청",manual:"관직 신청",results:"관직 결과"},
   day:{mon:"월요일",tue:"화요일",wed:"수요일",thu:"목요일",fri:"금요일",sat:"토요일",sun:"일요일"},
   pos:{con:"내무부장관 (건설)",res:"내무부장관 (연구)",tra:"교육부 장관 (훈련)"},
@@ -285,7 +296,7 @@ ko:{
 en:{
   sw:{toManualQ:"✍️ Prefer to type the numbers yourself?",toManualBtn:"✍️ Type it in",toPhotoQ:"📸 Just upload 3 screenshots and we read the numbers for you.",toPhotoBtn:"📸 Use screenshots"},
   home:{lead:"Home of server #1377 in Whiteout Survival.",next:"Next SvS",today:"Today!",posT:"Position days",applyT:"Apply for positions",applyD:"Apply quickly with 3 screenshots.",resT:"Position schedule",resD:"See the confirmed schedule and open slots."},
-  r5:{title:"🔒 R5 only",lead:"Only R5 members verified with a registered email can use this page.",email:"Email",send:"Get code",sent:"If this email is registered, we sent a 6-digit code. Check your inbox (and spam).",code:"6-digit code",verify:"Verify",back:"Use a different email",wait:"Please try again shortly (once per minute).",badCode:"That code is not correct.",expired:"The code expired or had too many wrong tries. Please get a new code.",badEmail:"Please check the email address.",fail:"Connection failed. Please try again shortly.",hello:"Signed in",logout:"Sign out",runT:"Build position schedule",runD:"For the next SvS ({svs}), rebuild the weekly sheets and the Schedule tab from responses in the 3 weeks before it. Takes 2–3 minutes.",run:"▶ Run all",confirm:"Run now? Existing tabs for the same date will be replaced.",cancel:"Cancel",running:"Running… keep this page open (2–3 minutes).",done:"Done! Created the {sheet} tab. ({sec}s)",busy:"Already running. Please try again shortly.",runFail:"The run failed",authLost:"Your sign-in expired. Please sign in again.",toRes:"View schedule",checking:"Checking…"},
+  r5:{title:"🔒 R5 only",unknown:"This email is not registered. Ask the admins to add it.",homeT:"R5 tools",schedT:"Build position schedule",schedD:"Turn the applications into the weekly sheets and the Schedule tab in one go.",back:"R5",afterT:"After it finishes",a1T:"Polish it in the sheet",a1:"If anything needs changing, edit the sheet directly. First time? Request edit access from the link.",openSheet:"Open sheet",a2T:"Shows up on the schedule page",a2:"Edits in the sheet appear on the Position Schedule page within a minute.",a3T:"One-tap announcements",a3:"The 📋 Copy button on the schedule page copies a ready-to-paste message for in-game chat. The page itself lists time, alliance, name and ID, so booking is easy too.",a4T:"Leave open slots open",a4:"With scheduled reservation there is no need to fill every slot. Anyone can book an open slot in-game (free open).",lead:"Only R5 members verified with a registered email can use this page.",email:"Email",send:"Get code",sent:"We sent a 6-digit code. Check your inbox (and spam).",code:"6-digit code",verify:"Verify",back:"Use a different email",wait:"Please try again shortly (once per minute).",badCode:"That code is not correct.",expired:"The code expired or had too many wrong tries. Please get a new code.",badEmail:"Please check the email address.",fail:"Connection failed. Please try again shortly.",hello:"Signed in",logout:"Sign out",runT:"Build position schedule",runD:"For the next SvS ({svs}), rebuild the weekly sheets and the Schedule tab from responses in the 3 weeks before it. Takes 2–3 minutes.",run:"▶ Run all",confirm:"Run now? Existing tabs for the same date will be replaced.",cancel:"Cancel",running:"Running… keep this page open (2–3 minutes).",done:"Done! Created the {sheet} tab. ({sec}s)",busy:"Already running. Please try again shortly.",runFail:"The run failed",authLost:"Your sign-in expired. Please sign in again.",toRes:"View schedule",checking:"Checking…"},
   nav:{home:"Home",apply:"Apply",manual:"Apply",results:"Schedule"},
   day:{mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"},
   pos:{con:"Vice President (Construction)",res:"Vice President (Research)",tra:"Minister of Education (Training)"},
@@ -317,7 +328,7 @@ en:{
 zh:{
   sw:{toManualQ:"✍️ 想自己輸入數字嗎？",toManualBtn:"✍️ 手動輸入",toPhotoQ:"📸 只要上傳 3 張截圖，數字會自動讀取。",toPhotoBtn:"📸 截圖申請"},
   home:{lead:"Whiteout Survival 1377 伺服器首頁。",next:"下次 SvS",today:"就是今天！",posT:"職位日程",applyT:"職位申請",applyD:"上傳 3 張截圖快速申請。",resT:"職位結果",resD:"查看已確定的排程與空缺時段。"},
-  r5:{title:"🔒 R5 專用",lead:"僅限以已登記電子郵件驗證的 R5 使用。",email:"電子郵件",send:"取得驗證碼",sent:"若此信箱已登記，我們已寄出 6 位數驗證碼。請查看收件匣（含垃圾郵件）。",code:"6 位數驗證碼",verify:"確認",back:"重新輸入信箱",wait:"請稍後再試（每分鐘一次）。",badCode:"驗證碼不正確。",expired:"驗證碼已過期或錯誤次數過多，請重新取得。",badEmail:"請確認電子郵件格式。",fail:"連線失敗，請稍後再試。",hello:"已登入",logout:"登出",runT:"產生職位排程",runD:"以下次 SvS（{svs}）為準，用前 3 週內的回覆重新產生每週工作表與 Schedule 分頁。約需 2–3 分鐘。",run:"▶ 一次執行",confirm:"現在執行嗎？同日期的現有分頁會被新內容取代。",cancel:"取消",running:"執行中…請勿關閉此頁（2–3 分鐘）。",done:"完成！已建立 {sheet} 分頁。（{sec} 秒）",busy:"已在執行中，請稍後再試。",runFail:"執行時發生錯誤",authLost:"登入已過期，請重新登入。",toRes:"查看職位結果",checking:"確認中…"},
+  r5:{title:"🔒 R5 專用",unknown:"此信箱尚未登記，請向管理團隊申請登記。",homeT:"R5 功能",schedT:"產生職位排程",schedD:"用申請回覆一次產生每週工作表與 Schedule 分頁。",back:"R5",afterT:"執行完成後",a1T:"在工作表中微調",a1:"需要修改時直接編輯工作表。第一次使用請從連結申請編輯權限。",openSheet:"開啟工作表",a2T:"自動顯示在結果頁",a2:"工作表中的修改約 1 分鐘內會顯示在職位結果頁。",a3T:"一鍵複製公告",a3:"在職位結果頁按 📋 複製，即可貼到遊戲聊天。結果頁也整理了時間、聯盟、名稱、ID，預約時方便查看。",a4T:"空缺不必勉強補滿",a4:"採定時預約制，不需要補滿空缺。任何人都能在遊戲中自由預約空缺（自由開放）。",lead:"僅限以已登記電子郵件驗證的 R5 使用。",email:"電子郵件",send:"取得驗證碼",sent:"已寄出 6 位數驗證碼，請查看收件匣（含垃圾郵件）。",code:"6 位數驗證碼",verify:"確認",back:"重新輸入信箱",wait:"請稍後再試（每分鐘一次）。",badCode:"驗證碼不正確。",expired:"驗證碼已過期或錯誤次數過多，請重新取得。",badEmail:"請確認電子郵件格式。",fail:"連線失敗，請稍後再試。",hello:"已登入",logout:"登出",runT:"產生職位排程",runD:"以下次 SvS（{svs}）為準，用前 3 週內的回覆重新產生每週工作表與 Schedule 分頁。約需 2–3 分鐘。",run:"▶ 一次執行",confirm:"現在執行嗎？同日期的現有分頁會被新內容取代。",cancel:"取消",running:"執行中…請勿關閉此頁（2–3 分鐘）。",done:"完成！已建立 {sheet} 分頁。（{sec} 秒）",busy:"已在執行中，請稍後再試。",runFail:"執行時發生錯誤",authLost:"登入已過期，請重新登入。",toRes:"查看職位結果",checking:"確認中…"},
   nav:{home:"首頁",apply:"職位申請",manual:"職位申請",results:"職位結果"},
   day:{mon:"星期一",tue:"星期二",wed:"星期三",thu:"星期四",fri:"星期五",sat:"星期六",sun:"星期日"},
   pos:{con:"副總統（建築）",res:"副總統（研究）",tra:"教育部長（訓練）"},
@@ -349,7 +360,7 @@ zh:{
 ar:{
   sw:{toManualQ:"✍️ تفضّل إدخال الأرقام بنفسك؟",toManualBtn:"✍️ إدخال يدوي",toPhotoQ:"📸 ارفع 3 لقطات فقط وسنقرأ الأرقام لك.",toPhotoBtn:"📸 لقطات الشاشة"},
   home:{lead:"الصفحة الرئيسية للخادم 1377 في Whiteout Survival.",next:"SvS القادم",today:"اليوم!",posT:"أيام المناصب",applyT:"طلب المناصب",applyD:"قدّم بسرعة عبر 3 لقطات شاشة.",resT:"جدول المناصب",resD:"اطّلع على الجدول المؤكد والأوقات الشاغرة."},
-  r5:{title:"🔒 لـ R5 فقط",lead:"هذه الصفحة لأعضاء R5 الذين تحققوا ببريد مسجَّل فقط.",email:"البريد الإلكتروني",send:"احصل على الرمز",sent:"إذا كان البريد مسجَّلًا فقد أرسلنا رمزًا من 6 أرقام. تحقق من صندوق الوارد (والرسائل المزعجة).",code:"رمز من 6 أرقام",verify:"تحقق",back:"استخدام بريد آخر",wait:"حاول مرة أخرى بعد قليل (مرة كل دقيقة).",badCode:"الرمز غير صحيح.",expired:"انتهت صلاحية الرمز أو كثرت المحاولات الخاطئة. اطلب رمزًا جديدًا.",badEmail:"تحقق من عنوان البريد.",fail:"فشل الاتصال. حاول مرة أخرى بعد قليل.",hello:"تم تسجيل الدخول",logout:"تسجيل الخروج",runT:"إنشاء جدول المناصب",runD:"لـ SvS القادم ({svs})، يعيد إنشاء الأوراق الأسبوعية وتبويب Schedule من ردود الأسابيع الثلاثة السابقة. يستغرق 2–3 دقائق.",run:"▶ تشغيل الكل",confirm:"التشغيل الآن؟ ستُستبدل التبويبات الحالية لنفس التاريخ.",cancel:"إلغاء",running:"جارٍ التشغيل… أبقِ الصفحة مفتوحة (2–3 دقائق).",done:"تم! أُنشئ تبويب {sheet}. ({sec} ث)",busy:"التشغيل جارٍ بالفعل. حاول بعد قليل.",runFail:"فشل التشغيل",authLost:"انتهت صلاحية تسجيل الدخول. سجّل الدخول مجددًا.",toRes:"عرض الجدول",checking:"جارٍ التحقق…"},
+  r5:{title:"🔒 لـ R5 فقط",unknown:"هذا البريد غير مسجَّل. اطلب من الإدارة إضافته.",homeT:"أدوات R5",schedT:"إنشاء جدول المناصب",schedD:"حوّل الطلبات إلى الأوراق الأسبوعية وتبويب Schedule دفعة واحدة.",back:"R5",afterT:"بعد الانتهاء",a1T:"التعديل في الورقة",a1:"عدّل الورقة مباشرة إذا لزم الأمر. أول مرة؟ اطلب صلاحية التعديل من الرابط.",openSheet:"فتح الورقة",a2T:"يظهر في صفحة الجدول",a2:"تظهر تعديلات الورقة في صفحة الجدول خلال دقيقة.",a3T:"إعلان بنقرة واحدة",a3:"زر 📋 نسخ في صفحة الجدول ينسخ رسالة جاهزة لدردشة اللعبة. وتعرض الصفحة الوقت والتحالف والاسم والمعرّف، فالحجز أسهل أيضًا.",a4T:"اترك الأوقات الشاغرة",a4:"مع الحجز في الموعد المحدد لا حاجة لملء كل الأوقات. يمكن لأي شخص حجز الوقت الشاغر داخل اللعبة (فتح حر).",lead:"هذه الصفحة لأعضاء R5 الذين تحققوا ببريد مسجَّل فقط.",email:"البريد الإلكتروني",send:"احصل على الرمز",sent:"أرسلنا رمزًا من 6 أرقام. تحقق من صندوق الوارد (والرسائل المزعجة).",code:"رمز من 6 أرقام",verify:"تحقق",back:"استخدام بريد آخر",wait:"حاول مرة أخرى بعد قليل (مرة كل دقيقة).",badCode:"الرمز غير صحيح.",expired:"انتهت صلاحية الرمز أو كثرت المحاولات الخاطئة. اطلب رمزًا جديدًا.",badEmail:"تحقق من عنوان البريد.",fail:"فشل الاتصال. حاول مرة أخرى بعد قليل.",hello:"تم تسجيل الدخول",logout:"تسجيل الخروج",runT:"إنشاء جدول المناصب",runD:"لـ SvS القادم ({svs})، يعيد إنشاء الأوراق الأسبوعية وتبويب Schedule من ردود الأسابيع الثلاثة السابقة. يستغرق 2–3 دقائق.",run:"▶ تشغيل الكل",confirm:"التشغيل الآن؟ ستُستبدل التبويبات الحالية لنفس التاريخ.",cancel:"إلغاء",running:"جارٍ التشغيل… أبقِ الصفحة مفتوحة (2–3 دقائق).",done:"تم! أُنشئ تبويب {sheet}. ({sec} ث)",busy:"التشغيل جارٍ بالفعل. حاول بعد قليل.",runFail:"فشل التشغيل",authLost:"انتهت صلاحية تسجيل الدخول. سجّل الدخول مجددًا.",toRes:"عرض الجدول",checking:"جارٍ التحقق…"},
   nav:{home:"الرئيسية",apply:"طلب المناصب",manual:"طلب المناصب",results:"الجدول"},
   day:{mon:"الإثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة",sat:"السبت",sun:"الأحد"},
   pos:{con:"نائب الرئيس (البناء)",res:"نائب الرئيس (البحث)",tra:"وزير التعليم (التدريب)"},
@@ -382,7 +393,7 @@ ar:{
 
 /* ========================================================= */
 const PAGES = ["home","apply","results"];           // 메뉴에 보이는 페이지
-const ALL_PAGES = ["home","apply","manual","results","r5"];
+const ALL_PAGES = ["home","apply","manual","results","r5","r5sched"];
 let lang = "ko";
 let PFX = "m_";
 let schedule = null, schedState = "idle", activeDay = "mon";
@@ -448,9 +459,9 @@ function go(page){
   if(location.hash.slice(1)!==page) history.replaceState(null,"","#"+page);
   if(prev && prev!==page) window.scrollTo(0,0);
   document.body.dataset.page = page;
-  document.title = `State #1377 · ${page==="r5" ? "R5" : t("nav."+page)}`;
+  document.title = `State #1377 · ${page.startsWith("r5") ? "R5" : t("nav."+page)}`;
   if(page==="results" && schedState==="idle") loadSchedule();
-  if(page==="r5") renderR5();
+  if(page==="r5" || page==="r5sched") renderR5();
 }
 
 /* ---------- shared field builders ---------- */
@@ -878,28 +889,47 @@ async function r5Call(payload){
   return r.json();
 }
 function r5Clear(){ R5.token=""; R5.me=null; try{ localStorage.removeItem("r5tok"); }catch(e){} }
-function r5Err(code){ return t({r5_wait:"r5.wait",r5_code:"r5.badCode",r5_expired:"r5.expired",r5_email:"r5.badEmail",r5_busy:"r5.busy",r5_auth:"r5.authLost"}[code]||"r5.fail"); }
+function r5Err(code){ return t({r5_wait:"r5.wait",r5_code:"r5.badCode",r5_expired:"r5.expired",r5_email:"r5.badEmail",r5_busy:"r5.busy",r5_auth:"r5.authLost",r5_unknown:"r5.unknown"}[code]||"r5.fail"); }
 async function renderR5(){
   const box = document.getElementById("r5Box"); if(!box) return;
   if(R5.token && !R5.checked){
-    box.innerHTML = `<div class="card state">${esc(t("r5.checking"))}</div>`;
+    (currentPage()==="r5sched" ? document.getElementById("r5sBox") : box).innerHTML = `<div class="card state">${esc(t("r5.checking"))}</div>`;
     R5.checked = true;
     try{ const j = await r5Call({type:"r5_me", token:R5.token}); if(j.ok) R5.me=j; else r5Clear(); }catch(e){ R5.checked=false; }
   }
   const msg = R5.msg ? `<div class="r5msg ${R5.msgCls}">${esc(R5.msg)}</div>` : "";
+  const page = currentPage();
   if(R5.me){
+    if(page==="r5"){
+      box.innerHTML = `
+        <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.email)}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
+        <div class="homeLinks">
+          <a class="card homeLink" href="#r5sched"><span class="ic">📋</span><div><b>${esc(t("r5.schedT"))}</b><span>${esc(t("r5.schedD"))}</span></div><span class="arr">›</span></a>
+        </div>`;
+      box.querySelector("#r5out").onclick = async ()=>{ const tk=R5.token; r5Clear(); R5.msg=""; R5.step="email"; renderR5(); try{ await r5Call({type:"r5_logout",token:tk}); }catch(e){} };
+      return;
+    }
+    // r5sched
+    const sbox = document.getElementById("r5sBox");
     const svs = R5.me.svs ? fmtDay(Date.parse(R5.me.svs+"T00:00:00Z"),{year:"numeric",month:"short",day:"numeric"}) : "";
-    box.innerHTML = `
-      <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.email)}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
-      <div class="card">
-        <h3 style="margin:0 0 6px">${esc(t("r5.runT"))}</h3>
-        <p class="help" style="margin:0 0 14px">${esc(t("r5.runD").replace("{svs}",svs))}</p>
+    const okDone = R5.msgCls==="ok";
+    sbox.innerHTML = `
+      <div class="card" style="margin-bottom:14px">
+        <p style="margin:0 0 14px;line-height:1.6">${esc(t("r5.runD").replace("{svs}",svs))}</p>
         <button class="btn primary" id="r5run" ${R5.running?"disabled":""}>${esc(R5.running?t("r5.running"):t("r5.run"))}</button>
-        ${msg}
-        ${R5.msgCls==="ok"?`<div style="margin-top:12px"><a class="btn ghost small" href="#results">${esc(t("r5.toRes"))}</a></div>`:""}
+        ${R5.msg?`<div class="r5msg ${R5.msgCls}">${esc(R5.msg)}</div>`:""}
+        ${okDone?`<div style="margin-top:12px"><a class="btn primary" href="#results">📋 ${esc(t("r5.toRes"))} ›</a></div>`:""}
+      </div>
+      <div class="card info how">
+        <h3>${esc(t("r5.afterT"))}</h3>
+        <ol class="steps">
+          <li><div><b>📝 ${esc(t("r5.a1T"))}</b><span>${esc(t("r5.a1"))}</span>${R5.me.sheetUrl?`<div style="margin-top:6px"><a class="btn ghost small" href="${esc(R5.me.sheetUrl)}" target="_blank" rel="noopener">${esc(t("r5.openSheet"))} ↗</a></div>`:""}</div></li>
+          <li><div><b>🔄 ${esc(t("r5.a2T"))}</b><span>${esc(t("r5.a2"))}</span></div></li>
+          <li><div><b>📋 ${esc(t("r5.a3T"))}</b><span>${esc(t("r5.a3"))}</span></div></li>
+          <li><div><b>🟡 ${esc(t("r5.a4T"))}</b><span>${esc(t("r5.a4"))}</span></div></li>
+        </ol>
       </div>`;
-    box.querySelector("#r5out").onclick = async ()=>{ const tk=R5.token; r5Clear(); R5.msg=""; R5.step="email"; renderR5(); try{ await r5Call({type:"r5_logout",token:tk}); }catch(e){} };
-    box.querySelector("#r5run").onclick = ()=>{
+    sbox.querySelector("#r5run").onclick = ()=>{
       const ov = overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 14px">${esc(t("r5.confirm"))}</p>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="r5no">${esc(t("r5.cancel"))}</button><button class="btn primary" id="r5yes">${esc(t("r5.run"))}</button></div></div>`);
       ov.querySelector("#r5no").onclick=()=>ov.remove();
@@ -916,6 +946,8 @@ async function renderR5(){
     };
     return;
   }
+  // 로그인 안 됨: 스케줄 화면으로 바로 오면 R5 로그인 화면으로
+  if(page==="r5sched"){ location.hash="#r5"; return; }
   if(R5.step==="code"){
     box.innerHTML = `<div class="card">
       <p class="help" style="margin:0 0 10px">${esc(t("r5.sent"))}<br><b>${esc(R5.email)}</b></p>
