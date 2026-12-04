@@ -23,14 +23,14 @@
   .bar{display:flex;align-items:center;gap:10px;min-height:60px;flex-wrap:wrap;padding:8px 0}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
   .logo .flake{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ice),#3b7dd8);display:grid;place-items:center;color:#06213b;font-size:18px}
-  nav{display:flex;gap:4px;margin-inline-start:auto}
+  nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
   nav button{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:40px}
   nav button:hover{color:var(--text);background:var(--card)}
   nav button.on{color:#06213b;background:var(--ice);font-weight:700}
   .lang{position:relative}
   .lang select{appearance:none;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 30px 8px 12px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
   .lang::after{content:"▾";position:absolute;inset-inline-end:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:12px}
-  @media (max-width:560px){ nav{order:3;width:100%;margin:0} nav button{flex:1} .lang{margin-inline-start:auto} }
+  @media (max-width:640px){ nav{order:3;width:100%;margin:0} nav button{flex:1;padding:9px 8px;font-size:14px} .lang{margin-inline-start:auto} }
 
   main{padding:26px 0 60px}
   section.page{display:none}
@@ -43,33 +43,35 @@
   .sched{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
   .sched div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
   .sched b{display:block;color:var(--ice2);font-size:13px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none}
   .btn.primary{background:var(--ice);color:#06213b}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
   .btn.small{padding:6px 12px;min-height:34px;font-size:13px;font-weight:600}
+  .btn.wide{width:100%}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .help{color:var(--muted);font-size:13px;margin:0 0 10px}
   .note{font-size:13px;color:var(--muted);background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.3);border-radius:10px;padding:10px 12px;margin:12px 0}
   .banner{font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:14px;background:rgba(127,211,255,.08);border:1px solid rgba(127,211,255,.3);color:var(--ice2)}
+  .step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ice);color:#06213b;font-size:13px;font-weight:800;margin-inline-end:8px;vertical-align:1px}
 
   /* form */
   form .q{padding:16px 18px;margin-bottom:12px}
   .q label.t{display:block;font-weight:700;margin-bottom:4px}
   .q .req{color:var(--err);margin-inline-start:3px}
-  input[type=text],textarea{width:100%;background:#0a1828;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;outline:none}
-  input:focus,textarea:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(127,211,255,.15)}
+  input[type=text],textarea,select.f{width:100%;background:#0a1828;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;outline:none}
+  input:focus,textarea:focus,select.f:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(127,211,255,.15)}
   textarea{min-height:90px;resize:vertical}
   .opts{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
   .opts.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+  .opts.pos{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
   .opt{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:#0a1828;user-select:none;min-height:44px}
   .opt:hover{border-color:#3a6aa3}
   .opt input{accent-color:var(--ice);width:16px;height:16px;margin:0;flex:none}
   .opt:has(input:checked){border-color:var(--ice);background:rgba(127,211,255,.08)}
   .opt small{color:var(--muted);display:block;font-size:12px}
-  .yn{display:flex;gap:8px}
-  .yn .opt{flex:1;justify-content:center}
-  .group{border-inline-start:3px solid var(--fire);padding-inline-start:14px;margin:8px 0 14px}
-  .group h3{color:var(--fire)}
+  .opts.pos .opt{min-height:60px;font-size:15px;font-weight:700}
+  .opts.pos .opt small{font-weight:500}
+  .grid2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
   .err-msg{color:var(--err);font-size:13px;margin-top:6px;display:none}
   .q.bad{border-color:var(--err)}
   .q.bad .err-msg{display:block}
@@ -79,6 +81,30 @@
   .quick button{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
   .done{text-align:center;padding:40px 20px}
   .done .big{font-size:48px}
+  .sec{margin:22px 4px 10px;font-size:17px}
+
+  /* photo version */
+  .examples{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .examples figure{margin:0;background:#0a1828;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .examples img{width:100%;aspect-ratio:540/1170;object-fit:cover;display:block;cursor:zoom-in}
+  .examples figcaption{padding:10px 12px;font-size:14px;font-weight:700}
+  .examples figcaption small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+  @media (max-width:640px){ .examples{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .examples figcaption{padding:6px 7px;font-size:12px} .examples figcaption small{display:none} }
+  .slots{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .slot{position:relative;border:2px dashed #3a6aa3;border-radius:12px;background:#0a1828;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;cursor:pointer;overflow:hidden}
+  .slot:hover{border-color:var(--ice)}
+  .slot b{font-size:14px}
+  .slot small{color:var(--muted);font-size:12px}
+  .slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .slot.has{border-style:solid;border-color:var(--ok)}
+  .slot.has b,.slot.has small{position:relative;background:rgba(7,16,27,.75);padding:2px 8px;border-radius:6px}
+  .slot.bad{border-color:var(--err)}
+  .zoom{position:fixed;inset:0;background:rgba(3,8,15,.9);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+  .zoom img{max-width:100%;max-height:100%;border-radius:10px}
+  .rv label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:10px 0 4px}
+  .rv .missing input,.rv .missing select{border-color:var(--err)}
+  .rv .pill{display:inline-block;background:rgba(127,211,255,.12);border:1px solid rgba(127,211,255,.35);color:var(--ice2);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
 
   /* results */
   .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
@@ -102,18 +128,9 @@
   tr.gap td.name{color:var(--gapText);font-size:13px}
   @media (max-width:560px){ td.local,th.local{display:none} th,td{padding:7px 9px} }
   .state{text-align:center;padding:40px 16px;color:var(--muted)}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#052513;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#052513;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
   .toast.on{opacity:1}
 
-  .ocr{border-color:#3a6aa3;background:linear-gradient(180deg,#17325a 0%,var(--bg2) 100%)}
-  .ocr ol{margin:4px 0 10px;padding-inline-start:20px;font-size:14px;color:var(--text)}
-  .ocr ol small{color:var(--muted)}
-  .ocr .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .ocr input[type=file]{font:inherit;font-size:14px;color:var(--muted);max-width:100%}
-  .ocr .status{font-size:13px;margin-top:8px;color:var(--ice2)}
-  .ocr .status.bad{color:var(--err)}
-  .q.auto{border-color:var(--ice)}
-  .q.auto label.t::after{content:attr(data-auto);margin-inline-start:8px;font-size:11px;font-weight:600;color:#06213b;background:var(--ice);padding:1px 7px;border-radius:99px;vertical-align:middle}
   .overlay{position:fixed;inset:0;background:rgba(3,8,15,.72);z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
   .overlay .card{max-width:560px;width:100%}
   .sum{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}
@@ -134,15 +151,26 @@
 </header>
 
 <main class="wrap">
-  <!-- SURVEY -->
-  <section class="page" id="p-survey">
+  <!-- MANUAL -->
+  <section class="page" id="p-apply">
     <h1 data-i="svs.title"></h1>
     <p class="lead" data-i="svs.lead"></p>
     <div class="card" style="margin-bottom:12px">
-      <div class="sched" id="posDays"></div>
+      <div class="sched posDays"></div>
       <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
     </div>
-    <div id="svsForm"></div>
+    <div id="manBox"></div>
+  </section>
+
+  <!-- PHOTO -->
+  <section class="page" id="p-photo">
+    <h1 data-i="photo.title"></h1>
+    <p class="lead" data-i="photo.lead"></p>
+    <div class="card" style="margin-bottom:12px">
+      <div class="sched posDays"></div>
+      <p class="help" style="margin:12px 0 0" data-i="svs.deadline"></p>
+    </div>
+    <div id="phoBox"></div>
   </section>
 
   <!-- RESULTS -->
@@ -159,13 +187,13 @@
 <script>
 {
 /* =========================================================
-   설정 — 여기만 고치면 됩니다
+   설정
    ========================================================= */
 const CONFIG = {
-  // 구글 Apps Script 웹 앱 주소 (비워두면 미리보기 모드)
   endpoint: "https://script.google.com/macros/s/AKfycbzRObXEk3V0pUgtL5E3CmR2JWlkJ_0uVXfyypUpoo5sgjgT1pQ3BI6TEwEGuyo4FYrV/exec",
   alliances: ["M90","SSS","IMM","NYX","SUS","AcK","RFN","m90 (M90 academy)","sss (SSS academy)","imm (IMM academy)","ASS (NYX academy)","sus (SUS academy)"],
   furnace: ["Below 30","30","FC1","FC2","FC3","FC4","FC5","FC6","FC7","FC8","FC9","FC10"],
+  examples: ["ex-profile.jpg","ex-speed.jpg","ex-bag.jpg"],
   languages: [
     {code:"ko", label:"한국어"},
     {code:"en", label:"English"},
@@ -179,125 +207,161 @@ const CONFIG = {
    ========================================================= */
 const I18N = {
 ko:{
-  nav:{survey:"관직 신청",results:"관직 결과"},
+  nav:{apply:"신청 (직접 입력)",photo:"신청 (캡처)",results:"관직 결과"},
   day:{mon:"월요일",tue:"화요일",wed:"수요일",thu:"목요일",fri:"금요일",sat:"토요일",sun:"일요일"},
   pos:{con:"내무부장관 (건설)",res:"내무부장관 (연구)",tra:"교육부 장관 (훈련)"},
-  svs:{title:"SvS 준비전 관직 신청",lead:"실수했거나 상황이 바뀌면 다시 제출하세요. 가장 마지막 응답만 사용됩니다.",
-    deadline:"⏰ 마감: 상대 서버 발표 전 금요일 23:59 UTC · 스케줄은 토요일 23:59 UTC까지 공지됩니다.",
+  svs:{title:"SvS 준비전 관직 신청",lead:"원하는 관직을 고르면 필요한 자원만 물어봐요. 실수했으면 다시 제출하세요. 가장 마지막 응답만 사용됩니다.",
+    deadline:"⏰ 마감: 상대 서버 발표 전 금요일 23:59 UTC · 스케줄은 토요일 23:59 UTC까지 공지됩니다.",dayTBD:"요일 미정",
     alliance:"연맹 이름",other:"기타 연맹",otherName:"연맹 이름 입력",name:"게임 닉네임",nameEx:"예: 코코CoCo",gameId:"게임 ID",gameIdEx:"예: 204296921",furnace:"현재 용광로 레벨",
-    shotHelp:"프로필 → 아이템 → 가속 요약 화면에서 숫자를 확인할 수 있습니다.",
-    want:"{day} · {pos} 관직을 원하시나요?",dayTBD:"요일 미정",yes:"예",no:"아니오",
-    monDetails:"월요일 상세",tueDetails:"화요일 상세",thuDetails:"목요일 상세",
-    fc:"불의 수정",refinedCon:"제련된 불의 수정 (건설)",conSpd:"건설 가속 (분)",shards:"불의 수정 조각",refinedRes:"제련된 불의 수정 (연구)",resSpd:"연구 가속 (분)",traSpd:"훈련 가속 (분)",
-    finalDetails:"공통 정보",genSpd:"공용 가속 (분)",genUse:"공용 가속을 사용할 관직",genUseHelp:"해당하는 것을 모두 고르세요.",
+    positions:"원하는 관직",positionsHelp:"여러 개 고를 수 있어요.",
+    resTitle:"필요한 자원",resHelp:"가방 → 오른쪽 위 통계 → 가속 탭에서 아래 \"분\"에 체크하면 분 단위 숫자가 나와요.",
+    fc:"불의 수정",refined:"제련된 불의 수정",shards:"불의 수정 조각",conSpd:"건설 가속 (분)",resSpd:"연구 가속 (분)",traSpd:"훈련 가속 (분)",genSpd:"공용 가속 (분)",
     times:"접속 가능 시간",timesHelp:"가능한 시간을 모두 선택하세요. 아래 작은 글씨는 내 기기 시간대입니다.",yourTz:"내 시간대",all:"전체",none:"해제",
     comments:"추가 의견",commentsHelp:"농장 계정이면 \"farm\"이라고 적어주세요.",
     submit:"제출하기",doneT:"제출 완료!",doneP:"스케줄은 토요일 23:59 UTC까지 공지됩니다. 수정하려면 다시 제출하면 됩니다.",again:"다시 작성하기"},
+  photo:{title:"캡처로 관직 신청",lead:"관직과 시간만 고르고, 아래 예시처럼 캡처 3장을 올리면 숫자는 자동으로 읽어요.",
+    exTitle:"이렇게 캡처해 주세요",ex1:"① 영주 정보",ex1s:"닉네임·ID·연맹이 보이게",ex2:"② 가속 통계",ex2s:"가방 → 오른쪽 위 통계 → 가속 탭, 아래 \"분\" 체크",ex3:"③ 가방 자원",ex3s:"가방 → 자원 탭, 불의 수정 3종이 보이게",zoom:"눌러서 크게 보기",
+    upTitle:"캡처 올리기",upHelp:"칸을 눌러 각 캡처를 골라 주세요.",pick:"눌러서 선택",picked:"선택됨",
+    analyze:"분석하기",analyzing:"캡처를 읽는 중… (10초 정도 걸려요)",needFiles:"캡처 3장을 모두 올려 주세요.",
+    fail:"캡처를 읽지 못했어요. 다시 시도하거나 직접 입력으로 신청해 주세요.",limit:"오늘 캡처 분석 한도가 찼어요. 직접 입력으로 신청해 주세요.",
+    off:"지금은 캡처 신청을 쓸 수 없어요. 직접 입력으로 신청해 주세요.",toManual:"직접 입력으로 신청하기",
+    rvTitle:"이렇게 제출할게요",rvLead:"캡처에서 읽은 값이에요. 맞는지 확인하고, 틀린 곳은 고친 뒤 제출해 주세요.",
+    missing:"빨간 칸은 읽지 못한 값이에요. 직접 채워 주세요.",retry:"캡처 다시 올리기",submit:"이대로 제출"},
+  confirm:{title:"이대로 제출할까요?",lead:"입력한 내용이 맞는지 마지막으로 확인해 주세요.",edit:"수정하기",ok:"이대로 제출",positions:"신청 관직",times:"접속 가능 시간",count:"{n}개 시간대"},
   res:{title:"관직 결과",lead:"시트에서 확정된 스케줄이 자동으로 표시됩니다. 노란 칸은 빈 슬롯입니다.",loading:"불러오는 중…",
     sheet:"기준 시트",updated:"불러온 시각",gap:"빈 슬롯 · 해당 요일 00:00 UTC부터 자유 신청",gapShort:"빈 슬롯",
     time:"시간 (UTC)",local:"내 시간",name:"닉네임",alliance:"연맹",id:"ID",copy:"공지용 복사",copied:"복사했어요",refresh:"새로고침",
-    empty:"아직 공개된 스케줄이 없어요.",fail:"스케줄을 불러오지 못했어요. 잠시 후 새로고침해 주세요.",preview:"미리보기 모드: 시트가 아직 연결되지 않았습니다."},
-  ocr:{title:"📷 캡처로 자동 입력 (선택)",help:"아래 화면을 캡처해서 올리면 숫자가 자동으로 채워져요. 직접 입력해도 됩니다.",s1:"영주 정보 화면 (닉네임·ID·연맹이 보이게)",s2:"가방 → 오른쪽 위 통계 → 가속 탭",s2tip:"아래 \"분\"에 체크하고 캡처하면 더 정확해요",s3:"가방 → 자원 탭 (불의 수정 3종이 보이게)",pick:"캡처 선택 (최대 3장)",read:"읽기",reading:"읽는 중… (10초 정도 걸려요)",done:"{n}개 항목을 채웠어요. 아래 파란 표시 칸을 확인하고 틀린 곳은 고쳐 주세요. 원하는 관직과 접속 시간은 직접 골라 주세요.",none:"숫자를 찾지 못했어요. 캡처를 확인하거나 직접 입력해 주세요.",fail:"자동 입력에 실패했어요. 직접 입력해 주세요.",limit:"오늘 자동 입력 한도가 찼어요. 직접 입력해 주세요.",tooMany:"최대 3장까지 올릴 수 있어요.",badge:"자동 입력됨 · 확인"},
-  confirm:{title:"이대로 제출할까요?",lead:"자동 입력된 숫자가 맞는지 마지막으로 확인해 주세요.",edit:"수정하기",ok:"이대로 제출",positions:"신청 관직",none:"없음",times:"접속 가능 시간",count:"{n}개 시간대"},
-  form:{required:"필수 항목입니다.",number:"숫자만 입력하세요.",pickOne:"하나 이상 선택하세요.",sending:"전송 중…",fail:"전송에 실패했어요. 잠시 후 다시 시도해 주세요.",preview:"미리보기 모드: 시트가 아직 연결되지 않아 제출 내용이 저장되지 않습니다.",badFix:"빨간 표시된 항목을 확인해 주세요."},
+    empty:"아직 공개된 스케줄이 없어요.",fail:"스케줄을 불러오지 못했어요. 잠시 후 새로고침해 주세요."},
+  form:{required:"필수 항목입니다.",number:"숫자만 입력하세요.",pickOne:"하나 이상 선택하세요.",sending:"전송 중…",fail:"전송에 실패했어요. 잠시 후 다시 시도해 주세요.",badFix:"빨간 표시된 항목을 확인해 주세요."},
   footer:"State #1377 · Whiteout Survival 팬 커뮤니티 페이지 (게임사 공식 아님)"
 },
 en:{
-  nav:{survey:"Apply",results:"Schedule"},
+  nav:{apply:"Apply (type in)",photo:"Apply (screenshots)",results:"Schedule"},
   day:{mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"},
   pos:{con:"Vice President (Construction)",res:"Vice President (Research)",tra:"Minister of Education (Training)"},
-  svs:{title:"SvS Prep Position Survey",lead:"Made a mistake or your situation changed? Just submit again. Only your latest response is used.",
-    deadline:"⏰ Deadline: Friday 23:59 UTC before the opponent announcement · Schedule is posted by Saturday 23:59 UTC.",
+  svs:{title:"SvS Prep Position Application",lead:"Pick the positions you want and we'll only ask for the resources they need. Made a mistake? Just submit again — only your latest response is used.",
+    deadline:"⏰ Deadline: Friday 23:59 UTC before the opponent announcement · Schedule is posted by Saturday 23:59 UTC.",dayTBD:"Day TBD",
     alliance:"Alliance name",other:"Other alliance",otherName:"Type alliance name",name:"In-game name",nameEx:"e.g. 코코CoCo",gameId:"Game ID",gameIdEx:"e.g. 204296921",furnace:"Current furnace level",
-    shotHelp:"Find these numbers in Profile → Items → Resource & Speedup Summary.",
-    want:"{day} · {pos} — do you want this position?",dayTBD:"Day TBD",yes:"Yes",no:"No",
-    monDetails:"Monday details",tueDetails:"Tuesday details",thuDetails:"Thursday details",
-    fc:"Fire Crystals",refinedCon:"Refined Fire Crystals for Construction",conSpd:"Construction speedups (minutes)",shards:"Fire Crystal Shards",refinedRes:"Refined Fire Crystals for Research",resSpd:"Research speedups (minutes)",traSpd:"Training speedups (minutes)",
-    finalDetails:"Final details",genSpd:"General speedups (minutes)",genUse:"Positions you'll use general speedups on",genUseHelp:"Select all that apply.",
+    positions:"Positions you want",positionsHelp:"You can pick more than one.",
+    resTitle:"Resources needed",resHelp:"Backpack → stats icon (top right) → Speedup tab. Tick \"Min\" at the bottom to see minutes.",
+    fc:"Fire Crystals",refined:"Refined Fire Crystals",shards:"Fire Crystal Shards",conSpd:"Construction speedups (minutes)",resSpd:"Research speedups (minutes)",traSpd:"Training speedups (minutes)",genSpd:"General speedups (minutes)",
     times:"Available time",timesHelp:"Select every hour you can be online. The small text is your device's time zone.",yourTz:"Your time zone",all:"All",none:"Clear",
     comments:"Any comments?",commentsHelp:"Write \"farm\" if this is a farm account.",
     submit:"Submit",doneT:"Submitted!",doneP:"The schedule will be posted by Saturday 23:59 UTC. To change anything, just submit again.",again:"Fill in again"},
+  photo:{title:"Apply with screenshots",lead:"Pick your positions and times, upload 3 screenshots like the examples, and we read the numbers for you.",
+    exTitle:"Take these screenshots",ex1:"① Chief Profile",ex1s:"Name, ID and alliance visible",ex2:"② Speedup summary",ex2s:"Backpack → stats icon → Speedup tab, tick \"Min\"",ex3:"③ Backpack resources",ex3s:"Backpack → Resources tab, all 3 Fire Crystal items visible",zoom:"Tap to enlarge",
+    upTitle:"Upload screenshots",upHelp:"Tap each box to choose the matching screenshot.",pick:"Tap to choose",picked:"Selected",
+    analyze:"Analyze",analyzing:"Reading your screenshots… (about 10 seconds)",needFiles:"Please upload all 3 screenshots.",
+    fail:"Couldn't read the screenshots. Try again or apply by typing the numbers.",limit:"Today's screenshot limit is reached. Please apply by typing the numbers.",
+    off:"Screenshot applications aren't available right now. Please apply by typing the numbers.",toManual:"Apply by typing",
+    rvTitle:"Here's what we'll submit",rvLead:"These values were read from your screenshots. Check them, fix anything wrong, then submit.",
+    missing:"Red fields couldn't be read. Please fill them in.",retry:"Upload again",submit:"Submit"},
+  confirm:{title:"Submit like this?",lead:"Please check everything one last time.",edit:"Edit",ok:"Submit",positions:"Positions",times:"Available time",count:"{n} hours"},
   res:{title:"Position Schedule",lead:"The confirmed schedule from our sheet shows here automatically. Yellow rows are open slots.",loading:"Loading…",
     sheet:"Sheet",updated:"Loaded",gap:"Open slot · free sign-up from 00:00 UTC that day",gapShort:"Open slot",
     time:"Time (UTC)",local:"Your time",name:"Name",alliance:"Alliance",id:"ID",copy:"Copy for chat",copied:"Copied",refresh:"Refresh",
-    empty:"No schedule has been posted yet.",fail:"Couldn't load the schedule. Please refresh in a moment.",preview:"Preview mode: the sheet isn't connected yet."},
-  ocr:{title:"📷 Auto-fill from screenshots (optional)",help:"Upload these screenshots and the numbers fill in automatically. You can also type them yourself.",s1:"Chief Profile (name, ID and alliance visible)",s2:"Backpack → stats icon (top right) → Speedup tab",s2tip:"Tick \"Min\" at the bottom before capturing for best accuracy",s3:"Backpack → Resources tab (all 3 Fire Crystal items visible)",pick:"Choose screenshots (up to 3)",read:"Read",reading:"Reading… (about 10 seconds)",done:"Filled {n} fields. Check the fields marked in blue and fix anything wrong. Pick your positions and available times yourself.",none:"Couldn't find the numbers. Check your screenshots or type them in.",fail:"Auto-fill failed. Please type the numbers in.",limit:"Today's auto-fill limit is reached. Please type the numbers in.",tooMany:"You can upload up to 3 screenshots.",badge:"Auto-filled · check"},
-  confirm:{title:"Submit like this?",lead:"Please make sure the auto-filled numbers are correct.",edit:"Edit",ok:"Submit",positions:"Positions",none:"None",times:"Available time",count:"{n} hours"},
-  form:{required:"This field is required.",number:"Numbers only.",pickOne:"Select at least one.",sending:"Sending…",fail:"Couldn't send. Please try again in a moment.",preview:"Preview mode: the sheet isn't connected yet, so submissions are not saved.",badFix:"Please check the fields marked in red."},
+    empty:"No schedule has been posted yet.",fail:"Couldn't load the schedule. Please refresh in a moment."},
+  form:{required:"This field is required.",number:"Numbers only.",pickOne:"Select at least one.",sending:"Sending…",fail:"Couldn't send. Please try again in a moment.",badFix:"Please check the fields marked in red."},
   footer:"State #1377 · Whiteout Survival fan community page (not affiliated with the game publisher)"
 },
 zh:{
-  nav:{survey:"職位申請",results:"職位結果"},
+  nav:{apply:"申請（手動輸入）",photo:"申請（截圖）",results:"職位結果"},
   day:{mon:"星期一",tue:"星期二",wed:"星期三",thu:"星期四",fri:"星期五",sat:"星期六",sun:"星期日"},
   pos:{con:"副總統（建築）",res:"副總統（研究）",tra:"教育部長（訓練）"},
-  svs:{title:"SvS 準備期職位申請",lead:"填錯或情況有變，請重新提交。只採用最後一次的回覆。",
-    deadline:"⏰ 截止：公布對手前的星期五 23:59 UTC · 排程將於星期六 23:59 UTC 前公布。",
+  svs:{title:"SvS 準備期職位申請",lead:"選擇想要的職位後，只會詢問所需資源。填錯請重新提交，只採用最後一次的回覆。",
+    deadline:"⏰ 截止：公布對手前的星期五 23:59 UTC · 排程將於星期六 23:59 UTC 前公布。",dayTBD:"日期未定",
     alliance:"聯盟名稱",other:"其他聯盟",otherName:"輸入聯盟名稱",name:"遊戲名稱",nameEx:"例如：코코CoCo",gameId:"遊戲 ID",gameIdEx:"例如：204296921",furnace:"目前熔爐等級",
-    shotHelp:"可在 個人資料 → 道具 → 資源與加速總覽 查看數字。",
-    want:"{day} · {pos}：是否希望擔任此職位？",dayTBD:"日期未定",yes:"是",no:"否",
-    monDetails:"星期一詳細資料",tueDetails:"星期二詳細資料",thuDetails:"星期四詳細資料",
-    fc:"火晶",refinedCon:"精煉火晶（建築）",conSpd:"建築加速（分鐘）",shards:"火晶碎片",refinedRes:"精煉火晶（研究）",resSpd:"研究加速（分鐘）",traSpd:"訓練加速（分鐘）",
-    finalDetails:"共同資料",genSpd:"通用加速（分鐘）",genUse:"使用通用加速的職位",genUseHelp:"請選擇所有適用項目。",
+    positions:"想要的職位",positionsHelp:"可以選擇多個。",
+    resTitle:"所需資源",resHelp:"背包 → 右上角統計 → 加速分頁，勾選下方「分」即可看到分鐘數。",
+    fc:"火晶",refined:"精煉火晶",shards:"火晶碎片",conSpd:"建築加速（分鐘）",resSpd:"研究加速（分鐘）",traSpd:"訓練加速（分鐘）",genSpd:"通用加速（分鐘）",
     times:"可上線時間",timesHelp:"請選擇所有可上線的時段。小字為您裝置的時區。",yourTz:"您的時區",all:"全選",none:"清除",
     comments:"其他說明",commentsHelp:"如果是農場帳號，請填寫 \"farm\"。",
     submit:"提交",doneT:"提交完成！",doneP:"排程將於星期六 23:59 UTC 前公布。如需修改，重新提交即可。",again:"重新填寫"},
+  photo:{title:"用截圖申請職位",lead:"只需選擇職位與時間，再依範例上傳 3 張截圖，數字會自動讀取。",
+    exTitle:"請這樣截圖",ex1:"① 領主資訊",ex1s:"看得到名稱、ID、聯盟",ex2:"② 加速統計",ex2s:"背包 → 右上角統計 → 加速分頁，勾選「分」",ex3:"③ 背包資源",ex3s:"背包 → 資源分頁，看得到三種火晶",zoom:"點擊放大",
+    upTitle:"上傳截圖",upHelp:"點擊各欄選擇對應的截圖。",pick:"點擊選擇",picked:"已選擇",
+    analyze:"分析",analyzing:"讀取截圖中…（約 10 秒）",needFiles:"請上傳全部 3 張截圖。",
+    fail:"無法讀取截圖，請重試或改用手動輸入申請。",limit:"今日截圖分析次數已滿，請改用手動輸入申請。",
+    off:"目前無法使用截圖申請，請改用手動輸入。",toManual:"改用手動輸入申請",
+    rvTitle:"將以此內容提交",rvLead:"以下是從截圖讀取的數值，請確認並修正錯誤後提交。",
+    missing:"紅色欄位無法讀取，請自行填寫。",retry:"重新上傳",submit:"確定提交"},
+  confirm:{title:"確定這樣提交嗎？",lead:"請最後確認一次內容。",edit:"修改",ok:"確定提交",positions:"申請職位",times:"可上線時間",count:"{n} 個時段"},
   res:{title:"職位排程",lead:"表單中確定的排程會自動顯示在這裡。黃色列為空缺時段。",loading:"載入中…",
     sheet:"來源工作表",updated:"載入時間",gap:"空缺 · 當天 00:00 UTC 起開放自由申請",gapShort:"空缺",
     time:"時間 (UTC)",local:"您的時間",name:"名稱",alliance:"聯盟",id:"ID",copy:"複製公告",copied:"已複製",refresh:"重新整理",
-    empty:"尚未公布排程。",fail:"無法載入排程，請稍後重新整理。",preview:"預覽模式：尚未連接工作表。"},
-  ocr:{title:"📷 用截圖自動填寫（可選）",help:"上傳以下截圖即可自動填入數字，也可以自行輸入。",s1:"領主資訊畫面（看得到名稱、ID、聯盟）",s2:"背包 → 右上角統計 → 加速分頁",s2tip:"截圖前勾選下方「分」會更準確",s3:"背包 → 資源分頁（看得到三種火晶道具）",pick:"選擇截圖（最多 3 張）",read:"讀取",reading:"讀取中…（約 10 秒）",done:"已填入 {n} 個欄位。請檢查藍色標示的欄位並修正錯誤，職位與上線時間請自行選擇。",none:"找不到數字，請檢查截圖或自行輸入。",fail:"自動填寫失敗，請自行輸入。",limit:"今日自動填寫次數已滿，請自行輸入。",tooMany:"最多可上傳 3 張截圖。",badge:"自動填入 · 請確認"},
-  confirm:{title:"確定這樣提交嗎？",lead:"請最後確認自動填入的數字是否正確。",edit:"修改",ok:"確定提交",positions:"申請職位",none:"無",times:"可上線時間",count:"{n} 個時段"},
-  form:{required:"此為必填項目。",number:"請只輸入數字。",pickOne:"請至少選擇一項。",sending:"傳送中…",fail:"傳送失敗，請稍後再試。",preview:"預覽模式：尚未連接工作表，提交內容不會被保存。",badFix:"請檢查標示紅色的欄位。"},
+    empty:"尚未公布排程。",fail:"無法載入排程，請稍後重新整理。"},
+  form:{required:"此為必填項目。",number:"請只輸入數字。",pickOne:"請至少選擇一項。",sending:"傳送中…",fail:"傳送失敗，請稍後再試。",badFix:"請檢查標示紅色的欄位。"},
   footer:"State #1377 · Whiteout Survival 玩家社群頁面（非遊戲官方）"
 },
 ar:{
-  nav:{survey:"طلب منصب",results:"الجدول"},
+  nav:{apply:"طلب (إدخال يدوي)",photo:"طلب (لقطات شاشة)",results:"الجدول"},
   day:{mon:"الإثنين",tue:"الثلاثاء",wed:"الأربعاء",thu:"الخميس",fri:"الجمعة",sat:"السبت",sun:"الأحد"},
   pos:{con:"نائب الرئيس (البناء)",res:"نائب الرئيس (البحث)",tra:"وزير التعليم (التدريب)"},
-  svs:{title:"استبيان مناصب تحضير SvS",lead:"إذا أخطأت أو تغيّر وضعك، أرسل النموذج مرة أخرى. يُستخدم آخر رد فقط.",
-    deadline:"⏰ الموعد النهائي: الجمعة 23:59 UTC قبل إعلان الخصم · يُنشر الجدول قبل السبت 23:59 UTC.",
+  svs:{title:"طلب مناصب تحضير SvS",lead:"اختر المناصب التي تريدها وسنسأل فقط عن الموارد اللازمة لها. إذا أخطأت أرسل مرة أخرى؛ يُستخدم آخر رد فقط.",
+    deadline:"⏰ الموعد النهائي: الجمعة 23:59 UTC قبل إعلان الخصم · يُنشر الجدول قبل السبت 23:59 UTC.",dayTBD:"اليوم غير محدد",
     alliance:"اسم التحالف",other:"تحالف آخر",otherName:"اكتب اسم التحالف",name:"الاسم داخل اللعبة",nameEx:"مثال: 코코CoCo",gameId:"معرّف اللعبة",gameIdEx:"مثال: 204296921",furnace:"مستوى الفرن الحالي",
-    shotHelp:"تجد هذه الأرقام في الملف الشخصي ← العناصر ← ملخص الموارد والتسريعات.",
-    want:"{day} · {pos}: هل تريد هذا المنصب؟",dayTBD:"اليوم غير محدد",yes:"نعم",no:"لا",
-    monDetails:"تفاصيل الإثنين",tueDetails:"تفاصيل الثلاثاء",thuDetails:"تفاصيل الخميس",
-    fc:"كريستالات النار",refinedCon:"كريستالات النار المكررة (البناء)",conSpd:"تسريعات البناء (بالدقائق)",shards:"شظايا الكريستال",refinedRes:"كريستالات النار المكررة (البحث)",resSpd:"تسريعات البحث (بالدقائق)",traSpd:"تسريعات التدريب (بالدقائق)",
-    finalDetails:"معلومات عامة",genSpd:"التسريعات العامة (بالدقائق)",genUse:"المناصب التي ستستخدم فيها التسريعات العامة",genUseHelp:"اختر كل ما ينطبق.",
+    positions:"المناصب التي تريدها",positionsHelp:"يمكنك اختيار أكثر من منصب.",
+    resTitle:"الموارد المطلوبة",resHelp:"الحقيبة ← أيقونة الإحصاءات ← تبويب التسريعات، واختر \"دقيقة\" في الأسفل لرؤية الدقائق.",
+    fc:"كريستالات النار",refined:"كريستالات النار المكررة",shards:"شظايا الكريستال",conSpd:"تسريعات البناء (بالدقائق)",resSpd:"تسريعات البحث (بالدقائق)",traSpd:"تسريعات التدريب (بالدقائق)",genSpd:"التسريعات العامة (بالدقائق)",
     times:"الأوقات المتاحة",timesHelp:"اختر كل الساعات التي تكون فيها متصلًا. النص الصغير بتوقيت جهازك.",yourTz:"منطقتك الزمنية",all:"الكل",none:"مسح",
     comments:"أي ملاحظات؟",commentsHelp:"اكتب \"farm\" إذا كان هذا حساب مزرعة.",
     submit:"إرسال",doneT:"تم الإرسال!",doneP:"سيُنشر الجدول قبل السبت 23:59 UTC. للتعديل، أرسل النموذج مرة أخرى.",again:"املأ من جديد"},
-  res:{title:"جدول المناصب",lead:"يظهر هنا الجدول المؤكد من الجدول الإلكتروني تلقائيًا. الصفوف الصفراء أوقات شاغرة.",loading:"جارٍ التحميل…",
+  photo:{title:"الطلب بلقطات الشاشة",lead:"اختر المناصب والأوقات فقط، ثم ارفع 3 لقطات مثل الأمثلة وسنقرأ الأرقام تلقائيًا.",
+    exTitle:"التقط هذه اللقطات",ex1:"① ملف القائد",ex1s:"الاسم والمعرّف والتحالف ظاهرة",ex2:"② ملخص التسريعات",ex2s:"الحقيبة ← الإحصاءات ← تبويب التسريعات، اختر \"دقيقة\"",ex3:"③ موارد الحقيبة",ex3s:"الحقيبة ← تبويب الموارد، عناصر كريستال النار الثلاثة ظاهرة",zoom:"اضغط للتكبير",
+    upTitle:"رفع اللقطات",upHelp:"اضغط على كل خانة لاختيار اللقطة المناسبة.",pick:"اضغط للاختيار",picked:"تم الاختيار",
+    analyze:"تحليل",analyzing:"جارٍ قراءة اللقطات… (حوالي 10 ثوانٍ)",needFiles:"يرجى رفع اللقطات الثلاث كلها.",
+    fail:"تعذّرت قراءة اللقطات. حاول مرة أخرى أو قدّم الطلب يدويًا.",limit:"تم بلوغ حد التحليل لليوم. يرجى تقديم الطلب يدويًا.",
+    off:"الطلب باللقطات غير متاح الآن. يرجى تقديم الطلب يدويًا.",toManual:"تقديم الطلب يدويًا",
+    rvTitle:"سنرسل هذه البيانات",rvLead:"هذه القيم مقروءة من لقطاتك. تحقق منها وصحّح أي خطأ ثم أرسل.",
+    missing:"الحقول الحمراء لم تُقرأ. يرجى تعبئتها.",retry:"إعادة الرفع",submit:"إرسال"},
+  confirm:{title:"هل تريد الإرسال هكذا؟",lead:"تحقق من كل شيء للمرة الأخيرة.",edit:"تعديل",ok:"إرسال",positions:"المناصب",times:"الأوقات المتاحة",count:"{n} ساعات"},
+  res:{title:"جدول المناصب",lead:"يظهر هنا الجدول المؤكد تلقائيًا. الصفوف الصفراء أوقات شاغرة.",loading:"جارٍ التحميل…",
     sheet:"الورقة",updated:"وقت التحميل",gap:"شاغر · التسجيل الحر من 00:00 UTC في ذلك اليوم",gapShort:"شاغر",
     time:"الوقت (UTC)",local:"توقيتك",name:"الاسم",alliance:"التحالف",id:"المعرّف",copy:"نسخ للدردشة",copied:"تم النسخ",refresh:"تحديث",
-    empty:"لم يُنشر جدول بعد.",fail:"تعذّر تحميل الجدول. حدّث الصفحة بعد قليل.",preview:"وضع المعاينة: لم يتم ربط الجدول بعد."},
-  ocr:{title:"📷 تعبئة تلقائية من لقطات الشاشة (اختياري)",help:"ارفع لقطات الشاشة التالية وستُملأ الأرقام تلقائيًا. يمكنك أيضًا كتابتها بنفسك.",s1:"ملف القائد (الاسم والمعرّف والتحالف ظاهرة)",s2:"الحقيبة ← أيقونة الإحصاءات (أعلى اليمين) ← تبويب التسريعات",s2tip:"اختر \"دقيقة\" في الأسفل قبل الالتقاط لدقة أفضل",s3:"الحقيبة ← تبويب الموارد (عناصر كريستال النار الثلاثة ظاهرة)",pick:"اختر اللقطات (حتى 3)",read:"قراءة",reading:"جارٍ القراءة… (حوالي 10 ثوانٍ)",done:"تمت تعبئة {n} حقول. راجع الحقول المعلّمة بالأزرق وصحّح أي خطأ. اختر المناصب والأوقات بنفسك.",none:"لم نجد الأرقام. تحقق من اللقطات أو اكتبها يدويًا.",fail:"فشلت التعبئة التلقائية. يرجى كتابة الأرقام.",limit:"تم بلوغ حد التعبئة التلقائية لليوم. يرجى كتابة الأرقام.",tooMany:"يمكنك رفع 3 لقطات كحد أقصى.",badge:"تعبئة تلقائية · تحقّق"},
-  confirm:{title:"هل تريد الإرسال هكذا؟",lead:"تأكد أخيرًا من صحة الأرقام المعبأة تلقائيًا.",edit:"تعديل",ok:"إرسال",positions:"المناصب",none:"لا شيء",times:"الأوقات المتاحة",count:"{n} ساعات"},
-  form:{required:"هذا الحقل مطلوب.",number:"أرقام فقط.",pickOne:"اختر خيارًا واحدًا على الأقل.",sending:"جارٍ الإرسال…",fail:"تعذّر الإرسال. حاول مرة أخرى بعد قليل.",preview:"وضع المعاينة: لم يتم ربط الجدول بعد، لذلك لا تُحفظ الردود.",badFix:"يرجى مراجعة الحقول المحددة بالأحمر."},
+    empty:"لم يُنشر جدول بعد.",fail:"تعذّر تحميل الجدول. حدّث الصفحة بعد قليل."},
+  form:{required:"هذا الحقل مطلوب.",number:"أرقام فقط.",pickOne:"اختر خيارًا واحدًا على الأقل.",sending:"جارٍ الإرسال…",fail:"تعذّر الإرسال. حاول مرة أخرى بعد قليل.",badFix:"يرجى مراجعة الحقول المحددة بالأحمر."},
   footer:"State #1377 · صفحة مجتمع لاعبي Whiteout Survival (غير تابعة للناشر)"
 }
 };
 
-const PAGES = ["survey","results"];
+/* ========================================================= */
+const PAGES = ["apply","photo","results"];
 let lang = "ko";
-let PFX = "s_";
+let PFX = "m_";
 let schedule = null, schedState = "idle", activeDay = "mon";
-// 관직별 요일: 시트 Form Responses 1행(F/J/N) 질문 제목에서 읽어옴. 못 읽으면 기본값
 let POSDAY = {construction:"Monday", research:"Tuesday", training:"Thursday"};
-let OCR_ON = false;
+let OCR_ON = false, configLoaded = false;
+
+// 관직 ↔ 시트 열(1번 스크립트 FORM_IDX): 건설=wantMon(F), 연구=wantTue(J), 훈련=wantThu(N)
 const POSINFO = [
   {pos:"construction", want:"wantMon", pkey:"pos.con", gen:"Construction"},
   {pos:"research",     want:"wantTue", pkey:"pos.res", gen:"Research"},
   {pos:"training",     want:"wantThu", pkey:"pos.tra", gen:"Training"}
 ];
+// 관직별로 필요한 자원 (겹치는 제련·공용은 한 번만)
+const RESOURCES = [
+  {key:"fireCrystals", label:"svs.fc",     ph:"535",   need:["construction"]},
+  {key:"shards",       label:"svs.shards", ph:"230",   need:["research"]},
+  {key:"refined",      label:"svs.refined",ph:"189",   need:["construction","research"]},
+  {key:"conSpeedups",  label:"svs.conSpd", ph:"10423", need:["construction"]},
+  {key:"resSpeedups",  label:"svs.resSpd", ph:"10423", need:["research"]},
+  {key:"traSpeedups",  label:"svs.traSpd", ph:"10423", need:["training"]},
+  {key:"genSpeedups",  label:"svs.genSpd", ph:"11235", need:["construction","research","training"]}
+];
 const WEEK = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-const dayLabel = en => en ? t("day."+en.slice(0,3).toLowerCase()) : t("svs.dayTBD");
-const dayIdx = en => { const i = WEEK.indexOf(en); return i<0 ? 99 : i; };
-const posInDayOrder = () => [...POSINFO].sort((a,b)=>dayIdx(POSDAY[a.pos]) - dayIdx(POSDAY[b.pos]));
+const DAY_ORDER = ["mon","tue","wed","thu","fri","sat","sun"];
 
 const get = (o,p)=>p.split(".").reduce((x,k)=>x==null?undefined:x[k],o);
 const t = k=>{ const v=get(I18N[lang],k); return v!==undefined?v:(get(I18N.en,k)??k); };
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
 function toast(msg){ const el=document.getElementById("toast"); el.textContent=msg; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),1600); }
+const dayLabel = en => en ? t("day."+en.slice(0,3).toLowerCase()) : t("svs.dayTBD");
+const dayIdx = en => { const i = WEEK.indexOf(en); return i<0 ? 99 : i; };
+const posInDayOrder = () => [...POSINFO].sort((a,b)=>dayIdx(POSDAY[a.pos]) - dayIdx(POSDAY[b.pos]));
+const posLabel = p => `${dayLabel(POSDAY[p.pos])} · ${t(p.pkey)}`;
+function tzName(){ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){ return "UTC"; } }
+function fmtLocal(h,m){ return new Date(Date.UTC(2026,0,5,h,m||0)).toLocaleTimeString(lang,{hour:"numeric",minute:"2-digit"}); }
 
 /* ---------- language & nav ---------- */
 function pickInitialLang(){
@@ -316,7 +380,7 @@ function setLang(code){
   document.getElementById("langSel").value = code;
   render();
 }
-function currentPage(){ const h=location.hash.slice(1); return PAGES.includes(h)?h:"survey"; }
+function currentPage(){ const h=location.hash.slice(1); if(h==="survey") return "apply"; return PAGES.includes(h)?h:"apply"; }
 function go(page){
   document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on", s.id==="p-"+page));
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.page===page));
@@ -325,18 +389,11 @@ function go(page){
   if(page==="results" && schedState==="idle") loadSchedule();
 }
 
-/* ---------- local time helpers ---------- */
-function tzName(){ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){ return "UTC"; } }
-function fmtLocal(h,m){
-  const d = new Date(Date.UTC(2026,0,5,h,m||0));
-  return d.toLocaleTimeString(lang,{hour:"numeric",minute:"2-digit"});
-}
-
-/* ---------- form builders ---------- */
+/* ---------- shared field builders ---------- */
 const field = {
-  text:(id,label,{req=true,ph=""}={})=>`
-    <div class="card q" data-q="${id}" data-req="${req}">
-      <label class="t" for="${PFX}${id}">${esc(label)}${req?'<span class="req">*</span>':''}</label>
+  text:(id,label,{ph=""}={})=>`
+    <div class="card q" data-q="${id}" data-req="true">
+      <label class="t" for="${PFX}${id}">${esc(label)}<span class="req">*</span></label>
       <input type="text" id="${PFX}${id}" name="${id}" placeholder="${esc(ph)}" autocomplete="off" maxlength="40">
       <div class="err-msg">${esc(t("form.required"))}</div>
     </div>`,
@@ -358,171 +415,26 @@ const field = {
       <div class="opts">${opts.map(o=>`<label class="opt"><input type="radio" name="${id}" value="${esc(o.v)}"><span>${esc(o.l)}</span></label>`).join("")}</div>
       <div class="err-msg">${esc(t("form.required"))}</div>
     </div>`,
-  check:(id,label,opts,{help="",wide=false,extra=""}={})=>`
+  check:(id,label,opts,{help="",cls="",extra=""}={})=>`
     <div class="card q" data-q="${id}" data-req="true" data-kind="check">
       <label class="t">${esc(label)}<span class="req">*</span></label>
       ${help?`<p class="help">${esc(help)}</p>`:''}
       ${extra}
-      <div class="opts ${wide?'wide':''}">${opts.map(o=>`<label class="opt"><input type="checkbox" name="${id}" value="${esc(o.v)}"><span>${esc(o.l)}${o.s?`<small>${esc(o.s)}</small>`:''}</span></label>`).join("")}</div>
+      <div class="opts ${cls}">${opts.map(o=>`<label class="opt"><input type="checkbox" name="${id}" value="${esc(o.v)}"><span>${esc(o.l)}${o.s?`<small>${esc(o.s)}</small>`:''}</span></label>`).join("")}</div>
       <div class="err-msg">${esc(t("form.pickOne"))}</div>
-    </div>`,
-  yn:(id,label)=>`
-    <div class="card q" data-q="${id}" data-req="true" data-kind="radio">
-      <label class="t">${esc(label)}<span class="req">*</span></label>
-      <div class="yn">
-        <label class="opt"><input type="radio" name="${id}" value="yes"><span>${esc(t("svs.yes"))}</span></label>
-        <label class="opt"><input type="radio" name="${id}" value="no"><span>${esc(t("svs.no"))}</span></label>
-      </div>
-      <div class="err-msg">${esc(t("form.required"))}</div>
     </div>`
 };
-
-function buildSurvey(){
-  const allianceOpts = [...CONFIG.alliances.map(a=>({v:a,l:a})), {v:"__other",l:t("svs.other")}];
-  const timeOpts = Array.from({length:24},(_,h)=>({v:String(h), l:`${h}–${h+1} UTC`, s:`${fmtLocal(h)} – ${fmtLocal((h+1)%24)}`}));
-  const genOpts = posInDayOrder().map(p=>({v:p.gen, l:`${dayLabel(POSDAY[p.pos])} · ${t(p.pkey)}`}));
-  const head = p => `${dayLabel(POSDAY[p.pos])} · ${t(p.pkey)}`;
-  const wantQ = p => t("svs.want").replace("{day}",dayLabel(POSDAY[p.pos])).replace("{pos}",t(p.pkey));
-  const details = {
-    construction: ()=>field.num("fireCrystals",t("svs.fc"),{ph:"535"}) + field.num("refinedCon",t("svs.refinedCon"),{ph:"189"}) + field.num("conSpeedups",t("svs.conSpd"),{ph:"10423"}),
-    research:     ()=>field.num("shards",t("svs.shards"),{ph:"230"}) + field.num("refinedRes",t("svs.refinedRes"),{ph:"189"}) + field.num("resSpeedups",t("svs.resSpd"),{ph:"10423"}),
-    training:     ()=>field.num("traSpeedups",t("svs.traSpd"),{ph:"10423"})
-  };
-  const posBlocks = posInDayOrder().map(p=>
-    field.yn(p.want, wantQ(p)) +
-    `<div class="group" data-branch="${p.want}"><h3>${esc(head(p))}</h3>${details[p.pos]()}</div>`).join("");
-  return `
-  ${CONFIG.endpoint ? "" : `<div class="banner">ℹ️ ${esc(t("form.preview"))}</div>`}
-  ${OCR_ON ? `<div class="card q ocr" id="ocrBox">
-    <label class="t">${esc(t("ocr.title"))}</label>
-    <p class="help">${esc(t("ocr.help"))}</p>
-    <ol><li>${esc(t("ocr.s1"))}</li><li>${esc(t("ocr.s2"))}<br><small>💡 ${esc(t("ocr.s2tip"))}</small></li><li>${esc(t("ocr.s3"))}</li></ol>
-    <div class="row"><input type="file" id="ocrFiles" accept="image/*" multiple aria-label="${esc(t("ocr.pick"))}">
-      <button type="button" class="btn primary small" id="ocrGo">${esc(t("ocr.read"))}</button></div>
-    <div class="status" id="ocrStatus" aria-live="polite"></div>
-  </div>` : ""}
-  <form id="svs" novalidate>
-    ${field.radio("alliance",t("svs.alliance"),allianceOpts)}
-    <div class="card q hidden" data-q="allianceOther" data-req="false" id="allianceOtherWrap">
-      <label class="t" for="${PFX}allianceOther">${esc(t("svs.otherName"))}<span class="req">*</span></label>
-      <input type="text" id="${PFX}allianceOther" name="allianceOther" maxlength="40">
-      <div class="err-msg">${esc(t("form.required"))}</div>
-    </div>
-    ${field.text("name",t("svs.name"),{ph:t("svs.nameEx")})}
-    ${field.num("gameId",t("svs.gameId"),{ph:t("svs.gameIdEx")})}
-    ${field.radio("furnace",t("svs.furnace"),CONFIG.furnace.map(f=>({v:f,l:f})))}
-    <p class="help" style="margin:16px 4px 8px">📷 ${esc(t("svs.shotHelp"))}</p>
-
-    ${posBlocks}
-
-    <h3 style="margin:22px 4px 10px">${esc(t("svs.finalDetails"))}</h3>
-    ${field.num("genSpeedups",t("svs.genSpd"),{ph:"11235"})}
-    ${field.check("genUse",t("svs.genUse"),genOpts,{help:t("svs.genUseHelp"),wide:true})}
-    ${field.check("times",t("svs.times"),timeOpts,{help:t("svs.timesHelp"),wide:true,
-      extra:`<div class="tz">🌐 ${esc(t("svs.yourTz"))}: ${esc(tzName())}</div><div class="quick"><button type="button" data-all="times">${esc(t("svs.all"))}</button><button type="button" data-none="times">${esc(t("svs.none"))}</button></div>`})}
-    ${field.area("comments",t("svs.comments"),{help:t("svs.commentsHelp")})}
-    <div class="err-msg" id="svsBad" style="margin:0 4px 10px">${esc(t("form.badFix"))}</div>
-    <button class="btn primary" type="submit">${esc(t("svs.submit"))}</button>
-  </form>`;
-}
-
-function wireSurvey(root){
-  const f = root.querySelector("form");
-  const sync = ()=>{
-    const v = n => (f.querySelector(`input[name="${n}"]:checked`)||{}).value;
-    ["wantMon","wantTue","wantThu"].forEach(q=>{
-      const g = f.querySelector(`[data-branch="${q}"]`);
-      g.classList.toggle("hidden", v(q)!=="yes");
-    });
-    const other = v("alliance")==="__other";
-    const w = f.querySelector("#allianceOtherWrap");
-    w.classList.toggle("hidden",!other); w.dataset.req = other?"true":"false";
-  };
-  f.addEventListener("change",sync); sync();
+const positionsField = () => field.check("positions", t("svs.positions"),
+  posInDayOrder().map(p=>({v:p.pos, l:t(p.pkey), s:dayLabel(POSDAY[p.pos])})), {help:t("svs.positionsHelp"), cls:"pos"});
+const timesField = () => field.check("times", t("svs.times"),
+  Array.from({length:24},(_,h)=>({v:String(h), l:`${h}–${h+1} UTC`, s:`${fmtLocal(h)} – ${fmtLocal((h+1)%24)}`})),
+  {help:t("svs.timesHelp"), cls:"wide",
+   extra:`<div class="tz">🌐 ${esc(t("svs.yourTz"))}: ${esc(tzName())}</div><div class="quick"><button type="button" data-all="times">${esc(t("svs.all"))}</button><button type="button" data-none="times">${esc(t("svs.none"))}</button></div>`});
+function wireQuick(f){
   f.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.all}"]`).forEach(i=>i.checked=true);});
   f.querySelectorAll("[data-none]").forEach(b=>b.onclick=()=>{f.querySelectorAll(`input[name="${b.dataset.none}"]`).forEach(i=>i.checked=false);});
-  f.addEventListener("submit",e=>{ e.preventDefault(); confirmSurvey(f,root); });
-  f.addEventListener("input",e=>{ const q=e.target.closest(".q"); if(q) q.classList.remove("auto"); });
-  const go=root.querySelector("#ocrGo"); if(go) go.onclick=()=>runOcr(root);
 }
-
-/* ---------- screenshot auto-fill ---------- */
-function fileToB64(file){
-  return new Promise((resolve,reject)=>{
-    const url=URL.createObjectURL(file); const img=new Image();
-    img.onload=()=>{ const max=1600, k=Math.min(1, max/Math.max(img.width,img.height));
-      const c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
-      resolve(c.toDataURL("image/jpeg",0.85).split(",")[1]); };
-    img.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error("img")); };
-    img.src=url;
-  });
-}
-async function runOcr(root){
-  const st=root.querySelector("#ocrStatus"), btn=root.querySelector("#ocrGo"), files=[...root.querySelector("#ocrFiles").files];
-  const say=(msg,bad)=>{ st.textContent=msg; st.classList.toggle("bad",!!bad); };
-  if(!files.length) return;
-  if(files.length>3){ say(t("ocr.tooMany"),true); return; }
-  btn.disabled=true; say(t("ocr.reading"));
-  try{
-    const images = await Promise.all(files.map(fileToB64));
-    const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ocr",images})});
-    const j = await r.json();
-    if(!j.ok){ say(t(j.error==="ocr_limit"?"ocr.limit":"ocr.fail"),true); return; }
-    const n = applyOcr(root.querySelector("form"), j.data);
-    say(n ? t("ocr.done").replace("{n}",n) : t("ocr.none"), !n);
-  }catch(e){ say(t("ocr.fail"),true); }
-  finally{ btn.disabled=false; }
-}
-function applyOcr(f,d){
-  let n=0;
-  const mark=name=>{ const q=f.querySelector(`.q[data-q="${name}"]`); if(q){ q.classList.add("auto"); q.querySelector("label.t").dataset.auto=t("ocr.badge"); } };
-  const setText=(name,v)=>{ if(v==null||v==="") return; const el=f.querySelector(`[name="${name}"]`); if(!el) return; el.value=String(v); mark(name); n++; };
-  const setRadio=(name,v)=>{ const el=[...f.querySelectorAll(`input[name="${name}"]`)].find(i=>i.value===v); if(!el) return false; el.checked=true; mark(name); n++; return true; };
-  setText("name",d.name); setText("gameId",d.gameId);
-  if(d.furnace) setRadio("furnace",d.furnace);
-  if(d.alliance){
-    const opts=[...f.querySelectorAll('input[name="alliance"]')].map(i=>i.value).filter(v=>v!=="__other");
-    const hit = opts.find(v=>v===d.alliance) || opts.find(v=>v.split(" ")[0]===d.alliance) || opts.find(v=>v.toLowerCase()===d.alliance.toLowerCase());
-    if(hit) setRadio("alliance",hit);
-    else { setRadio("alliance","__other"); f.dispatchEvent(new Event("change")); setText("allianceOther",d.alliance); n--; }
-  }
-  setText("genSpeedups",d.genSpeedups);
-  setText("conSpeedups",d.conSpeedups); setText("resSpeedups",d.resSpeedups); setText("traSpeedups",d.traSpeedups);
-  setText("fireCrystals",d.fireCrystals); setText("shards",d.shards);
-  setText("refinedCon",d.refined); if(d.refined!=null){ setText("refinedRes",d.refined); n--; }
-  f.dispatchEvent(new Event("change"));
-  return n;
-}
-
-/* ---------- final check before submit ---------- */
-function confirmSurvey(f,root){
-  const badMsg = root.querySelector("#svsBad");
-  if(!validate(f)){ badMsg.style.display="block"; const first=f.querySelector(".q.bad"); first&&first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
-  badMsg.style.display="none";
-  const d=collect(f);
-  const posLabel = p => `${dayLabel(POSDAY[p.pos])} · ${t(p.pkey)}`;
-  const chosen = posInDayOrder().filter(p=>d[p.want]==="yes");
-  const rows = [
-    [t("svs.alliance"), d.alliance], [t("svs.name"), d.name], [t("svs.gameId"), d.gameId], [t("svs.furnace"), d.furnace],
-    [t("confirm.positions"), chosen.length ? chosen.map(posLabel).join(", ") : t("confirm.none")],
-    ...(d.wantMon==="yes" ? [[t("svs.fc"),d.fireCrystals],[t("svs.refinedCon"),d.refinedCon],[t("svs.conSpd"),d.conSpeedups]] : []),
-    ...(d.wantTue==="yes" ? [[t("svs.shards"),d.shards],[t("svs.refinedRes"),d.refinedRes],[t("svs.resSpd"),d.resSpeedups]] : []),
-    ...(d.wantThu==="yes" ? [[t("svs.traSpd"),d.traSpeedups]] : []),
-    [t("svs.genSpd"), d.genSpeedups],
-    [t("confirm.times"), t("confirm.count").replace("{n}", d.times.length) + " · " + d.times.map(h=>`${h}–${h+1}`).join(", ") + " UTC"]
-  ];
-  const ov=document.createElement("div"); ov.className="overlay";
-  ov.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h2>${esc(t("confirm.title"))}</h2><p class="help">${esc(t("confirm.lead"))}</p>
-    <table class="sum"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
-    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="cfEdit">${esc(t("confirm.edit"))}</button><button class="btn primary" id="cfOk">${esc(t("confirm.ok"))}</button></div></div>`;
-  document.body.appendChild(ov);
-  const close=()=>ov.remove();
-  ov.querySelector("#cfEdit").onclick=close;
-  ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
-  ov.querySelector("#cfOk").onclick=()=>{ close(); submitSurvey(f,root); };
-  ov.querySelector("#cfOk").focus();
-}
+const chosenOf = f => [...f.querySelectorAll('input[name="positions"]:checked')].map(i=>i.value);
 
 function validate(f){
   let ok = true;
@@ -551,90 +463,286 @@ function collect(f){
   });
   if(out.alliance==="__other") out.alliance = out.allianceOther||"Other alliance";
   delete out.allianceOther;
-  out.times = (out.times||[]).map(Number);
   return out;
 }
-async function submitSurvey(f,root){
-  const badMsg = root.querySelector("#svsBad");
-  if(!validate(f)){ badMsg.style.display="block"; const first=f.querySelector(".q.bad"); first&&first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
-  badMsg.style.display="none";
-  const btn=f.querySelector("button[type=submit]"); const label=btn.textContent;
-  btn.disabled=true; btn.textContent=t("form.sending");
-  const payload={type:"survey", lang, ...collect(f)};
-  try{
-    if(CONFIG.endpoint){
-      // text/plain keeps this a simple request (no CORS preflight), which Apps Script accepts
-      const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
-      const j = await r.json();
-      if(!j.ok) throw new Error(j.error||"fail");
-    }else{
-      console.log("[preview] would submit:",payload);
-      await new Promise(r=>setTimeout(r,400));
-    }
-    root.innerHTML = `<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("svs.doneP"))}</p>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="again">${esc(t("svs.again"))}</button>
-      <button class="btn primary" id="toResults">${esc(t("nav.results"))}</button></div></div>`;
-    root.querySelector("#again").onclick=()=>renderSurvey(true);
-    root.querySelector("#toResults").onclick=()=>go("results");
-    window.scrollTo({top:0,behavior:"smooth"});
-  }catch(err){
-    btn.disabled=false; btn.textContent=label;
-    const d=document.createElement("div"); d.className="note"; d.textContent=t("form.fail");
-    root.prepend(d); setTimeout(()=>d.remove(),6000);
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
+
+/* 시트(구글폼과 같은 19열)에 맞는 형태로 변환. 제련은 건설·연구 칸에 같은 값, 공용 가속 관직 = 신청한 관직 */
+function toPayload(d){
+  const has = p => d.positions.includes(p);
+  const p = {type:"survey", lang, alliance:d.alliance, name:d.name, gameId:d.gameId, furnace:d.furnace,
+    wantMon: has("construction")?"yes":"no", wantTue: has("research")?"yes":"no", wantThu: has("training")?"yes":"no",
+    genSpeedups:d.genSpeedups, genUse: POSINFO.filter(x=>has(x.pos)).map(x=>x.gen),
+    times:(d.times||[]).map(Number), comments:d.comments||""};
+  if(has("construction")){ p.fireCrystals=d.fireCrystals; p.refinedCon=d.refined; p.conSpeedups=d.conSpeedups; }
+  if(has("research")){ p.shards=d.shards; p.refinedRes=d.refined; p.resSpeedups=d.resSpeedups; }
+  if(has("training")){ p.traSpeedups=d.traSpeedups; }
+  return p;
+}
+function summaryRows(d){
+  const chosen = posInDayOrder().filter(p=>d.positions.includes(p.pos));
+  const rows = [
+    [t("svs.alliance"), d.alliance], [t("svs.name"), d.name], [t("svs.gameId"), d.gameId], [t("svs.furnace"), d.furnace],
+    [t("confirm.positions"), chosen.map(posLabel).join(", ")]
+  ];
+  RESOURCES.filter(r=>r.need.some(n=>d.positions.includes(n))).forEach(r=>rows.push([t(r.label), d[r.key]]));
+  rows.push([t("confirm.times"), t("confirm.count").replace("{n}", d.times.length) + " · " + d.times.map(h=>`${h}–${+h+1}`).join(", ") + " UTC"]);
+  return rows;
+}
+async function sendPayload(payload){
+  const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.error||"fail");
+}
+function doneScreen(box, rebuild){
+  box.innerHTML = `<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("svs.doneP"))}</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="again">${esc(t("svs.again"))}</button>
+    <button class="btn primary" id="toResults">${esc(t("nav.results"))}</button></div></div>`;
+  box.querySelector("#again").onclick=rebuild;
+  box.querySelector("#toResults").onclick=()=>go("results");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function failNote(box){
+  const d=document.createElement("div"); d.className="note"; d.textContent=t("form.fail");
+  box.prepend(d); setTimeout(()=>d.remove(),6000); window.scrollTo({top:0,behavior:"smooth"});
+}
+function overlay(html){
+  const ov=document.createElement("div"); ov.className="overlay"; ov.innerHTML=html;
+  document.body.appendChild(ov); return ov;
 }
 
-// keep typed values when the language changes
-function snapshot(){
-  const f=document.querySelector("#svsForm form"); if(!f) return null;
-  const s={}; f.querySelectorAll("input,textarea").forEach(el=>{
-    const box = el.type==="radio"||el.type==="checkbox";
-    s[el.name+"|"+(box?el.value:"")] = box?el.checked:el.value;
+/* ---------- version 1: manual ---------- */
+function buildManual(){
+  PFX = "m_";
+  const allianceOpts = [...CONFIG.alliances.map(a=>({v:a,l:a})), {v:"__other",l:t("svs.other")}];
+  return `
+  <form id="man" novalidate>
+    ${field.radio("alliance",t("svs.alliance"),allianceOpts)}
+    <div class="card q hidden" data-q="allianceOther" data-req="false" id="m_allianceOtherWrap">
+      <label class="t" for="m_allianceOther">${esc(t("svs.otherName"))}<span class="req">*</span></label>
+      <input type="text" id="m_allianceOther" name="allianceOther" maxlength="40">
+      <div class="err-msg">${esc(t("form.required"))}</div>
+    </div>
+    <div class="grid2"><div>${field.text("name",t("svs.name"),{ph:t("svs.nameEx")})}</div><div>${field.num("gameId",t("svs.gameId"),{ph:t("svs.gameIdEx")})}</div></div>
+    ${field.radio("furnace",t("svs.furnace"),CONFIG.furnace.map(f=>({v:f,l:f})))}
+
+    <h3 class="sec">${esc(t("svs.positions"))}</h3>
+    ${positionsField()}
+
+    <div id="m_resWrap" class="hidden">
+      <h3 class="sec">${esc(t("svs.resTitle"))}</h3>
+      <p class="help" style="margin:0 4px 10px">💡 ${esc(t("svs.resHelp"))}</p>
+      <div class="grid2">${RESOURCES.map(r=>`<div data-need="${r.need.join(" ")}">${field.num(r.key,t(r.label),{ph:r.ph})}</div>`).join("")}</div>
+    </div>
+
+    ${timesField()}
+    ${field.area("comments",t("svs.comments"),{help:t("svs.commentsHelp")})}
+    <div class="err-msg" id="m_bad" style="margin:0 4px 10px">${esc(t("form.badFix"))}</div>
+    <button class="btn primary" type="submit">${esc(t("svs.submit"))}</button>
+  </form>`;
+}
+function wireManual(box){
+  const f = box.querySelector("form");
+  const sync = ()=>{
+    const chosen = chosenOf(f);
+    f.querySelector("#m_resWrap").classList.toggle("hidden", !chosen.length);
+    f.querySelectorAll("[data-need]").forEach(el=>el.classList.toggle("hidden", !el.dataset.need.split(" ").some(n=>chosen.includes(n))));
+    const other = (f.querySelector('input[name="alliance"]:checked')||{}).value==="__other";
+    const w = f.querySelector("#m_allianceOtherWrap"); w.classList.toggle("hidden",!other); w.dataset.req = other?"true":"false";
+  };
+  f.addEventListener("change",sync); sync(); wireQuick(f);
+  f.addEventListener("submit",e=>{
+    e.preventDefault();
+    const bad = box.querySelector("#m_bad");
+    if(!validate(f)){ bad.style.display="block"; const first=f.querySelector(".q.bad"); first&&first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    bad.style.display="none";
+    const d = collect(f);
+    const ov = overlay(`<div class="card" role="dialog" aria-modal="true"><h2>${esc(t("confirm.title"))}</h2><p class="help">${esc(t("confirm.lead"))}</p>
+      <table class="sum"><tbody>${summaryRows(d).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="cfEdit">${esc(t("confirm.edit"))}</button><button class="btn primary" id="cfOk">${esc(t("confirm.ok"))}</button></div></div>`);
+    ov.querySelector("#cfEdit").onclick=()=>ov.remove();
+    ov.addEventListener("click",ev=>{ if(ev.target===ov) ov.remove(); });
+    ov.querySelector("#cfOk").onclick=async ()=>{
+      const b=ov.querySelector("#cfOk"); b.disabled=true; b.textContent=t("form.sending");
+      try{ await sendPayload(toPayload(d)); ov.remove(); doneScreen(box, ()=>renderManual(true)); }
+      catch(err){ ov.remove(); failNote(box); }
+    };
+  });
+}
+
+/* ---------- version 2: screenshots ---------- */
+let phoFiles = [null,null,null];
+function buildPhoto(){
+  PFX = "p_";
+  if(configLoaded && !OCR_ON){
+    return `<div class="card state">${esc(t("photo.off"))}<div style="margin-top:12px"><button class="btn primary" data-goto="apply">${esc(t("photo.toManual"))}</button></div></div>`;
+  }
+  const ex = [["ex1","ex1s"],["ex2","ex2s"],["ex3","ex3s"]];
+  return `
+  <div class="card" style="margin-bottom:12px">
+    <h3><span class="step">1</span>${esc(t("photo.exTitle"))}</h3>
+    <p class="help">${esc(t("photo.zoom"))}</p>
+    <div class="examples">${ex.map(([a,b],i)=>`<figure><img src="${CONFIG.examples[i]}" alt="${esc(t("photo."+a))}" data-zoom="${CONFIG.examples[i]}" loading="lazy"><figcaption>${esc(t("photo."+a))}<small>${esc(t("photo."+b))}</small></figcaption></figure>`).join("")}</div>
+  </div>
+  <form id="pho" novalidate>
+    <h3 class="sec"><span class="step">2</span>${esc(t("svs.positions"))}</h3>
+    ${positionsField()}
+    ${timesField()}
+    <h3 class="sec"><span class="step">3</span>${esc(t("photo.upTitle"))}</h3>
+    <div class="card q" data-q="files" data-req="false">
+      <p class="help">${esc(t("photo.upHelp"))}</p>
+      <div class="slots">${ex.map(([a],i)=>`<label class="slot" data-slot="${i}"><input type="file" accept="image/*" data-file="${i}" aria-label="${esc(t("photo."+a))}"><b>${esc(t("photo."+a))}</b><small>${esc(t("photo.pick"))}</small></label>`).join("")}</div>
+      <div class="err-msg" id="p_filesMsg">${esc(t("photo.needFiles"))}</div>
+    </div>
+    ${field.area("comments",t("svs.comments"),{help:t("svs.commentsHelp")})}
+    <div class="err-msg" id="p_bad" style="margin:0 4px 10px"></div>
+    <button class="btn primary wide" type="submit" id="p_go">${esc(t("photo.analyze"))}</button>
+  </form>`;
+}
+function setSlot(box,i,file){
+  phoFiles[i]=file;
+  const slot = box.querySelector(`[data-slot="${i}"]`); if(!slot) return;
+  slot.querySelectorAll("img").forEach(x=>x.remove());
+  slot.classList.toggle("has", !!file); slot.classList.remove("bad");
+  slot.querySelector("small").textContent = file ? t("photo.picked") : t("photo.pick");
+  if(file){ const img=document.createElement("img"); img.src=URL.createObjectURL(file); img.alt=""; slot.prepend(img); }
+}
+function wirePhoto(box){
+  box.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
+  box.querySelectorAll("[data-zoom]").forEach(img=>img.onclick=()=>{
+    const z=document.createElement("div"); z.className="zoom"; z.innerHTML=`<img src="${img.dataset.zoom}" alt="">`;
+    z.onclick=()=>z.remove(); document.body.appendChild(z);
+  });
+  const f = box.querySelector("form"); if(!f) return;
+  wireQuick(f);
+  phoFiles.forEach((file,i)=>{ if(file) setSlot(box,i,file); });
+  f.querySelectorAll("[data-file]").forEach(inp=>inp.onchange=()=>setSlot(box, +inp.dataset.file, inp.files[0]||null));
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const bad = box.querySelector("#p_bad"); bad.style.display="none";
+    let ok = validate(f);
+    const missing = phoFiles.map((x,i)=>x?null:i).filter(x=>x!==null);
+    box.querySelector("#p_filesMsg").style.display = missing.length ? "block" : "none";
+    missing.forEach(i=>box.querySelector(`[data-slot="${i}"]`).classList.add("bad"));
+    if(!ok || missing.length){ bad.textContent=t("form.badFix"); bad.style.display="block"; const first=f.querySelector(".q.bad,.slot.bad"); first&&first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    const base = collect(f);
+    const btn = box.querySelector("#p_go"); btn.disabled=true; btn.textContent=t("photo.analyzing");
+    try{
+      const images = await Promise.all(phoFiles.map(fileToB64));
+      const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ocr",images})});
+      const j = await r.json();
+      if(!j.ok){ bad.textContent = t(j.error==="ocr_limit"?"photo.limit":"photo.fail"); bad.style.display="block"; return; }
+      openReview(box, base, j.data);
+    }catch(err){ bad.textContent=t("photo.fail"); bad.style.display="block"; }
+    finally{ btn.disabled=false; btn.textContent=t("photo.analyze"); }
+  });
+}
+function fileToB64(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file); const img=new Image();
+    img.onload=()=>{ const max=1600, k=Math.min(1, max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg",0.85).split(",")[1]); };
+    img.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error("img")); };
+    img.src=url;
+  });
+}
+function openReview(box, base, o){
+  const chosen = base.positions;
+  const vals = {alliance:o.alliance||"", name:o.name||"", gameId:o.gameId||"", furnace:o.furnace||"",
+    fireCrystals:o.fireCrystals, shards:o.shards, refined:o.refined, conSpeedups:o.conSpeedups,
+    resSpeedups:o.resSpeedups, traSpeedups:o.traSpeedups, genSpeedups:o.genSpeedups};
+  const need = RESOURCES.filter(r=>r.need.some(n=>chosen.includes(n)));
+  const inp = (key,label,v,num)=>`<div class="${(v==null||v==="")?"missing":""}"><label for="rv_${key}">${esc(label)}</label>
+    <input type="text" id="rv_${key}" data-k="${key}" ${num?'inputmode="numeric" data-num="1"':''} value="${esc(v??"")}"></div>`;
+  const allianceList = `<datalist id="rv_alliances">${CONFIG.alliances.map(a=>`<option value="${esc(a)}">`).join("")}</datalist>`;
+  const anyMissing = [vals.alliance,vals.name,vals.gameId,vals.furnace,...need.map(r=>vals[r.key])].some(v=>v==null||v==="");
+  const ov = overlay(`<div class="card rv" role="dialog" aria-modal="true">
+    <h2>${esc(t("photo.rvTitle"))}</h2><p class="help">${esc(t("photo.rvLead"))}</p>
+    ${anyMissing?`<div class="note">${esc(t("photo.missing"))}</div>`:""}
+    <div>${posInDayOrder().filter(p=>chosen.includes(p.pos)).map(p=>`<span class="pill">${esc(posLabel(p))}</span>`).join("")}</div>
+    <div class="grid2">
+      <div class="${vals.alliance?"":"missing"}"><label for="rv_alliance">${esc(t("svs.alliance"))}</label><input type="text" id="rv_alliance" data-k="alliance" list="rv_alliances" value="${esc(vals.alliance)}">${allianceList}</div>
+      ${inp("name",t("svs.name"),vals.name)}
+      ${inp("gameId",t("svs.gameId"),vals.gameId,true)}
+      <div class="${vals.furnace?"":"missing"}"><label for="rv_furnace">${esc(t("svs.furnace"))}</label><select class="f" id="rv_furnace" data-k="furnace"><option value=""></option>${CONFIG.furnace.map(x=>`<option ${x===vals.furnace?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+      ${need.map(r=>inp(r.key,t(r.label),vals[r.key],true)).join("")}
+    </div>
+    <p class="help" style="margin-top:12px">${esc(t("confirm.times"))}: ${esc(t("confirm.count").replace("{n}",base.times.length))} · ${esc(base.times.map(h=>`${h}–${+h+1}`).join(", "))} UTC</p>
+    <div class="err-msg" id="rv_bad">${esc(t("form.badFix"))}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="rvBack">${esc(t("photo.retry"))}</button><button class="btn primary" id="rvOk">${esc(t("photo.submit"))}</button></div>
+  </div>`);
+  ov.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",()=>el.parentElement.classList.remove("missing")));
+  ov.querySelector("#rvBack").onclick=()=>ov.remove();
+  ov.querySelector("#rvOk").onclick=async ()=>{
+    const d = {...base};
+    let bad=false;
+    ov.querySelectorAll("[data-k]").forEach(el=>{
+      let v=(el.value||"").trim(); if(el.dataset.num) v=v.replace(/,/g,"");
+      const wrong = !v || (el.dataset.num && !/^\d+$/.test(v));
+      el.parentElement.classList.toggle("missing", wrong); if(wrong) bad=true;
+      d[el.dataset.k]=v;
+    });
+    ov.querySelector("#rv_bad").style.display = bad ? "block" : "none";
+    if(bad) return;
+    const b=ov.querySelector("#rvOk"); b.disabled=true; b.textContent=t("form.sending");
+    try{ await sendPayload(toPayload(d)); ov.remove(); phoFiles=[null,null,null]; doneScreen(box, ()=>renderPhoto(true)); }
+    catch(err){ b.disabled=false; b.textContent=t("photo.submit"); ov.querySelector("#rv_bad").textContent=t("form.fail"); ov.querySelector("#rv_bad").style.display="block"; }
+  };
+}
+
+/* ---------- keep typed values across language changes ---------- */
+function snapshot(box){
+  const f=box.querySelector("form"); if(!f) return null;
+  const s={}; f.querySelectorAll("input:not([type=file]),textarea").forEach(el=>{
+    const isBox = el.type==="radio"||el.type==="checkbox";
+    s[el.name+"|"+(isBox?el.value:"")] = isBox?el.checked:el.value;
   }); return s;
 }
-function restore(s){
-  const f=document.querySelector("#svsForm form"); if(!f||!s) return;
-  f.querySelectorAll("input,textarea").forEach(el=>{
-    const box = el.type==="radio"||el.type==="checkbox"; const k=el.name+"|"+(box?el.value:"");
-    if(k in s){ if(box) el.checked=s[k]; else el.value=s[k]; }
+function restore(box,s){
+  const f=box.querySelector("form"); if(!f||!s) return;
+  f.querySelectorAll("input:not([type=file]),textarea").forEach(el=>{
+    const isBox = el.type==="radio"||el.type==="checkbox"; const k=el.name+"|"+(isBox?el.value:"");
+    if(k in s){ if(isBox) el.checked=s[k]; else el.value=s[k]; }
   });
   f.dispatchEvent(new Event("change"));
 }
-function renderSurvey(reset){
-  const box=document.getElementById("svsForm");
-  if(!reset && box.innerHTML && !box.querySelector("form")) return; // keep the "done" screen
-  const s = reset?null:snapshot();
-  box.innerHTML=buildSurvey(); wireSurvey(box); restore(s);
+function renderManual(reset){
+  const box=document.getElementById("manBox");
+  if(!reset && box.innerHTML && !box.querySelector("form")) return;
+  const s = reset?null:snapshot(box);
+  box.innerHTML=buildManual(); wireManual(box); restore(box,s);
+}
+function renderPhoto(reset){
+  const box=document.getElementById("phoBox");
+  if(!reset && box.innerHTML && !box.querySelector("form") && !box.querySelector("[data-goto]")) return;
+  const s = reset?null:snapshot(box);
+  box.innerHTML=buildPhoto(); wirePhoto(box); restore(box,s);
 }
 
 /* ---------- results ---------- */
 async function loadSchedule(){
   schedState="loading"; renderResults();
-  if(!CONFIG.endpoint){ schedState="preview"; renderResults(); return; }
   const timer=setTimeout(()=>{ if(schedState==="loading"){ schedState="error"; renderResults(); } },15000);
   try{
-    const r = await fetch(CONFIG.endpoint+"?action=schedule");
-    const j = await r.json();
+    const j = await (await fetch(CONFIG.endpoint+"?action=schedule")).json();
     clearTimeout(timer);
     if(!j.ok){ schedState = j.error==="no_schedule"?"empty":"error"; }
     else { schedule=j; schedule.loadedAt=new Date(); schedState="ready"; }
   }catch(e){ clearTimeout(timer); schedState="error"; }
   renderResults();
 }
-const POS = {mon:"pos.con",tue:"pos.res",thu:"pos.tra"};
-const DAY_ORDER = ["mon","tue","wed","thu","fri","sat","sun"];
-function dayTitle(k){ return POS[k] ? `${t("day."+k)} · ${t(POS[k])}` : t("day."+k); }
-function schedDays(){ return DAY_ORDER.filter(k=>schedule && schedule.days && schedule.days[k] && schedule.days[k].length); }
-function parseTime(s){ const [h,m]=String(s).split(":").map(Number); return {h,m}; }
-function blocksFor(day){
-  const rows = (schedule.days[day]||[]);
-  const out=[]; for(let i=0;i<rows.length;i+=8) out.push(rows.slice(i,i+8));
-  return out;
+const POSKEY = {mon:"pos.con",tue:"pos.res",thu:"pos.tra"};
+function dayTitle(k){
+  // 시트 1행 제목(예: "Research Monday …")에서 관직을 읽어 요일이 바뀌어도 맞게 표시
+  const title = (schedule && schedule.titles && schedule.titles[k]) || "";
+  const pk = /Construction/i.test(title) ? "pos.con" : /Research/i.test(title) ? "pos.res" : /Troops|Training/i.test(title) ? "pos.tra" : POSKEY[k];
+  return pk ? `${t("day."+k)} · ${t(pk)}` : t("day."+k);
 }
+function schedDays(){ return DAY_ORDER.filter(k=>schedule && schedule.days && schedule.days[k] && schedule.days[k].length); }
+function blocksFor(day){ const rows=(schedule.days[day]||[]); const out=[]; for(let i=0;i<rows.length;i+=8) out.push(rows.slice(i,i+8)); return out; }
 function blockText(day,rows){
-  const first=rows[0].time, last=rows[rows.length-1].time;
-  const head = `[${dayTitle(day)}] ${first} ~ ${last} UTC`;
+  const head = `[${dayTitle(day)}] ${rows[0].time} ~ ${rows[rows.length-1].time} UTC`;
   const lines = rows.map(r=> r.name ? `${r.time} ${r.name}${r.alliance?` [${r.alliance}]`:""}${r.id?` ${r.id}`:""}` : `${r.time} — ${t("res.gapShort")}`);
   return [head,...lines].join("\n");
 }
@@ -646,25 +754,22 @@ async function copyText(txt){
 function renderResults(){
   const box=document.getElementById("resBox");
   if(schedState==="loading"||schedState==="idle"){ box.innerHTML=`<div class="card state">${esc(t("res.loading"))}</div>`; return; }
-  if(schedState==="preview"){ box.innerHTML=`<div class="banner">ℹ️ ${esc(t("res.preview"))}</div>`; return; }
   if(schedState==="empty"){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
   if(schedState==="error"){ box.innerHTML=`<div class="card state">${esc(t("res.fail"))}<div style="margin-top:12px"><button class="btn ghost small" id="retry">${esc(t("res.refresh"))}</button></div></div>`; box.querySelector("#retry").onclick=loadSchedule; return; }
-
   const days=schedDays();
   if(!days.length){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
   if(!days.includes(activeDay)) activeDay=days[0];
   const tabs = `<div class="tabs" role="tablist">${days.map(d=>`<button role="tab" data-day="${d}" class="${d===activeDay?"on":""}">${esc(t("day."+d))}</button>`).join("")}</div>`;
   const meta = `<div class="meta"><span>${esc(t("res.sheet"))}: <b>${esc(schedule.sheet)}</b></span>
     <span>${esc(t("res.updated"))}: ${esc(schedule.loadedAt.toLocaleString(lang,{dateStyle:"short",timeStyle:"short"}))}</span>
-    <span class="legend"><i></i>${esc(t("res.gapShort"))}</span>
-    <span>🌐 ${esc(tzName())}</span>
+    <span class="legend"><i></i>${esc(t("res.gapShort"))}</span><span>🌐 ${esc(tzName())}</span>
     <button class="btn ghost small" id="reload">${esc(t("res.refresh"))}</button></div>`;
   const blocks = blocksFor(activeDay).map((rows,bi)=>`
     <div class="card block">
       <div class="block-head"><h3>${esc(dayTitle(activeDay))} · ${esc(rows[0].time)} ~ ${esc(rows[rows.length-1].time)} UTC</h3>
         <button class="btn ghost small" data-copy="${bi}">📋 ${esc(t("res.copy"))}</button></div>
       <table><thead><tr><th>${esc(t("res.time"))}</th><th class="local">${esc(t("res.local"))}</th><th>${esc(t("res.name"))}</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.id"))}</th></tr></thead>
-      <tbody>${rows.map(r=>{ const {h,m}=parseTime(r.time); const gap=!String(r.name||"").trim();
+      <tbody>${rows.map(r=>{ const [h,m]=String(r.time).split(":").map(Number); const gap=!String(r.name||"").trim();
         return `<tr class="${gap?"gap":""}"><td class="time">${esc(r.time)}</td><td class="local">${esc(fmtLocal(h,m))}</td>
           ${gap?`<td class="name" colspan="3">${esc(t("res.gap"))}</td>`:`<td class="name">${esc(r.name)}</td><td>${esc(r.alliance)}</td><td class="id">${esc(r.id)}</td>`}</tr>`; }).join("")}</tbody></table>
     </div>`).join("");
@@ -677,27 +782,25 @@ function renderResults(){
 
 /* ---------- render ---------- */
 function renderPosDays(){
-  document.getElementById("posDays").innerHTML = posInDayOrder()
-    .map(p=>`<div><b>${esc(dayLabel(POSDAY[p.pos]))}</b><span>${esc(t(p.pkey))}</span></div>`).join("");
+  const html = posInDayOrder().map(p=>`<div><b>${esc(dayLabel(POSDAY[p.pos]))}</b><span>${esc(t(p.pkey))}</span></div>`).join("");
+  document.querySelectorAll(".posDays").forEach(el=>el.innerHTML=html);
 }
 async function loadConfig(){
-  if(!CONFIG.endpoint) return;
   try{
     const j = await (await fetch(CONFIG.endpoint+"?action=config")).json();
-    if(j.ok && j.days){
-      POSDAY = {...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))};
-      OCR_ON = !!j.ocr;
-      renderPosDays(); renderSurvey(false);
-    }
-  }catch(e){ /* keep defaults */ }
+    if(j.ok && j.days) POSDAY = {...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))};
+    OCR_ON = !!(j && j.ok && j.ocr);
+  }catch(e){ OCR_ON = false; }
+  configLoaded = true;
+  renderPosDays(); renderManual(false); renderPhoto(false);
 }
-
 function render(){
   document.getElementById("nav").innerHTML = PAGES.map(p=>`<button data-page="${p}">${esc(t("nav."+p))}</button>`).join("");
   document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
   renderPosDays();
-  renderSurvey(false);
+  renderManual(false);
+  renderPhoto(false);
   if(schedState!=="idle") renderResults();
   go(currentPage());
 }
