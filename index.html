@@ -129,6 +129,8 @@
   .homeLink .arr{margin-inline-start:auto;color:var(--ice);font-size:20px}
 
   /* results */
+  .block-head .btn{white-space:nowrap;flex:none}
+  @media (max-width:640px){ .block-head h3{font-size:14px} .block-head h3 .bd{display:block} .block-head h3 .bsep{display:none} }
   .tabs{display:flex;gap:6px;margin-bottom:12px}
   .tabs button{flex:1 1 0;min-width:0;line-height:1.3;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
   .tabs button small{display:block;font-weight:600;opacity:.8}
@@ -712,7 +714,7 @@ function openReview(box, base, o){
     let bad=false;
     ov.querySelectorAll("[data-k]").forEach(el=>{
       let v=(el.value||"").trim(); if(el.dataset.num) v=v.replace(/,/g,"");
-      const wrong = !v || (el.dataset.num && !/^\d+$/.test(v));
+      const wrong = !v || (!!el.dataset.num && !/^\d+$/.test(v));   // 항상 true/false (undefined면 toggle이 뒤집힘)
       el.parentElement.classList.toggle("missing", wrong); if(wrong) bad=true;
       d[el.dataset.k]=v;
     });
@@ -781,9 +783,14 @@ function dayTitle(k){
   // 시트 1행 제목(예: "Research Monday …")에서 관직을 읽어 요일이 바뀌어도 맞게 표시
   const title = (schedule && schedule.titles && schedule.titles[k]) || "";
   const pk = /Construction/i.test(title) ? "pos.con" : /Research/i.test(title) ? "pos.res" : /Troops|Training/i.test(title) ? "pos.tra" : POSKEY[k];
+  const [day,pos] = dayTitleParts(k);
+  return pos ? `${day} · ${pos}` : day;
+}
+function dayTitleParts(k){
+  const title = (schedule && schedule.titles && schedule.titles[k]) || "";
+  const pk = /Construction/i.test(title) ? "pos.con" : /Research/i.test(title) ? "pos.res" : /Troops|Training/i.test(title) ? "pos.tra" : POSKEY[k];
   const dt = dayDateText(k);
-  const day = dt ? `${t("day."+k)} (${dt})` : t("day."+k);
-  return pk ? `${day} · ${t(pk)}` : day;
+  return [dt ? `${t("day."+k)} (${dt})` : t("day."+k), pk ? t(pk) : ""];
 }
 function dayTitleEn(k){
   const title = (schedule && schedule.titles && schedule.titles[k]) || "";
@@ -822,7 +829,7 @@ function renderResults(){
     <button class="btn ghost small" id="reload">${esc(t("res.refresh"))}</button></div>`;
   const blocks = blocksFor(activeDay).map((rows,bi)=>`
     <div class="card block">
-      <div class="block-head"><h3>${esc(dayTitle(activeDay))} · ${esc(rows[0].time)} ~ ${esc(rows[rows.length-1].time)} UTC</h3>
+      <div class="block-head"><h3>${(([d,p])=>`<span class="bd">${esc(d)}</span><span class="bsep"> · </span><span>${p?esc(p)+" · ":""}${esc(rows[0].time)} ~ ${esc(rows[rows.length-1].time)} UTC</span>`)(dayTitleParts(activeDay))}</h3>
         <button class="btn ghost small" data-copy="${bi}">📋 ${esc(t("res.copy"))}</button></div>
       <table><thead><tr><th>${esc(t("res.time"))}</th><th class="local">${esc(t("res.local"))}</th><th>${esc(t("res.name"))}</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.id"))}</th></tr></thead>
       <tbody>${rows.map(r=>{ const [h,m]=String(r.time).split(":").map(Number); const gap=!String(r.name||"").trim();
