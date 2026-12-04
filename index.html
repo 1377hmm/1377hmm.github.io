@@ -737,8 +737,8 @@ function dayTitle(k){
 function schedDays(){ return DAY_ORDER.filter(k=>schedule && schedule.days && schedule.days[k] && schedule.days[k].length); }
 function blocksFor(day){ const rows=(schedule.days[day]||[]); const out=[]; for(let i=0;i<rows.length;i+=8) out.push(rows.slice(i,i+8)); return out; }
 function blockText(day,rows){
-  const head = `[${dayTitle(day)}] ${rows[0].time} ~ ${rows[rows.length-1].time} UTC`;
-  const lines = rows.map(r=> r.name ? `${r.time} ${r.name}${r.alliance?` [${r.alliance}]`:""}${r.id?` ${r.id}`:""}` : `${r.time} — ${t("res.gapShort")}`);
+  const head = `[${dayTitle(day)}]`;
+  const lines = rows.map(r=> r.name ? `${r.time} ${r.alliance?`[${r.alliance}] `:""}${r.name}` : `${r.time} — ${t("res.gapShort")}`);
   return [head,...lines].join("\n");
 }
 async function copyText(txt){
