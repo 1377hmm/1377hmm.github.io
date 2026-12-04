@@ -212,7 +212,7 @@
   .themeBtn{display:grid;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
   @media (min-width:900px){ .themeBtn{right:24px;bottom:24px} }
   @media (max-width:640px){ .themeBtn{width:44px;height:44px} .themeBtn svg{width:20px;height:20px} }
-  footer{padding-bottom:76px}
+  footer{padding:18px 64px 76px}
   .themeBtn{-webkit-tap-highlight-color:transparent}
   .tabList{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:640px){ .tabList{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -221,6 +221,11 @@
   .tabList code{display:block;font-family:inherit;font-weight:700;font-size:15px;color:var(--text);overflow-wrap:anywhere}
   .tabList p{margin:2px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
   .tabList .tag{display:inline-block;margin-top:6px;background:var(--accent);color:var(--onAccent);border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700}
+  .notready .ic{font-size:40px;line-height:1;margin-bottom:8px}
+  .notready h3{color:var(--text);margin:0 0 4px}
+  .prevAsk{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .prevAsk p{margin:0 0 10px;color:var(--text);font-weight:600}
+  .prevBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -338,7 +343,7 @@ ko:{
     rvTitle:"이렇게 제출할게요",rvLead:"스크린샷에서 읽은 값이에요. 맞는지 확인하고, 틀린 곳은 고친 뒤 제출해 주세요.",
     missing:"빨간 칸은 읽지 못한 값이에요. 직접 채워 주세요.",retry:"닫기",submit:"이대로 제출"},
   confirm:{title:"이대로 제출할까요?",lead:"입력한 내용이 맞는지 마지막으로 확인해 주세요.",edit:"수정하기",ok:"이대로 제출",positions:"신청 관직",times:"접속 가능 시간",count:"{n}개 시간대"},
-  res:{title:"관직 결과",lead:"시트에서 확정된 스케줄이 자동으로 표시됩니다.",howT:"📌 우리 주(#1377) 관직 신청 방식",how1:"우리 주는 게임의 [정시 예약제]로 관직을 운영해요. 30분 단위로 원하는 시간을 신청할 수 있어요.",how2:"노란 칸(빈 슬롯)은 아직 배정된 사람이 없는 시간이에요. 게임에서 원하는 빈 슬롯에 자유롭게 신청하세요.",loading:"불러오는 중…",
+  res:{prevBanner0:"이전 SvS 결과예요.",notReadyT:"{date} SvS 관직 스케줄은 아직 나오지 않았어요.",notReadyD:"스케줄이 나오면 여기에 바로 표시돼요.",prevQ:"이전 SvS 결과를 보고 싶으세요?",prevBtn:"이전 SvS 결과 보기",prevBanner:"이전 SvS({date}) 결과예요.",backCur:"이번 SvS로",title:"관직 결과",lead:"시트에서 확정된 스케줄이 자동으로 표시됩니다.",howT:"📌 우리 주(#1377) 관직 신청 방식",how1:"우리 주는 게임의 [정시 예약제]로 관직을 운영해요. 30분 단위로 원하는 시간을 신청할 수 있어요.",how2:"노란 칸(빈 슬롯)은 아직 배정된 사람이 없는 시간이에요. 게임에서 원하는 빈 슬롯에 자유롭게 신청하세요.",loading:"불러오는 중…",
     sheet:"기준 시트",updated:"불러온 시각",gap:"빈 슬롯 · 게임에서 자유롭게 신청",gapShort:"빈 슬롯",
     time:"시간 (UTC)",local:"내 시간",name:"닉네임",alliance:"연맹",id:"ID",copy:"복사",copied:"복사했어요",refresh:"새로고침",
     empty:"아직 공개된 스케줄이 없어요.",fail:"스케줄을 불러오지 못했어요. 잠시 후 새로고침해 주세요."},
@@ -370,7 +375,7 @@ en:{
     rvTitle:"Here's what we'll submit",rvLead:"We read these values from your screenshots. Check them, fix anything wrong, then submit.",
     missing:"Red fields couldn't be read. Please fill them in.",retry:"Close",submit:"Submit"},
   confirm:{title:"Submit like this?",lead:"Please check everything one last time.",edit:"Edit",ok:"Submit",positions:"Positions",times:"Available time",count:"{n} hour(s)"},
-  res:{title:"Position Schedule",lead:"The confirmed schedule from our sheet shows here automatically.",howT:"📌 How to apply for positions in #1377",how1:"Our state uses the in-game [Scheduled Reservation] system. You can apply for any 30-minute slot you want.",how2:"Yellow rows are open slots with no one assigned yet. Feel free to apply for any of them in-game.",loading:"Loading…",
+  res:{prevBanner0:"Previous SvS results",notReadyT:"The position schedule for the {date} SvS isn't out yet.",notReadyD:"It will show up here as soon as it's ready.",prevQ:"Want to see the previous SvS results?",prevBtn:"View previous SvS results",prevBanner:"Previous SvS ({date}) results",backCur:"Back to this SvS",title:"Position Schedule",lead:"The confirmed schedule from our sheet shows here automatically.",howT:"📌 How to apply for positions in #1377",how1:"Our state uses the in-game [Scheduled Reservation] system. You can apply for any 30-minute slot you want.",how2:"Yellow rows are open slots with no one assigned yet. Feel free to apply for any of them in-game.",loading:"Loading…",
     sheet:"Sheet",updated:"Updated",gap:"Open slot · apply freely in-game",gapShort:"Open slot",
     time:"Time (UTC)",local:"Your time",name:"Name",alliance:"Alliance",id:"ID",copy:"Copy",copied:"Copied",refresh:"Refresh",
     empty:"No schedule has been posted yet.",fail:"Couldn't load the schedule. Please refresh in a moment."},
@@ -402,7 +407,7 @@ zh:{
     rvTitle:"將以此內容提交",rvLead:"以下是從截圖讀取的數值，請確認並修正錯誤後提交。",
     missing:"紅色欄位無法讀取，請自行填寫。",retry:"關閉",submit:"確定提交"},
   confirm:{title:"確定這樣提交嗎？",lead:"請最後確認一次內容。",edit:"修改",ok:"確定提交",positions:"申請職位",times:"可上線時間",count:"{n} 個時段"},
-  res:{title:"職位排程",lead:"表單中確定的排程會自動顯示在這裡。",howT:"📌 #1377 的職位申請方式",how1:"本州採用遊戲內的【定時預約制】，可以 30 分鐘為單位申請想要的時段。",how2:"黃色列是還沒有人的空缺時段，可以在遊戲中自由申請。",loading:"載入中…",
+  res:{prevBanner0:"上一次 SvS 的結果",notReadyT:"{date} SvS 的職位排程尚未公布。",notReadyD:"排程公布後會立即顯示在這裡。",prevQ:"想看上一次 SvS 的結果嗎？",prevBtn:"查看上一次 SvS 結果",prevBanner:"上一次 SvS（{date}）的結果",backCur:"回到本次 SvS",title:"職位排程",lead:"表單中確定的排程會自動顯示在這裡。",howT:"📌 #1377 的職位申請方式",how1:"本州採用遊戲內的【定時預約制】，可以 30 分鐘為單位申請想要的時段。",how2:"黃色列是還沒有人的空缺時段，可以在遊戲中自由申請。",loading:"載入中…",
     sheet:"來源工作表",updated:"更新時間",gap:"空缺 · 可在遊戲內自由申請",gapShort:"空缺",
     time:"時間 (UTC)",local:"您的時間",name:"名稱",alliance:"聯盟",id:"ID",copy:"複製",copied:"已複製",refresh:"重新整理",
     empty:"尚未公布排程。",fail:"無法載入排程，請稍後重新整理。"},
@@ -434,7 +439,7 @@ ar:{
     rvTitle:"سنرسل هذه البيانات",rvLead:"هذه القيم مقروءة من لقطاتك. تحقق منها وصحّح أي خطأ ثم أرسل.",
     missing:"الحقول الحمراء لم تُقرأ. يرجى تعبئتها.",retry:"إغلاق",submit:"إرسال"},
   confirm:{title:"هل تريد الإرسال هكذا؟",lead:"تحقق من كل شيء للمرة الأخيرة.",edit:"تعديل",ok:"إرسال",positions:"المناصب",times:"الأوقات المتاحة",count:"عدد الفترات: {n}"},
-  res:{title:"جدول المناصب",lead:"يظهر هنا الجدول المؤكد تلقائيًا.",howT:"📌 طريقة التقديم على المناصب في #1377",how1:"تستخدم ولايتنا نظام [الحجز في الموعد المحدد] داخل اللعبة. يمكنك التقديم على أي فترة مدتها 30 دقيقة تريدها.",how2:"الصفوف الصفراء أوقات شاغرة لم يُعيَّن لها أحد. قدّم بحرية على أي وقت شاغر داخل اللعبة.",loading:"جارٍ التحميل…",
+  res:{prevBanner0:"نتائج SvS السابق",notReadyT:"لم يُنشر جدول المناصب لـ SvS يوم {date} بعد.",notReadyD:"سيظهر هنا فور جاهزيته.",prevQ:"هل تريد رؤية نتائج SvS السابق؟",prevBtn:"عرض نتائج SvS السابق",prevBanner:"نتائج SvS السابق ({date})",backCur:"العودة إلى SvS الحالي",title:"جدول المناصب",lead:"يظهر هنا الجدول المؤكد تلقائيًا.",howT:"📌 طريقة التقديم على المناصب في #1377",how1:"تستخدم ولايتنا نظام [الحجز في الموعد المحدد] داخل اللعبة. يمكنك التقديم على أي فترة مدتها 30 دقيقة تريدها.",how2:"الصفوف الصفراء أوقات شاغرة لم يُعيَّن لها أحد. قدّم بحرية على أي وقت شاغر داخل اللعبة.",loading:"جارٍ التحميل…",
     sheet:"الورقة",updated:"آخر تحديث",gap:"شاغر · قدّم بحرية داخل اللعبة",gapShort:"شاغر",
     time:"الوقت (UTC)",local:"توقيتك",name:"الاسم",alliance:"التحالف",id:"المعرّف",copy:"نسخ",copied:"تم النسخ",refresh:"تحديث",
     empty:"لم يُنشر جدول بعد.",fail:"تعذّر تحميل الجدول. حدّث الصفحة بعد قليل."},
@@ -448,7 +453,7 @@ const PAGES = ["home","apply","results"];           // 메뉴에 보이는 페�
 const ALL_PAGES = ["home","apply","manual","results","r5","r5sched","r5edit"];
 let lang = "ko";
 let PFX = "m_";
-let schedule = null, schedState = "idle", activeDay = "mon";
+let schedule = null, schedState = "idle", activeDay = "mon", schedMode = "current", schedInfo = null;
 let POSDAY = {construction:"Monday", research:"Tuesday", training:"Thursday"};
 let OCR_ON = false, configLoaded = false;
 
@@ -843,13 +848,14 @@ function renderPhoto(reset){
 }
 
 /* ---------- results ---------- */
-async function loadSchedule(){
-  schedState="loading"; renderResults();
+async function loadSchedule(mode){
+  if(mode) schedMode = mode;
+  schedState="loading"; renderResults(); window.scrollTo(0,0);
   const timer=setTimeout(()=>{ if(schedState==="loading"){ schedState="error"; renderResults(); } },15000);
   try{
-    const j = await (await fetch(CONFIG.endpoint+"?action=schedule")).json();
+    const j = await (await fetch(CONFIG.endpoint+"?action=schedule"+(schedMode==="prev"?"&prev=1":""))).json();
     clearTimeout(timer);
-    if(!j.ok){ schedState = j.error==="no_schedule"?"empty":"error"; }
+    if(!j.ok){ schedInfo=j; schedState = j.error==="not_ready"?"notready" : j.error==="no_schedule"?"empty":"error"; }
     else { schedule=j; schedule.loadedAt=new Date(); schedState="ready"; }
   }catch(e){ clearTimeout(timer); schedState="error"; }
   renderResults();
@@ -904,6 +910,13 @@ function renderResults(){
   const box=document.getElementById("resBox");
   if(schedState==="loading"||schedState==="idle"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
   if(schedState==="empty"){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
+  if(schedState==="notready"){
+    const nx = schedInfo && schedInfo.svsNext ? fmtDay(Date.parse(schedInfo.svsNext+"T00:00:00Z"),{month:"long",day:"numeric"}) : "";
+    box.innerHTML=`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("res.notReadyT").replace("{date}",nx))}</h3><p class="help" style="margin:0">${esc(t("res.notReadyD"))}</p>
+      ${schedInfo&&schedInfo.hasPrev?`<div class="prevAsk"><p>${esc(t("res.prevQ"))}</p><button class="btn ghost" id="prevBtn">📂 ${esc(t("res.prevBtn"))}</button></div>`:""}</div>`;
+    const pb=box.querySelector("#prevBtn"); if(pb) pb.onclick=()=>loadSchedule("prev");
+    return;
+  }
   if(schedState==="error"){ box.innerHTML=`<div class="card state">${esc(t("res.fail"))}<div style="margin-top:12px"><button class="btn ghost small" id="retry">${esc(t("res.refresh"))}</button></div></div>`; box.querySelector("#retry").onclick=loadSchedule; return; }
   const days=schedDays();
   if(!days.length){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
@@ -922,7 +935,9 @@ function renderResults(){
         return `<tr class="${gap?"gap":""}"><td class="time">${esc(r.time)}</td><td class="local">${esc(fmtLocal(h,m))}</td>
           ${gap?`<td class="name" colspan="3">${esc(t("res.gap"))}</td>`:`<td class="name">${esc(r.name)}</td><td>${esc(r.alliance)}</td><td class="id">${esc(r.id)}</td>`}</tr>`; }).join("")}</tbody></table>
     </div>`).join("");
-  box.innerHTML = tabs + meta + blocks;
+  const prevBar = schedule.prev ? `<div class="banner prevBar"><span>📂 ${esc(dayDateText("sat") ? t("res.prevBanner").replace("{date}",dayDateText("sat")) : t("res.prevBanner0"))}</span><button class="btn ghost small" id="curBtn">${esc(t("res.backCur"))}</button></div>` : "";
+  box.innerHTML = prevBar + tabs + meta + blocks;
+  const cb=box.querySelector("#curBtn"); if(cb) cb.onclick=()=>loadSchedule("current");
   box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ activeDay=b.dataset.day; renderResults(); });
   const bl = blocksFor(activeDay);
   box.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(blockText(activeDay, bl[Number(b.dataset.copy)])));
