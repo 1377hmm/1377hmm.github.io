@@ -234,6 +234,8 @@
     nav{gap:4px} nav button{padding:7px 9px;font-size:13.5px;min-height:38px}
     .lang select{padding:7px 24px 7px 10px;font-size:14px;min-height:38px} .lang::after{inset-inline-end:9px}
   }
+  .submitRow{display:flex;justify-content:center;margin-top:6px}
+  .submitRow .btn{min-width:min(100%,240px);min-height:48px;font-size:16px}
 </style>
 </head>
 <body>
@@ -682,7 +684,7 @@ function buildManual(){
     ${timesField()}
     ${field.area("comments",t("svs.comments"))}
     <div class="err-msg" id="m_bad" style="margin:0 4px 10px">${esc(t("form.badFix"))}</div>
-    <button class="btn primary" type="submit">${esc(t("svs.submit"))}</button>
+    <div class="submitRow"><button class="btn primary" type="submit">${esc(t("svs.submit"))}</button></div>
   </form>`;
 }
 function wireManual(box){
@@ -738,7 +740,7 @@ function buildPhoto(){
     ${timesField()}
     ${field.area("comments",t("svs.comments"))}
     <div class="err-msg" id="p_bad" style="margin:0 4px 10px"></div>
-    <button class="btn primary wide" type="submit" id="p_go">${esc(t("photo.analyze"))}</button>
+    <div class="submitRow"><button class="btn primary" type="submit" id="p_go">${esc(t("svs.submit"))}</button></div>
   </form>`;
 }
 function setSlot(box,i,file){
@@ -776,7 +778,7 @@ function wirePhoto(box){
       if(!j.ok){ bad.textContent = t(j.error==="ocr_limit"?"photo.limit":"photo.fail"); bad.style.display="block"; return; }
       openReview(box, base, j.data);
     }catch(err){ bad.textContent=t("photo.fail"); bad.style.display="block"; }
-    finally{ btn.disabled=false; btn.textContent=t("photo.analyze"); }
+    finally{ btn.disabled=false; btn.textContent=t("svs.submit"); }
   });
 }
 function fileToB64(file){
