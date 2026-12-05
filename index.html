@@ -84,6 +84,8 @@
   .opts.pos .opt{min-height:60px;font-size:15px;font-weight:700}
   .opts.pos .opt small{font-weight:500}
   .grid2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .grid2.fix2{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  .grid2.fix2 input{min-width:0}
   .err-msg{color:var(--err);font-size:13px;margin-top:6px;display:none}
   .q.bad{border-color:var(--err)}
   .q.bad .err-msg{display:block}
@@ -894,7 +896,7 @@ function buildManual(){
   PFX = "m_";
   return `
   <form id="man" novalidate>
-    <div class="grid2">
+    <div class="grid2 fix2">
       <div>${field.num("state",t("svs.state"),{ph:t("svs.stateEx")})}</div>
       <div>${field.text("alliance",t("svs.alliance"),{ph:t("svs.allianceEx")})}</div>
       <div>${field.text("name",t("svs.name"),{ph:t("svs.nameEx")})}</div>
@@ -1046,11 +1048,13 @@ function openReview(box, base, o){
     <h2>${esc(t("photo.rvTitle"))}</h2><p class="help">${esc(t("photo.rvLead"))}</p>
     ${anyMissing?`<div class="note">${esc(t("photo.missing"))}</div>`:""}
     <div>${posInDayOrder().filter(p=>chosen.includes(p.pos)).map(p=>`<span class="pill">${esc(posLabel(p))}</span>`).join("")}</div>
-    <div class="grid2">
+    <div class="grid2 fix2">
       ${base.state?"":inp("state",t("svs.state"),"",true)}
       ${inp("alliance",t("svs.alliance"),vals.alliance)}
       ${inp("name",t("svs.name"),vals.name)}
       ${inp("gameId",t("svs.gameId"),vals.gameId,true)}
+    </div>
+    <div class="grid2">
       ${need.map(r=>inp(r.key,t(r.label),vals[r.key],true)).join("")}
     </div>
     <p class="help" style="margin-top:12px">${esc(t("confirm.times"))}: ${esc(t("confirm.count").replace("{n}",base.times.length))} · ${esc(fmtHours(base.times))}</p>
