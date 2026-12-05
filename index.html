@@ -1132,7 +1132,7 @@ async function renderR5(){
       </div>
       ${R5.me.stats&&ranAfter?`<a class="card homeLink" href="#r5edit"><span class="ic">📋</span><div><b>${esc(t("r5.resLinkT"))}</b></div><span class="arr">›</span></a>`:""}`;
     sbox.querySelector("#r5run").onclick = ()=>{
-      const ov = overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 6px;font-weight:700">${esc(t(ranAfter?"r5.confirmRe":"r5.confirm"))}</p>${ranAfter?`<p class="help" style="margin:0 0 14px">${esc(t("r5.confirmReD"))}</p>`:!closed?`<p class="help" style="margin:0 0 14px">${esc(t("r5.confirmEarly"))}</p>`:`<div style="height:8px"></div>`}
+      const ov = overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 6px">${esc(t(ranAfter?"r5.confirmRe":"r5.confirm"))}</p>${ranAfter?`<p class="help" style="margin:0 0 14px">${esc(t("r5.confirmReD"))}</p>`:!closed?`<p class="help" style="margin:0 0 14px">${esc(t("r5.confirmEarly"))}</p>`:`<div style="height:8px"></div>`}
         <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="r5no">${esc(t("r5.cancel"))}</button><button class="btn primary" id="r5yes">▶ ${esc(runLabel)}</button></div></div>`);
       ov.querySelector("#r5no").onclick=()=>ov.remove();
       ov.querySelector("#r5yes").onclick=async ()=>{
