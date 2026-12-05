@@ -1427,7 +1427,7 @@ function renderState(){
   const box = document.getElementById("stateBox"); if(!box) return;
   // 내용이 정해지면 mig.about / mig.rules / mig.allies 에 문장 배열로 넣기 (비어 있으면 Coming soon)
   const body = k => { const v=t(k); return Array.isArray(v)&&v.length ? `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="help">Coming soon</p>`; };
-  box.innerHTML = [["mig.aboutT","mig.about"],["mig.rulesT","mig.rules"],["mig.alliesT","mig.allies"]]
+  box.innerHTML = [["mig.aboutT","mig.about"],["mig.alliesT","mig.allies"],["mig.rulesT","mig.rules"]]
     .map(([h,k])=>`<div class="card infoCard"><h3>${esc(t(h))}</h3>${body(k)}</div>`).join("");
 }
 function renderContact(){
