@@ -258,7 +258,7 @@
   .btnRow.left{justify-content:flex-start}
   .r5info .runOk{border-color:var(--accent)}
   .r5info .runNeed{border-color:var(--err)}
-  .r5info .needTxt{color:var(--err);font-weight:700}
+  .r5info .needTxt{color:var(--err);font-weight:600}
   .stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   @media (max-width:640px){ .stats.three{gap:6px} .stats.three .stat{padding:8px 9px} .stats.three .stat .big{font-size:20px} .stats.three .stat span:not(.big),.stats.three .stat b{font-size:11.5px} }
   .unRow .tip{grid-column:1/-1;font-size:13px;color:var(--text2)}
@@ -1115,7 +1115,7 @@ async function renderR5(){
     const ap = R5.me.apply;
     const runLabel = ranAfter ? t("r5.rerun") : t("r5.run");
     const lastTile = ranAfter ? `<div class="runOk"><b>🕒 ${esc(t("r5.last"))}</b>${esc(fmtStamp(lr.at,true))}<br><small class="help">(${esc(tzName())})${lr.by?` · ${esc(lr.by)}`:""}</small></div>`
-      : (closed ? `<div class="runNeed"><b>🕒 ${esc(t("r5.last"))}</b>${esc(t("r5.none"))}<br><small class="needTxt">${esc(t("r5.needRun"))}</small></div>`
+      : (closed ? `<div class="runNeed"><b>🕒 ${esc(t("r5.last"))}</b>${esc(t("r5.none"))}<br><small class="help needTxt">${esc(t("r5.needRun"))}</small></div>`
       : `<div><b>🕒 ${esc(t("r5.last"))}</b>${esc(t("r5.notYet"))}</div>`);
     const prep = svsMs ? t("r5.prepRange").replace("{a}",fd(svsMs-5*DAY_MS,{month:"long",day:"numeric"})).replace("{b}",fd(svsMs,{month:"long",day:"numeric"})) : "";
     sbox.innerHTML = `
