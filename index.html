@@ -1011,7 +1011,6 @@ function buildPhoto(){
   return `
   <div class="card info" style="margin-bottom:12px">
     <h3><span class="step">1</span>${esc(t("photo.exTitle"))}</h3>
-    <p class="help">${esc(t("photo.zoom"))}</p>
     <div class="examples">${ex.map(([a,b],i)=>`<figure><img src="${CONFIG.examples[i]}" alt="${esc(t("photo."+a))}" data-zoom="${CONFIG.examples[i]}" loading="lazy"><figcaption>${esc(t("photo."+a))}<small>${esc(t("photo."+b))}</small></figcaption></figure>`).join("")}</div>
   </div>
   <form id="pho" novalidate>
@@ -1311,7 +1310,6 @@ function rkHtml(){
   return `
   <div class="card info rkCard">
     <h3><span class="step">1</span>${esc(t("rk.s1T"))}</h3>
-    <p class="help">${esc(t("photo.zoom"))}</p>
     <div class="examples">${ex.map(([src,a,b])=>`<figure><img src="${src}" alt="${esc(t(a))}" data-zoom="${src}" loading="lazy"><figcaption>${esc(t(a))}<small>${esc(t(b))}</small></figcaption></figure>`).join("")}</div>
   </div>
   <div class="card rkCard">
