@@ -365,7 +365,7 @@
   .peSel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text2);font:inherit;font-weight:700;font-size:13px;padding:4px 6px;min-width:52px;text-align:center;text-align-last:center;cursor:pointer}
   .peSel option{color:var(--text);background:var(--card);font-weight:500}
   .peSel.nw{color:var(--accent)}
-  .peIn{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text2);font:inherit;font-weight:700;font-size:13px;padding:4px 6px;width:74px;text-align:center;box-sizing:border-box}
+  .peIn{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text2);font:inherit;font-weight:700;font-size:13px;padding:4px 6px;width:84px;text-align:center;box-sizing:border-box}
   .peIn.nw{color:var(--accent)}.peIn.unk{border-color:#f5a524}.peIn.bad{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
   .peSel.bad{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
   .plTbl td{position:relative}.peNew{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--text2)}.foSaveBar .rkSavedBox,.foSaveBar .rkUnsaved{margin:0 0 10px}
@@ -1793,11 +1793,14 @@ const FO_BLD=["SH1","SH2","SH3","SH4","FT1","FT2","FT3","FT4","FT5","FT6","FT7",
 function foHoldGroup(v){ const tg=String(v||"").split(":")[0]; const g=((FO.data&&FO.data.groups)||[]).find(x=>x.tag===tg||(x.subs||[]).some(s=>s.tag===tg)||(FIXED_SUBS[x.tag]||[]).includes(tg)); return g?g.tag:tg; }
 // 새로 등록: 실제 주인(부맹이면 부맹)이 지난주와 바뀌었으면 (리셋 주는 전부)
 // 수정 칸 글 정리: "sss" / "sss(SSS)" / "sss (SSS)" → 본맹 SSS, 실제 주인 sss. 빈 연맹(377·SIM)은 원래 칸의 본맹을 따름
+// 점령 현황 값: 저장은 "M90:377", 화면은 "377 (M90)"
+const foHoldDisp=v=>{ const [g,o]=String(v||"").split(":"); return o?`${o} (${g})`:(g||""); };
+const foHoldNorm=str=>{ const v=String(str||"").trim(), m=v.match(/^([^\s()]+)\s*\(\s*([^()\s]+)\s*\)$/); return m?(m[1]===m[2]?m[1]:`${m[2]}:${m[1]}`):v; };
 function foParseCell(str, prevG){ const v=String(str||"").trim(); if(!v) return {g:"",o:""};
   const m=v.match(/^([^\s()]+)\s*(?:\(\s*([^()\s]+)\s*\))?$/); if(!m) return {g:v,o:""};
   const owner=m[1], paren=m[2];
   if(paren) return {g:paren, o:owner!==paren?owner:""};
-  if(owner==="377"||owner==="SIM") return {g:prevG||owner, o:owner};
+  if(owner==="377"||owner==="SIM") return {g:"", o:owner};
   const g=foHoldGroup(owner); return {g, o:g!==owner?owner:""}; }
 function foOwnerNew(grid, by, hold, weeks){ const own=(g,o)=>o||g||"", isNew={};
   FO_BLD.forEach(b=>{ isNew[b]=(grid[b]||[]).map((tg,w)=>{ if(!tg) return false; if(weeks[w].phase===1) return true;
@@ -1905,7 +1908,7 @@ function foRender(){
       <div class="plCntGrid">${cnt.map(r=>`<div class="plCnt">${chip(r.tag)}<span><b>${r.sh}</b> ${esc(t("fo.colSH"))}</span><span><b>${r.ft}</b> ${esc(t("fo.colFT"))}</span></div>`).join("")}</div>
       <details class="plHold${FO.holdOk?" ok":""}" ${!FO.holdOk||FO.holdOpen?"open":""}><summary>${esc(t("plan.holdT"))}${holdN?` · ${holdN}`:""}${FO.holdOk?` · ✅ ${esc(t("plan.holdDone"))}`:""}</summary>
         <p class="help" style="margin:6px 0 10px">${esc(t("plan.holdD"))}</p>${FO.holdPrev?`<p class="plPrev">↺ ${esc(t("plan.holdPrev").replace("{date}",fmtDay(FO.holdPrev.ms,{month:"long",day:"numeric"})))}</p>`:""}
-        <div class="plHoldGrid">${FO_BLD.map(b=>`<label><span>${esc(foBName(b))}</span><input class="plHoldIn${isKnown(FO.hold[b])?"":" unk"}" data-hold="${b}" value="${esc(FO.hold[b]||"")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join("")}</div>
+        <div class="plHoldGrid">${FO_BLD.map(b=>`<label><span>${esc(foBName(b))}</span><input class="plHoldIn${isKnown(FO.hold[b])?"":" unk"}" data-hold="${b}" value="${esc(foHoldDisp(FO.hold[b]))}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join("")}</div>
         ${FO.holdOk?"":`<button type="button" class="btn primary wide" id="foHoldOk" style="margin-top:12px">✅ ${esc(t("plan.holdOk"))}</button>`}
       </details>
       ${!FO.holdOk?`<p class="plNeed">${esc(t("plan.holdNeed"))}</p>`:""}
@@ -1923,7 +1926,7 @@ function foRender(){
     box.innerHTML=head+top+res+`<p class="help" style="margin:14px 2px 0;font-size:12.5px">${esc(t("plan.assume"))}</p>`;
     const hd=box.querySelector(".plHold"); if(hd) hd.ontoggle=()=>{ FO.holdOpen=hd.open; };
     // 입력 중에는 다시 그리지 않음 (포커스 유지). 고치면 다시 확인해야 실행 가능
-    box.querySelectorAll("[data-hold]").forEach(el=>el.oninput=()=>{ const b=el.dataset.hold, v=el.value.trim(); if(v) FO.hold[b]=v; else delete FO.hold[b]; FO.holdDirty=true; el.classList.toggle("unk",!isKnown(v));
+    box.querySelectorAll("[data-hold]").forEach(el=>el.oninput=()=>{ const b=el.dataset.hold, v=foHoldNorm(el.value); if(v) FO.hold[b]=v; else delete FO.hold[b]; FO.holdDirty=true; el.classList.toggle("unk",!isKnown(v));
       if(FO.holdOk){ FO.holdOk=false; FO.holdOpen=true; const f=document.activeElement&&document.activeElement.dataset.hold; foRender(); const n=f&&box.querySelector(`[data-hold="${f}"]`); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } } });
     const hok=box.querySelector("#foHoldOk"); if(hok) hok.onclick=()=>{ FO.holdOk=true; FO.holdOpen=false; foRender(); };
     if(sc) foSchedBind(box,sc);
@@ -1941,8 +1944,9 @@ function foRender(){
     const isNew=foOwnerNew(g2,by2,holdUsed,sc.weeks), bad=foViolations(g2,isNew,sc.weeks,by2);
     const sc2=Object.assign({},sc,{grid:g2,isNew,by:by2});
     const known=new Set(["377","SIM"]); rows.forEach(r=>{ known.add(r.tag); (r.subs||[]).forEach(x=>known.add(x.tag)); (FIXED_SUBS[r.tag]||[]).forEach(x=>known.add(x)); });
-    const sel=(b,w)=>{ const v=by2[b][w]||g2[b][w]||"";
-      return `<input class="peIn${isNew[b][w]?" nw":""}${bad[b+"_"+w]?" bad":""}${v&&!known.has(v)?" unk":""}" data-b="${b}" data-w="${w}" value="${esc(v)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`; };
+    const HELP=["377","SIM"];
+    const sel=(b,w)=>{ const o=by2[b][w], g=g2[b][w]||"", v=o&&HELP.includes(o)?(g&&g!==o?`${o} (${g})`:o):(o||g); const miss=o&&HELP.includes(o)&&(!g||g===o);
+      return `<input class="peIn${isNew[b][w]?" nw":""}${bad[b+"_"+w]?" bad":""}${(o?!known.has(o):g&&!known.has(g))||miss?" unk":""}" data-b="${b}" data-w="${w}" value="${esc(v)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`; };
     const anyBy=FO_BLD.some(b=>by2[b].some(Boolean));
     const card=`<p class="help" style="margin:0 0 12px">${esc(t("pe.desc"))}</p>
       <div class="card plRes"><h3 class="plSchedT">🏯 ${esc(t("plan.schedT"))}</h3>${foGridHtml(sc2,{cell:sel,noLegend:true,prev:foPrevCol(sc)})}
