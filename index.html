@@ -806,7 +806,7 @@ function go(page){
   // 상단에는 홈 버튼만 (홈 화면에서는 없음) — 페이지가 늘어나도 메인 화면 버튼으로 이동
   const nav = document.getElementById("nav");
   nav.innerHTML = page==="home" ? `<button data-page="r5">🔒 R5</button>`
-    : `<button data-page="home" aria-label="${esc(t("nav.home"))}">🏠<span class="navTxt"> ${esc(t("nav.home"))}</span></button>` + (page==="r5sched"||page==="r5edit" ? `<button data-page="r5" aria-label="${esc(t("nav.r5home"))}">🔒<span class="navTxt"> ${esc(t("nav.r5home"))}</span></button>` : "");
+    : `<button data-page="home" aria-label="${esc(t("nav.home"))}">🏠<span class="navTxt"> ${esc(t("nav.home"))}</span></button>` + (page==="r5sched"||page==="r5edit"||page==="r5rank" ? `<button data-page="r5" aria-label="${esc(t("nav.r5home"))}">🔒<span class="navTxt"> ${esc(t("nav.r5home"))}</span></button>` : "");
   nav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   if(location.hash.slice(1)!==page) history.replaceState(null,"","#"+page);
   if(prev && prev!==page) window.scrollTo(0,0);
@@ -1309,7 +1309,6 @@ function rkHtml(){
     : RK.dirty ? `<span class="rkDirty">● ${esc(t("rk.unsaved"))}</span>`
     : saved ? `✅ ${esc(t("rk.saved"))} · ${esc(fmtStamp(saved.at,true))}` : "";
   return `
-  <a class="rkBack" href="#r5">‹ ${esc(t("rk.back"))}</a>
   <div class="card info rkCard">
     <h3><span class="step">1</span>${esc(t("rk.s1T"))}</h3>
     <p class="help">${esc(t("photo.zoom"))}</p>
