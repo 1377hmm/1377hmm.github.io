@@ -3162,7 +3162,7 @@ function pubOffAsk(what, svs, done){
     ov.remove(); toast(t("rk.saveFail")); };
 }
 // 다음 단계 버튼 (모든 R5 단계 페이지 같은 모양)
-function nextBtn(nameKey, href){ return `<a class="btn primary wide foNext" href="${href}">${esc(t("ck.next").replace("{step}",t(nameKey)))} →</a>`; }
+function nextBtn(nameKey, href){ return `<a class="btn ghost wide foNext" href="${href}">${esc(t("ck.next").replace("{step}",t(nameKey)))} →</a>`; }
 function nextSoon(nameKey){ return `<div class="btn ghost wide foNext" aria-disabled="true" style="opacity:.6;cursor:default">${esc(t("ck.next").replace("{step}",t(nameKey)))} · ${esc(t("ck.soon"))}</div>`; }
 function ckLine(conf){ return `<div class="ckDone">${conf.kind==="save"?"💾":"✅"} ${esc(t(conf.kind==="save"?"ck.savedBy":"ck.doneBy").replace("{who}",conf.by||"").replace("{time}",fmtStamp(conf.at,true)))}</div>`; }
 function ckFoot(conf,id){ return conf?ckLine(conf)
