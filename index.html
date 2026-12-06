@@ -272,7 +272,8 @@
   .foTbl td.num{font-weight:700}.foTbl td.zero{color:var(--muted);font-weight:500}
   .foTbl .foPts{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
   .foTbl tfoot td{font-weight:800;border-bottom:none;padding-top:12px}
-  .foOld{margin:0 0 8px}.foOld a{font-weight:700;white-space:nowrap;color:inherit}
+  .foOld{margin:0 0 12px}
+  #r5fBox .card+.card{margin-top:14px}.foOld a{font-weight:700;white-space:nowrap;color:inherit}
   @media (max-width:520px){.foWeeks{grid-template-columns:repeat(2,1fr)}}
   .arTbl{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
   .arTbl th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -1430,15 +1431,21 @@ function foRender(){
   const old = d.current && d.svs!==d.current;
   const num=v=>Number(v||0).toLocaleString("en-US"), pct=v=>(v*100).toFixed(1)+"%";
   const medal=i=>i<4?["🥇","🥈","🥉","🏅"][i]:String(i+1);
-  box.innerHTML=unit+`<div class="card">
-    <p class="help" style="margin:0 0 8px">⚔️ ${esc(t("fo.basis").replace("{date}",day))}</p>
-    ${old?`<div class="rkUnsaved foOld">${esc(t("fo.oldRank"))} <a href="#r5rank">${esc(t("fo.toRank"))} ›</a></div>`:""}
-    <table class="arTbl foTbl"><thead><tr><th>#</th><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colShare"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th></tr></thead>
+  const tag=r=>`<b>${esc(r.tag)}</b>${r.subs.length?`<span class="subs"> + ${r.subs.map(s=>esc(s.tag)).join(" · ")}</span>`:""}`;
+  const head=`<p class="help" style="margin:0 0 10px">⚔️ ${esc(t("fo.basis").replace("{date}",day))}</p>
+    ${old?`<div class="rkUnsaved foOld">${esc(t("fo.oldRank"))} <a href="#r5rank">${esc(t("fo.toRank"))} ›</a></div>`:""}`;
+  const shRows=rows.filter(r=>r.sh);
+  const shCard=`<div class="card"><h2 class="secT">${esc(t("fo.colSH"))}</h2>
+    <table class="arTbl foTbl"><thead><tr><th>#</th><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colSH"))}</th></tr></thead>
+    <tbody>${shRows.map((r,i)=>`<tr class="top"><td class="no">${medal(i)}</td><td>${tag(r)}</td><td class="num">${r.sh}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td></td><td>${esc(t("fo.total"))}</td><td class="num">${shRows.reduce((s,r)=>s+r.sh,0)}</td></tr></tfoot></table></div>`;
+  const ftCard=`<div class="card"><h2 class="secT">${esc(t("fo.colFT"))}</h2>
+    <table class="arTbl foTbl"><thead><tr><th>#</th><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colShare"))}</th><th>${esc(t("fo.colFT"))}</th></tr></thead>
     <tbody>${rows.map((r,i)=>`<tr class="${i<4?"top":""}"><td class="no">${medal(i)}</td>
-      <td><b>${esc(r.tag)}</b>${r.subs.length?`<span class="subs"> + ${r.subs.map(s=>esc(s.tag)).join(" · ")}</span>`:""}<div class="foPts">${num(r.total)}</div></td>
-      <td class="num">${pct(r.share)}</td><td class="num ${r.sh?"":"zero"}">${r.sh}</td><td class="num ${r.ft?"":"zero"}">${r.ft}</td></tr>`).join("")}</tbody>
-    <tfoot><tr><td></td><td>${esc(t("fo.total"))}</td><td class="num">100%</td><td class="num">${rows.reduce((s,r)=>s+r.sh,0)}</td><td class="num">${rows.reduce((s,r)=>s+r.ft,0)}</td></tr></tfoot></table>
-  </div>`;
+      <td>${tag(r)}<div class="foPts">${num(r.total)}</div></td>
+      <td class="num">${pct(r.share)}</td><td class="num ${r.ft?"":"zero"}">${r.ft}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td></td><td>${esc(t("fo.total"))}</td><td class="num">100%</td><td class="num">${rows.reduce((s,r)=>s+r.ft,0)}</td></tr></tfoot></table></div>`;
+  box.innerHTML=unit+head+shCard+ftCard;
 }
 function fortRender(){
   const box=document.getElementById("fortBox"); if(!box) return;
