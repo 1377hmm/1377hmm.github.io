@@ -1593,10 +1593,13 @@ const PHASE1_MS=Date.UTC(2026,10,27); // 1페이즈 시작 금요일 (가정)
 const PLAN_COLORS=["#e5484d","#3e7bfa","#12a594","#8e4ec6","#f76b15","#d6409f","#0090ff","#a18072","#5b5bd6","#e5a000"];
 function foWeeks(svs){ const s=Date.parse(svs+"T00:00:00Z");
   return [0,1,2,3].map(i=>{ const ms=s+(6+7*i)*DAY_MS, k=Math.floor((ms-PHASE1_MS)/(7*DAY_MS)); return {ms, phase:((k%8)+8)%8+1}; }); }
+const FIXED_SUBS={NYX:["ASS"]}; // 정해진 부맹
 function foPlan(rows, hold, weeks){
   const xy=b=>b[0]==="S"?MAP_SH[+b.slice(2)]:MAP_FT[+b.slice(2)];
   const dist=(tg,b)=>{ const a=MAP_AL.find(x=>x[0]===tg), p=xy(b); return a?Math.hypot(a[1]-p[0],a[2]-p[1]):1000+parseInt(b.slice(2),10); };
-  return foPlan2(rows, hold, weeks, dist);
+  // 고정 부맹 (순위 데이터에 없어도 부맹으로 씀)
+  const rows2=rows.map(r=>{ const fx=(FIXED_SUBS[r.tag]||[]).filter(tg=>!(r.subs||[]).some(s=>s.tag===tg)); return fx.length?Object.assign({},r,{subs:(r.subs||[]).concat(fx.map(tag=>({tag})))}):r; });
+  return foPlan2(rows2, hold, weeks, dist);
 }
 /* 요새 스케줄 v2
    rows: [{tag, subs:[{tag}], sh, ft}] (준비전 순위 순)
@@ -1934,7 +1937,7 @@ function apRender(){
   const grp=(FO.data&&FO.data.groups)||[], ord={};
   APP_ORDER.forEach((tg,i)=>{ ord[tg]=[i,0]; const g=grp.find(x=>x.tag===tg); (g&&g.subs||[]).forEach((s,j)=>{ ord[s.tag]=[i,j+1]; }); });
   // 고정 부맹 (순위 데이터가 없어도 본맹 뒤에 붙음)
-  const APP_SUBS={NYX:["ASS"]};
+  const APP_SUBS=FIXED_SUBS;
   Object.keys(APP_SUBS).forEach(m=>{ const i=APP_ORDER.indexOf(m); APP_SUBS[m].forEach((tg,j)=>{ if(!ord[tg]) ord[tg]=[i,50+j]; }); });
   const okey=a=>{ const tg=String(a.alliance||"").trim(); return ord[tg]||[9999,0,tg.toLowerCase()]; };
   const list=apps.filter(a=>!q||[a.name,a.alliance,a.id].some(v=>String(v||"").toLowerCase().includes(q)))
