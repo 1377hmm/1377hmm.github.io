@@ -244,7 +244,27 @@
   .foWeeks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 6px}
   .foWk{background:var(--bg2,rgba(127,127,127,.08));border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:3px}
   .foWk b{font-size:13px}.foWk span{font-size:12px;color:var(--muted)}
-  .foUnit{margin-bottom:14px}
+  .foMapBox{margin:0 0 14px}
+  .fmap{position:relative;aspect-ratio:992/752;container-type:inline-size;user-select:none}
+  .fmBg{position:absolute;inset:0;width:100%;height:100%}
+  .fmBg .m1{fill:#eef1f5;stroke:#d5dce6;stroke-width:4}.fmBg .m2{fill:#e4e9f0}.fmBg .m3{fill:#d8e0eb}
+  :root[data-theme=dark] .fmBg .m1{fill:#1c2129;stroke:#2e3642}:root[data-theme=dark] .fmBg .m2{fill:#222833}:root[data-theme=dark] .fmBg .m3{fill:#29303d}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme=light]) .fmBg .m1{fill:#1c2129;stroke:#2e3642} :root:not([data-theme=light]) .fmBg .m2{fill:#222833} :root:not([data-theme=light]) .fmBg .m3{fill:#29303d} }
+  .fmI{position:absolute;height:auto;pointer-events:none}
+  .fmC{width:clamp(64px,15cqw,150px);transform:translate(-50%,-58%)}
+  .fmS{width:clamp(40px,9cqw,88px);transform:translate(-50%,-78%)}
+  .fmF{width:clamp(38px,8.5cqw,84px);transform:translate(calc(-50% + var(--ux)*60%),calc(-50% + var(--uy)*60%))}
+  .fmB{position:absolute;display:grid;place-items:center;color:#fff;font-weight:800;line-height:1;transform:translate(-50%,-50%)}
+  .fmBF{width:clamp(23px,4.4cqw,36px);height:clamp(23px,4.4cqw,36px)}
+  .fmBF::before{content:"";position:absolute;inset:0;background:#7d8798;border:2px solid #fff;border-radius:3px;transform:rotate(45deg) scale(.78)}
+  .fmBS{width:clamp(21px,4.2cqw,40px);height:clamp(21px,4.2cqw,40px);background:#e0a526;border:2px solid #fff;border-radius:6px;transform:translate(-50%,-10%)}
+  .fmB b{position:relative;font-size:clamp(10px,2.1cqw,20px)}
+  .fmBF b{font-size:clamp(10px,1.9cqw,18px)}
+  .fmA{position:absolute;width:0;height:0;--c:#888}
+  .fmA i{position:absolute;width:clamp(7px,1.4cqw,14px);height:clamp(7px,1.4cqw,14px);border-radius:50%;background:var(--c);border:2px solid #fff;transform:translate(-50%,-50%)}
+  .fmA b{position:absolute;left:0;bottom:clamp(6px,1.4cqw,14px);transform:translateX(-50%);background:var(--c);color:#fff;border:2px solid #fff;border-radius:999px;padding:clamp(1px,.4cqw,4px) clamp(5px,1cqw,10px);font-size:clamp(9.5px,1.9cqw,18px);font-weight:800;line-height:1.15;white-space:nowrap}
+  .fmA.down b{bottom:auto;top:clamp(6px,1.4cqw,14px)}
+  .fmA.l b{transform:translateX(calc(-100% + 8px))}
   .foSum{text-align:center;font-weight:800;margin:8px 0 4px}
   .foRules{margin:10px 0 0;padding-left:0;list-style:none;font-size:14px;line-height:1.7;color:var(--text2)}
   .foTbl td.num,.foTbl th:nth-child(n+3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -473,7 +493,6 @@
   <!-- R5: fortress allocation -->
   <section class="page" id="p-r5fort">
     <h1 data-i="soon.fortRun"></h1>
-    <p class="lead" data-i="fo.lead"></p>
     <div id="r5fBox"></div>
   </section>
 
@@ -1366,16 +1385,33 @@ function foCalc(groups){
   rows.slice().sort((a,b)=>b.rem-a.rem||b.total-a.total).forEach(r=>{ if(left>0){ r.ft++; left--; } });
   return rows;
 }
+/* 왕국 지도: 성 · 성채 4 · 요새 12 · 연맹 위치 (게임 좌표 0~1199) */
+const MAP_SH={1:[553,383],4:[768,383],2:[557,535],3:[765,535]};
+const MAP_FT={10:[605,233],9:[728,240],11:[470,323],8:[848,323],12:[348,410],7:[983,420],1:[348,510],6:[983,503],2:[465,590],5:[848,600],3:[603,690],4:[728,685]};
+const MAP_AL=[["SSS",766,452,"#e5484d"],["M90",767,701,"#3e7bfa"],["SUS",440,632,"#12a594"],["IMM",605,764,"#8e4ec6"],["NYX",371,518,"#f76b15","down"],["AcK",727,765,"#d6409f","l"]];
+function foMapSvg(){
+  // 아이콘마다 따로 배치: 위치는 지도 비율(%)로, 크기는 화면에 맞춰 자동으로 (작은 화면에서도 글자가 읽히게)
+  const VX=166, VY=86, VW=992, VH=752, C=[662,462];
+  const pos=(x,y)=>`left:${((x-VX)/VW*100).toFixed(2)}%;top:${((y-VY)/VH*100).toFixed(2)}%`;
+  const o=[`<svg class="fmBg" viewBox="${VX} ${VY} ${VW} ${VH}" aria-hidden="true"><polygon points="662,92 1152,462 662,832 172,462" class="m1"/><polygon points="662,170 1000,462 662,754 324,462" class="m2"/><polygon points="662,300 850,462 662,624 474,462" class="m3"/></svg>`];
+  o.push(`<img class="fmI fmC" src="map-castle.png?v=1" alt="" style="${pos(C[0],C[1])}">`);
+  for(const [n,[x,y]] of Object.entries(MAP_FT)){ const dx=x-C[0],dy=(y-C[1])*1.4,L=Math.hypot(dx,dy);
+    o.push(`<img class="fmI fmF" src="map-ft.png?v=1" alt="" style="${pos(x,y)};--ux:${(dx/L).toFixed(2)};--uy:${(dy/L).toFixed(2)}">`); }
+  for(const [n,[x,y]] of Object.entries(MAP_SH)) o.push(`<img class="fmI fmS" src="map-sh.png?v=1" alt="" style="${pos(x,y)}">`);
+  for(const [n,[x,y]] of Object.entries(MAP_FT)) o.push(`<span class="fmB fmBF" style="${pos(x,y)}"><b>${n}</b></span>`);
+  for(const [n,[x,y]] of Object.entries(MAP_SH)) o.push(`<span class="fmB fmBS" style="${pos(x,y)}"><b>${n}</b></span>`);
+  for(const [tag,X,Y,col,down] of MAP_AL){
+    const px=662+(X-Y)/1199*650, py=912-(X+Y)/1199*450;
+    o.push(`<span class="fmA${down?" "+down:""}" style="${pos(px,py)};--c:${col}"><i></i><b>${esc(tag)}</b></span>`);
+  }
+  return `<div class="fmap" role="img">${o.join("")}</div>`;
+}
 function foRender(){
   const box=document.getElementById("r5fBox"); if(!box) return;
   if(!FO.data && !FO.err){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`; return; }
   if(!FO.data){ box.innerHTML=`<div class="card state">${esc(t("fo.fail"))}</div>`; return; }
   const d=FO.data, g=d.groups||[];
-  const weeks=[1,2,3,4].map(n=>`<div class="foWk"><b>${esc(t("fo.unitW").replace("{n}",n))}</b><span>${esc(t("fo.unitWeek"))}</span></div>`).join("");
-  const unit=`<div class="card foUnit"><h3>${esc(t("fo.unitT"))}</h3>
-    <div class="foWeeks">${weeks}</div>
-    <div class="foSum">= ${esc(t("fo.unitSum"))}</div>
-    <ul class="foRules"><li>🏰 ${esc(t("fo.ruleSH"))}</li><li>🏯 ${esc(t("fo.ruleFT"))}</li></ul></div>`;
+  const unit=`<div class="foMapBox">${foMapSvg()}</div>`;
   if(!d.svs || !g.length){
     box.innerHTML=unit+`<div class="card state">${esc(t("fo.noData"))}<div style="margin-top:12px"><a class="btn ghost small" href="#r5rank">📊 ${esc(t("fo.toRank"))}</a></div></div>`; return;
   }
@@ -1384,8 +1420,7 @@ function foRender(){
   const num=v=>Number(v||0).toLocaleString("en-US"), pct=v=>(v*100).toFixed(1)+"%";
   const medal=i=>i<4?["🥇","🥈","🥉","🏅"][i]:String(i+1);
   box.innerHTML=unit+`<div class="card">
-    <div class="rkTblT" style="margin-top:0">${esc(t("fo.step1T"))}</div>
-    <p class="help" style="margin:2px 0 8px">⚔️ ${esc(t("fo.basis").replace("{date}",day))}</p>
+    <p class="help" style="margin:0 0 8px">⚔️ ${esc(t("fo.basis").replace("{date}",day))}</p>
     ${old?`<div class="rkUnsaved foOld">${esc(t("fo.oldRank"))} <a href="#r5rank">${esc(t("fo.toRank"))} ›</a></div>`:""}
     <table class="arTbl foTbl"><thead><tr><th>#</th><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colShare"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th></tr></thead>
     <tbody>${rows.map((r,i)=>`<tr class="${i<4?"top":""}"><td class="no">${medal(i)}</td>
