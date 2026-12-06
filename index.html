@@ -450,6 +450,7 @@
   .rkGrid{table-layout:fixed;width:100%} .rkGrid th:nth-child(2){width:48%} .rkGrid th:nth-child(1){width:34px} .rkGrid th:nth-child(4){width:34px}
   @media (max-width:560px){ .rkGrid th:nth-child(2){width:32%} .rkGrid th:nth-child(1){width:26px} .rkGrid th:nth-child(4){width:28px} .rkThumbs .rkThumb{flex-basis:84px} .rkStep{grid-template-columns:1fr;gap:6px} .rkStep .no{width:26px;height:26px;font-size:14px} }
   .rkGrid td.miss input{background:var(--gap);border-color:var(--gapLine)}
+  .prJump{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border:1px solid var(--err);border-radius:999px;background:transparent;color:var(--err);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .rkGrid td:nth-child(3) input{text-align:right;font-variant-numeric:tabular-nums}
   .prGrid th:nth-child(2){width:22%} .prGrid th:nth-child(4){width:30%} .prGrid th:nth-child(5){width:34px}
   .prGrid td:nth-child(3) input{text-align:left} .prGrid td:nth-child(4) input{text-align:right;font-variant-numeric:tabular-nums}
@@ -2829,7 +2830,12 @@ function prMissing(){ const g=(PR.rows||[]).map(r=>Number(rkNum(r.gameRank))).fi
 function prMissHtml(){ const m=prMissing(); if(!m.length) return ""; return `<div class="rkWarn">⚠️ ${esc(t("pr.miss").replace("{n}",m.length))}<div class="rkWarnItem">${esc(m.join(", "))}</div></div>`; }
 // 빈 칸 (연맹·닉네임·점수) 수: 다 채워야 저장됨
 function prEmpty(){ return (PR.rows||[]).reduce((n,r)=>n+(!String(r.tag||"").trim())+(!String(r.name||"").trim())+(!rkNum(r.points)),0); }
-function prEmptyHtml(){ const n=prEmpty(); return n?`<div class="rkWarn" id="prEmpty">⚠️ ${esc(t("pr.fillAll").replace("{n}",n))}</div>`:""; }
+function prEmptyHtml(){ const n=prEmpty(); if(!n) return "";
+  const items=[]; (PR.rows||[]).forEach((r,i)=>{ [["tag","rk.colTag"],["name","pr.colName"],["points","rk.colPts"]].forEach(([f,k])=>{
+    if(f==="points"?!rkNum(r.points):!String(r[f]||"").trim()) items.push(`<button type="button" class="prJump" data-jump="${i}" data-f="${f}">#${esc(String(r.gameRank||i+1))} · ${esc(t(k))}</button>`); }); });
+  return `<div class="rkWarn" id="prEmpty">⚠️ ${esc(t("pr.fillAll").replace("{n}",n))}<div class="rkWarnItem">${items.slice(0,30).join("")}${items.length>30?" …":""}</div></div>`; }
+// 빈 칸으로 이동
+function prJumpWire(root){ root.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ const el=root.querySelector(`#prTable input[data-i="${b.dataset.jump}"][data-pr="${b.dataset.f}"]`); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>el.focus({preventScroll:true}),300); } }); }
 function prWarnHtml(){
   const c=PR.chk||{}, w=[];
   if(c.phase) w.push(["rk.wPhase","rk.wPhaseS"]);
@@ -2926,7 +2932,7 @@ function prBind(root){
     tb.addEventListener("input",e=>{ const el=e.target; if(!el.dataset.pr) return;
       const r=PR.rows[+el.dataset.i]; r[el.dataset.pr]= el.dataset.pr==="points" ? rkNum(el.value) : el.value;
       el.parentElement.classList.toggle("miss", el.value.trim()==="");
-      const eb=root.querySelector("#prEmptyBox"); if(eb) eb.innerHTML=prEmptyHtml();
+      const eb=root.querySelector("#prEmptyBox"); if(eb){ eb.innerHTML=prEmptyHtml(); prJumpWire(root); }
       if(!PR.dirty){ PR.dirty=true; const bx=root.querySelector("#prDirtyBox"); if(bx) bx.innerHTML=`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`; } });
     tb.addEventListener("focusout",e=>{ const el=e.target; if(el.dataset.pr==="points"){ el.value=rkFmt(el.value); } });
     tb.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ PR.rows.splice(+b.dataset.del,1); PR.dirty=true; renderR5(); });
@@ -2936,6 +2942,7 @@ function prBind(root){
     const ins=root.querySelectorAll('#prTable [data-pr="tag"]'); if(ins.length) ins[ins.length-1].focus(); };
   const sb=root.querySelector("#prSave");
   if(sb) sb.onclick=()=>prSave(true);
+  prJumpWire(root);
 }
 async function prSave(manual){
   if(!PR.rows||!PR.rows.length||PR.saving) return;
