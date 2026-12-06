@@ -1758,6 +1758,8 @@ function foRender(){
   const box=document.getElementById(onEdit?"r5eFBox":onPlan?"r5pBox":"r5fBox"); if(!box) return;
   if(!FO.data && (!FO.err || FO.loading)){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`; return; }
   if(!FO.data){ box.innerHTML=`<div class="card state">${esc(t("fo.fail"))}</div>`; return; }
+  // 저장된 스케줄·보유 현황을 받기 전에는 기다림 (빈 보유 현황으로 잘못 만드는 것 방지)
+  if((onPlan||onEdit) && FO.loading && !FO.fort){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`; return; }
   const d=FO.data, g=d.groups||[];
   const unit="";
   if(!d.svs || !g.length){
