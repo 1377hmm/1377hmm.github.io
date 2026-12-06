@@ -3104,7 +3104,7 @@ function plRender(){
       <b class="plTot">${rkFmt(p.total)}</b>
       <button class="btn ghost small apBtn" data-key="${esc(p.key)}" data-ex="${p.ex?0:1}" ${PL.busy[p.key]?"disabled":""}>${esc(t(p.ex?"ap.unex":"ap.ex"))}</button></div>`).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("pl.none"))}</div>`}
-    ${stale?`<p class="help" style="margin:14px 0 0">${esc(t("pl.okAfterRun"))}</p>`:ckFoot(d.confirmed,"plOk")}
+    ${!d.prankOk?"":stale?`<p class="help" style="margin:14px 0 0">${esc(t("pl.okAfterRun"))}</p>`:ckFoot(d.confirmed,"plOk")}
     ${d.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}</div>`;
   wireRun();
   const qi=box.querySelector("#plQ"); if(qi){ qi.oninput=()=>{ PL.q=qi.value; const pos=qi.selectionStart; plRender(); const n=document.getElementById("plQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }; }
