@@ -1730,6 +1730,13 @@ function foPlan2(rows, hold, weeks, dist){
     fRows.forEach(r=>{ const list=(gained[r.tag]||[]).sort((a,b)=>dist(r.tag,a)-dist(r.tag,b));
       const regs=[r.tag,...(r.subs||[]).map(s=>s.tag)];
       list.forEach((b,i)=>{ isNew[b][w]=true; by[b][w]=i<regs.length?(i?regs[i]:""):(helpPool.shift()||"?"); nOwner[b]=by[b][w]; }); });
+    // 본맹이 이번 주에 새로 등록하지 않았으면, 부맹·빈 연맹이 가진 요새 하나를 본맹이 넘겨받음 (다음부터 본맹이 유지 → 부맹 사용 줄이기)
+    if(!reset[w]) fRows.forEach(r=>{
+      if(B.ft.some(b=>next[b]===r.tag&&isNew[b][w]&&!by[b][w])) return;
+      const cand=B.ft.filter(b=>next[b]===r.tag&&nOwner[b]&&!isNew[b][w])
+        .sort((a,c)=>(HELPERS.includes(nOwner[a])?0:1)-(HELPERS.includes(nOwner[c])?0:1)||dist(r.tag,a)-dist(r.tag,c));
+      if(cand[0]){ const b=cand[0]; nOwner[b]=""; by[b][w]=""; isNew[b][w]=true; }
+    });
     B.ft.forEach(b=>{ grid[b][w]=next[b]||""; });
     held=next; owner=nOwner;
   }
