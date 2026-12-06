@@ -2150,6 +2150,7 @@ async function renderR5(){
       // 요새·순위 페이지를 미리 불러 둠 (들어갈 때 다시 기다리지 않게)
       if(!FO.data && !FO.loading) foLoad();
       if(!RK.data && !RK.loading) rkLoad();
+      if(!AP.data && !AP.loading) apLoad();
       box.innerHTML = `
         <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.who||"R5")}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
         <div class="homeLinks two r5menu">
