@@ -2027,7 +2027,7 @@ async function foSave(rows, sched){
     const payload={type:"r5_fort_save", token:R5.token, svs:FO.data.svs, rows:rows.map(r=>({tag:r.tag, points:r.total, share:Math.round(r.share*10000)/10000, sh:r.sh, ft:r.ft})), hold:FO.hold, plan:foPlanTable(sc)};
     if(sched!==undefined) payload.sched=sched;
     const j=await r5Call(payload);
-    if(j.ok){ if(sc&&j.who) sc.who=j.who; FO.fort={ok:true, svs:j.svs, rows:rows.map(r=>({tag:r.tag, sh:r.sh, ft:r.ft})), saved:j.saved, url:j.url, hold:Object.assign({},FO.hold), sched:sc, rankOk:FO.fort&&FO.fort.rankOk||null, confirmed:j.confirmed||null, pub:j.pub||null}; FP.state="idle";
+    if(j.ok){ if(sc&&j.who) sc.who=j.who; if(sched&&!sched.edited&&currentPage()==="r5plan") setTimeout(()=>{ location.hash="#r5pedit"; },0); FO.fort={ok:true, svs:j.svs, rows:rows.map(r=>({tag:r.tag, sh:r.sh, ft:r.ft})), saved:j.saved, url:j.url, hold:Object.assign({},FO.hold), sched:sc, rankOk:FO.fort&&FO.fort.rankOk||null, confirmed:j.confirmed||null, pub:j.pub||null}; FP.state="idle";
       FO.edit={sh:{},ft:{}}; FO.holdDirty=false; FO.pedit=null; try{ localStorage.removeItem("fo_pedit_"+(FO.data&&FO.data.svs||"")); }catch(e){} toast(t("rk.saved")); }
     else if(j.error==="r5_auth"){ r5Clear(); FO.saving=false; renderR5(); return; }
     else toast(t(/^need_/.test(j.error)?"ck.gate2D":"rk.saveFail"));
@@ -2418,16 +2418,11 @@ function foRender(){
       </details>
       ${!FO.holdOk?`<p class="plNeed">${esc(t("plan.holdNeed"))}</p>`:""}
       <button class="btn primary wide rkMain" id="foRun" ${FO.saving||!FO.holdOk?"disabled":""}>${FO.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`▶ ${esc(t(sc?"plan.rerun":"plan.run"))}`}</button>
-      <p class="help plRunNote">${sc?`✅ ${esc(t("rk.saved"))} · ${esc(fmtStamp(sc.at||(sv&&sv.saved&&sv.saved.at),true))}${sc.edited?`<br>${esc(t("plan.rerunNote"))}`:""}`:esc(t("plan.empty"))}</p>
+      <p class="help plRunNote">${sc?`🕒 ${esc(t("r5.last"))} · ${esc(fmtStamp(sc.at||(sv&&sv.saved&&sv.saved.at),true))}${sc.who?` · ${esc(sc.who)}`:""}${sc.edited?`<br>${esc(t("plan.rerunNote"))}`:""}`:esc(t("plan.empty"))}</p>
     </div>`;
     // ② 결과: 성채 / 요새 / 목표 대비 배치
     let res="";
-    if(sc){
-      res=`<h2 class="secT plResT">📋 ${esc(t("plan.resT"))}</h2><div class="card plRes">
-        ${foSchedView(sc,foPrevCol(sc))}${ruleHtml(sc)}</div>
-      ${chkHtml(sc)}
-      ${!FO.saving?`<a class="btn ghost wide foNext" href="#r5pedit">${esc(t("plan.toEdit"))} →</a>`:""}`;
-    }
+    if(sc && !FO.saving) res=`<a class="card homeLink" href="#r5pedit" style="margin-top:14px"><span class="ic">📋</span><div><b>${esc(t("plan.toEdit"))}</b></div><span class="arr">›</span></a>`;
     box.innerHTML=head+top+res+`<p class="help" style="margin:14px 2px 0;font-size:12.5px">${esc(t("plan.assume"))}</p>`;
     const hd=box.querySelector(".plHold"); if(hd) hd.ontoggle=()=>{ FO.holdOpen=hd.open; };
     // 입력 중에는 다시 그리지 않음 (포커스 유지). 고치면 다시 확인해야 실행 가능
@@ -2435,7 +2430,6 @@ function foRender(){
       if(FO.holdOk){ FO.holdOk=false; FO.holdOpen=true; const f=document.activeElement&&document.activeElement.dataset.hold; foRender(); const n=f&&box.querySelector(`[data-hold="${f}"]`); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } } });
     const bb=box.querySelector("#foBuffBtn"); if(bb) bb.onclick=()=>foBuffPopup(rows);
     const hok=box.querySelector("#foHoldOk"); if(hok) hok.onclick=()=>{ FO.holdOk=true; FO.holdOpen=false; foRender(); };
-    if(sc) foSchedBind(box,sc);
     const doRun=()=>{ const p=foPlan(rows, FO.hold, weeks); if(p.error){ toast(t("plan.fail")); return; } foSave(rows, {weeks, grid:p.grid, isNew:p.isNew, by:p.by, at:Date.now(), edited:false}); };
     box.querySelector("#foRun").onclick=()=>{ if(!FO.holdOk) return; if(!sc) return doRun();
       const msg=sc.edited?t(sc.who?"plan.rerunEdBy":"plan.rerunEd").replace("{date}",fmtStamp(sc.at,true)).split("{who}").join(sc.who||""):t("plan.rerunD");
@@ -3487,7 +3481,9 @@ async function renderR5(){
         ov.remove(); R5.running=true; R5.msg=""; R5.msgCls=""; renderR5(); window.scrollTo(0,0);
         try{
           const j = await r5Call({type:"r5_run", token:R5.token});
-          if(j.ok){ R5.msg=t("r5.doneD").replace("{sheet}",j.sheet).replace("{sec}",Math.round(j.ms/1000)); R5.msgCls="ok"; schedState="idle"; if(j.lastRun) R5.me.lastRun=j.lastRun; R5.me.stats=j.stats||null; if(j.apply) R5.me.apply=j.apply; ED.data=null; ED.err=""; }
+          if(j.ok){ R5.msg=""; R5.msgCls=""; schedState="idle"; if(j.lastRun) R5.me.lastRun=j.lastRun; R5.me.stats=j.stats||null; if(j.apply) R5.me.apply=j.apply; ED.data=null; ED.err=""; ED.pend={};
+            if(closed){ R5.running=false; toast(t("r5.doneT")); location.hash="#r5edit"; return; }
+            R5.msg=t("r5.doneD").replace("{sheet}",j.sheet).replace("{sec}",Math.round(j.ms/1000)); R5.msgCls="ok"; }
           else if(j.error==="r5_auth"){ r5Clear(); R5.msg=r5Err("r5_auth"); R5.msgCls="err"; }
           else if(j.error==="need_check"){ R5.me.applyOk=null; }
           else { R5.msg = j.error==="r5_fail" ? (j.detail||"") : r5Err(j.error); R5.msgCls="err"; }
