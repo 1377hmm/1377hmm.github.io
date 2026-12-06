@@ -1581,7 +1581,7 @@ function foRender(){
   const d=FO.data, g=d.groups||[];
   const unit="";
   if(!d.svs || !g.length){
-    box.innerHTML=unit+`<div class="card state">${esc(t("fo.noData"))}<div style="margin-top:12px"><a class="btn ghost small" href="#r5rank">📊 ${esc(t("fo.toRank"))}</a></div></div>`; return;
+    box.innerHTML=unit+`<div class="card state">${esc(t("fo.noData"))}<div style="margin-top:14px"><a class="btn primary" href="#r5rank">📊 ${esc(t("fo.toRank"))}</a></div></div>`; return;
   }
   const rows=foCalc(g), day=fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"});
   const old = d.current && d.svs!==d.current;
@@ -1729,7 +1729,7 @@ function renderResults(){
     const pb=box.querySelector("#prevBtn"); if(pb) pb.onclick=()=>loadSchedule("prev");
     return;
   }
-  if(schedState==="error"){ box.innerHTML=`<div class="card state">${esc(t("res.fail"))}<div style="margin-top:12px"><button class="btn ghost small" id="retry">${esc(t("res.refresh"))}</button></div></div>`; box.querySelector("#retry").onclick=loadSchedule; return; }
+  if(schedState==="error"){ box.innerHTML=`<div class="card state">${esc(t("res.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="retry">${esc(t("res.refresh"))}</button></div></div>`; box.querySelector("#retry").onclick=loadSchedule; return; }
   const days=schedDays();
   if(!days.length){ box.innerHTML=`<div class="card state">${esc(t("res.empty"))}</div>`; return; }
   if(!days.includes(activeDay)) activeDay=days[0];
