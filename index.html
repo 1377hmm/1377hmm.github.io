@@ -1386,22 +1386,25 @@ function foCalc(groups){
   return rows;
 }
 /* 왕국 지도: 성 · 성채 4 · 요새 12 · 연맹 위치 (게임 좌표 0~1199) */
-const MAP_SH={1:[553,383],4:[768,383],2:[557,535],3:[765,535]};
-const MAP_FT={10:[605,233],9:[728,240],11:[470,323],8:[848,323],12:[348,410],7:[983,420],1:[348,510],6:[983,503],2:[465,590],5:[848,600],3:[603,690],4:[728,685]};
+// 게임 좌표 (X, Y)
+const MAP_CASTLE=[597,597];
+const MAP_SH={1:[597,800],2:[400,597],3:[597,400],4:[800,597]};
+const MAP_FT={1:[237,828],2:[237,606],3:[237,348],4:[366,237],5:[588,237],6:[846,237],7:[957,348],8:[957,606],9:[957,828],10:[846,957],11:[606,957],12:[366,957]};
+const mapXY=([X,Y])=>[662+(X-Y)/1199*650, 912-(X+Y)/1199*450];
 const MAP_AL=[["SSS",766,452,"#e5484d"],["M90",767,701,"#3e7bfa"],["SUS",440,632,"#12a594"],["IMM",605,764,"#8e4ec6"],["NYX",371,518,"#f76b15","down"],["AcK",727,765,"#d6409f","l"]];
 function foMapSvg(){
   // 아이콘마다 따로 배치: 위치는 지도 비율(%)로, 크기는 화면에 맞춰 자동으로 (작은 화면에서도 글자가 읽히게)
-  const VX=166, VY=86, VW=992, VH=752, C=[662,462];
+  const VX=166, VY=86, VW=992, VH=752, C=mapXY(MAP_CASTLE);
   const pos=(x,y)=>`left:${((x-VX)/VW*100).toFixed(2)}%;top:${((y-VY)/VH*100).toFixed(2)}%`;
   const o=[`<svg class="fmBg" viewBox="${VX} ${VY} ${VW} ${VH}" aria-hidden="true"><polygon points="662,92 1152,462 662,832 172,462" class="m1"/><polygon points="662,170 1000,462 662,754 324,462" class="m2"/><polygon points="662,300 850,462 662,624 474,462" class="m3"/></svg>`];
   o.push(`<img class="fmI fmC" src="map-castle.png?v=1" alt="" style="${pos(C[0],C[1])}">`);
-  for(const [n,[x,y]] of Object.entries(MAP_FT)){ const dx=x-C[0],dy=(y-C[1])*1.4,L=Math.hypot(dx,dy);
+  for(const [n,xy] of Object.entries(MAP_FT)){ const [x,y]=mapXY(xy), dx=x-C[0],dy=(y-C[1])*1.4,L=Math.hypot(dx,dy);
     o.push(`<img class="fmI fmF" src="map-ft.png?v=1" alt="" style="${pos(x,y)};--ux:${(dx/L).toFixed(2)};--uy:${(dy/L).toFixed(2)}">`); }
-  for(const [n,[x,y]] of Object.entries(MAP_SH)) o.push(`<img class="fmI fmS" src="map-sh.png?v=1" alt="" style="${pos(x,y)}">`);
-  for(const [n,[x,y]] of Object.entries(MAP_FT)) o.push(`<span class="fmB fmBF" style="${pos(x,y)}"><b>${n}</b></span>`);
-  for(const [n,[x,y]] of Object.entries(MAP_SH)) o.push(`<span class="fmB fmBS" style="${pos(x,y)}"><b>${n}</b></span>`);
+  for(const [n,xy] of Object.entries(MAP_SH)){ const [x,y]=mapXY(xy); o.push(`<img class="fmI fmS" src="map-sh.png?v=1" alt="" style="${pos(x,y)}">`); }
+  for(const [n,xy] of Object.entries(MAP_FT)){ const [x,y]=mapXY(xy); o.push(`<span class="fmB fmBF" style="${pos(x,y)}"><b>${n}</b></span>`); }
+  for(const [n,xy] of Object.entries(MAP_SH)){ const [x,y]=mapXY(xy); o.push(`<span class="fmB fmBS" style="${pos(x,y)}"><b>${n}</b></span>`); }
   for(const [tag,X,Y,col,down] of MAP_AL){
-    const px=662+(X-Y)/1199*650, py=912-(X+Y)/1199*450;
+    const [px,py]=mapXY([X,Y]);
     o.push(`<span class="fmA${down?" "+down:""}" style="${pos(px,py)};--c:${col}"><i></i><b>${esc(tag)}</b></span>`);
   }
   return `<div class="fmap" role="img">${o.join("")}</div>`;
