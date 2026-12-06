@@ -256,7 +256,8 @@
   .rkUnsaved.plBlock{border-color:var(--err);color:var(--err);background:transparent}
   .plFix{font-weight:500!important;opacity:.9}
   .plRule{margin-top:14px}
-  .plBuff{margin:14px 0 0}
+  .plBuff{margin:14px 0 0}.plBuffL{display:block;font-size:13px;font-weight:700;color:var(--text2);margin-bottom:6px}.plBuffIn{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;cursor:pointer;box-sizing:border-box}
+  .overlay .card.plBuffPop{max-width:420px;align-self:center}.plBuffPick{display:flex;flex-wrap:wrap;gap:8px}
   .plBuffBtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--text2);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
   .plBuffBtn b{color:var(--text)}.plBuffBtn .arr{color:var(--muted);font-size:12px}
   .plBuffPick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -268,8 +269,6 @@
   .plBox{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:58px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card);box-sizing:border-box}
   .bH{--bc:#e5484d;--bb:rgba(229,72,77,.12)}.bD{--bc:#f76b15;--bb:rgba(247,107,21,.13)}.bP{--bc:#3e63dd;--bb:rgba(62,99,221,.13)}
   .plBox.bH,.plBox.bD,.plBox.bP,.peIn.bH,.peIn.bD,.peIn.bP{background:var(--bb);border-color:var(--bc)}
-  .plRew th.bH,.plRew td.bH,.plRew th.bD,.plRew td.bD,.plRew th.bP,.plRew td.bP{background:var(--bb)}
-  .plRew td.bH,.plRew td.bD,.plRew td.bP{color:var(--bc);font-weight:800}
   .plBL{display:inline-flex;gap:6px;margin-right:8px;flex-wrap:wrap}.plBL .plBox{min-width:0;font-size:11.5px;font-weight:700;color:var(--text2);padding:2px 6px}.plBL .rwI{width:16px;height:16px;border-radius:3px;margin:0}
   .plSec2{margin-top:26px!important;padding-top:18px;border-top:1px solid var(--line)}
   .plEven td{font-size:14px;color:var(--text2)}
@@ -717,7 +716,7 @@ const I18N = {
   rk:{"lead": "캡처로 준비전 연맹 순위를 읽어 저장해요. 성채·요새 분배는 이 순위를 기준으로 해요.", "s1T": "캡처하기", "ex1": "최강 왕국 → 랭킹", "ex1D": "이벤트에서 최강 왕국을 열고 랭킹을 눌러요", "ex2": "준비 단계 → 종합", "ex2D": "필터에서 우리 왕국만 보기", "s2T": "첨부하기", "pick": "캡처 첨부하기", "pickD": "여러 장 한 번에 · 최대 {n}장", "read": "순위 읽기", "reading": "읽는 중… 30초쯤 걸려요", "readFail": "사진을 읽지 못했어요. 잠시 후 다시 해 보세요.", "tooMany": "사진은 최대 {n}장까지예요.", "readN": "연맹 {n}개를 읽었어요. 아래 표를 확인하고 저장하세요.", "replaceQ": "저장하지 않은 수정이 있어요. 새로 읽은 결과로 바꿀까요?", "s3T": "확인하고 저장", "none": "아직 이번 서버전 순위가 없어요. 위에서 캡처를 올리고 순위를 읽어 주세요.", "colTag": "연맹", "colPts": "점수", "add": "줄 추가", "rm": "삭제", "save": "저장", "saving": "저장 중…", "saved": "저장됨", "unsaved": "저장하지 않은 수정이 있어요", "saveFail": "저장하지 못했어요. 잠시 후 다시 해 보세요.", "empty": "저장할 연맹이 없어요.", "sheet": "시트에서 보기", "cardD": "랭킹 캡처로 연맹별 점수를 기록해요.", "ex3": "스크롤하며 최소 5장", "ex3D": "연맹이 겹치지 않게", "cnt": "{n}/{max}장", "clear": "모두 지우기", "back": "R5 홈", "s3Help": "확인하고 저장 버튼을 눌러 주세요. 칸을 눌러 직접 수정할 수 있어요.", "tblT": "{date} SvS 준비전 연맹 순위", "wMulti": "캡처를 다시 확인해 주세요", "wPhase": "준비 단계 화면이 아니에요. 준비 단계 탭을 누르고 다시 찍어 주세요.", "wPhaseS": "준비 단계 화면이 아니에요", "wStage": "종합 단계가 아니에요. 마지막 단계(네모 4개)를 누르고 다시 찍어 주세요.", "wStageS": "종합(네모 4개) 단계가 아니에요", "wState": "다른 왕국 연맹이 섞여 있어요. 필터에서 우리 왕국만 고르고 다시 찍어 주세요.", "wStateS": "다른 왕국 연맹이 섞여 있어요", "wFew": "캡처가 {n}장이에요. 최소 5장을 첨부해 주세요.", "wFewS": "캡처가 {n}장이에요 (최소 5장)", "next": "다음 단계: 요새 개수 정하기"},
   ar:{"lead": "본맹과 부맹의 준비전 점수를 합쳐서 보여줘요.", "colTotal": "합산 점수", "none": "아직 공개된 순위가 없어요.", "fail": "순위를 불러오지 못했어요. 잠시 후 다시 열어 주세요.", "cardD": "본맹·부맹 합산 준비전 순위", "notReadyT": "{date} SvS 준비전 연맹 순위는 아직 나오지 않았어요.", "notReadyD": "순위가 나오면 여기에 바로 표시돼요.", "prevQ": "이전 SvS 준비전 연맹 순위를 보고 싶으세요?", "prevBtn": "이전 준비전 연맹 순위 보기"},
   fo:{"lead": "한 달(4주) 단위로 성채·요새를 연맹별로 나눠요.", "unitT": "한 달 단위로 나눠요", "unitW": "{n}주차", "unitWeek": "성채 4 · 요새 12", "unitSum": "한 달 합계: 성채 16 · 요새 48", "ruleSH": "성채: 상위 4개 연맹이 매주 1개씩 (한 달 4개)", "ruleFT": "요새: 상위 10개 연맹이 준비전 점수 비율대로", "step1T": "1단계 · 한 달 몫", "basis": "{date} SvS 준비전 연맹 순위 기준 (본맹+부맹 합산)", "colShare": "점수 비율", "colSH": "성채", "colFT": "요새", "total": "합계", "oldRank": "이번 SvS 연맹 순위가 아직 저장되지 않아서 지난 순위로 계산했어요.", "toRank": "준비전 연맹 순위 저장하기", "noData": "저장된 준비전 연맹 순위가 없어요. 먼저 순위를 저장해 주세요.", "fail": "불러오지 못했어요. 잠시 후 다시 열어 주세요.", "mapT": "성채·요새 위치", "resSoon": "분배 결과는 정해지면 여기에 표시돼요.", "shDesc": "준비전 Top 4 연맹이 성채 16개를 4개씩 나눠요. 칸을 눌러 수정할 수 있어요.", "ftDesc": "준비전 Top 10 연맹이 요새 48개를 점수 비율대로 나눠요. 칸을 눌러 수정할 수 있어요.", "colDiff": "손익", "reset": "처음 계산으로 되돌리기", "sumWarn": "요새 합계가 {n}개예요. 48개에 맞춰 주세요.", "notSaved": "아직 저장하지 않았어요", "shWarn": "성채 합계가 {n}개예요. 16개에 맞춰 주세요.", "notReadyT": "{date} SvS 준비전 연맹 순위가 아직 없어요", "notReadyD": "준비전 연맹 순위를 저장하면 성채·요새 분배가 자동으로 계산되고 저장돼요.", "autoSaved": "자동 저장됨", "schedT": "주차별 스케줄", "mapBtn": "성채·요새 위치 보기", "close": "닫기"},
-  plan:{"title": "요새 스케줄 만들기", "desc": "성채는 한 연맹이 한 주에 1개씩, 순위 높은 연맹부터 같은 자리를 지켜요. 요새는 가진 곳을 유지하고 부맹은 꼭 필요할 때만 써요. 1페이즈 주에는 요새 12개를 모두 채워요.", "week": "{n}주차", "phase": "{n}페이즈", "reset": "리셋", "holdT": "직전 주 점령 현황", "holdD": "게임에서 직전 주 점령 연맹을 확인하고 수정해 주세요. 대소문자를 구별하고, 빈칸은 점령 없음이에요.", "none": "없음", "newMark": "새로 등록", "sumT": "목표 대비 배치", "colTarget": "목표", "colPlaced": "배치", "sh": "성채 {n}", "ft": "요새 {n}", "building": "건물", "assume": "주차 날짜는 SvS 다음 금요일부터 4주예요. 페이즈는 11월 27일을 1페이즈로 계산했어요.", "next": "다음 단계: 요새 스케줄 만들기", "back": "요새 개수 정하기로 돌아가기", "cardD": "주차별 성채·요새 배치를 자동 생성해요.", "run": "실행", "rerun": "다시 실행하기", "rerunNote": "다시 만들면 직접 고친 스케줄은 새 결과로 바뀌어요.", "empty": "아직 실행하지 않았어요. 직전 주 점령 현황을 확인하고 실행을 눌러 주세요.", "toEdit": "다음 단계: 요새 스케줄 수정하기", "countsT": "이번 달 연맹별 성채·요새 개수", "editCounts": "요새 개수 수정하기", "holdPrev": "{date} 주 스케줄의 마지막 주로 채웠어요.", "byNote": "괄호 안은 본맹이에요.", "fail": "조건에 맞는 스케줄을 만들지 못했어요. 성채·요새 개수를 확인해 주세요.", "shT": "성채 스케줄", "ftT": "요새 스케줄", "sumOk": "모든 연맹이 목표 개수를 채웠어요.", "sumBad": "목표 개수와 다른 연맹이 있어요.", "holdOk": "확인했어요", "holdNeed": "직전 주 점령 현황을 확인해야 실행할 수 있어요.", "holdDone": "확인됨", "resT": "실행 결과", "blue": "파란 글씨", "blueNote": "{blue}는 새로 등록하는 곳이에요.", "schedT": "성채/요새 스케줄", "prevWk": "직전 주", "chkT": "결과 확인", "cntT": "개수 확인", "evenT": "주차별 요새 개수", "diff": "차이", "evenOk": "모든 연맹이 주차별로 고르게 나뉘었어요. (차이 1개 이하)", "evenBad": "주차별 차이가 2개 이상인 연맹: {list}", "chkOk": "모두 통과했어요.", "errCnt": "목표 개수와 다른 연맹: {list}", "errReg": "한 주에 새로 등록이 2개 이상: {list}", "errRegT": "게임에서 등록할 수 없어요", "errRegItem": "{date} {who} {kind} {n}개 새로 등록", "errRegFix": "→ 하나를 다른 주로 옮기거나 부맹·377·SIM으로 바꿔 주세요.", "errHelp": "{date} {b}: {who}는 본맹을 같이 적어 주세요. (예: {who} (M90))", "warnT": "확인해 주세요", "saveBlocked": "등록할 수 없는 칸이 있어서 저장할 수 없어요.", "buffT": "전투 버프 받는 연맹", "buffD": "눌러서 Top 10 중에 골라요. 전투 버프는 이 연맹들에 종류가 고르게 나뉘어요.", "rewT": "보상 분배", "rewNames": "체력|피해|출정|화염 결정|펫돌|가속|영웅 장비|펫 상자|이주권|장비 경험치|조각", "rewNote": "회색 칸은 전투 버프예요. 일반 보상은 준비전 점수 비율대로 나눠요."},
+  plan:{"title": "요새 스케줄 만들기", "desc": "성채는 한 연맹이 한 주에 1개씩, 순위 높은 연맹부터 같은 자리를 지켜요. 요새는 가진 곳을 유지하고 부맹은 꼭 필요할 때만 써요. 1페이즈 주에는 요새 12개를 모두 채워요.", "week": "{n}주차", "phase": "{n}페이즈", "reset": "리셋", "holdT": "직전 주 점령 현황", "holdD": "게임에서 직전 주 점령 연맹을 확인하고 수정해 주세요. 대소문자를 구별하고, 빈칸은 점령 없음이에요.", "none": "없음", "newMark": "새로 등록", "sumT": "목표 대비 배치", "colTarget": "목표", "colPlaced": "배치", "sh": "성채 {n}", "ft": "요새 {n}", "building": "건물", "assume": "주차 날짜는 SvS 다음 금요일부터 4주예요. 페이즈는 11월 27일을 1페이즈로 계산했어요.", "next": "다음 단계: 요새 스케줄 만들기", "back": "요새 개수 정하기로 돌아가기", "cardD": "주차별 성채·요새 배치를 자동 생성해요.", "run": "실행", "rerun": "다시 실행하기", "rerunNote": "다시 만들면 직접 고친 스케줄은 새 결과로 바뀌어요.", "empty": "아직 실행하지 않았어요. 직전 주 점령 현황을 확인하고 실행을 눌러 주세요.", "toEdit": "다음 단계: 요새 스케줄 수정하기", "countsT": "이번 달 연맹별 성채·요새 개수", "editCounts": "요새 개수 수정하기", "holdPrev": "{date} 주 스케줄의 마지막 주로 채웠어요.", "byNote": "괄호 안은 본맹이에요.", "fail": "조건에 맞는 스케줄을 만들지 못했어요. 성채·요새 개수를 확인해 주세요.", "shT": "성채 스케줄", "ftT": "요새 스케줄", "sumOk": "모든 연맹이 목표 개수를 채웠어요.", "sumBad": "목표 개수와 다른 연맹이 있어요.", "holdOk": "확인했어요", "holdNeed": "직전 주 점령 현황을 확인해야 실행할 수 있어요.", "holdDone": "확인됨", "resT": "실행 결과", "blue": "파란 글씨", "blueNote": "{blue}는 새로 등록하는 곳이에요.", "schedT": "성채/요새 스케줄", "prevWk": "직전 주", "chkT": "결과 확인", "cntT": "개수 확인", "evenT": "주차별 요새 개수", "diff": "차이", "evenOk": "모든 연맹이 주차별로 고르게 나뉘었어요. (차이 1개 이하)", "evenBad": "주차별 차이가 2개 이상인 연맹: {list}", "chkOk": "모두 통과했어요.", "errCnt": "목표 개수와 다른 연맹: {list}", "errReg": "한 주에 새로 등록이 2개 이상: {list}", "errRegT": "게임에서 등록할 수 없어요", "errRegItem": "{date} {who} {kind} {n}개 새로 등록", "errRegFix": "→ 하나를 다른 주로 옮기거나 부맹·377·SIM으로 바꿔 주세요.", "errHelp": "{date} {b}: {who}는 본맹을 같이 적어 주세요. (예: {who} (M90))", "warnT": "확인해 주세요", "saveBlocked": "등록할 수 없는 칸이 있어서 저장할 수 없어요.", "buffT": "전투 버프 받는 연맹", "buffD": "눌러서 Top 10 중에 골라요. 전투 버프는 이 연맹들에 종류가 고르게 나뉘어요.", "rewT": "보상 분배", "rewNames": "생명력|피해|출정|불의 수정|펫돌|가속|영웅 장비|펫 상자|이주권|경험치 강화 부품|영웅 파편", "rewNote": "회색 칸은 전투 버프예요. 일반 보상은 준비전 점수 비율대로 나눠요."},
   pe:{"title": "요새 스케줄 수정하기", "cardD": "분배 결과를 확인하고 수정해요.", "desc": "칸에 연맹 태그를 적어서 바꿔요. 부맹이 가져가면 부맹 태그만 적으면 돼요 (예: sss). 저장하면 일반 탭에 바로 공개돼요.", "noSched": "아직 만든 스케줄이 없어요. 먼저 요새 스케줄을 만들어 주세요.", "viol": "빨간 칸: 한 주에 새로 등록하는 건물이 2개 이상이에요.", "view": "요새 결과 보기 (공지용)", "back": "요새 스케줄 만들기로 돌아가기"},
   ap:{"title": "관직 요일 설정", "cardD": "월·화·목에 진행할 관직을 정해요.", "desc": "요일마다 관직을 하나씩 골라 주세요. 저장하면 신청 페이지와 스케줄 만들기에 바로 반영돼요.", "dup": "같은 관직을 두 요일에 고를 수 없어요.", "posT": "관직", "cardD2": "이번 회차 신청자를 확인하고 제외해요.", "title2": "관직 신청자 확인", "desc2": "같은 ID는 가장 최근 신청만 보여요. 이상한 신청자는 제외하면 관직 스케줄을 만들 때 빠져요.", "count": "신청자 {n}명 · 제외 {x}명", "search": "닉네임·연맹·ID 검색", "ex": "제외", "unex": "제외 취소", "none": "아직 이번 회차 신청자가 없어요.", "colName": "신청자", "colPos": "신청", "exNote": "제외한 신청자는 다음에 스케줄을 만들 때부터 빠져요.", "fail": "불러오지 못했어요. 잠시 후 다시 열어 주세요.", "range": "{date} SvS 기준 · {from} ~ {to} 신청분"},
   nav:{"state": "주 소개", "contact": "이민 문의", "home": "홈", "r5home": "R5 홈", "apply": "관직 신청", "manual": "관직 신청", "results": "관직 결과", "arank": "준비전 연맹 순위", "fort": "성채/요새 분배 결과"},
@@ -1251,6 +1250,19 @@ function fmtHours(times){
   const hs=[...new Set(times.map(Number))].sort((a,b)=>a-b), out=[];
   for(let i=0;i<hs.length;){ let j=i; while(j+1<hs.length && hs[j+1]===hs[j]+1) j++; out.push(`${hs[i]}–${hs[j]+1}`); i=j+1; }
   return out.join(", ")+" UTC";
+}
+function foBuffPopup(rows){
+  const top=rows.slice(0,10).map(r=>r.tag); let sel=foBuffList().filter(x=>top.includes(x));
+  const chips=()=>top.map(tg=>`<button type="button" class="plPick${sel.includes(tg)?" on":""}" data-bp="${esc(tg)}">${sel.includes(tg)?"✓ ":""}${esc(tg)}</button>`).join("");
+  const ov=overlay(`<div class="card plBuffPop" role="dialog" aria-modal="true"><div class="foMapHead"><h2>${esc(t("plan.buffT"))}</h2><button type="button" class="foMapX" aria-label="${esc(t("fo.close"))}">✕</button></div><div class="plBuffPick">${chips()}</div><button type="button" class="btn primary wide" id="foBuffSave" style="margin-top:16px">${esc(t("rk.save"))}</button></div>`);
+  const close=()=>{ ov.remove(); document.removeEventListener("keydown",onKey); };
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown",onKey);
+  ov.addEventListener("click",e=>{
+    if(e.target===ov||e.target.closest(".foMapX")) return close();
+    const c=e.target.closest("[data-bp]"); if(c){ const tg=c.dataset.bp; sel=sel.includes(tg)?sel.filter(x=>x!==tg):top.filter(x=>sel.includes(x)||x===tg); ov.querySelector(".plBuffPick").innerHTML=chips(); return; }
+    if(e.target.closest("#foBuffSave")){ const v=sel.join(", "), dset=BUFF_DEFAULT.split(", "); const isDef=sel.length===dset.length&&dset.every(x=>sel.includes(x)); if(v&&!isDef) FO.hold.BUFF=v; else if(v) delete FO.hold.BUFF; else FO.hold.BUFF="-"; FO.holdDirty=true; close(); foRender(); }
+  });
 }
 function foMapPopup(){
   const ov=overlay(`<div class="card foMapPop" role="dialog" aria-modal="true"><div class="foMapHead"><h2>${esc(t("fo.mapT"))}</h2><button type="button" class="foMapX" aria-label="${esc(t("fo.close"))}">✕</button></div>${foMapSvg()}</div>`);
@@ -1987,8 +1999,7 @@ function foRender(){
     const top=`<div class="card plTop">
       <div class="plCntHead"><h2 class="secT" style="margin:0">${esc(t("plan.countsT"))}</h2><a class="btn ghost small" href="#r5fort">✏️ ${esc(t("plan.editCounts"))}</a></div>
       <div class="plCntGrid">${cnt.map(r=>`<div class="plCnt">${chip(r.tag)}<span><b>${r.sh}</b> ${esc(t("fo.colSH"))}</span><span><b>${r.ft}</b> ${esc(t("fo.colFT"))}</span></div>`).join("")}</div>
-      <div class="plBuff"><button type="button" class="plBuffBtn" id="foBuffBtn">⚔️ ${esc(t("plan.buffT"))}: <b>${esc(foBuffList().join(" · "))}</b> <span class="arr">${FO.buffOpen?"▴":"▾"}</span></button>
-        ${FO.buffOpen?`<div class="plBuffPick">${rows.slice(0,10).map(r=>`<button type="button" class="plPick${foBuffList().includes(r.tag)?" on":""}" data-buff="${esc(r.tag)}">${foBuffList().includes(r.tag)?"✓ ":""}${esc(r.tag)}</button>`).join("")}</div><p class="help" style="margin:6px 0 0">${esc(t("plan.buffD"))}</p>`:""}</div>
+      <div class="plBuff"><span class="plBuffL">${esc(t("plan.buffT"))}</span><button type="button" class="plBuffIn" id="foBuffBtn">${esc(foBuffList().join(", ")||"—")}</button></div>
       <details class="plHold${FO.holdOk?" ok":""}" ${!FO.holdOk||FO.holdOpen?"open":""}><summary>${esc(t("plan.holdT"))}${holdN?` · ${holdN}`:""}${FO.holdOk?` · ✅ ${esc(t("plan.holdDone"))}`:""}</summary>
         <p class="help" style="margin:6px 0 10px">${esc(t("plan.holdD"))}</p>${FO.holdPrev?`<p class="plPrev">↺ ${esc(t("plan.holdPrev").replace("{date}",fmtDay(FO.holdPrev.ms,{month:"long",day:"numeric"})))}</p>`:""}
         <div class="plHoldGrid">${FO_BLD.map(b=>`<label><span>${esc(foBName(b))}</span><input class="plHoldIn${isKnown(FO.hold[b])?"":" unk"}" data-hold="${b}" value="${esc(foHoldDisp(FO.hold[b]))}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join("")}</div>
@@ -2011,9 +2022,7 @@ function foRender(){
     // 입력 중에는 다시 그리지 않음 (포커스 유지). 고치면 다시 확인해야 실행 가능
     box.querySelectorAll("[data-hold]").forEach(el=>el.oninput=()=>{ const b=el.dataset.hold, v=foHoldNorm(el.value); if(v) FO.hold[b]=v; else delete FO.hold[b]; FO.holdDirty=true; el.classList.toggle("unk",!isKnown(v));
       if(FO.holdOk){ FO.holdOk=false; FO.holdOpen=true; const f=document.activeElement&&document.activeElement.dataset.hold; foRender(); const n=f&&box.querySelector(`[data-hold="${f}"]`); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } } });
-    const bb=box.querySelector("#foBuffBtn"); if(bb) bb.onclick=()=>{ FO.buffOpen=!FO.buffOpen; foRender(); };
-    box.querySelectorAll("[data-buff]").forEach(el=>el.onclick=()=>{ const tg=el.dataset.buff, cur=foBuffList(); const nx=cur.includes(tg)?cur.filter(x=>x!==tg):rows.slice(0,10).map(r=>r.tag).filter(x=>cur.includes(x)||x===tg);
-      const v=nx.join(", "); if(v&&v!==BUFF_DEFAULT) FO.hold.BUFF=v; else if(v) delete FO.hold.BUFF; else FO.hold.BUFF="-"; FO.holdDirty=true; foRender(); });
+    const bb=box.querySelector("#foBuffBtn"); if(bb) bb.onclick=()=>foBuffPopup(rows);
     const hok=box.querySelector("#foHoldOk"); if(hok) hok.onclick=()=>{ FO.holdOk=true; FO.holdOpen=false; foRender(); };
     if(sc) foSchedBind(box,sc);
     box.querySelector("#foRun").onclick=()=>{ if(!FO.holdOk) return; const p=foPlan(rows, FO.hold, weeks); if(p.error){ toast(t("plan.fail")); return; } foSave(rows, {weeks, grid:p.grid, isNew:p.isNew, by:p.by, at:Date.now(), edited:false}); };
@@ -2065,8 +2074,8 @@ ${ruleHtml(sc2)}</div>
 }
 // 주차 × 건물 표 (보기 / 수정 공용)
 const foBuffCls=(sc,b,w)=>b[0]==="F"&&sc.weeks&&sc.weeks[w]?(BUFF_CLS[ftRew(b,sc.weeks[w].phase)]||""):"";
-function foCell(sc,b,w){ const tg=sc.grid[b]&&sc.grid[b][w], bc=foBuffCls(sc,b,w); if(!tg) return `<span class="plBox ${bc}"><span class="plEmpty">—</span></span>`; const nw=sc.isNew&&sc.isNew[b]&&sc.isNew[b][w], by=sc.by&&sc.by[b]&&sc.by[b][w]||"";
-  return `<span class="plBox ${bc}"><span class="plTxt${nw?" nw":""}">${by?`${esc(by)} (${esc(tg)})`:esc(tg)}</span></span>`; }
+function foCell(sc,b,w){ const tg=sc.grid[b]&&sc.grid[b][w], bc=foBuffCls(sc,b,w); const wrap=h=>bc?`<span class="plBox ${bc}">${h}</span>`:h; if(!tg) return wrap(`<span class="plEmpty">—</span>`); const nw=sc.isNew&&sc.isNew[b]&&sc.isNew[b][w], by=sc.by&&sc.by[b]&&sc.by[b][w]||"";
+  return wrap(`<span class="plTxt${nw?" nw":""}">${by?`${esc(by)} (${esc(tg)})`:esc(tg)}</span>`); }
 const foBuffLegend=()=>`<span class="plBL">${["H","D","P"].map(k=>`<span class="plBox ${BUFF_CLS[k]}">${rwIcon(k)}${esc(rwName(k))}</span>`).join("")}</span>`;
 const foMd=ms=>{ const x=new Date(ms); return (x.getUTCMonth()+1)+"/"+x.getUTCDate(); };
 // 주차별 복사 글: 날짜 · 페이즈, 건물별 한 줄 (새로 등록 표시)
@@ -2090,17 +2099,17 @@ function foCheck(scx,rows){ const cnt=rows.filter(r=>r.sh||r.ft), gs={}, gf={}; 
 }
 // 보상 분배: 연맹별 전투 버프(종류별) · 일반 보상 개수
 // 보상 아이콘 (없는 건 임시 이모지)
-const RW_ICON={H:"rw-hp.png",D:"rw-dm.png",P:"rw-dp.png",FC:"rw-fc.png",SP:"rw-sp.png",HG:"rw-hg.png",PC:"rw-pc.png",AT:"rw-at.png",SD:"rw-sd.png"}, RW_EMOJI={PS:"💎",HX:"🔧"};
+const RW_ICON={H:"rw-hp.png",D:"rw-dm.png",P:"rw-dp.png",FC:"rw-fc.png",SP:"rw-sp.png",HG:"rw-hg.png",PC:"rw-pc.png",AT:"rw-at.png",SD:"rw-sd.png",PS:"rw-ps.png",HX:"rw-hx.png"}, RW_EMOJI={};
 const RW_KEYS=["H","D","P","FC","PS","SP","HG","PC","AT","HX","SD"];
 const rwName=k=>{ const nm=String(t("plan.rewNames")).split("|"); return nm[RW_KEYS.indexOf(k)]||k; };
 const rwIcon=k=>RW_ICON[k]?`<img class="rwI" src="${RW_ICON[k]}?v=1" alt="${esc(rwName(k))}" title="${esc(rwName(k))}">`:`<span class="rwE" title="${esc(rwName(k))}">${RW_EMOJI[k]||"?"}</span>`;
 const BUFF_CLS={H:"bH",D:"bD",P:"bP"};
 // 보상 분배: 연맹별 전투 버프(종류별) · 성채·요새 보상 개수
 function foRewHtml(sc,rows){
-  const bset=new Set(foBuffList()), cnt={}; rows.forEach(r=>{ cnt[r.tag]={}; RW_KEYS.forEach(k=>{ cnt[r.tag][k]=0; }); });
+  const cnt={}; rows.forEach(r=>{ cnt[r.tag]={}; RW_KEYS.forEach(k=>{ cnt[r.tag][k]=0; }); });
   FO_BLD.forEach(b=>sc.weeks.forEach((wk,w)=>{ const g=sc.grid[b]&&sc.grid[b][w], k=b[0]==="F"?ftRew(b,wk.phase):shRew(b,wk.phase); if(g&&cnt[g]&&k in cnt[g]) cnt[g][k]++; }));
-  return `<div class="plWrap"><table class="plTbl plEven plRew"><thead><tr><th>${esc(t("rk.colTag"))}</th>${RW_KEYS.map(k=>`<th class="${BUFF_CLS[k]||""}">${rwIcon(k)}<small>${esc(rwName(k))}</small></th>`).join("")}</tr></thead>
-  <tbody>${rows.map(r=>`<tr><th>${esc(r.tag)}${bset.has(r.tag)?" ⚔️":""}</th>${RW_KEYS.map(k=>`<td class="${BUFF_CLS[k]||""}">${cnt[r.tag][k]||`<span class="plEmpty">·</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="plWrap"><table class="plTbl plEven plRew"><thead><tr><th>${esc(t("rk.colTag"))}</th>${RW_KEYS.map(k=>`<th>${rwIcon(k)}<small>${esc(rwName(k))}</small></th>`).join("")}</tr></thead>
+  <tbody>${rows.map(r=>`<tr><th>${esc(r.tag)}</th>${RW_KEYS.map(k=>`<td>${cnt[r.tag][k]||`<span class="plEmpty">·</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function foEvenHtml(sc,rows){
   const list=rows.filter(r=>r.ft>0).map(r=>{ const n=sc.weeks.map((_,w)=>FO_BLD.filter(b=>b[0]==="F"&&sc.grid[b]&&sc.grid[b][w]===r.tag).length); return {tag:r.tag, n, d:Math.max(...n)-Math.min(...n)}; });
