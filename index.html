@@ -1363,7 +1363,7 @@ function rkBind(root){
       const images=await Promise.all(RK.files.map(f=>fileToB64(f.file)));
       const j=await r5Call({type:"r5_rank_ocr", token:R5.token, images});
       if(j.ok){ RK.rows=j.rows.map(r=>({...r})); RK.dirty=true; if(RK.data) RK.data.svs=j.svs||RK.data.svs;
-        RK.note=t("rk.readN").replace("{n}",j.rows.length); RK.noteCls="ok"; }
+        RK.note=""; }
       else if(j.error==="r5_auth"){ r5Clear(); }
       else { RK.note=t(j.error==="ocr_limit"?"photo.limit":"rk.readFail"); RK.noteCls="err"; }
     }catch(e){ RK.note=t("rk.readFail"); RK.noteCls="err"; }
