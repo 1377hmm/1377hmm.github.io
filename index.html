@@ -1517,7 +1517,7 @@ async function foLoad(){
         if(f&&f.ok) FO.fort=f; else if(f&&f.error==="r5_auth"){ r5Clear(); } }
     } else FO.err=true;
   }catch(e){ FO.err=true; }
-  FO.loading=false; if(["r5fort","r5plan","r5pedit"].includes(currentPage())) renderR5();
+  FO.loading=false; if(["r5fort","r5plan","r5pedit","r5apps"].includes(currentPage())) renderR5();
 }
 function foPlanTable(sc){
   if(!sc||!sc.grid) return null;
@@ -1806,7 +1806,12 @@ function apRender(){
   if(!AP.data){ box.innerHTML=AP.err?`<div class="card state">${esc(t("ap.fail"))}</div>`:`<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`; return; }
   const ex=AP.data.excluded||{}, apps=AP.data.apps||[];
   const q=AP.q.trim().toLowerCase();
-  const list=apps.filter(a=>!q||[a.name,a.alliance,a.id].some(v=>String(v||"").toLowerCase().includes(q)));
+  // 연맹별로 모아 정렬: 준비전 순위(본맹+부맹 묶음) 순서 → 본맹 먼저, 부맹 → 순위에 없는 연맹은 이름순
+  const grp=(FO.data&&FO.data.groups)||[], ord={};
+  grp.forEach((g,i)=>{ ord[g.tag]=[i,0]; (g.subs||[]).forEach((s,j)=>{ ord[s.tag]=[i,j+1]; }); });
+  const okey=a=>{ const tg=String(a.alliance||"").trim(); return ord[tg]||[9999,0,tg.toLowerCase()]; };
+  const list=apps.filter(a=>!q||[a.name,a.alliance,a.id].some(v=>String(v||"").toLowerCase().includes(q)))
+    .slice().sort((x,y)=>{ const A=okey(x), B=okey(y); return A[0]-B[0] || A[1]-B[1] || String(A[2]||"").localeCompare(String(B[2]||"")) || String(x.alliance).localeCompare(String(y.alliance)) || String(x.name).localeCompare(String(y.name)); });
   const posTag=a=>POSINFO.filter(p=>a[{construction:"mon",research:"tue",training:"thu"}[p.pos]]).sort((x,y)=>dayIdx(POSDAY[x.pos])-dayIdx(POSDAY[y.pos])).map(p=>`<span class="apPos">${esc(dayLabel(POSDAY[p.pos]))}</span>`).join("");
   const nEx=apps.filter(a=>a.id&&ex[a.id]).length;
   const ymd=v=>v?fmtDay(Date.parse(v+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
@@ -2172,7 +2177,7 @@ async function renderR5(){
       return;
     }
     if(page==="r5pos"){ posRender(); return; }
-    if(page==="r5apps"){ apRender(); if(!AP.data && !AP.loading) apLoad(); return; }
+    if(page==="r5apps"){ apRender(); if(!AP.data && !AP.loading) apLoad(); if(!FO.data && !FO.loading) foLoad(); return; }
     if(page==="r5fort"||page==="r5plan"||page==="r5pedit"){ foRender(); if(!FO.data && !FO.loading) foLoad(); return; }
     if(page==="r5rank"){
       const rb=document.getElementById("r5rBox");
