@@ -1677,7 +1677,7 @@ function foPlan2(rows, hold, weeks, dist){
         let extra=Math.max(0,gain-capOwn);
         if(extra>0){ if(!helpW[w]) return; help[w]=extra; cost+=P_HELP*extra; }
         const subUse=Math.max(0,Math.min(gain,capOwn)-1);
-        if(reset[w]){ if(n[w]>=3) cost+=P3*(n[w]-2)+rank[r.tag]*1e4+(n[w]>=4?1e9*(n[w]-3):0); cost+=P_RSUB*subUse; }
+        if(helpW[w]){ if(n[w]>=3) cost+=P3*(n[w]-2)+rank[r.tag]*1e4+(n[w]>=4?1e9*(n[w]-3):0); cost+=P_RSUB*subUse; }
         else cost+=P_SUB*subUse+P_CH*gain;
         cost+=P_EVEN*Math.pow(n[w]-c/W,2);
         prev=n[w];
