@@ -167,7 +167,7 @@
   .stepcard h3{margin:2px 0 4px;font-size:16px}
   .stepcard p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
   .r5msg{margin-top:10px;font-size:14px;color:var(--muted)}
-  .r5msg.err{color:var(--err)} .r5msg.ok{color:var(--ok)}
+  .r5msg.err{color:var(--err)} .r5msg.ok{color:var(--text2)}
 
   /* results */
   .block-head .btn{white-space:nowrap;flex:none}
@@ -242,7 +242,7 @@
   .edGrid input:hover{border-color:var(--line)}
   .edGrid input:focus{outline:none;border-color:var(--accent);background:var(--bg)}
   .edGrid td:nth-child(3){width:42%} .edGrid td:nth-child(4){width:24%} .edGrid td:nth-child(5){width:24%}
-  .edGrid td.est{width:1%;min-width:22px;text-align:center;font-weight:700;color:var(--ok, #16a34a)}
+  .edGrid td.est{width:1%;min-width:22px;text-align:center;font-weight:700;color:var(--accent)}
   .edGrid tr.saving td{opacity:.7}
   .edGrid tr.err td.est{color:var(--err)}
   .edGrid tr.err td{box-shadow:inset 0 0 0 9999px rgba(220,38,38,.06)}
@@ -1363,7 +1363,7 @@ function rkBind(root){
       const images=await Promise.all(RK.files.map(f=>fileToB64(f.file)));
       const j=await r5Call({type:"r5_rank_ocr", token:R5.token, images});
       if(j.ok){ RK.rows=j.rows.map(r=>({...r})); RK.dirty=true; if(RK.data) RK.data.svs=j.svs||RK.data.svs;
-        RK.note=""; }
+        RK.note=t("rk.readN").replace("{n}",j.rows.length); RK.noteCls="ok"; }
       else if(j.error==="r5_auth"){ r5Clear(); }
       else { RK.note=t(j.error==="ocr_limit"?"photo.limit":"rk.readFail"); RK.noteCls="err"; }
     }catch(e){ RK.note=t("rk.readFail"); RK.noteCls="err"; }
