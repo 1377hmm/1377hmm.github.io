@@ -2049,12 +2049,12 @@ function foRender(){
     const anyBy=FO_BLD.some(b=>by2[b].some(Boolean));
     const card=`<div class="card plRes"><h3 class="plSchedT">🏯 ${esc(t("plan.schedT"))}</h3>${foGridHtml(sc2,{cell:sel,noLegend:true,prev:foPrevCol(sc)})}
       <p class="help plLegend plLegendT">${foBuffLegend()}${esc(t("plan.blueNote")).replace("{blue}",`<span class="plTxt nw">${esc(t("plan.blue"))}</span>`)}${anyBy?` · ${esc(t("plan.byNote"))}`:""}</p>
+      ${pdirty?`<div class="btnRow left foTools"><button type="button" class="btn ghost small" id="peRevert">↺ ${esc(t("pe.revert"))}</button></div>`:""}
 ${ruleHtml(sc2,rowsX)}</div>
       ${chkHtml(sc2,rowsX)}`;
     const bar=`<div class="foSaveBar" style="margin-top:22px">
       ${blocked?`<div class="rkUnsaved plBlock">🚫 ${esc(t("plan.saveBlocked"))}</div>`:pdirty?`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`:`<div class="rkSavedBox">✅ ${esc(t("rk.saved"))} · ${esc(fmtStamp(sc.at||(sv&&sv.saved&&sv.saved.at),true))}</div>`}
       ${blocked?saveBtn.replace("<button ","<button disabled "):saveBtn}
-      ${pdirty?`<button type="button" class="btn ghost wide" id="peRevert" style="margin-top:8px">↺ ${esc(t("pe.revert"))}</button>`:""}
       <div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="#fort">🏯 ${esc(t("pe.view"))} ›</a>${FO.fort&&FO.fort.url?`<a class="btn ghost small" href="${esc(FO.fort.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}</div></div>`;
     box.innerHTML=head+card+bar;
     // 칸을 벗어나면 정리해서 다시 그림 (다음 칸 포커스는 유지)
