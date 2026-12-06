@@ -2861,7 +2861,6 @@ function prHtml(){
     <h3><span class="step">3</span>${esc(t("rk.s3T"))}</h3>
     <p class="help">${esc(t("rk.s3Help"))}</p>
     ${svs?`<div class="rkTblT">⚔️ ${esc(t("pr.tblT").replace("{date}",fmtDay(svs,{month:"long",day:"numeric"})))}${PR.rows&&PR.rows.length?` · ${esc(t("pr.cntP").replace("{n}",PR.rows.length))}`:""}</div>`:""}
-    ${prMissHtml()}
     ${PR.loading&&!PR.rows?`<div class="state" style="padding:16px"><div class="spin"></div></div>`:PR.err?`<p class="r5msg err">${esc(PR.err)}</p>`:`<div id="prTable">${prTableHtml()}</div>`}
     <button type="button" class="rkAddRow" id="prAdd">＋ ${esc(t("rk.add"))}</button>
     <div id="prDirtyBox">${PR.dirty&&PR.rows&&PR.rows.length?`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`:status?`<div class="rkSavedBox">${status}</div>`:""}</div>
