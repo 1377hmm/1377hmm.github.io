@@ -1613,7 +1613,7 @@ function foRender(){
   const pm=v=>`<span class="${v<0?"neg":v>0?"pos":""}">${v===0?"0":(v>0?"+":"−")+Math.abs(v)}</span>`;
   const shOff=rows.some(r=>r.sh!==r.calc.sh), ftOff=rows.some(r=>r.ft!==r.calc.ft);
   const sheetBtn=FO.fort&&FO.fort.url?`<a class="btn ghost small" href="${esc(FO.fort.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:"";
-  const tools=(off,k)=>off||sheetBtn?`<div class="btnRow left foTools">${off?`<button class="btn ghost small" data-reset="${k}">↺ ${esc(t("fo.reset"))}</button>`:""}${sheetBtn}</div>`:"";
+  const tools=(off,k)=>off?`<div class="btnRow left foTools"><button class="btn ghost small" data-reset="${k}">↺ ${esc(t("fo.reset"))}</button></div>`:"";
   const diff=r=>{ const v=r.ft-r.share*FO_FT; const a=Math.abs(v)<0.05?"0":(v>0?"+":"−")+Math.abs(v).toFixed(1); return `<span class="${v<=-0.05?"neg":v>=0.05?"pos":""}">${a}</span>`; };
   const inp=(k,r,max)=>`<input class="foIn${r[k]!==r.calc[k]?" chg":""}" type="number" inputmode="numeric" min="0" max="${max}" value="${r[k]}" data-k="${k}" data-tag="${esc(r.tag)}" aria-label="${esc(r.tag)}">`;
   const head=`<p class="help" style="margin:0 0 10px">⚔️ ${esc(t("fo.basis").replace("{date}",day))}</p>
@@ -1635,6 +1635,7 @@ function foRender(){
     ${dirty?`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`:!sv?`<div class="rkUnsaved">${esc(t("fo.notSaved"))}</div>`:`<div class="rkSavedBox">${savedTxt}</div>`}
     ${saveBtn}
     ${sv&&!dirty&&!FO.saving?`<a class="btn ghost wide foNext" href="#r5plan">${esc(t("plan.next"))} →</a>`:""}
+    ${sheetBtn?`<div class="btnRow left" style="margin-top:12px">${sheetBtn}</div>`:""}
   </div>`;
   const weeks=foWeeks(d.svs);
   const col={}; rows.forEach((r,i)=>{ const a=MAP_AL.find(x=>x[0]===r.tag); col[r.tag]=a?a[3]:PLAN_COLORS[i%PLAN_COLORS.length]; });
