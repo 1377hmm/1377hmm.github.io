@@ -247,7 +247,6 @@
   .arTbl td{padding:11px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
   .arTbl td.no{width:34px;font-weight:800;color:var(--muted)}
   .arTbl tr.top td.no{font-size:18px}
-  .arTbl .m4{width:1.15em;height:1.15em;vertical-align:-0.2em}
   .arTbl td.pts{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .arTbl .subs{font-size:13px;color:var(--muted);font-weight:500}
   .arTbl .subs span{font-variant-numeric:tabular-nums}
@@ -1305,7 +1304,7 @@ function arRender(){
   if(!d.svs || !g.length){ box.innerHTML=`<div class="card state">${esc(t("ar.none"))}</div>`; return; }
   const day=fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"});
   const num=v=>Number(v||0).toLocaleString("en-US");
-  const medal=i=>i<3?["🥇","🥈","🥉"][i]:i===3?`<svg class="m4" viewBox="0 0 32 32" aria-label="4" role="img"><path d="M9 2h6l4 10h-6z" fill="#7d8ca3"/><path d="M23 2h-6l-4 10h6z" fill="#5d6b80"/><circle cx="16" cy="20" r="10" fill="#9aa5b4"/><circle cx="16" cy="20" r="7.6" fill="#b9c2ce" stroke="#8592a3" stroke-width="1"/><text x="16" y="24.2" text-anchor="middle" font-size="11" font-weight="800" font-family="system-ui,sans-serif" fill="#4d5868">4</text></svg>`:String(i+1);
+  const medal=i=>i<4?["🥇","🥈","🥉","🏅"][i]:String(i+1);
   box.innerHTML=`<div class="card">
     <div class="rkTblT" style="margin-top:0">⚔️ ${esc(t("rk.tblT").replace("{date}",day))}</div>
     <table class="arTbl"><thead><tr><th>#</th><th>${esc(t("rk.colTag"))}</th><th>${esc(t("ar.colTotal"))}</th></tr></thead>
