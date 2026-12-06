@@ -1613,7 +1613,8 @@ function foPlan2(rows, hold, weeks, dist){
   const tags=rows.map(r=>r.tag), rank={}; tags.forEach((tg,i)=>{ rank[tg]=i; });
   // 부맹 태그 → 본맹
   const own={}; rows.forEach(r=>{ own[r.tag]=r.tag; (r.subs||[]).forEach(s=>{ own[s.tag]=r.tag; }); });
-  const h0={}; Object.entries(hold||{}).forEach(([b,tg])=>{ const g=own[tg]; if(g) h0[b]=g; });
+  // 보유 값: "연맹" 또는 "연맹:실제 주인(부맹·빈 연맹)"
+  const h0={}, hOwn={}; Object.entries(hold||{}).forEach(([b,v])=>{ const [tg,o]=String(v).split(":"); const g=own[tg]; if(g){ h0[b]=g; hOwn[b]=o||(tg!==g?tg:""); } });
   const reset=weeks.map(wk=>wk.phase===1);
   const grid={}, isNew={}, by={}; [...B.sh,...B.ft].forEach(b=>{ grid[b]=Array(W).fill(""); isNew[b]=Array(W).fill(false); by[b]=Array(W).fill(""); });
 
@@ -1713,12 +1714,14 @@ function foPlan2(rows, hold, weeks, dist){
   for(let gi=fRows.length-1, st=end; gi>=0; gi--){ cnt[fRows[gi].tag]=S[gi][st.pick].n; st=gi?layers[gi-1].get(st.par):null; }
 
   /* ---------- 요새: 어느 요새를 누가 (가진 건 유지, 새로 필요하면 가까운 빈 요새) ---------- */
-  let held={}; B.ft.forEach(b=>{ if(h0[b]&&cnt[h0[b]]) held[b]=h0[b]; });
+  // held: 요새 → 연맹(본맹 기준), owner: 요새 → 실제 주인 (본맹이면 "")
+  let held={}, owner={}; B.ft.forEach(b=>{ if(h0[b]&&cnt[h0[b]]){ held[b]=h0[b]; owner[b]=hOwn[b]||""; } });
   for(let w=0;w<W;w++){
-    if(reset[w]) held={};
-    const next={}, need={};
-    fRows.forEach(r=>{ const mine=B.ft.filter(b=>held[b]===r.tag).sort((a,b)=>dist(r.tag,a)-dist(r.tag,b));
-      const keep=mine.slice(0,cnt[r.tag][w]); keep.forEach(b=>{ next[b]=r.tag; }); need[r.tag]=cnt[r.tag][w]-keep.length; });
+    if(reset[w]){ held={}; owner={}; }
+    const next={}, nOwner={}, need={};
+    // 줄여야 하면 부맹·빈 연맹이 가진 것부터 내려놓음 (본맹 것은 최대한 유지), 그다음 가까운 순
+    fRows.forEach(r=>{ const mine=B.ft.filter(b=>held[b]===r.tag).sort((a,b)=>(owner[a]?1:0)-(owner[b]?1:0)||dist(r.tag,a)-dist(r.tag,b));
+      const keep=mine.slice(0,cnt[r.tag][w]); keep.forEach(b=>{ next[b]=r.tag; nOwner[b]=owner[b]||""; by[b][w]=owner[b]||""; }); need[r.tag]=cnt[r.tag][w]-keep.length; });
     const pairs=[]; fRows.forEach(r=>{ if(need[r.tag]>0) B.ft.forEach(b=>{ if(!next[b]) pairs.push([dist(r.tag,b)+rank[r.tag]*1e-6,r.tag,b]); }); });
     pairs.sort((a,b)=>a[0]-b[0]);
     const gained={}, helpPool=HELPERS.slice();
@@ -1726,17 +1729,20 @@ function foPlan2(rows, hold, weeks, dist){
     // 등록하는 연맹: 본맹 → 부맹 → 빈 연맹(377, SIM)
     fRows.forEach(r=>{ const list=(gained[r.tag]||[]).sort((a,b)=>dist(r.tag,a)-dist(r.tag,b));
       const regs=[r.tag,...(r.subs||[]).map(s=>s.tag)];
-      list.forEach((b,i)=>{ isNew[b][w]=true; by[b][w]=i<regs.length?(i?regs[i]:""):(helpPool.shift()||"?"); }); });
+      list.forEach((b,i)=>{ isNew[b][w]=true; by[b][w]=i<regs.length?(i?regs[i]:""):(helpPool.shift()||"?"); nOwner[b]=by[b][w]; }); });
     B.ft.forEach(b=>{ grid[b][w]=next[b]||""; });
-    held=next;
+    held=next; owner=nOwner;
   }
   // 성채 새 등록 표시
   B.sh.forEach(b=>{ for(let w=0;w<W;w++){ const tg=grid[b][w]; isNew[b][w]=!!tg&&(reset[w]||(w===0?h0[b]!==tg:grid[b][w-1]!==tg)); } });
+  // 검사: 실제 연맹(본맹·부맹·빈 연맹 각각) 단위로 한 주에 요새 새 등록 1개
+  for(let w=0;w<W;w++){ const c={}; B.ft.forEach(b=>{ if(isNew[b][w]){ const who=by[b][w]||grid[b][w]; c[who]=(c[who]||0)+1; } }); if(Object.values(c).some(v=>v>1)) return {error:"ft_reg"}; }
   return {grid, isNew, by, B, cnt};
 }
 const FO_BLD=["SH1","SH2","SH3","SH4","FT1","FT2","FT3","FT4","FT5","FT6","FT7","FT8","FT9","FT10","FT11","FT12"];
 // 새 등록 표시 다시 계산: 지난주(첫 주는 보유 현황)와 다르면 새 등록, 리셋 주는 모두 새 등록
-function foMarkNew(grid, hold, weeks){ const isNew={}; FO_BLD.forEach(b=>{ isNew[b]=(grid[b]||[]).map((tg,w)=>!!tg&&(weeks[w].phase===1||(w===0?(hold||{})[b]!==tg:grid[b][w-1]!==tg))); }); return isNew; }
+function foHoldGroup(v){ const tg=String(v||"").split(":")[0]; const g=((FO.data&&FO.data.groups)||[]).find(x=>x.tag===tg||(x.subs||[]).some(s=>s.tag===tg)||(FIXED_SUBS[x.tag]||[]).includes(tg)); return g?g.tag:tg; }
+function foMarkNew(grid, hold, weeks){ const isNew={}; FO_BLD.forEach(b=>{ isNew[b]=(grid[b]||[]).map((tg,w)=>!!tg&&(weeks[w].phase===1||(w===0?foHoldGroup((hold||{})[b])!==tg:grid[b][w-1]!==tg))); }); return isNew; }
 // 규칙 위반: 한 연맹이 한 주에 같은 종류를 2개 이상 새로 등록
 function foViolations(grid,isNew,weeks){ const bad={}; weeks.forEach((wk,w)=>{ ["S","F"].forEach(k=>{ const c={}; FO_BLD.filter(b=>b[0]===k).forEach(b=>{ if(isNew[b][w]){ const tg=grid[b][w]; (c[tg]=c[tg]||[]).push(b); } }); Object.values(c).forEach(list=>{ if(list.length>1) list.forEach(b=>{ bad[b+"_"+w]=1; }); }); }); }); return bad; }
 function foBName(b){ return t(b[0]==="S"?"plan.sh":"plan.ft").replace("{n}",b.slice(2)); }
@@ -1811,7 +1817,9 @@ function foRender(){
     return `<h3 class="plSumT">${esc(t("plan.sumT"))}</h3><table class="arTbl foTbl"><thead><tr><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th><th>${esc(t("fo.colDiff"))}</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><td>${chip(r.tag)}</td><td class="num ${gs[r.tag]<r.sh?"short":""}">${gs[r.tag]} / ${r.sh}</td><td class="num ${gf[r.tag]<r.ft?"short":""}">${gf[r.tag]} / ${r.ft}</td><td class="num diff">${pm(gs[r.tag]-r.sh+gf[r.tag]-r.ft)}</td></tr>`).join("")}</tbody></table>`; };
   if(onPlan){
-    const holdOpts=b=>`<option value="">${esc(t("plan.none"))}</option>`+rows.map(r=>`<option value="${esc(r.tag)}" ${FO.hold[b]===r.tag?"selected":""}>${esc(r.tag)}</option>`).join("");
+    const holdList=[]; rows.forEach(r=>{ holdList.push([r.tag,r.tag]); (r.subs||[]).map(x=>x.tag).concat((FIXED_SUBS[r.tag]||[]).filter(x=>!(r.subs||[]).some(y=>y.tag===x))).forEach(sb=>holdList.push([sb,`${sb} (${r.tag})`])); });
+    const holdOpts=b=>{ const cur=FO.hold[b]; const list=holdList.slice(); if(cur&&!list.some(x=>x[0]===cur)){ const [g,o]=cur.split(":"); list.push([cur,o?`${o} (${g})`:cur]); }
+      return `<option value="">${esc(t("plan.none"))}</option>`+list.map(([v,l])=>`<option value="${esc(v)}" ${cur===v?"selected":""}>${esc(l)}</option>`).join(""); };
     const holdN=Object.values(FO.hold).filter(Boolean).length;
     const card=`<div class="card"><p class="help foDesc" style="margin-top:0">${esc(t("plan.desc"))}</p>
       <details class="plHold" ${FO.holdOpen?"open":""}><summary>${esc(t("plan.holdT"))}${holdN?` · ${holdN}`:""}</summary>
