@@ -381,11 +381,15 @@
   .rwSel{flex-shrink:0;min-width:96px;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:700}
   .rwBadge{flex-shrink:0;display:inline-block;min-width:64px;text-align:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(127,127,127,.12);color:var(--text2)}
   .rwBadge.rwGeneral,.rwSel.rwGeneral{background:#FFF2CC;color:#7a5a00}.rwBadge.rwOfficer,.rwSel.rwOfficer{background:#D9E1F2;color:#1f3a6b}.rwBadge.rwSoldier,.rwSel.rwSoldier{background:#EDE7F6;color:#4a2f7a}
-  .rwChat{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
   .rwGrp{padding:10px 0;border-bottom:1px solid var(--line2)}.rwGrp:last-of-type{border-bottom:0}
   .rwGrpH{display:flex;align-items:center;gap:8px;margin-bottom:6px}
   .rwNames{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px}
-  .rwTot{font-variant-numeric:tabular-nums;font-weight:700;color:var(--text)}
+  .rwTblWrap{overflow-x:auto;margin:0 -4px}
+  .rwTbl{width:100%;border-collapse:collapse;font-size:14.5px}
+  .rwTbl th{text-align:start;font-size:12.5px;color:var(--text2);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line2);white-space:nowrap}
+  .rwTbl td{padding:7px 6px;border-bottom:1px solid var(--line2);vertical-align:middle}
+  .rwTbl .rk{color:var(--text2);font-weight:700;width:28px}.rwTbl .nm{font-weight:700;word-break:break-word}
+  .rwTbl .num,.block .num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
   .ckGate{padding:14px;border:1.5px solid var(--err);border-radius:12px;color:var(--err)} .ckGate .help{color:var(--text2)}
   .plEdit{margin:12px 0 8px} .plEdit label{display:block;font-size:13px;font-weight:700;color:var(--text2);margin-bottom:4px}
   .plAcc{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
@@ -3256,6 +3260,8 @@ async function rwLoad(){
   catch(e){ RW.err=true; }
   RW.loading=false; const p=currentPage(); if(p==="r5rew"||p==="r5rewedit") renderR5();
 }
+const RW_MODE={SUPREME:"👑 Supreme President",PRESIDENT:"🎖️ President"};
+function rwModeTxt(st){ return st==="NONE"?esc(t("rw.noRew")):`${esc(RW_MODE[st])} · ${esc(rwQuota(st))}`; }
 function rwQuota(st){ const q=RW.data&&RW.data.quota&&RW.data.quota[st]; return q?t("rw.quota").replace("{g}",q.general).replace("{o}",q.officer).replace("{s}",q.soldier):""; }
 function rwStateBox(box){
   box.innerHTML=RW.err?`<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="rwRetry">${esc(t("res.refresh"))}</button></div></div>`:`<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`;
@@ -3272,22 +3278,20 @@ function rwRunRender(){
   const st=rwStatus();
   const lastTile=rw?`<div class="runOk"><b>🕒 ${esc(t("r5.last"))}</b>${esc(fmtStamp(rw.runAt,true))}<br><small class="help">(${esc(tzName())})${rw.by?` · ${esc(rw.by)}`:""}</small></div>`
     :`<div class="runNeed"><b>🕒 ${esc(t("r5.last"))}</b>${esc(t("r5.none"))}<br><small class="help needTxt">${esc(t("r5.needRun"))}</small></div>`;
-  const plTile=`<div class="${d.plOk?"":"runNeed"}"><b>🔗 ${esc(t("soon.ra"))}</b>${d.plOk?`✅ ${esc(t("r5.people").replace("{n}",d.plN||0))}<br><small class="help">${esc(d.plOk.by||"")} · ${esc(fmtStamp(d.plOk.at,true))}</small>`
-    :d.plStale&&d.newN?`<span class="newApply">${esc(t("rw.newShort").replace("{n}",d.newN))}</span><br><small class="help needTxt">${esc(t("rw.plRe"))}</small>`
-    :`-<br><small class="help needTxt">${esc(t(d.plStale?"rw.plRe":"ck.need"))}</small>`}</div>`;
+  const appTile=`<div><b>👥 ${esc(t("r5.applyT"))}</b>${esc(t("r5.people").replace("{n}",d.apply||0))}${d.plStale&&d.newN?`<br><small class="newApply">+${esc(t("r5.sinceRunShort").replace("{n}",d.newN))}</small>`:""}<br><small class="help">🔗 ${esc(t("soon.ra"))} ${d.plOk?"✓":"-"}</small></div>`;
   const seg=(k,lbl)=>`<div class="rwSegRow"><b>${esc(t(lbl))}</b><div class="rwSeg">${["W","L"].map(v=>`<button type="button" class="${RW[k]===v?"on":""}" data-k="${k}" data-v="${v}" ${RW.running?"disabled":""}>${esc(t(v==="W"?"rw.win":"rw.lose"))}</button>`).join("")}</div></div>`;
-  const gate=!d.plOk?(d.plStale?`<div class="ckGate"><b>⚠️ ${esc(d.newN?t("rw.plNew").replace("{n}",d.newN):t("rw.staleT"))}</b><p class="help" style="margin:4px 0 12px">${esc(t("rw.plNewD"))}</p><a class="btn primary wide" href="#r5plist">🔗 ${esc(t("ck.goStep").replace("{step}",t("soon.ra")))}</a></div>`:stepGate("soon.ra","#r5plist","🔗")):"";
+  const gate=!d.plOk?`${d.plStale?`<p class="note" style="margin:0 0 14px"><b>${esc(d.newN?t("rw.plNew").replace("{n}",d.newN):t("rw.staleT"))}</b> — ${esc(t("rw.plNewD"))}</p>`:""}${stepGate("soon.ra","#r5plist","🔗")}`:"";
   box.innerHTML=`<div class="card">
       <div class="r5info">
         <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fmtDay(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(svsMs,{weekday:"short"})+")"):"-"}</div>
-        <div><b>📅 ${esc(t("pl.rangeT"))}</b>${rg.from?`${esc(ymd(rg.from))} ~ ${esc(ymd(rg.to))}`:"-"}${d.apply!=null?`<br><small class="help">👥 ${esc(t("r5.people").replace("{n}",d.apply))}</small>`:""}</div>
-        ${plTile}
+        <div><b>📅 ${esc(t("pl.rangeT"))}</b>${rg.from?`${esc(ymd(rg.from))} ~ ${esc(ymd(rg.to))}`:"-"}</div>
+        ${appTile}
         ${lastTile}
       </div>
       ${gate||`${rw&&rw.stale?`<p class="note" style="margin:0 0 14px"><b>${esc(t("rw.staleT"))}</b> — ${esc(t("pl.rerunHint"))}</p>`:""}
       <div class="rwLbl">${esc(t("rw.pick"))}</div>
       ${seg("prep","rw.prepT")}${seg("battle","rw.battleT")}
-      <div class="rwRes${st?"":" none"}">${st?(st==="NONE"?`🎁 ${esc(t("rw.noRew"))}`:`🎁 ${esc(rwQuota(st))}`):esc(t("rw.pickHint"))}</div>
+      <div class="rwRes${st?"":" none"}">${st?rwModeTxt(st):esc(t("rw.pickHint"))}</div>
       <button class="btn ${rw&&!rw.stale?"ghost":"primary"} wide" id="rwRun" style="min-height:50px;margin-top:14px" ${RW.running||!st?"disabled":""}>${RW.running?`<span class="spin sm"></span>${esc(t("rw.running"))}`:`▶ ${esc(t(rw?"plan.rerun":"rw.runBtn"))}`}</button>`}
     </div>
     ${rw&&!RW.running?nextBtn("ck.nxRew","#r5rewedit"):""}`;
@@ -3295,7 +3299,7 @@ function rwRunRender(){
   const rb=box.querySelector("#rwRun"); if(rb) rb.onclick=()=>{ const stt=rwStatus(); if(RW.running||!stt) return;
     const ed=rw&&rw.edited, warn=ed?t("rw.reEd").replace("{date}",fmtStamp(ed.at,true)).replace("{who}",ed.by||""):rw?t("rw.reD"):"";
     const lbl=`${t("rw.prepT")} ${t(RW.prep==="W"?"rw.win":"rw.lose")} · ${t("rw.battleT")} ${t(RW.battle==="W"?"rw.win":"rw.lose")}`;
-    const ov=overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 6px">${esc(t(rw?"r5.confirmRe":"r5.confirm"))}</p><p class="help" style="margin:0 0 14px">${esc(lbl)} → ${esc(stt==="NONE"?t("rw.noRew"):rwQuota(stt))}${warn?`<br>${esc(warn)}`:""}</p>
+    const ov=overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 6px">${esc(t(rw?"r5.confirmRe":"r5.confirm"))}</p><p class="help" style="margin:0 0 14px">${esc(lbl)} → ${rwModeTxt(stt)}${warn?`<br>${esc(warn)}`:""}</p>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="rwNo">${esc(t("r5.cancel"))}</button><button class="btn primary" id="rwYes">▶ ${esc(t(rw?"plan.rerun":"rw.runBtn"))}</button></div></div>`);
     ov.querySelector("#rwNo").onclick=()=>ov.remove();
     ov.querySelector("#rwYes").onclick=async()=>{ ov.remove(); RW.running=true; rwRunRender();
@@ -3326,9 +3330,9 @@ function rwEditRender(){
   const list=rows.filter(r=>!qq||[r.name,r.alliance].some(v=>String(v||"").toLowerCase().includes(qq)));
   const saveBtn=`<button class="btn primary wide" id="rwSave" ${RW.saving?"disabled":""}>${RW.saving?`<span class="spin sm"></span>`:"💾 "}${esc(t("ck.save"))}</button>`;
   box.innerHTML=`
-    ${rw.stale?`<div class="card" style="margin-bottom:14px"><p class="note" style="margin:0 0 12px"><b>${esc(t("rw.staleT"))}</b> — ${esc(t("rw.staleD"))}</p><a class="btn ghost small" href="#r5rew">🎁 ${esc(t("soon.rewRun"))} ›</a></div>`:""}
+    ${rw.stale?`<div class="card" style="margin-bottom:14px"><p class="note" style="margin:0 0 12px"><b>${esc(t("rw.staleT"))}</b> — ${esc(t("rw.staleD"))}</p><a class="btn primary wide" href="#r5rew">🎁 ${esc(t("ck.goStep").replace("{step}",t("soon.rewRun")))}</a></div>`:""}
     <div class="card">
-      <p class="help" style="margin:0 0 10px">⚔️ ${esc(t("rw.st_"+rw.status))}${rw.status!=="NONE"?` · ${esc(rwQuota(rw.status))}`:` · ${esc(t("rw.noRew"))}`}</p>
+      <p class="help" style="margin:0 0 10px">${rwModeTxt(rw.status)}</p>
       ${rw.status!=="NONE"?rwSumHtml(rows,rwCur,q):""}
       <div class="apTop" style="margin-top:14px"><b>${esc(t("r5.people").replace("{n}",rows.length))}</b><input type="search" id="rwQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(RW.q)}"></div>
       <div class="apList">${list.map(r=>{ const c=rwCur(r); return `<div class="apRow rwRow"><span class="plNo">${r.rank}</span>
@@ -3336,15 +3340,12 @@ function rwEditRender(){
         <select class="rwSel rw${c||"None"}" data-key="${esc(r.key)}" aria-label="${esc(t("rw.colRew"))}">${RW_KINDS.map(k=>`<option value="${k}"${c===k?" selected":""}>${k}</option>`).join("")}<option value=""${!c?" selected":""}>—</option></select></div>`; }).join("")}</div>
       ${rw.edited?`<p class="help" style="margin:10px 0 0">✏️ ${esc(t("ck.editedBy").replace("{who}",rw.edited.by||"").replace("{time}",fmtStamp(rw.edited.at,true)))}</p>`:""}
     </div>
-    ${rw.status!=="NONE"?`<div class="fpHead"><h2 class="secT">💬 ${esc(t("rw.chatT"))}</h2><button type="button" class="plCopy" id="rwCopy">📋 ${esc(t("res.copy"))}</button></div>
-    <div class="card"><pre class="rwChat">${esc(rwChat(rows,rwCur))}</pre></div>`:""}
     <div class="foSaveBar" style="margin-top:22px">
       ${pubBar(d.pub, rw.runAt, dirty, saveBtn, "rwOk", "rwOff")}
       <div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="#rew">🏅 ${esc(t("rw.view"))} ›</a>${rw.url?`<a class="btn ghost small" href="${esc(rw.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}${!dirty?pubOffBtn(d.pub,"rwOff"):""}</div>
     </div>`;
   const qi=box.querySelector("#rwQ"); if(qi) qi.oninput=()=>{ RW.q=qi.value; const pos=qi.selectionStart; rwEditRender(); const n=document.getElementById("rwQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
   box.querySelectorAll(".rwSel").forEach(sel=>sel.onchange=()=>{ RW.edit[sel.dataset.key]=sel.value; rwEditRender(); });
-  const cp=box.querySelector("#rwCopy"); if(cp) cp.onclick=()=>copyText(rwChat(rows,rwCur));
   const sv=box.querySelector("#rwSave"); if(sv) sv.onclick=async()=>{ if(RW.saving) return; RW.saving=true; rwEditRender();
     try{ const j=await r5Call({type:"r5_rew_save", token:R5.token, runAt:rw.runAt, rewards:RW.edit});
       if(j.ok){ RW.data=j; RW.edit={}; RWP.state="idle"; toast(t("ck.saved")); }
@@ -3359,7 +3360,7 @@ function rwEditRender(){
   const off=box.querySelector("#rwOff"); if(off) off.onclick=()=>pubOffAsk("rew", d.svs, ()=>{ d.pub=null; RWP.state="idle"; rwEditRender(); });
 }
 /* ---------- 일반 탭: 준비전 개인 순위 · 포상 (공지된 것만) ---------- */
-const RWP={data:null, state:"idle", q:""};
+const RWP={data:null, state:"idle"};
 async function rewPubLoad(){
   if(RWP.state==="loading") return; RWP.state="loading"; rewPubRender();
   try{ const j=await (await fetch(CONFIG.endpoint+"?action=reward")).json(); RWP.data=j&&j.ok?j:null; RWP.state=RWP.data?"ready":"error"; }
@@ -3373,17 +3374,17 @@ function rewPubRender(){
   const d=RWP.data;
   if(!d){ box.innerHTML=`<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="rwpRetry">${esc(t("res.refresh"))}</button></div></div>`; box.querySelector("#rwpRetry").onclick=()=>{ RWP.state="idle"; rewPubRender(); }; return; }
   if(d.notYet||!d.rows){ box.innerHTML=`<div class="card state">${esc(t("rw.pubSoon"))}</div>`; return; }
-  const rows=d.rows, cur=r=>r.reward||"", svsTxt=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
-  const qq=RWP.q.trim().toLowerCase(), list=rows.filter(r=>!qq||[r.name,r.alliance].some(v=>String(v||"").toLowerCase().includes(qq)));
-  box.innerHTML=`<p class="help" style="margin:-6px 2px 12px">⚔️ ${esc(t("rw.basis").replace("{date}",svsTxt))}</p>
-    ${d.status==="NONE"?`<div class="card state" style="margin-bottom:14px">${esc(t("rw.noneNote"))}</div>`
-    :`<div class="card">${RW_KINDS.map(k=>{ const ns=rows.filter(r=>cur(r)===k); return `<div class="rwGrp"><div class="rwGrpH"><span class="rwBadge rw${k}">${k}</span><small class="help">${ns.length}</small></div><div class="rwNames">${ns.map(r=>`<span>${esc(r.name)}</span>`).join("")||"—"}</div></div>`; }).join("")}
-      <div class="btnRow left" style="margin-top:10px"><button type="button" class="plCopy" id="rwpCopy">📋 ${esc(t("res.copy"))}</button></div></div>`}
-    <h2 class="secT" style="margin-top:22px">${esc(t("rw.rankT"))}</h2>
-    <div class="card"><div class="apTop"><b>${esc(t("r5.people").replace("{n}",rows.length))}</b><input type="search" id="rwpQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(RWP.q)}"></div>
-      <div class="apList">${list.map(r=>`<div class="apRow rwRow"><span class="plNo">${r.rank}</span><div class="apWho"><b>${esc(r.name||"-")}</b><span>[${esc(r.alliance||"-")}] · <b class="rwTot">${rkFmt(r.total)}</b></span></div>${r.reward?`<span class="rwBadge rw${r.reward}">${r.reward}</span>`:`<span class="rwBadge">—</span>`}</div>`).join("")}</div></div>`;
-  const cp=box.querySelector("#rwpCopy"); if(cp) cp.onclick=()=>copyText(rwChat(rows,cur));
-  const qi=box.querySelector("#rwpQ"); if(qi) qi.oninput=()=>{ RWP.q=qi.value; const pos=qi.selectionStart; rewPubRender(); const n=document.getElementById("rwpQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
+  const rows=d.rows, svsTxt=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
+  const groups=(d.status==="NONE"?[]:RW_KINDS.map(k=>[k,rows.filter(r=>r.reward===k)])).concat([["",rows.filter(r=>!r.reward)]]).filter(g=>g[1].length);
+  const meta=`<div class="meta">${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}<span>${rwModeTxt(d.status)}</span>${d.status!=="NONE"?`<button class="btn ghost small" data-rwall style="margin-inline-start:auto">📋 ${esc(t("res.copy"))}</button>`:""}</div>`;
+  const block=([k,list],bi)=>`<div class="card block">
+      <div class="block-head"><h3>${k?`<span class="rwBadge rw${k}">${k}</span>`:`<span class="rwBadge">${esc(t("rw.noRew"))}</span>`} <small class="help">${esc(t("r5.people").replace("{n}",list.length))}</small></h3>
+        ${k?`<button class="btn ghost small" data-rwcopy="${bi}">📋 ${esc(t("res.copy"))}</button>`:""}</div>
+      <table><thead><tr><th>#</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.name"))}</th><th class="num">${esc(t("rk.colPts"))}</th></tr></thead>
+      <tbody>${list.map(r=>`<tr><td class="time">${r.rank}</td><td>${esc(r.alliance||"")}</td><td class="name">${esc(r.name)}</td><td class="num">${rkFmt(r.total)}</td></tr>`).join("")}</tbody></table></div>`;
+  box.innerHTML=(d.status==="NONE"?`<div class="card state" style="margin-bottom:14px">${esc(t("rw.noneNote"))}</div>`:"")+meta+groups.map(block).join("");
+  box.querySelectorAll("[data-rwcopy]").forEach(b=>b.onclick=()=>{ const [k,list]=groups[+b.dataset.rwcopy]; copyText(`${k}: ${list.map(r=>r.name).join(", ")}`); });
+  const ca=box.querySelector("[data-rwall]"); if(ca) ca.onclick=()=>copyText(rwChat(rows,r=>r.reward||""));
 }
 /* ---------- R5: 사이트에서 스케줄 직접 수정 (엑셀처럼 칸에 바로 입력, 칸에서 나가면 자동 저장) ---------- */
 const ED = { data:null, loading:false, err:"", day:null, pend:{}, saving:false };
