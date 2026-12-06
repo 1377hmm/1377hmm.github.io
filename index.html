@@ -1304,11 +1304,11 @@ function arRender(){
   if(!d.svs || !g.length){ box.innerHTML=`<div class="card state">${esc(t("ar.none"))}</div>`; return; }
   const day=fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"});
   const num=v=>Number(v||0).toLocaleString("en-US");
-  const medal=i=>i<3?["🥇","🥈","🥉"][i]:String(i+1);
+  const medal=i=>i<4?["🥇","🥈","🥉","🏅"][i]:String(i+1);
   box.innerHTML=`<div class="card">
     <div class="rkTblT" style="margin-top:0">⚔️ ${esc(t("rk.tblT").replace("{date}",day))}</div>
     <table class="arTbl"><thead><tr><th>#</th><th>${esc(t("rk.colTag"))}</th><th>${esc(t("ar.colTotal"))}</th></tr></thead>
-    <tbody>${g.map((x,i)=>`<tr class="${i<3?"top":""}"><td class="no">${medal(i)}</td>
+    <tbody>${g.map((x,i)=>`<tr class="${i<4?"top":""}"><td class="no">${medal(i)}</td>
       <td><b>${esc(x.tag)}</b>${x.subs&&x.subs.length?`<span class="subs"> + ${x.subs.map(s=>esc(s.tag)).join(" · ")}</span>`:""}</td>
       <td class="pts">${num(x.total)}</td></tr>`).join("")}</tbody></table>
   </div>`;
