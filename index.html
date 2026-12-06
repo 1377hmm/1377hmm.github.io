@@ -1532,6 +1532,8 @@ async function renderR5(){
   const box = document.getElementById("r5Box"); if(!box) return;
   if(R5.token && !R5.checked){
     ({r5sched:document.getElementById("r5sBox"), r5edit:document.getElementById("r5eBox"), r5rank:document.getElementById("r5rBox")}[currentPage()] || box).innerHTML = `<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`;
+    // 순위 페이지면 저장된 순위도 로그인 확인과 동시에 불러옴
+    if(currentPage()==="r5rank" && !RK.data && !RK.loading) rkLoad();
     // 확인 요청은 한 번만 (동시에 여러 번 그려도 같은 결과를 기다림)
     if(!R5.pending) R5.pending = r5Call({type:"r5_me", token:R5.token})
       .then(j=>{ if(j.ok) R5.me=j; else r5Clear(); R5.checked=true; })
@@ -1556,8 +1558,14 @@ async function renderR5(){
       return;
     }
     if(page==="r5rank"){
-      const rb=document.getElementById("r5rBox"); rb.innerHTML=rkHtml(); rkBind(rb);
-      if(!RK.data && !RK.loading) rkLoad();
+      const rb=document.getElementById("r5rBox");
+      // 저장된 순위까지 다 불러온 뒤에 화면을 그림 (그 전에는 확인 중 표시 유지)
+      if(!RK.data && !RK.err){
+        rb.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`;
+        if(!RK.loading) rkLoad();
+        return;
+      }
+      rb.innerHTML=rkHtml(); rkBind(rb);
       return;
     }
     const svsMs = R5.me.svs ? Date.parse(R5.me.svs+"T00:00:00Z") : null;
