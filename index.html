@@ -249,7 +249,7 @@
   .plTop .plHold{margin:14px 0}
   .plRunNote{text-align:center;margin:8px 0 0}
   .plResT{margin:22px 2px 10px}
-  .plTop+.plResT{margin-top:36px}
+  .plTop+.plResT,.plRes+.plResT{margin-top:36px}
   .plSchedT{margin:0 0 8px;font-size:15px}
   .plSec2{margin-top:26px!important;padding-top:18px;border-top:1px solid var(--line)}
   .plEven td{font-size:14px;color:var(--text2)}
@@ -1822,7 +1822,8 @@ function foRender(){
   if(FO.key!==key){ FO.key=key; FO.edit={sh:{},ft:{}}; FO.holdDirty=false;
     // 시작 보유 현황: 저장된 값 → 없으면 지난 스케줄 마지막 주로 채우고 확인 받기
     const h0=sv0&&sv0.hold&&Object.keys(sv0.hold).length?sv0.hold:null, pv=FO.fort&&FO.fort.svs===d.svs&&FO.fort.prev;
-    FO.holdOk=false; FO.hold=Object.assign({}, h0||(pv&&pv.last)||{}); FO.holdPrev=!h0&&pv&&pv.last&&Object.keys(pv.last).length?pv:null; if(FO.holdPrev) FO.holdOpen=true; }
+    // 이미 확인하고 실행한 스케줄이 있으면 확인된 상태로 시작 (점령 현황을 고치면 다시 확인 필요)
+    FO.holdOk=!!(sv0&&sv0.sched); FO.hold=Object.assign({}, h0||(pv&&pv.last)||{}); FO.holdPrev=!h0&&pv&&pv.last&&Object.keys(pv.last).length?pv:null; if(FO.holdPrev) FO.holdOpen=true; }
   const sv=FO.fort&&FO.fort.svs===d.svs&&FO.fort.rows&&FO.fort.rows.length?FO.fort:null, svMap={};
   if(sv) sv.rows.forEach(r=>{ svMap[r.tag]=r; });
   rows.forEach(r=>{ r.calc={sh:r.sh, ft:r.ft}; r.base={sh:sv?(svMap[r.tag]?svMap[r.tag].sh:0):r.sh, ft:sv?(svMap[r.tag]?svMap[r.tag].ft:0):r.ft};
