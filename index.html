@@ -2166,11 +2166,11 @@ function fortRender(){
     return L.join("\n"); };
   const basis=sc&&FP.data.svs?`<p class="help" style="margin:-6px 2px 0">⚔️ ${esc(t("fo.basis").replace("{date}",fmtDay(Date.parse(FP.data.svs+"T00:00:00Z"),{month:"long",day:"numeric"})))}</p>`:"";
   box.innerHTML=`${FP.state==="loading"?`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`
-      :sc?`${basis}
+      :sc?`${basis}<button type="button" class="btn ghost foMapBtn" data-fomap style="margin-top:12px">🗺️ ${esc(t("fo.mapBtn"))}</button>
       <div class="fpHead"><h2 class="secT">${esc(t("plan.countsT"))}</h2><button type="button" class="plCopy" data-fpcnt>📋 ${esc(t("res.copy"))}</button></div>
       <div class="card"><table class="arTbl foTbl plSumTbl"><thead><tr><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th></tr></thead>
         <tbody>${cl.map(([tg,x])=>`<tr><td><b>${esc(tg)}</b></td><td class="num">${x.sh}</td><td class="num">${x.ft}</td></tr>`).join("")}</tbody></table></div>
-      <div class="fpHead" style="margin-top:22px"><h2 class="secT">${esc(t("fo.schedT"))}</h2><button type="button" class="plCopy" data-fomap>🗺️ ${esc(t("fo.mapBtn"))}</button></div><div class="card">${foGridHtml(sc,{copy:true,noLegend:true})}<p class="help plLegend plLegendT">${foBuffLegend()}${esc(t("plan.blueNote")).replace("{blue}",`<span class="plTxt nw">${esc(t("plan.blue"))}</span>`)}${FO_BLD.some(b=>(sc.by&&sc.by[b]||[]).some(Boolean))?` · ${esc(t("plan.byNote"))}`:""}</p></div>`
+      <h2 class="secT" style="margin-top:22px">${esc(t("fo.schedT"))}</h2><div class="card">${foGridHtml(sc,{copy:true,noLegend:true})}<p class="help plLegend plLegendT">${foBuffLegend()}${esc(t("plan.blueNote")).replace("{blue}",`<span class="plTxt nw">${esc(t("plan.blue"))}</span>`)}${FO_BLD.some(b=>(sc.by&&sc.by[b]||[]).some(Boolean))?` · ${esc(t("plan.byNote"))}`:""}</p></div>`
       :`<div class="card state">${esc(t("fo.resSoon"))}</div>`}`;
   if(sc){ box.querySelectorAll("[data-fcopy]").forEach(btn=>btn.onclick=()=>copyText(wkText(+btn.dataset.fcopy))); const cb=box.querySelector("[data-fpcnt]"); if(cb) cb.onclick=()=>copyText(cntText()); }
 }
