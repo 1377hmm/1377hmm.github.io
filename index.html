@@ -2635,6 +2635,8 @@ async function renderR5(){
       box.innerHTML = `
         <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.who||"R5")}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
         <div class="homeLinks two r5menu">
+          ${soonCard("📝","soon.stInfo","soon.stInfoD")}${soonCard("🤝","soon.alInfo","soon.alInfoD")}
+          <hr class="r5div">
           <a class="card homeLink" href="#r5pos"><span class="ic">⚙️</span><div><b>${esc(t("ap.title"))}</b><span>${esc(t("ap.cardD"))}</span></div><span class="arr">›</span></a>
           <a class="card homeLink" href="#r5apps"><span class="ic">📋</span><div><b>${esc(t("ap.title2"))}</b><span>${esc(t("ap.cardD2"))}</span></div><span class="arr">›</span></a>
           <a class="card homeLink" href="#r5sched"><span class="ic">🗓️</span><div><b>${esc(t("r5.schedT"))}</b><span>${esc(t("r5.schedD"))}</span></div><span class="arr">›</span></a>
@@ -2643,8 +2645,7 @@ async function renderR5(){
           ${soonCard("🏅","soon.rp","soon.rpD")}${soonCard("🔗","soon.ra","soon.raD")}${soonCard("🎁","soon.rewRun","soon.rewRunD")}${soonCard("✏️","soon.rewEdit","soon.rewEditD")}
           <hr class="r5div">
           <a class="card homeLink" href="#r5rank"><span class="ic">📊</span><div><b>${esc(t("soon.arank"))}</b><span>${esc(t("rk.cardD"))}</span></div><span class="arr">›</span></a><a class="card homeLink" href="#r5fort"><span class="ic">🏯</span><div><b>${esc(t("soon.fortRun"))}</b><span>${esc(t("soon.fortRunD"))}</span></div><span class="arr">›</span></a><a class="card homeLink" href="#r5plan"><span class="ic">🗓️</span><div><b>${esc(t("plan.title"))}</b><span>${esc(t("plan.cardD"))}</span></div><span class="arr">›</span></a><a class="card homeLink" href="#r5pedit"><span class="ic">✏️</span><div><b>${esc(t("pe.title"))}</b><span>${esc(t("pe.cardD"))}</span></div><span class="arr">›</span></a>
-          <hr class="r5div">
-          ${soonCard("📝","soon.stInfo","soon.stInfoD")}${soonCard("🤝","soon.alInfo","soon.alInfoD")}
+          
         </div>`;
       box.querySelector("#r5out").onclick = async ()=>{ const tk=R5.token; r5Clear(); R5.msg=""; R5.step="email"; renderR5(); try{ await r5Call({type:"r5_logout",token:tk}); }catch(e){} };
       return;
