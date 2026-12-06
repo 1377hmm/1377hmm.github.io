@@ -3376,7 +3376,7 @@ function rewPubRender(){
   if(d.notYet||!d.rows){ box.innerHTML=`<div class="card state">${esc(t("rw.pubSoon"))}</div>`; return; }
   const rows=d.rows, svsTxt=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
   const groups=(d.status==="NONE"?[]:RW_KINDS.map(k=>[k,rows.filter(r=>r.reward===k)])).concat([["",rows.filter(r=>!r.reward)]]).filter(g=>g[1].length);
-  const meta=`<div class="meta">${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}<span>${rwModeTxt(d.status)}</span>${d.status!=="NONE"?`<button class="btn ghost small" data-rwall style="margin-inline-start:auto">📋 ${esc(t("res.copy"))}</button>`:""}</div>`;
+  const meta=`<div class="meta">${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}<span>${rwModeTxt(d.status)}</span></div>`;
   const block=([k,list],bi)=>`<div class="card block">
       <div class="block-head"><h3>${k?`<span class="rwBadge rw${k}">${k}</span>`:`<span class="rwBadge">${esc(t("rw.noRew"))}</span>`} <small class="help">${esc(t("r5.people").replace("{n}",list.length))}</small></h3>
         ${k?`<button class="btn ghost small" data-rwcopy="${bi}">📋 ${esc(t("res.copy"))}</button>`:""}</div>
@@ -3384,7 +3384,6 @@ function rewPubRender(){
       <tbody>${list.map(r=>`<tr><td class="time">${r.rank}</td><td>${esc(r.alliance||"")}</td><td class="name">${esc(r.name)}</td><td class="num">${rkFmt(r.total)}</td></tr>`).join("")}</tbody></table></div>`;
   box.innerHTML=(d.status==="NONE"?`<div class="card state" style="margin-bottom:14px">${esc(t("rw.noneNote"))}</div>`:"")+meta+groups.map(block).join("");
   box.querySelectorAll("[data-rwcopy]").forEach(b=>b.onclick=()=>{ const [k,list]=groups[+b.dataset.rwcopy]; copyText(`${k}: ${list.map(r=>r.name).join(", ")}`); });
-  const ca=box.querySelector("[data-rwall]"); if(ca) ca.onclick=()=>copyText(rwChat(rows,r=>r.reward||""));
 }
 /* ---------- R5: 사이트에서 스케줄 직접 수정 (엑셀처럼 칸에 바로 입력, 칸에서 나가면 자동 저장) ---------- */
 const ED = { data:null, loading:false, err:"", day:null, pend:{}, saving:false };
