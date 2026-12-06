@@ -241,7 +241,9 @@
   .rkTblT{font-weight:800;font-size:15px;margin:4px 0 6px}
   .rkAddRow{display:block;width:100%;margin-top:8px;padding:9px;border:1.5px dashed var(--line);border-radius:10px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
   .rkAddRow:hover{border-color:var(--accent);color:var(--accent)}
-  .rkUnsaved{margin-top:14px;padding:10px 14px;background:var(--gap);border:1px solid var(--gapLine);border-radius:10px;color:var(--gapText);font-weight:700;font-size:14px}
+  .rkUnsaved,.rkSavedBox{margin-top:14px;padding:10px 14px;text-align:center;border-radius:10px;font-size:14px}
+  .rkSavedBox{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-weight:600}
+  .rkUnsaved{background:var(--gap);border:1px solid var(--gapLine);border-radius:10px;color:var(--gapText);font-weight:700;font-size:14px}
   .rkStatus:empty{display:none}
   .rkStatus{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);min-height:18px}
   .rkGrid{table-layout:fixed;width:100%} .rkGrid th:nth-child(2){width:48%} .rkGrid th:nth-child(1){width:34px} .rkGrid th:nth-child(4){width:34px}
@@ -1341,9 +1343,8 @@ function rkHtml(){
     ${svs?`<div class="rkTblT">⚔️ ${esc(t("rk.tblT").replace("{date}",fmtDay(svs,{month:"long",day:"numeric"})))}</div>`:""}
     ${RK.loading&&!RK.rows?`<div class="state" style="padding:16px"><div class="spin"></div></div>`:RK.err?`<p class="r5msg err">${esc(RK.err)}</p>`:`<div id="rkTable">${rkTableHtml()}</div>`}
     <button type="button" class="rkAddRow" id="rkAdd">＋ ${esc(t("rk.add"))}</button>
-    <div id="rkDirtyBox">${RK.dirty&&RK.rows&&RK.rows.length?`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`:""}</div>
+    <div id="rkDirtyBox">${RK.dirty&&RK.rows&&RK.rows.length?`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`:status?`<div class="rkSavedBox">${status}</div>`:""}</div>
     <button class="btn primary wide rkMain" id="rkSave" ${!RK.rows||!RK.rows.length||RK.saving?"disabled":""}>💾 ${esc(t("rk.save"))}</button>
-    <div class="rkStatus" id="rkStatus">${RK.dirty?"":status}</div>
     ${d&&d.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}
   </div>`;
 }
@@ -1416,7 +1417,7 @@ function rkBind(root){
     tb.addEventListener("input",e=>{ const el=e.target; if(!el.dataset.rk) return;
       const r=RK.rows[+el.dataset.i]; r[el.dataset.rk]= el.dataset.rk==="points" ? rkNum(el.value) : el.value;
       el.parentElement.classList.toggle("miss", el.value.trim()==="");
-      if(!RK.dirty){ RK.dirty=true; const bx=root.querySelector("#rkDirtyBox"); if(bx) bx.innerHTML=`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`; const st=root.querySelector("#rkStatus"); if(st) st.innerHTML=""; } });
+      if(!RK.dirty){ RK.dirty=true; const bx=root.querySelector("#rkDirtyBox"); if(bx) bx.innerHTML=`<div class="rkUnsaved">${esc(t("rk.unsaved"))}</div>`; } });
     tb.addEventListener("focusout",e=>{ const el=e.target; if(el.dataset.rk==="points"){ el.value=rkFmt(el.value); } });
     tb.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ RK.rows.splice(+b.dataset.del,1); RK.dirty=true; renderR5(); });
   }
