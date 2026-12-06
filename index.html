@@ -36,6 +36,7 @@
   .lang{position:relative}
   .lang select{appearance:none;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 30px 8px 12px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
   .lang::after{content:"▾";position:absolute;inset-inline-end:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:12px}
+  @media (max-width:1024px){ .lang select{width:94px;text-overflow:ellipsis} } /* 폰·태블릿: 한국어 길이에 맞춤 */
   @media (max-width:640px){ nav button{padding:8px 12px;font-size:14px} }
 
   main.wrap{padding-top:28px;padding-bottom:60px}
@@ -502,7 +503,7 @@
     .bar{gap:6px}
     .logo{gap:8px;font-size:16px} .logo .flake{width:28px;height:28px;font-size:16px}
     nav{gap:4px} nav button{padding:7px 9px;font-size:13.5px;min-height:38px}
-    .lang select{padding:7px 24px 7px 10px;font-size:14px;min-height:38px;max-width:150px;text-overflow:ellipsis} .lang::after{inset-inline-end:9px}
+    .lang select{padding:7px 24px 7px 10px;font-size:14px;min-height:38px;width:84px;text-overflow:ellipsis} .lang::after{inset-inline-end:9px}
     .navTxt{display:none}
   }
   .submitRow{display:flex;justify-content:center;margin-top:6px}
