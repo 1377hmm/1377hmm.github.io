@@ -253,6 +253,7 @@
   .plSchedT{margin:0 0 8px;font-size:15px}
   .plSec2{margin-top:26px!important;padding-top:18px;border-top:1px solid var(--line)}
   .plEven td{font-size:14px;color:var(--text2)}
+  .plSumTbl th:nth-child(n+2){text-align:right}
   .plEven td.plBad{color:var(--err)}
   .plTbl .pv{background:var(--surface)}.plTbl td.pv .plTxt{color:var(--muted)}
   .plOk{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--accentSoft);border:1px solid var(--accentLine);color:var(--accentText);font-weight:600;font-size:14px}
@@ -1862,7 +1863,7 @@ function foRender(){
   const sc=FO.fort&&FO.fort.svs===d.svs?FO.fort.sched:null;
   const sumTbl=(grid,noTitle)=>{ const sr=rows.filter(r=>r.sh||r.ft), gs={}, gf={}; sr.forEach(r=>{ gs[r.tag]=0; gf[r.tag]=0; });
     FO_BLD.forEach(b=>(grid[b]||[]).forEach(tg=>{ if(tg in gs){ if(b[0]==="S") gs[tg]++; else gf[tg]++; } }));
-    return `${noTitle?"":`<h3 class="plSumT">${esc(t("plan.sumT"))}</h3>`}<table class="arTbl foTbl"><thead><tr><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th><th>${esc(t("fo.colDiff"))}</th></tr></thead>
+    return `${noTitle?"":`<h3 class="plSumT">${esc(t("plan.sumT"))}</h3>`}<table class="arTbl foTbl plSumTbl"><thead><tr><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th><th>${esc(t("fo.colDiff"))}</th></tr></thead>
     <tbody>${sr.map(r=>`<tr><td>${chip(r.tag)}</td><td class="num ${gs[r.tag]<r.sh?"short":""}">${gs[r.tag]} / ${r.sh}</td><td class="num ${gf[r.tag]<r.ft?"short":""}">${gf[r.tag]} / ${r.ft}</td><td class="num diff">${pm(gs[r.tag]-r.sh+gf[r.tag]-r.ft)}</td></tr>`).join("")}</tbody></table>`; };
   if(onPlan){
     // 아는 연맹 태그 (본맹·부맹·빈 연맹). 대소문자 구별, 목록에 없으면 주황 테두리로만 알림
@@ -1955,9 +1956,8 @@ function foSchedView(sc, prev){
 function foEvenHtml(sc,rows){
   const list=rows.filter(r=>r.ft>0).map(r=>{ const n=sc.weeks.map((_,w)=>FO_BLD.filter(b=>b[0]==="F"&&sc.grid[b]&&sc.grid[b][w]===r.tag).length); return {tag:r.tag, n, d:Math.max(...n)-Math.min(...n)}; });
   const bad=list.filter(x=>x.d>=2);
-  return `<div class="${bad.length?"rkWarn":"plOk"}">${bad.length?`⚠️ ${esc(t("plan.evenBad").replace("{list}",bad.map(x=>x.tag).join(", ")))}`:`✅ ${esc(t("plan.evenOk"))}`}</div>
-  <div class="plWrap"><table class="plTbl plEven"><thead><tr><th>${esc(t("rk.colTag"))}</th>${sc.weeks.map(wk=>`<th><b>${esc(foMd(wk.ms))}</b></th>`).join("")}<th>${esc(t("plan.diff"))}</th></tr></thead>
-  <tbody>${list.map(x=>`<tr><th>${esc(x.tag)}</th>${x.n.map(v=>`<td>${v}</td>`).join("")}<td class="${x.d>=2?"plBad":""}"><b>${x.d}</b></td></tr>`).join("")}</tbody></table></div>`;
+  return `  <div class="plWrap"><table class="plTbl plEven"><thead><tr><th>${esc(t("rk.colTag"))}</th>${sc.weeks.map(wk=>`<th><b>${esc(foMd(wk.ms))}</b></th>`).join("")}</tr></thead>
+  <tbody>${list.map(x=>`<tr><th>${esc(x.tag)}</th>${x.n.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function foPrevCol(sc){
   const h=(FO.fort&&FO.fort.hold&&Object.keys(FO.fort.hold).length?FO.fort.hold:FO.hold)||{}, wk=sc.weeks[0], vals={};
