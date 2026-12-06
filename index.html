@@ -2027,7 +2027,7 @@ async function foSave(rows, sched){
     const payload={type:"r5_fort_save", token:R5.token, svs:FO.data.svs, rows:rows.map(r=>({tag:r.tag, points:r.total, share:Math.round(r.share*10000)/10000, sh:r.sh, ft:r.ft})), hold:FO.hold, plan:foPlanTable(sc)};
     if(sched!==undefined) payload.sched=sched;
     const j=await r5Call(payload);
-    if(j.ok){ if(sc&&j.who) sc.who=j.who; if(sched&&!sched.edited&&currentPage()==="r5plan") setTimeout(()=>{ location.hash="#r5pedit"; },0); FO.fort={ok:true, svs:j.svs, rows:rows.map(r=>({tag:r.tag, sh:r.sh, ft:r.ft})), saved:j.saved, url:j.url, hold:Object.assign({},FO.hold), sched:sc, rankOk:FO.fort&&FO.fort.rankOk||null, confirmed:j.confirmed||null, pub:j.pub||null}; FP.state="idle";
+    if(j.ok){ if(sc&&j.who) sc.who=j.who; FO.fort={ok:true, svs:j.svs, rows:rows.map(r=>({tag:r.tag, sh:r.sh, ft:r.ft})), saved:j.saved, url:j.url, hold:Object.assign({},FO.hold), sched:sc, rankOk:FO.fort&&FO.fort.rankOk||null, confirmed:j.confirmed||null, pub:j.pub||null}; FP.state="idle";
       FO.edit={sh:{},ft:{}}; FO.holdDirty=false; FO.pedit=null; try{ localStorage.removeItem("fo_pedit_"+(FO.data&&FO.data.svs||"")); }catch(e){} toast(t("rk.saved")); }
     else if(j.error==="r5_auth"){ r5Clear(); FO.saving=false; renderR5(); return; }
     else toast(t(/^need_/.test(j.error)?"ck.gate2D":"rk.saveFail"));
@@ -3092,7 +3092,7 @@ function pubOffAsk(what, svs, done){
     ov.remove(); toast(t("rk.saveFail")); };
 }
 // 다음 단계 버튼 (모든 R5 단계 페이지 같은 모양)
-function nextBtn(nameKey, href){ return `<a class="btn primary wide foNext" href="${href}">${esc(t("ck.next").replace("{step}",t(nameKey)))} →</a>`; }
+function nextBtn(nameKey, href){ return `<a class="btn ghost wide foNext" href="${href}">${esc(t("ck.next").replace("{step}",t(nameKey)))} →</a>`; }
 function nextSoon(nameKey){ return `<div class="btn ghost wide foNext" aria-disabled="true" style="opacity:.6;cursor:default">${esc(t("ck.next").replace("{step}",t(nameKey)))} · ${esc(t("ck.soon"))}</div>`; }
 function ckLine(conf){ return `<div class="ckDone">${conf.kind==="save"?"💾":"✅"} ${esc(t(conf.kind==="save"?"ck.savedBy":"ck.doneBy").replace("{who}",conf.by||"").replace("{time}",fmtStamp(conf.at,true)))}</div>`; }
 function ckFoot(conf,id){ return conf?ckLine(conf)
@@ -3506,7 +3506,6 @@ async function renderR5(){
         try{
           const j = await r5Call({type:"r5_run", token:R5.token});
           if(j.ok){ R5.msg=""; R5.msgCls=""; schedState="idle"; if(j.lastRun) R5.me.lastRun=j.lastRun; R5.me.stats=j.stats||null; if(j.apply) R5.me.apply=j.apply; ED.data=null; ED.err=""; ED.pend={};
-            if(closed){ R5.running=false; toast(t("r5.doneT")); location.hash="#r5edit"; return; }
             R5.msg=t("r5.doneD").replace("{sheet}",j.sheet).replace("{sec}",Math.round(j.ms/1000)); R5.msgCls="ok"; }
           else if(j.error==="r5_auth"){ r5Clear(); R5.msg=r5Err("r5_auth"); R5.msgCls="err"; }
           else if(j.error==="need_check"){ R5.me.applyOk=null; }
