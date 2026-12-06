@@ -208,7 +208,7 @@
   .rkDrop .ic{font-size:22px}
   .rkDrop b{display:block;font-size:15px;color:var(--accentText)}
   .rkDrop small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-  .rkThumbs{display:grid;gap:6px;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:10px}
+  .rkThumbs{display:grid;gap:6px;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:10px}
   .rkThumb{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:540/1170;background:var(--surface)}
   .rkThumb img{width:100%;height:100%;object-fit:cover;display:block}
   .rkThumb button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0}
@@ -230,7 +230,7 @@
   .rkAddRow:hover{border-color:var(--accent);color:var(--accent)}
   .rkStatus{margin-top:8px;text-align:center;font-size:13px;color:var(--muted);min-height:18px}
   .rkGrid{table-layout:fixed;width:100%} .rkGrid th:nth-child(2){width:48%} .rkGrid th:nth-child(1){width:34px} .rkGrid th:nth-child(4){width:34px}
-  @media (max-width:560px){ .rkGrid th:nth-child(2){width:32%} .rkGrid th:nth-child(1){width:26px} .rkGrid th:nth-child(4){width:28px} .rkThumbs{grid-template-columns:repeat(4,minmax(0,1fr))} .rkStep{grid-template-columns:1fr;gap:6px} .rkStep .no{width:26px;height:26px;font-size:14px} }
+  @media (max-width:560px){ .rkGrid th:nth-child(2){width:32%} .rkGrid th:nth-child(1){width:26px} .rkGrid th:nth-child(4){width:28px} .rkThumbs{grid-template-columns:repeat(5,minmax(0,1fr))} .rkStep{grid-template-columns:1fr;gap:6px} .rkStep .no{width:26px;height:26px;font-size:14px} }
   .rkGrid td.miss input{background:var(--gap);border-color:var(--gapLine)}
   .rkGrid td:nth-child(3) input{text-align:right;font-variant-numeric:tabular-nums}
   .rkDel{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 6px;border-radius:6px}
@@ -1278,7 +1278,7 @@ function r5Clear(){ R5.token=""; R5.me=null; try{ localStorage.removeItem("r5tok
 function r5Err(code){ return t({r5_wait:"r5.wait",r5_code:"r5.badCode",r5_expired:"r5.expired",r5_email:"r5.badEmail",r5_busy:"r5.busy",r5_auth:"r5.authLost",r5_unknown:"r5.unknown"}[code]||"r5.fail"); }
 /* ---------- R5: 요새 분배 1단계 — 준비전 연맹 순위 (캡처 → 읽기 → 확인·수정 → 시트 저장) ---------- */
 const RK = { data:null, loading:false, err:"", files:[], reading:false, rows:null, dirty:false, saving:false, note:"", noteCls:"" };
-const RK_MAX = 8;
+const RK_MAX = 10;
 async function rkLoad(){
   RK.loading=true; RK.err="";
   try{
