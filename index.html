@@ -2009,9 +2009,9 @@ const psAllFromTag=tg=>{ tg=String(tg||"").trim().replace(/^\[|\]$/g,""); if(!tg
 const psAllSelect=(id,v)=>`<select id="${id}" class="psSel"><option value="">${esc(t("ps.pickAll"))}</option>${PS_ALLIANCES.map(a=>`<option value="${esc(a)}"${a===v?" selected":""}>${esc(psAllLabel(a))}</option>`).join("")}</select>`;
 const psNum=v=>String(v==null?"":v).replace(/[^\d]/g,"");
 const psFmt=n=>Number(n||0).toLocaleString("en-US");
-// 이번 개인 점수 신청 대상 SvS: 지난 SvS 다음 주 금요일까지는 지난 SvS, 그 뒤로는 다음 SvS
-function psSvsMs(){ let S=Date.parse(svsNext()+"T00:00:00Z"); const p=S-28*DAY_MS, now=todayUtcMs(); if(now>=p&&now<=p+6*DAY_MS) S=p; return S; }
-function psInfoHtml(){ const dl=fmtDay(psSvsMs()+6*DAY_MS,{month:"long",day:"numeric",weekday:"short"});
+// 이번 개인 점수 신청 대상 SvS: 지난 SvS 다음 화요일까지는 지난 SvS, 그 뒤로는 다음 SvS
+function psSvsMs(){ let S=Date.parse(svsNext()+"T00:00:00Z"); const p=S-28*DAY_MS, now=todayUtcMs(); if(now>=p&&now<=p+3*DAY_MS) S=p; return S; }
+function psInfoHtml(){ const dl=fmtDay(psSvsMs()+3*DAY_MS,{month:"long",day:"numeric",weekday:"short"});
   return `<ul class="psInfo">${["info1","info2","info4","info5"].map(k=>`<li>${esc(t("ps."+k).replace("{date}",dl))}</li>`).join("")}</ul>`; }
 function psRenderInfo(){ document.querySelectorAll(".psInfoBox").forEach(el=>el.innerHTML=psInfoHtml()); }
 function psZoomWire(box){ box.querySelectorAll("[data-zoom]").forEach(img=>img.onclick=()=>{ const z=document.createElement("div"); z.className="zoom"; z.innerHTML=`<img src="${img.dataset.zoom}" alt="">`; z.onclick=()=>z.remove(); document.body.appendChild(z); }); }
@@ -4122,12 +4122,12 @@ const ctaBtns=()=>`<div class="cta">
   </div>`;
 // 모집 기간 (UTC)
 //  pos(관직 신청): 서버전 2주 전 토요일 00:00 ~ 서버전 전 주 금요일 23:59
-//  ps(준비전 개인 점수 신청): 서버전 당일 00:00 ~ 그다음 금요일 23:59
+//  ps(준비전 개인 점수 신청): 서버전 당일(토) 00:00 ~ 화요일 23:59
 function ppWin(kind){
   const next=Date.parse(svsNext()+"T00:00:00Z"), now=Date.now();
   if(kind==="pos"){ const s=next-14*DAY_MS, e=next-7*DAY_MS-60000; return {svs:next, s, e, st: now<s?"soon":now<=e?"open":"closed"}; }
-  for(const sv of [next, next-28*DAY_MS]){ const s=sv, e=sv+7*DAY_MS-60000; if(now>=s&&now<=e) return {svs:sv, s, e, st:"open"}; }
-  return {svs:next, s:next, e:next+7*DAY_MS-60000, st:"soon"};
+  for(const sv of [next, next-28*DAY_MS]){ const s=sv, e=sv+4*DAY_MS-60000; if(now>=s&&now<=e) return {svs:sv, s, e, st:"open"}; }
+  return {svs:next, s:next, e:next+4*DAY_MS-60000, st:"soon"};
 }
 // 홈에 처음 들어올 때 모집 기간이면 아주 간단한 공지 팝업 (오늘 하루 / 다음 시즌까지 안 보기)
 let PP_SHOWN=false;
