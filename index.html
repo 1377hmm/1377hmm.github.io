@@ -3150,8 +3150,9 @@ function apRender(){
   const posTag=a=>POSINFO.filter(p=>a[{construction:"mon",research:"tue",training:"thu"}[p.pos]]).sort((x,y)=>dayIdx(POSDAY[x.pos])-dayIdx(POSDAY[y.pos])).map(p=>`<span class="apPos">${esc(dayLabel(POSDAY[p.pos]))}</span>`).join("");
   const nEx=apps.filter(a=>a.id&&ex[a.id]).length, nF=apps.filter(a=>a.flags&&a.flags.length&&!(a.id&&ex[a.id])).length;
   const ymd=v=>v?fmtDay(Date.parse(v+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
-  const rg=AP.data.range||{};
-  box.innerHTML=`${AP.data.svs?`<p class="help" style="margin:0 0 10px">📅 ${esc(t("ap.range").replace("{date}",ymd(AP.data.svs)).replace("{from}",ymd(rg.from)).replace("{to}",ymd(rg.to)))}</p>`:""}<div class="card"><p class="help foDesc" style="margin-top:0">${esc(t("ap.desc2"))}</p>
+  // 화면에는 공지된 신청 기간 (서버가 모으는 범위는 앞뒤로 더 넓음)
+  const apF=off=>fmtDay(Date.parse(AP.data.svs+"T00:00:00Z")+off*DAY_MS,{month:"long",day:"numeric"});
+  box.innerHTML=`${AP.data.svs?`<p class="help" style="margin:0 0 10px">📅 ${esc(t("ap.range").replace("{date}",ymd(AP.data.svs)).replace("{from}",apF(-14)).replace("{to}",apF(-8)))}</p>`:""}<div class="card"><p class="help foDesc" style="margin-top:0">${esc(t("ap.desc2"))}</p>
     <div class="apTop"><b>${esc(t("ap.count").replace("{n}",apps.length).replace("{x}",nEx))}${nF?` · <span class="ckN">${esc(t("ck.needN").replace("{n}",nF))}</span>`:""}</b><input type="search" id="apQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(AP.q)}"></div>
     ${apps.length?`<div class="apList">${list.map(a=>{ const x=a.id&&ex[a.id];
       const fl=!x&&a.flags&&a.flags.length;
@@ -3888,7 +3889,7 @@ function plRender(){
   const head=`<div class="card" style="margin-bottom:14px">
       <div class="r5info">
         <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fmtDay(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(svsMs,{weekday:"short"})+")"):"-"}</div>
-        <div><b>📅 ${esc(t("pl.rangeT"))}</b>${esc(ymd(rg0.from))} ~ ${esc(ymd(rg0.to))}</div>
+        <div><b>📅 ${esc(t("pl.rangeT"))}</b>${svsMs?`${esc(fmtDay(svsMs,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(svsMs+3*DAY_MS,{month:"long",day:"numeric"}))}`:"-"}</div>
         <div><b>👥 ${esc(t("r5.applyT"))}</b>${esc(t("r5.people").replace("{n}",st.apply||0))}${stale&&st.newN?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",st.newN))}</small>`:""}<br><small class="help">🏅 Top 200 ${st.hasTop?"✓":"-"}</small></div>
         ${lastTile}
       </div>
@@ -4041,7 +4042,7 @@ function rwRunRender(){
   box.innerHTML=`<div class="card">
       <div class="r5info">
         <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fmtDay(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(svsMs,{weekday:"short"})+")"):"-"}</div>
-        <div><b>📅 ${esc(t("pl.rangeT"))}</b>${rg.from?`${esc(ymd(rg.from))} ~ ${esc(ymd(rg.to))}`:"-"}</div>
+        <div><b>📅 ${esc(t("pl.rangeT"))}</b>${svsMs?`${esc(fmtDay(svsMs,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(svsMs+3*DAY_MS,{month:"long",day:"numeric"}))}`:"-"}</div>
         ${appTile}
         ${lastTile}
       </div>
@@ -4440,7 +4441,7 @@ async function renderR5(){
         <div class="r5info">
           <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fd(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fd(svsMs,{weekday:"short"})+")"):"-"}<br><small class="help">${esc(prep)}</small></div>
           <div><b>⏰ ${esc(t("r5.dlT"))}</b>${deadline?esc(fmtStamp(deadline,true)):"-"}<br><small class="help">(${esc(tzName())})</small><br><small class="help">${closed?esc(t("r5.closed")):esc(left)} · ${esc(t("r5.dlUtc"))}</small></div>
-          <div><b>👥 ${esc(t("r5.applyT"))}</b>${ap?esc(t("r5.people").replace("{n}",ap.total)):"-"}${ap&&ap.sinceRun&&ranAfter?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",ap.sinceRun))}</small>`:""}<br><small class="help">${svsMs?esc(t("r5.infoRangeV").replace("{from}",fd(svsMs-19*DAY_MS)).replace("{to}",fd(svsMs-6*DAY_MS))):""}</small></div>
+          <div><b>👥 ${esc(t("r5.applyT"))}</b>${ap?esc(t("r5.people").replace("{n}",ap.total)):"-"}${ap&&ap.sinceRun&&ranAfter?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",ap.sinceRun))}</small>`:""}<br><small class="help">${svsMs?esc(t("r5.infoRangeV").replace("{from}",fd(svsMs-14*DAY_MS)).replace("{to}",fd(svsMs-8*DAY_MS))):""}</small></div>
           ${lastTile}
         </div>
         ${ap&&ap.sinceRun&&ranAfter?`<p class="note" style="margin:0 0 14px"><b>${esc(t("r5.sinceRun").replace("{n}",ap.sinceRun))}</b> — ${esc(t("r5.sinceHint"))}</p>`:""}
@@ -5340,4 +5341,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612080730 -->
+<!-- build 202612080740 -->
