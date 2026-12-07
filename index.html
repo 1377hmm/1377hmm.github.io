@@ -17,6 +17,7 @@
 <title>WOS #1377 · SvS</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&text=New!&display=swap">
 <script>try{var _t=localStorage.getItem("theme");if(_t==="light"||_t==="dark")document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <style>
   /* ===== 색 테마: 기기 설정(라이트/다크)을 따르고, PC에선 오른쪽 아래 버튼으로 바꿀 수 있음 ===== */
@@ -141,6 +142,7 @@
   .hero .svsDate{font-size:clamp(26px,5vw,32px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;margin:6px 0 12px}
   .dday{display:inline-block;background:var(--badge);color:var(--onBadge);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
   .hero .sched{margin-top:18px;text-align:start}
+  .homeLink b .newTag,.newTag{display:inline-block;margin-inline-start:8px;font-family:'Luckiest Guy','Comic Sans MS','Chalkboard SE',cursive;font-weight:400;font-size:15px;letter-spacing:.03em;color:#f7a000;transform:skewX(-12deg) rotate(-4deg);vertical-align:middle;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.08)}
   .liveDot{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;font-size:12px;font-weight:700;color:var(--err);vertical-align:middle}
   .liveDot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--err)}
   .overlay .card.ppPop{max-width:360px;align-self:center;position:relative;padding:16px 18px 10px}
@@ -4093,7 +4095,9 @@ async function renderR5(){
 /* ---------- home ---------- */
 // 다음 서버전: 앱스 스크립트(config.svsNext, SVS_DATE 속성 반영)가 우선, 없으면 28일 주기로 계산
 const SVS_ANCHOR = "2026-12-05", DAY_MS = 86400000;
-let CFG_SVS = null;
+let CFG_SVS = null, CFG_NEWS = {};
+// 공지(등록·수정)된 지 3일 안이면 New!
+const isNew=k=>{ const at=+CFG_NEWS[k]||0; return at>0 && Date.now()-at < 3*DAY_MS; };
 function todayUtcMs(){ return Date.parse(new Date().toISOString().slice(0,10)+"T00:00:00Z"); }
 function svsNext(){
   if(CFG_SVS && /^\d{4}-\d{2}-\d{2}$/.test(CFG_SVS)) return CFG_SVS;
@@ -4104,7 +4108,7 @@ function svsNext(){
 const WD_OFF = {Monday:-5,Tuesday:-4,Wednesday:-3,Thursday:-2,Friday:-1,Saturday:0,Sunday:-6};
 function fmtStamp(ms, short){ try{ return short ? new Date(ms).toLocaleString(LOC(),{month:"long",day:"numeric",weekday:"short",hour:"numeric",minute:"2-digit"}) : new Date(ms).toLocaleString(LOC(),{year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}) + " (" + tzName() + ")"; }catch(e){ return new Date(ms).toISOString(); } }
 function fmtDay(ms, opt){ try{ return new Date(ms).toLocaleDateString(LOC(),{timeZone:"UTC",...opt}); }catch(e){ return new Date(ms).toISOString().slice(0,10); } }
-const linkCard=(href,ic,tk,dk,live)=>`<a class="card homeLink" href="${href}"><span class="ic">${ic}</span><div><b>${esc(t(tk))}${live?`<span class="liveDot">${esc(t("pp.open"))}</span>`:""}</b><span>${esc(t(dk))}</span></div><span class="arr">›</span></a>`;
+const linkCard=(href,ic,tk,dk,live,nw)=>`<a class="card homeLink" href="${href}"><span class="ic">${ic}</span><div><b>${esc(t(tk))}${live?`<span class="liveDot">${esc(t("pp.open"))}</span>`:""}${nw?`<span class="newTag">New!</span>`:""}</b><span>${esc(t(dk))}</span></div><span class="arr">›</span></a>`;
 const soonCard=(ic,tk,dk)=>`<button type="button" class="card homeLink soon" data-soon>${ic?`<span class="ic">${ic}</span>`:""}<div><b>${esc(t(tk))}<span class="soonTag">${esc(t("soon.badge"))}</span></b><span>${esc(t(dk))}</span></div></button>`;
 const discordBtn=()=>CONFIG.discord?`<a class="btn primary" href="${esc(CONFIG.discord)}" target="_blank" rel="noopener">💬 ${esc(t("mig.discord"))}</a>`:`<button type="button" class="btn primary" data-soon>💬 ${esc(t("mig.discord"))}</button>`;
 const ctaBtns=()=>`<div class="cta">
@@ -4171,11 +4175,11 @@ function renderHome(){
     </div>
     <div class="homeLinks two">
       ${linkCard("#apply","📸","home.applyT","home.applyD",ppWin("pos").st==="open")}
-      ${linkCard("#results","📋","home.resT","home.resD")}
+      ${linkCard("#results","📋","home.resT","home.resD",false,isNew("sched"))}
       ${linkCard("#pscore","📝","soon.p200","soon.p200D",ppWin("ps").st==="open")}
-      ${linkCard("#rew","🏅","soon.rew","soon.rewD")}
-      ${linkCard("#arank","📊","soon.arank","ar.cardD")}
-      ${linkCard("#fort","🏯","soon.fortBtn","soon.fortBtnD")}
+      ${linkCard("#rew","🏅","soon.rew","soon.rewD",false,isNew("rew"))}
+      ${linkCard("#arank","📊","soon.arank","ar.cardD",false,isNew("arank"))}
+      ${linkCard("#fort","🏯","soon.fortBtn","soon.fortBtnD",false,isNew("fort"))}
     </div>`;
 }
 /* ---------- 주 소개: 글 정리 (허용한 서식만 남김) ---------- */
@@ -4682,6 +4686,7 @@ async function loadConfig(){
     if(j.ok && j.days) POSDAY = {...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))};
     OCR_ON = !!(j && j.ok && j.ocr);
     if(j && j.svsNext) CFG_SVS = j.svsNext;
+    if(j && j.news) CFG_NEWS = j.news;
   }catch(e){ OCR_ON = false; }
   configLoaded = true;
   setTimeout(posPopMaybe, 400);
