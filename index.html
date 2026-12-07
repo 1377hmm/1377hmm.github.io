@@ -3308,9 +3308,9 @@ function rwRunRender(){
     ${rw&&!RW.running?nextBtn("ck.nxRew","#r5rewedit"):""}`;
   box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ RW[b.dataset.k]=b.dataset.v; rwRunRender(); });
   const rb=box.querySelector("#rwRun"); if(rb) rb.onclick=()=>{ const stt=rwStatus(); if(RW.running||!stt) return;
-    const ed=rw&&rw.edited, warn=ed?t("rw.reEd").replace("{date}",fmtStamp(ed.at,true)).replace("{who}",ed.by||""):rw?t("rw.reD"):"";
+    const ed=rw&&rw.edited, warn=ed?t("rw.reEd").replace("{date}",fmtStamp(ed.at,true)).replace("{who}",ed.by||""):"";
     const lbl=`${t("rw.prepT")} ${t(RW.prep==="W"?"rw.win":"rw.lose")} · ${t("rw.battleT")} ${t(RW.battle==="W"?"rw.win":"rw.lose")}`;
-    const ov=overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 6px">${esc(t(rw?"r5.confirmRe":"r5.confirm"))}</p><p class="help" style="margin:0 0 14px">${esc(lbl)} → ${rwModeTxt(stt)}${warn?`<br>${esc(warn)}`:""}</p>
+    const ov=overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 6px">${esc(t(rw?"r5.confirmRe":"r5.confirm"))}</p><p class="help" style="margin:0 0 14px">${esc(lbl)} → ${stt==="NONE"?esc(t("rw.noRew")):esc(RW_MODE[stt])}${warn?`<br>${esc(warn)}`:""}</p>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="rwNo">${esc(t("r5.cancel"))}</button><button class="btn primary" id="rwYes">▶ ${esc(t(rw?"plan.rerun":"rw.runBtn"))}</button></div></div>`);
     ov.querySelector("#rwNo").onclick=()=>ov.remove();
     ov.querySelector("#rwYes").onclick=async()=>{ ov.remove(); RW.running=true; rwRunRender();
