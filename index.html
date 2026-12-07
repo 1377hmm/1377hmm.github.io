@@ -2830,7 +2830,7 @@ function renderResults(){
       <div class="swipe"><table><thead><tr><th>${esc(t("res.time"))}</th><th class="local">${esc(t("res.local"))}</th><th>${esc(t("res.name"))}</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.id"))}</th></tr></thead>
       <tbody>${rows.map(r=>{ const [h,m]=String(r.time).split(":").map(Number); const gap=![r.name,r.alliance,r.id].some(x=>String(x||"").trim());
         return `<tr class="${gap?"gap":""}"><td class="time">${esc(r.time)}</td><td class="local">${esc(fmtLocal(h,m))}</td>
-          ${gap?`<td class="name" colspan="3">${esc(t("res.gap"))}</td>`:`<td class="name">${esc(r.name)}</td><td>${esc(r.alliance)}</td><td class="id">${esc(r.id)}</td>`}</tr>`; }).join("")}</tbody></table></div>
+          ${gap?`<td class="name" colspan="3">${esc(t("res.gap"))}</td>`:`<td class="name">${esc(r.name)}</td><td>${esc(r.alliance)}</td><td class="id">${esc(r.id||"-")}</td>`}</tr>`; }).join("")}</tbody></table></div>
     </div>`).join("");
   const prevBar = schedule.prev ? `<div class="banner prevBar"><span>📂 ${esc(dayDateText("sat") ? t("res.prevBanner").replace("{date}",dayDateText("sat")) : t("res.prevBanner0"))}</span><button class="btn ghost small" id="curBtn">${esc(t("res.backCur"))}</button></div>` : "";
   box.innerHTML = prevBar + tabs + meta + blocks;
@@ -3273,8 +3273,8 @@ function plRender(){
   <div class="card">
     <div class="apTop"><b>${esc(t("pl.count").replace("{n}",all.length).replace("{x}",nEx))}${nF?` · <span class="ckN">${esc(t("ck.needN").replace("{n}",nF))}</span>`:""}</b><input type="search" id="plQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(PL.q)}"></div>
     ${all.length?`<div class="apList">${list.map(p=>`<div class="apRow plRow${p.ex?" ex":""}${p.flags&&p.flags.length?" flag":""}${p.pend?" pend":""}" data-open="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${p.rank}</span>
-      <div class="apWho"><b>${esc(p.name||"-")}</b><span>[${esc(p.alliance||"-")}]${p.src!=="top"?` <span class="plSrc">${esc(t("pl.badge"))}</span>`:""}${p.flags&&p.flags.length?` <span class="ckTag">⚠️ ${esc(t("ck.need"))}</span>`:""}</span></div>
-      <b class="plTot">${p.pend?`<span class="plPend">✏️</span> `:""}${rkFmt(p.total)}</b>
+      <div class="apWho"><b>${p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}</b><span>[${esc(p.alliance||"-")}]${p.src!=="top"?` <span class="plSrc">${esc(t("pl.badge"))}</span>`:""}${p.flags&&p.flags.length?` <span class="ckTag">⚠️ ${esc(t("ck.need"))}</span>`:""}</span></div>
+      <b class="plTot">${rkFmt(p.total)}</b>
       <button class="btn ghost small apBtn" data-key="${esc(p.key)}" data-ex="${p.ex?0:1}" ${PL.saving?"disabled":""}>${esc(t(p.ex?"ap.unex":"ap.ex"))}</button></div>`).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("pl.none"))}</div>`}
     ${!d.prankOk?"":dirty?`<div class="foSaveBar" style="margin-top:16px"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="plSave" ${PL.saving?"disabled":""}>${PL.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${PL.saving?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="plDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
@@ -3499,7 +3499,7 @@ function rewPubRender(){
       <div class="block-head"><h3>${k?`<span class="rwBadge rw${k}">${k}</span>`:`<span class="rwBadge">${esc(t("rw.noRew"))}</span>`} <small class="help">${esc(t("r5.people").replace("{n}",list.length))}</small></h3>
         ${k?`<button class="btn ghost small" data-rwcopy="${bi}">📋 ${esc(t("res.copy"))}</button>`:""}</div>
       <div class="swipe"><table><thead><tr><th>#</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.name"))}</th><th>${esc(t("res.id"))}</th><th class="num">${esc(t("rk.colPts"))}</th></tr></thead>
-      <tbody>${list.map(r=>`<tr><td class="time">${r.rank}</td><td>${esc(r.alliance||"")}</td><td class="name">${esc(r.name)}</td><td class="id">${esc(r.id||"")}</td><td class="num">${rkFmt(r.total)}</td></tr>`).join("")}</tbody></table></div></div>`;
+      <tbody>${list.map(r=>`<tr><td class="time">${r.rank}</td><td>${esc(r.alliance||"")}</td><td class="name">${esc(r.name)}</td><td class="id">${esc(r.id||"-")}</td><td class="num">${rkFmt(r.total)}</td></tr>`).join("")}</tbody></table></div></div>`;
   box.innerHTML=(d.status==="NONE"?`<div class="card state" style="margin-bottom:14px">${esc(t("rw.noneNote"))}</div>`:"")+meta+groups.map(block).join("");
   box.querySelectorAll("[data-rwcopy]").forEach(b=>b.onclick=()=>{ const [k,list]=groups[+b.dataset.rwcopy]; copyText(`${k}: ${list.map(r=>r.name).join(", ")}`); });
 }
