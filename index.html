@@ -4568,9 +4568,8 @@ function alPopup(tag){
   const $=q=>ov.querySelector(q), msg=x=>{ $("#alMsg").textContent=x||""; }, dirty=()=>{ M.dirty=true; msg(""); };
   const onKey=e=>{ if(e.key==="Escape") tryClose(); };
   const close=()=>{ ov.remove(); document.removeEventListener("keydown",onKey); };
-  const tryClose=()=>{ if(M.dirty) foot(true); else close(); };
+  const tryClose=()=>{ if(!M.saving) close(); };
   document.addEventListener("keydown",onKey);
-  ov.addEventListener("click",e=>{ if(e.target===ov) tryClose(); });
   $("#alIntro").value=M.intro; $("#alIntro").oninput=e=>{ M.intro=e.target.value; dirty(); };
   const evRender=()=>{
     $("#alEvs").innerHTML=AL_EVS.map(([k,ic])=>{ const e=M.ev[k], on=M.open===k;
@@ -4603,14 +4602,14 @@ function alPopup(tag){
   async function save(){
     const ct=M.ct.map(c=>({name:c.name.trim(), x:String(c.x).trim(), y:String(c.y).trim()})).filter(c=>c.name||c.x||c.y);
     if(ct.some(c=>!c.name)){ msg(t("al.nameReq")); return; }
-    const b=$("#alSave"); btnBusy(b);
+    const b=$("#alSave"); btnBusy(b); M.saving=true; $("#alCancel").disabled=true;
     try{ const j=await r5Call({type:"r5_ally_save", token:R5.token, tag, base:M.base, intro:M.intro, ev:M.ev, ct});
       if(j.ok){ AL.data=j.al; close(); toast(t("ck.saved")); STI.state="idle"; alRender(); return; }
       if(j.error==="r5_auth"){ close(); r5Clear(); renderR5(); return; }
       if(j.error==="conflict"){ AL.data=j.al; close(); alRender(); alPopup(tag); toast(t("al.conflict")); return; }
       msg(t(j.error==="too_long"?"inf.tooLong":"rk.saveFail"));
     }catch(e){ msg(t("rk.saveFail")); }
-    b.disabled=false; b.textContent="💾 "+t("ck.save");
+    M.saving=false; $("#alCancel").disabled=false; b.disabled=false; b.textContent="💾 "+t("ck.save");
   }
   evRender(); ctRender(); foot(false);
 }
