@@ -678,7 +678,7 @@
   .rich{font-size:14.5px}
   .rich h3,.infoCard .rich h3{font-size:16px;font-weight:800;margin:18px 0 6px;padding:0;background:none;border:0;color:var(--text);letter-spacing:-0.01em}
   .rich h3 ~ :not(h3){margin-inline-start:14px}
-  .rich .fsS,.rteEd font[size="1"],.rteEd font[size="2"]{font-size:12.5px}
+  .rich .fsS,.rteEd font[size="1"],.rteEd font[size="2"]{font-size:inherit}
   .rich .fsL,.rteEd font[size="4"],.rteEd font[size="5"],.rteEd font[size="6"],.rteEd font[size="7"]{font-size:inherit}
   .rteEd font[size="3"]{font-size:inherit}
   .cO,.rich .cO,.rteEd font[color="#f76b15"]{color:#f76b15} .cY,.rich .cY,.rteEd font[color="#d18f00"]{color:#d18f00}
@@ -4222,7 +4222,7 @@ function rteClean(html){
       if(tag==="LI"){ out+=`<li>${inner}</li>`; return; }
       if(/^H[1-6]$/.test(tag)){ let h=inner; for(let k=0;k<4;k++) h=h.replace(/<span class="fs[SL]">((?:(?!<span)[\s\S])*?)<\/span>/g,"$1"); out+=`<h3>${h}</h3>`; return; }
       const c=rteColor(n); if(c&&inner) inner=`<span class="${c}">${inner}</span>`;
-      const z=(n.classList&&(n.classList.contains("fsS")?"fsS":""))||(tag==="FONT"||tag==="SPAN"?rteSize(n):""); if(z&&inner&&!/^H[1-6]$/.test(tag)) inner=`<span class="${z}">${inner}</span>`;
+      const z=""; if(z&&inner&&!/^H[1-6]$/.test(tag)) inner=`<span class="${z}">${inner}</span>`;
       if(RTE_BLOCK.test(tag)) out+=`<p>${inner}</p>`; else out+=inner;
     });
     return out;
@@ -4294,9 +4294,9 @@ function infBar(){
   const btn=(cmd,label,title)=>`<button type="button" data-cmd="${cmd}" title="${esc(title)}" aria-label="${esc(title)}">${label}</button>`;
   return `<div class="rteBar" role="toolbar">
     ${btn("h3","H",t("inf.tHead"))}
-    <span class="sep"></span>${btn("fsS",`<span style="font-size:12px">A</span>`,t("inf.tSmall"))}${btn("fsM",`<span style="font-size:16px">A</span>`,t("inf.tNormal"))}${btn("color",`<span class="colA">A<i id="infColBar"></i></span>`,t("inf.tColor"))}
+    <span class="sep"></span>${btn("color",`<span class="colA">A<i id="infColBar"></i></span>`,t("inf.tColor"))}
     <span class="sep"></span>${btn("ul","•≡",t("inf.tUl"))}${btn("ol","1.",t("inf.tOl"))}
-    <span class="sep"></span>${btn("link","🔗",t("inf.tLink"))}${btn("img","🖼",t("inf.tImg"))}</div><input type="file" id="infImgIn" accept="image/*" hidden>`;
+    <span class="sep"></span>${btn("link","🔗",t("inf.tLink"))}${btn("img","📷",t("inf.tImg"))}</div><input type="file" id="infImgIn" accept="image/*" hidden>`;
 }
 function infSaveBar(){
   const c=INF.data&&INF.data.cur, p=INF.data&&INF.data.prev;
@@ -4354,8 +4354,7 @@ function infState(){
   const q=c=>{ try{ return document.queryCommandState(c); }catch(e){ return false; } };
   let blk=""; try{ blk=String(document.queryCommandValue("formatBlock")||"").toLowerCase(); }catch(e){}
   const col=infColorNow();
-  let fz=""; try{ fz=String(document.queryCommandValue("fontSize")||""); }catch(e){}
-  const on={ul:q("insertUnorderedList"),ol:q("insertOrderedList"),h3:blk==="h3",fsS:fz==="1"||fz==="2",fsM:fz!=="1"&&fz!=="2"};
+  const on={ul:q("insertUnorderedList"),ol:q("insertOrderedList"),h3:blk==="h3"};
   bar.querySelectorAll("[data-cmd]").forEach(b=>b.classList.toggle("on",!!on[b.dataset.cmd]));
   const cb=bar.querySelector("#infColBar"); if(cb) cb.style.background=col?RTE_COL[col]:"";
 }
@@ -4422,7 +4421,7 @@ async function infImgAdd(file, ed, changed){
         rteImgs(ed); changed(); ok=true; }
       else if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; } }
   }catch(e){}
-  if(bb){ bb.disabled=false; bb.textContent="🖼"; }
+  if(bb){ bb.disabled=false; bb.textContent="📷"; }
   if(!ok) toast(t("inf.imgFail"));
 }
 // 편집기에서 사진을 누르면 테두리 + 오른쪽 아래 손잡이(끌어서 크기) + × (빼기)
