@@ -1407,6 +1407,18 @@ function setLang(code){
   render();
 }
 function currentPage(){ const h=location.hash.slice(1); if(h==="survey"||h==="photo") return "apply"; return ALL_PAGES.includes(h)?h:"home"; }
+/* 일반 탭 공개 데이터: 홈에서 미리 받아 두고, 3분 안에 들어가면 그대로 씀 */
+const PF={}, PF_TTL=180000;
+function pubGet(q){
+  const e=PF[q]; if(e && (e.busy || Date.now()-e.at<PF_TTL)) return e.p;
+  const n={at:Date.now(), busy:true};
+  n.p=fetch(CONFIG.endpoint+"?action="+q).then(r=>r.json()).then(j=>{ n.busy=false; n.at=Date.now(); return j; }, err=>{ if(PF[q]===n) delete PF[q]; throw err; });
+  PF[q]=n; return n.p;
+}
+function pubPrefetch(){
+  const run=()=>{ if(currentPage()!=="home") return; ["arank","schedule","fort","reward","info"].forEach(q=>pubGet(q).catch(()=>{})); };
+  (window.requestIdleCallback||((f)=>setTimeout(f,300)))(()=>setTimeout(run,800));
+}
 function go(page){
   document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on", s.id==="p-"+page));
   const prev = document.body.dataset.page;
@@ -1425,6 +1437,7 @@ function go(page){
     set("appleIcon","href",r5?"icon-r5-180.png":"icon-180.png"); set("favIcon","href",r5?"icon-r5-192.png":"icon-192.png");
     set("appManifest","href",r5?"manifest-r5.json":"manifest.json"); set("logoIcon","src",r5?"icon-r5-mark.png":"icon-192.png"); set("appTitle","content",r5?"1377 R5":"WOS #1377"); }
   document.title = `WOS #1377 · ${page.startsWith("r5") ? "R5" : t("nav."+page)}`;
+  if(page==="home") pubPrefetch();
   if(page==="results" && schedState==="idle") loadSchedule();
   if(page==="arank") arLoad();
   if(page==="fort"){ FP.state=FP.state==="loading"?"loading":"idle"; fortRender(); }
@@ -2038,7 +2051,7 @@ async function loadSchedule(mode){
   schedState="loading"; renderResults(); window.scrollTo(0,0);
   const timer=setTimeout(()=>{ if(schedState==="loading"){ schedState="error"; renderResults(); } },15000);
   try{
-    const j = await (await fetch(CONFIG.endpoint+"?action=schedule"+(schedMode==="prev"?"&prev=1":""))).json();
+    const j = await pubGet("schedule"+(schedMode==="prev"?"&prev=1":""));
     clearTimeout(timer);
     if(!j.ok){ schedInfo=j; schedState = j.error==="not_ready"?"notready" : j.error==="no_schedule"?"empty":"error"; }
     else { schedule=j; schedule.loadedAt=new Date(); schedState="ready"; }
@@ -2101,7 +2114,7 @@ async function arLoad(){
   if(AR.data){ arRender(); }
   AR.state=AR.data?"ready":"loading"; if(!AR.data) arRender();
   try{
-    const j = await (await fetch(CONFIG.endpoint+"?action=arank")).json();
+    const j = await pubGet("arank");
     if(j && j.ok){ AR.data=j; AR.state="ready"; } else if(!AR.data) AR.state="error";
   }catch(e){ if(!AR.data) AR.state="error"; }
   arRender();
@@ -2717,7 +2730,7 @@ function foGridHtml(sc, o){
 const FP={data:null, state:"idle"};
 async function fortLoad(){
   if(FP.state==="loading") return; FP.state="loading"; fortRender();
-  try{ const j=await (await fetch(CONFIG.endpoint+"?action=fort")).json(); FP.data=j&&j.ok?j:null; FP.state=FP.data?"ready":"error"; }
+  try{ const j=await pubGet("fort"); FP.data=j&&j.ok?j:null; FP.state=FP.data?"ready":"error"; }
   catch(e){ FP.state="error"; }
   fortRender();
 }
@@ -2886,6 +2899,7 @@ function renderPosDays(){
 // 버튼은 누구나 볼 수 있지만, 실제 실행은 서버가 토큰을 확인한 뒤에만 함
 const R5 = { token: store("r5tok") || "", me: null, checked: false, step: "email", email: store("r5email") || "", msg: "", msgCls: "", running: false };
 async function r5Call(payload){
+  for(const k in PF) delete PF[k];
   const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
   return r.json();
 }
@@ -3523,7 +3537,7 @@ function rwEditRender(){
 const RWP={data:null, state:"idle"};
 async function rewPubLoad(){
   if(RWP.state==="loading") return; RWP.state="loading"; rewPubRender();
-  try{ const j=await (await fetch(CONFIG.endpoint+"?action=reward")).json(); RWP.data=j&&j.ok?j:null; RWP.state=RWP.data?"ready":"error"; }
+  try{ const j=await pubGet("reward"); RWP.data=j&&j.ok?j:null; RWP.state=RWP.data?"ready":"error"; }
   catch(e){ RWP.state="error"; }
   rewPubRender();
 }
@@ -4210,7 +4224,7 @@ function infConflict(cur){
 const STI={data:null, state:"idle", tr:{}, showTr:false, trBusy:false, trErr:false};
 async function stiLoad(){
   if(STI.state==="loading") return; STI.state="loading"; renderState();
-  try{ const j=await (await fetch(CONFIG.endpoint+"?action=info")).json(); STI.data=j&&j.ok?j:null; STI.state=STI.data?"ready":"error"; }
+  try{ const j=await pubGet("info"); STI.data=j&&j.ok?j:null; STI.state=STI.data?"ready":"error"; }
   catch(e){ STI.state="error"; }
   if(currentPage()==="state") renderState();
 }
