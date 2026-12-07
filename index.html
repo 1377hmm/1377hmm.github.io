@@ -659,6 +659,50 @@
   .rteEd{min-height:280px;padding:16px;outline:none;font-size:16px;line-height:1.7}
   .rteEd.empty::before{content:attr(data-ph);color:var(--muted);pointer-events:none;position:absolute}
   .rteEd:focus{box-shadow:inset 0 0 0 2px var(--accentLine);border-radius:0 0 var(--radius) var(--radius)}
+  .alGrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .card.alCard{display:block;width:100%;margin:0;padding:14px 16px;text-align:start;color:inherit;font:inherit;cursor:pointer}
+  .card.alCard:hover{border-color:var(--accentLine)}
+  .alTag{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px;font-weight:800}
+  .alTag small{font-size:12px;font-weight:500;color:var(--muted)}
+  .alClamp{color:var(--text2);font-size:14px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0}
+  .alEvs{display:grid;gap:4px;margin:8px 0;font-size:14px}
+  .alEvs>div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+  .alEvs .nm{color:var(--text2)}
+  .alEvs .tm{font-weight:700;font-variant-numeric:tabular-nums}
+  .alEvs .nt{color:var(--muted);font-size:12px}
+  .alCts{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+  a.alCts{text-decoration:none}
+  .alUpd{margin:8px 0 0;font-size:12px}
+  .alBlk{padding:14px 0;border-top:1px solid var(--line)}
+  .alBlk:first-child{border-top:0;padding-top:2px}
+  .alPubTag{font-size:17px;font-weight:800;margin-bottom:4px}
+  .alIntro{white-space:pre-line;margin:4px 0 8px!important}
+  .alTz{margin:10px 0 0;font-size:12px}
+  .overlay .card.alPop{max-width:560px}
+  .alPop h2{margin:0 0 12px}
+  .alPop h3{font-size:15px;margin:20px 0 4px}
+  .alPop h3+.help{margin:0 0 6px}
+  .alPop textarea{width:100%;min-height:130px;box-sizing:border-box}
+  .alEvRow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;text-align:start;cursor:pointer}
+  .alEvRow.on{border-color:var(--accent);border-radius:10px 10px 0 0}
+  .alEvRow .nm{flex:1;font-weight:600}
+  .alEvRow .tm{color:var(--text2);font-size:14px;font-variant-numeric:tabular-nums;text-align:end}
+  .alEvEd{border:1px solid var(--accent);border-top:0;border-radius:0 0 10px 10px;padding:10px 12px}
+  .alChips{display:flex;flex-wrap:wrap;gap:6px}
+  .alChips:not(:empty){margin-bottom:10px}
+  .alChip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--accentLine);border-radius:999px;padding:3px 4px 3px 10px;font-weight:600;font-variant-numeric:tabular-nums}
+  .alChip button,.alX{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px}
+  .alAddT{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .alAddT select{width:auto;min-width:68px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;font-size:16px}
+  .infoCard h3+.alBlk{border-top:0;padding-top:2px}
+  .alEvEd input,.alCt input{width:100%;box-sizing:border-box}
+  .alCt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:6px;align-items:center;margin-bottom:6px}
+  .alMsg{color:var(--err);min-height:1em;margin:12px 0 0}
+  .alFoot{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .alFoot .help{margin:0;flex:1 1 100%;text-align:end}
+  .ctList{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .ctList button{border:0;background:none;padding:0;color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:start}
+  .ctList small{display:block;color:var(--muted);font-size:13px}
   .stiTr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
   .stiTr .help{margin:0}
   .infoCard h3{margin:0 0 10px;font-size:17px}
@@ -832,8 +876,15 @@
   <!-- R5: 주 소개 작성·수정 -->
   <section class="page" id="p-r5info">
     <h1 data-i="inf.title"></h1>
-    <p class="lead" data-i="inf.lead"></p>
+    <p class="lead" data-i="al.infLead"></p>
     <div id="r5infoBox"></div>
+  </section>
+
+  <!-- R5: 연맹 소개 · 이벤트 시간 · 이민 담당자 -->
+  <section class="page" id="p-r5ally">
+    <h1 data-i="soon.alInfo"></h1>
+    <p class="lead" data-i="al.lead"></p>
+    <div id="r5allyBox"></div>
   </section>
 
   <!-- 준비전 개인 순위 · 포상 (공개) -->
@@ -903,6 +954,7 @@ const CONFIG = {
 const I18N = {
 "ko":{
   inf:{"title":"서버 소개 작성·수정하기","lead":"일반 탭 「서버 소개」에 보이는 글이에요. 편한 언어로 쓰면 다른 언어 화면에는 번역 보기 버튼이 나와요.","ph":"여기에 쓰거나, 다른 곳에서 쓴 글을 붙여넣으세요.","tBold":"굵게","tHead":"소제목","tUl":"목록","tOl":"번호 목록","tLink":"링크","tRed":"빨간 글씨","tBlue":"파란 글씨","tUndo":"되돌리기","tRedo":"다시 하기","preview":"미리보기","view":"서버 소개 보기 (공지용)","discard":"수정 취소","discardT":"저장하지 않은 수정을 버릴까요?","revert":"이전 버전으로 되돌리기","revertT":"이전 버전으로 되돌릴까요?","revertD":"{date}에 {who}님이 저장한 글로 돌아가요. 지금 글은 이전 버전으로 남아요.","conflictT":"그사이 다른 R5가 먼저 저장했어요","conflictD":"{date}에 {who}님이 저장한 글이 있어요. 내 글로 덮어쓰거나 최신 글을 불러와주세요.","overwrite":"내 글로 덮어쓰기","loadLatest":"최신 글 불러오기","linkT":"링크 넣기","linkOk":"넣기","linkBad":"주소를 확인해주세요. (예: https://discord.gg/…)","tooLong":"글이 너무 길어요. 조금 줄여주세요.","trBtn":"번역 보기","origBtn":"원문 보기","trNote":"Claude가 번역한 글이에요.","trLoading":"번역하는 중…","trFail":"번역하지 못했어요. 잠시 후 다시 시도해주세요.","updated":"최근 수정: {date}","tabAbout":"🏰 서버 소개","tSmall":"작은 글씨","tNormal":"보통 글씨","tLarge":"큰 글씨","tNoColor":"글자색 없애기"},
+  al:{"lead": "연맹을 누르면 소개, 이벤트 시간, 이민 담당자를 고칠 수 있어요. 저장하면 바로 일반 탭에 보여요.", "intro": "연맹 소개", "introPh": "편한 언어로 연맹을 소개해주세요. 일반 글자와 이모지만 쓸 수 있어요. 다른 언어로는 Claude가 자동 번역해요.", "events": "이벤트 시간", "utcNote": "UTC로 입력해요. 일반 탭에서는 보는 사람의 지역 시간으로 바뀌어 보여요.", "none": "미정", "add": "추가", "notePh": "메모 (선택) 예: 화·목", "contacts": "이민 담당자", "ctName": "닉네임", "ctMemoPh": "메모 (선택) 예: R4 · 영어 가능", "ctAdd": "+ 담당자 추가", "empty": "아직 작성하지 않았어요", "discardT": "저장하지 않은 수정을 버릴까요?", "discard": "버리기", "keep": "계속 수정", "conflict": "그사이 다른 R5가 먼저 저장했어요. 최신 내용을 불러왔으니 다시 수정해주세요.", "localNote": "시간은 내 기기 시간대({tz}) 기준이에요.", "trNote": "🌐 다른 언어로 쓴 글은 Claude가 자동 번역했어요.", "updated": "최근 수정: {date} · {who}", "noContact": "아직 담당자가 없어요", "bear": "곰 사냥", "cj": "미치광이 조이", "foundry": "무기공장 쟁탈전", "canyon": "협곡 전투", "infLead": "일반 탭 「서버 소개」에 보이는 글이에요. 편한 언어로 쓰면 다른 언어 화면에서는 Claude가 자동으로 번역해서 보여줘요.", "tapEdit": "눌러서 수정", "nameReq": "닉네임을 적어주세요."},
   sw:{"toManualQ": "✍️ 숫자를 직접 입력하고 싶으신가요?", "toManualBtn": "✍️ 직접 입력", "toPhotoQ": "📸 캡처 3장만 올리면 숫자를 자동으로 읽어드려요.", "toPhotoBtn": "📸 캡처로 신청", "redo": "실수했다면 다시 신청하세요. 마지막 신청만 반영돼요."},
   home:{"lead": "화이트아웃 서바이벌 #1377 서버 홈페이지예요.", "next": "다음 SvS 전투", "today": "오늘!", "posT": "📅 준비전 관직 일정", "applyT": "관직 신청", "applyD": "캡처 3장으로 간편하게 신청해요.", "resT": "관직 결과", "resD": "확정된 스케줄과 빈 슬롯을 확인해요."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "#1377에 오신 걸 환영해요", "discord": "디스코드 참여", "contact": "이민 문의", "stateT": "서버 소개", "aboutT": "🏰 #1377은 이런 서버예요", "about": [], "rulesT": "📜 서버 규칙", "rules": [], "contactLead": "이민을 원하면 아래 연맹별 이민 담당자(R5·R4)에게 인게임 채팅으로 연락 주세요.", "manager": "담당자", "coord": "도시 좌표", "allies": [], "alliesT": "🛡️ 연맹 소개"},
@@ -932,6 +984,7 @@ const I18N = {
 },
 "en":{
   inf:{"title":"Write & edit state info","lead":"This is what the public State info page shows. Write in any language; other languages get a Translate button.","ph":"Type here, or paste text you wrote elsewhere.","tBold":"Bold","tHead":"Heading","tUl":"List","tOl":"Numbered list","tLink":"Link","tRed":"Red text","tBlue":"Blue text","tUndo":"Undo","tRedo":"Redo","preview":"Preview","view":"View state info (public)","discard":"Discard changes","discardT":"Discard your unsaved changes?","revert":"Restore previous version","revertT":"Restore the previous version?","revertD":"Goes back to the text {who} saved on {date}. The current text becomes the previous version.","conflictT":"Another R5 saved first","conflictD":"{who} saved a newer version on {date}. Overwrite it with yours, or load the latest one.","overwrite":"Overwrite with mine","loadLatest":"Load latest","linkT":"Add link","linkOk":"Add","linkBad":"Check the address (e.g. https://discord.gg/…).","tooLong":"The text is too long. Please shorten it a little.","trBtn":"Translate","origBtn":"Show original","trNote":"Translated by Claude.","trLoading":"Translating…","trFail":"Couldn't translate. Please try again later.","updated":"Last updated: {date}","tabAbout":"🏰 About","tSmall":"Small text","tNormal":"Normal text","tLarge":"Large text","tNoColor":"Remove color"},
+  al:{"lead": "Tap an alliance to edit its intro, event times and migration contacts. Saving shows it on the public pages right away.", "intro": "Alliance intro", "introPh": "Introduce your alliance in any language. Plain text and emojis only. Claude translates it for other languages.", "events": "Event times", "utcNote": "Enter times in UTC. Public pages show them in each viewer's local time.", "none": "Not set", "add": "Add", "notePh": "Note (optional) e.g. Tue & Thu", "contacts": "Migration contacts", "ctName": "Nickname", "ctMemoPh": "Note (optional) e.g. R4 · speaks Korean", "ctAdd": "+ Add contact", "empty": "Nothing written yet", "discardT": "Discard your unsaved changes?", "discard": "Discard", "keep": "Keep editing", "conflict": "Another R5 saved first. The latest version is loaded — please edit again.", "localNote": "Times are shown in your device's time zone ({tz}).", "trNote": "🌐 Text written in other languages was translated by Claude.", "updated": "Last updated: {date} · {who}", "noContact": "No contacts yet", "bear": "Bear Hunt", "cj": "Crazy Joe", "foundry": "Foundry Battle", "canyon": "Canyon Clash", "infLead": "This is what the public State info page shows. Write in any language — Claude translates it automatically for other languages.", "tapEdit": "Tap to edit", "nameReq": "Please enter a nickname."},
   sw:{"toManualQ": "✍️ Prefer to type the numbers yourself?", "toManualBtn": "✍️ Enter manually", "toPhotoQ": "📸 Just upload 3 screenshots and we'll read the numbers for you.", "toPhotoBtn": "📸 Use screenshots", "redo": "Made a mistake? Just submit again. Only your latest submission counts."},
   home:{"lead": "Home of State #1377 in Whiteout Survival.", "next": "Next SvS battle", "today": "Today!", "posT": "📅 Prep-phase position days", "applyT": "Apply for positions", "applyD": "Apply quickly with 3 screenshots.", "resT": "Position schedule", "resD": "See the confirmed schedule and open slots."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Welcome to State #1377", "discord": "Join Discord", "contact": "Migration contact", "stateT": "About the state", "aboutT": "🏰 About #1377", "about": [], "rulesT": "📜 State rules", "rules": [], "contactLead": "To migrate, message an alliance migration contact (R5/R4) below via in-game chat.", "manager": "Contact", "coord": "City coords", "allies": [], "alliesT": "🛡️ Alliances"},
@@ -961,6 +1014,7 @@ const I18N = {
 },
 "zh":{
   inf:{"title":"撰寫・修改本州介紹","lead":"這是公開頁「本州介紹」顯示的內容。可用任何語言撰寫，其他語言畫面會出現「查看翻譯」按鈕。","ph":"在此輸入，或貼上在別處寫好的內容。","tBold":"粗體","tHead":"小標題","tUl":"清單","tOl":"編號清單","tLink":"連結","tRed":"紅字","tBlue":"藍字","tUndo":"復原","tRedo":"重做","preview":"預覽","view":"查看本州介紹（公告）","discard":"取消修改","discardT":"要放棄尚未儲存的修改嗎？","revert":"還原上一版","revertT":"要還原上一版嗎？","revertD":"將回到 {who} 於 {date} 儲存的內容。目前內容會保留為上一版。","conflictT":"其他 R5 已先儲存","conflictD":"{who} 於 {date} 儲存了較新的內容。請選擇用你的內容覆蓋，或載入最新內容。","overwrite":"用我的內容覆蓋","loadLatest":"載入最新內容","linkT":"插入連結","linkOk":"插入","linkBad":"請確認網址（例：https://discord.gg/…）。","tooLong":"內容太長，請稍微縮短。","trBtn":"查看翻譯","origBtn":"查看原文","trNote":"由 Claude 翻譯。","trLoading":"翻譯中…","trFail":"無法翻譯，請稍後再試。","updated":"最後更新：{date}","tabAbout":"🏰 本州介紹","tSmall":"小字","tNormal":"一般字","tLarge":"大字","tNoColor":"移除顏色"},
+  al:{"lead": "點選聯盟即可修改介紹、活動時間與移民聯絡人。儲存後會立即顯示在公開頁面。", "intro": "聯盟介紹", "introPh": "請用你習慣的語言介紹聯盟。只能使用一般文字和表情符號。其他語言會由 Claude 自動翻譯。", "events": "活動時間", "utcNote": "請以 UTC 輸入。公開頁面會依每位觀看者的當地時間顯示。", "none": "未定", "add": "新增", "notePh": "備註（選填）例：週二・週四", "contacts": "移民聯絡人", "ctName": "暱稱", "ctMemoPh": "備註（選填）例：R4・會說英文", "ctAdd": "+ 新增聯絡人", "empty": "尚未撰寫", "discardT": "要放棄尚未儲存的修改嗎？", "discard": "放棄", "keep": "繼續修改", "conflict": "其他 R5 已先儲存。已載入最新內容，請再修改一次。", "localNote": "時間以你裝置的時區（{tz}）顯示。", "trNote": "🌐 以其他語言撰寫的內容已由 Claude 自動翻譯。", "updated": "最後更新：{date} · {who}", "noContact": "尚無聯絡人", "bear": "獵熊行動", "cj": "瘋狂喬伊", "foundry": "兵工廠爭奪戰", "canyon": "峽谷爭霸戰", "infLead": "這是公開頁「本州介紹」顯示的內容。可用任何語言撰寫，其他語言畫面會由 Claude 自動翻譯。", "tapEdit": "點選修改", "nameReq": "請輸入暱稱。"},
   sw:{"toManualQ": "✍️ 想自己輸入數字嗎？", "toManualBtn": "✍️ 手動輸入", "toPhotoQ": "📸 只要上傳 3 張截圖，就會自動讀取數字。", "toPhotoBtn": "📸 截圖申請", "redo": "填錯了就再申請一次，只採用最後一次申請。"},
   home:{"lead": "Whiteout Survival #1377 王國首頁。", "next": "下次 SvS 戰鬥日", "today": "就是今天！", "posT": "📅 備戰階段職位日程", "applyT": "職位申請", "applyD": "上傳 3 張截圖快速申請。", "resT": "職位排程", "resD": "查看已確定的排程與空缺時段。"},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "歡迎來到 #1377 王國", "discord": "加入 Discord", "contact": "移民諮詢", "stateT": "王國介紹", "aboutT": "🏰 關於 #1377", "about": [], "rulesT": "📜 王國規則", "rules": [], "contactLead": "想移民請透過遊戲內聊天聯絡下方各聯盟的移民負責人（R5・R4）。", "manager": "負責人", "coord": "城市座標", "allies": [], "alliesT": "🛡️ 聯盟介紹"},
@@ -990,6 +1044,7 @@ const I18N = {
 },
 "zh-CN":{
   inf:{"title":"撰写・修改本州介绍","lead":"这是公开页「本州介绍」显示的内容。可用任何语言撰写，其他语言界面会出现「查看翻译」按钮。","ph":"在此输入，或粘贴在别处写好的内容。","tBold":"粗体","tHead":"小标题","tUl":"列表","tOl":"编号列表","tLink":"链接","tRed":"红字","tBlue":"蓝字","tUndo":"撤销","tRedo":"重做","preview":"预览","view":"查看本州介绍（公告）","discard":"取消修改","discardT":"要放弃尚未保存的修改吗？","revert":"恢复上一版","revertT":"要恢复上一版吗？","revertD":"将回到 {who} 于 {date} 保存的内容。当前内容会保留为上一版。","conflictT":"其他 R5 已先保存","conflictD":"{who} 于 {date} 保存了较新的内容。请选择用你的内容覆盖，或加载最新内容。","overwrite":"用我的内容覆盖","loadLatest":"加载最新内容","linkT":"插入链接","linkOk":"插入","linkBad":"请确认网址（例：https://discord.gg/…）。","tooLong":"内容太长，请稍微缩短。","trBtn":"查看翻译","origBtn":"查看原文","trNote":"由 Claude 翻译。","trLoading":"翻译中…","trFail":"无法翻译，请稍后再试。","updated":"最后更新：{date}","tabAbout":"🏰 本州介绍","tSmall":"小字","tNormal":"正常字","tLarge":"大字","tNoColor":"移除颜色"},
+  al:{"lead": "点击联盟即可修改介绍、活动时间和移民联系人。保存后会立即显示在公开页面。", "intro": "联盟介绍", "introPh": "请用你习惯的语言介绍联盟。只能使用普通文字和表情符号。其他语言会由 Claude 自动翻译。", "events": "活动时间", "utcNote": "请以 UTC 输入。公开页面会按每位查看者的当地时间显示。", "none": "未定", "add": "添加", "notePh": "备注（选填）例：周二・周四", "contacts": "移民联系人", "ctName": "昵称", "ctMemoPh": "备注（选填）例：R4・会说英语", "ctAdd": "+ 添加联系人", "empty": "尚未填写", "discardT": "要放弃尚未保存的修改吗？", "discard": "放弃", "keep": "继续修改", "conflict": "其他 R5 已先保存。已加载最新内容，请重新修改。", "localNote": "时间按你设备的时区（{tz}）显示。", "trNote": "🌐 用其他语言写的内容已由 Claude 自动翻译。", "updated": "最后更新：{date} · {who}", "noContact": "暂无联系人", "bear": "猎熊行动", "cj": "疯狂乔伊", "foundry": "兵工厂争夺战", "canyon": "峡谷争霸战", "infLead": "这是公开页「本州介绍」显示的内容。可用任何语言撰写，其他语言界面会由 Claude 自动翻译。", "tapEdit": "点击修改", "nameReq": "请输入昵称。"},
   sw:{"toManualQ": "✍️ 想自己输入数字吗？", "toManualBtn": "✍️ 手动输入", "toPhotoQ": "📸 只要上传 3 张截图，就会自动读取数字。", "toPhotoBtn": "📸 截图申请", "redo": "填错了就再申请一次，只采用最后一次申请。"},
   home:{"lead": "Whiteout Survival #1377 王国首页。", "next": "下次 SvS 战斗日", "today": "就是今天！", "posT": "📅 备战阶段职位日程", "applyT": "职位申请", "applyD": "上传 3 张截图快速申请。", "resT": "职位安排表", "resD": "查看已确定的安排表与空缺时段。"},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "欢迎来到 #1377 王国", "discord": "加入 Discord", "contact": "移民咨询", "stateT": "王国介绍", "aboutT": "🏰 关于 #1377", "about": [], "rulesT": "📜 王国规则", "rules": [], "contactLead": "想移民请通过游戏内聊天联系下方各联盟的移民负责人（R5・R4）。", "manager": "负责人", "coord": "城市座标", "allies": [], "alliesT": "🛡️ 联盟介绍"},
@@ -1019,6 +1074,7 @@ const I18N = {
 },
 "ar":{
   inf:{"title":"كتابة وتعديل تعريف الولاية","lead":"هذا ما تعرضه صفحة تعريف الولاية العامة. اكتب بأي لغة، وستظهر للغات الأخرى زر الترجمة.","ph":"اكتب هنا، أو الصق نصًا كتبته في مكان آخر.","tBold":"عريض","tHead":"عنوان فرعي","tUl":"قائمة","tOl":"قائمة مرقمة","tLink":"رابط","tRed":"نص أحمر","tBlue":"نص أزرق","tUndo":"تراجع","tRedo":"إعادة","preview":"معاينة","view":"عرض تعريف الولاية (عام)","discard":"إلغاء التعديلات","discardT":"هل تريد تجاهل التعديلات غير المحفوظة؟","revert":"استعادة النسخة السابقة","revertT":"هل تريد استعادة النسخة السابقة؟","revertD":"ستعود إلى النص الذي حفظه {who} في {date}. يصبح النص الحالي هو النسخة السابقة.","conflictT":"قام R5 آخر بالحفظ أولًا","conflictD":"حفظ {who} نسخة أحدث في {date}. استبدلها بنسختك أو حمّل الأحدث.","overwrite":"الاستبدال بنسختي","loadLatest":"تحميل الأحدث","linkT":"إضافة رابط","linkOk":"إضافة","linkBad":"تحقق من العنوان (مثال: https://discord.gg/…).","tooLong":"النص طويل جدًا. يرجى تقصيره قليلًا.","trBtn":"ترجمة","origBtn":"عرض الأصل","trNote":"ترجمة Claude.","trLoading":"جارٍ الترجمة…","trFail":"تعذّرت الترجمة. حاول مرة أخرى لاحقًا.","updated":"آخر تحديث: {date}","tabAbout":"🏰 عن الولاية","tSmall":"نص صغير","tNormal":"نص عادي","tLarge":"نص كبير","tNoColor":"إزالة اللون"},
+  al:{"lead": "اضغط على التحالف لتعديل تعريفه وأوقات الفعاليات ومسؤولي الانتقال. بعد الحفظ يظهر فورًا في الصفحات العامة.", "intro": "تعريف التحالف", "introPh": "عرّف بتحالفك بأي لغة. نص عادي ورموز تعبيرية فقط. يترجمه Claude تلقائيًا للغات الأخرى.", "events": "أوقات الفعاليات", "utcNote": "أدخل الأوقات بتوقيت UTC. تعرضها الصفحات العامة بالتوقيت المحلي لكل زائر.", "none": "غير محدد", "add": "إضافة", "notePh": "ملاحظة (اختياري) مثال: الثلاثاء والخميس", "contacts": "مسؤولو الانتقال", "ctName": "الاسم المستعار", "ctMemoPh": "ملاحظة (اختياري) مثال: R4 · يتحدث الإنجليزية", "ctAdd": "+ إضافة مسؤول", "empty": "لم يُكتب شيء بعد", "discardT": "هل تريد تجاهل التعديلات غير المحفوظة؟", "discard": "تجاهل", "keep": "متابعة التعديل", "conflict": "قام R5 آخر بالحفظ أولًا. تم تحميل أحدث نسخة، يرجى التعديل مرة أخرى.", "localNote": "الأوقات بالمنطقة الزمنية لجهازك ({tz}).", "trNote": "🌐 النصوص المكتوبة بلغات أخرى ترجمها Claude تلقائيًا.", "updated": "آخر تحديث: {date} · {who}", "noContact": "لا يوجد مسؤولون بعد", "bear": "صيد الدب", "cj": "جو المجنون", "foundry": "معركة المسبك", "canyon": "صراع الوادي", "infLead": "هذا ما تعرضه صفحة تعريف الولاية العامة. اكتب بأي لغة، وسيترجمه Claude تلقائيًا للغات الأخرى.", "tapEdit": "اضغط للتعديل", "nameReq": "يرجى إدخال الاسم المستعار."},
   sw:{"toManualQ": "✍️ تفضّل إدخال الأرقام بنفسك؟", "toManualBtn": "✍️ إدخال يدوي", "toPhotoQ": "📸 ارفع 3 لقطات فقط وسنقرأ الأرقام لك.", "toPhotoBtn": "📸 التقديم باللقطات", "redo": "أخطأت؟ قدّم مرة أخرى، ويُعتمد آخر تقديم فقط."},
   home:{"lead": "الصفحة الرئيسية للولاية #1377 في Whiteout Survival.", "next": "معركة SvS القادمة", "today": "اليوم!", "posT": "📅 أيام المناصب في مرحلة التحضير", "applyT": "طلب المناصب", "applyD": "قدّم بسرعة عبر 3 لقطات شاشة.", "resT": "جدول المناصب", "resD": "اطّلع على الجدول المؤكد والأوقات الشاغرة."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "مرحبًا بك في الولاية #1377", "discord": "انضم إلى Discord", "contact": "التواصل للانتقال", "stateT": "عن الولاية", "aboutT": "🏰 عن #1377", "about": [], "rulesT": "📜 قواعد الولاية", "rules": [], "contactLead": "للانتقال، راسل مسؤول الانتقال في التحالف (R5/R4) أدناه عبر الدردشة داخل اللعبة.", "manager": "المسؤول", "coord": "إحداثيات المدينة", "allies": [], "alliesT": "🛡️ التحالفات"},
@@ -1048,6 +1104,7 @@ const I18N = {
 },
 "ru":{
   inf:{"title":"Написать и изменить описание штата","lead":"Этот текст видят все на странице «О штате». Пишите на любом языке — на других языках появится кнопка перевода.","ph":"Пишите здесь или вставьте текст, написанный в другом месте.","tBold":"Жирный","tHead":"Подзаголовок","tUl":"Список","tOl":"Нумерованный список","tLink":"Ссылка","tRed":"Красный текст","tBlue":"Синий текст","tUndo":"Отменить","tRedo":"Повторить","preview":"Предпросмотр","view":"Открыть описание штата (публично)","discard":"Отменить изменения","discardT":"Отменить несохранённые изменения?","revert":"Вернуть предыдущую версию","revertT":"Вернуть предыдущую версию?","revertD":"Вернётся текст, сохранённый {who} {date}. Текущий текст станет предыдущей версией.","conflictT":"Другой R5 сохранил раньше","conflictD":"{who} сохранил новую версию {date}. Перезапишите её своей или загрузите последнюю.","overwrite":"Перезаписать моей","loadLatest":"Загрузить последнюю","linkT":"Добавить ссылку","linkOk":"Добавить","linkBad":"Проверьте адрес (например, https://discord.gg/…).","tooLong":"Текст слишком длинный. Сократите его немного.","trBtn":"Перевести","origBtn":"Показать оригинал","trNote":"Перевод Claude.","trLoading":"Переводим…","trFail":"Не удалось перевести. Попробуйте позже.","updated":"Обновлено: {date}","tabAbout":"🏰 О штате","tSmall":"Мелкий текст","tNormal":"Обычный текст","tLarge":"Крупный текст","tNoColor":"Убрать цвет"},
+  al:{"lead": "Нажмите на альянс, чтобы изменить описание, время событий и контакты по миграции. После сохранения всё сразу видно на общих страницах.", "intro": "Об альянсе", "introPh": "Расскажите об альянсе на любом языке. Только обычный текст и эмодзи. Для других языков Claude переведёт автоматически.", "events": "Время событий", "utcNote": "Вводите время в UTC. На общих страницах оно показывается по местному времени каждого зрителя.", "none": "Не задано", "add": "Добавить", "notePh": "Заметка (необязательно), напр. вт и чт", "contacts": "Контакты по миграции", "ctName": "Ник", "ctMemoPh": "Заметка (необязательно), напр. R4 · говорит по-английски", "ctAdd": "+ Добавить контакт", "empty": "Пока ничего не написано", "discardT": "Отменить несохранённые изменения?", "discard": "Отменить", "keep": "Продолжить", "conflict": "Другой R5 сохранил раньше. Загружена последняя версия — внесите изменения снова.", "localNote": "Время показано в часовом поясе устройства ({tz}).", "trNote": "🌐 Тексты на других языках автоматически перевёл Claude.", "updated": "Обновлено: {date} · {who}", "noContact": "Контактов пока нет", "bear": "Охота на медведя", "cj": "Безумный Джо", "foundry": "Битва за литейный цех", "canyon": "Битва в каньоне", "infLead": "Этот текст видят все на странице «О штате». Пишите на любом языке — Claude автоматически переведёт его на другие языки.", "tapEdit": "Нажмите, чтобы изменить", "nameReq": "Введите ник."},
   sw:{"toManualQ": "✍️ Хотите ввести цифры вручную?", "toManualBtn": "✍️ Ввести вручную", "toPhotoQ": "📸 Загрузите всего 3 скриншота — цифры мы распознаем сами.", "toPhotoBtn": "📸 По скриншотам", "redo": "Ошиблись? Подайте ещё раз — учитывается только последняя заявка."},
   home:{"lead": "Сайт штата #1377 в Whiteout Survival.", "next": "Следующая битва SvS", "today": "Сегодня!", "posT": "📅 Дни должностей в фазе подготовки", "applyT": "Заявка на должность", "applyD": "Быстрая заявка по 3 скриншотам.", "resT": "Расписание должностей", "resD": "Подтверждённое расписание и свободные слоты."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Добро пожаловать в штат #1377", "discord": "Вступить в Discord", "contact": "Контакты для переезда", "stateT": "О штате", "aboutT": "🏰 О штате #1377", "about": [], "rulesT": "📜 Правила штата", "rules": [], "contactLead": "Чтобы переехать, напишите в игровом чате ответственному за переезд в альянсе (R5/R4) из списка ниже.", "manager": "Контакт", "coord": "Координаты города", "allies": [], "alliesT": "🛡️ Альянсы"},
@@ -1077,6 +1134,7 @@ const I18N = {
 },
 "hi":{
   inf:{"title":"स्टेट परिचय लिखें और बदलें","lead":"यह सार्वजनिक स्टेट परिचय पेज पर दिखता है। किसी भी भाषा में लिखें, दूसरी भाषाओं में अनुवाद बटन दिखेगा।","ph":"यहाँ लिखें, या कहीं और लिखा टेक्स्ट पेस्ट करें।","tBold":"बोल्ड","tHead":"उपशीर्षक","tUl":"सूची","tOl":"क्रमांकित सूची","tLink":"लिंक","tRed":"लाल टेक्स्ट","tBlue":"नीला टेक्स्ट","tUndo":"पूर्ववत करें","tRedo":"फिर से करें","preview":"पूर्वावलोकन","view":"स्टेट परिचय देखें (सार्वजनिक)","discard":"बदलाव रद्द करें","discardT":"बिना सेव किए बदलाव हटाएँ?","revert":"पिछला संस्करण वापस लाएँ","revertT":"पिछला संस्करण वापस लाएँ?","revertD":"{date} को {who} द्वारा सेव किया टेक्स्ट वापस आएगा। मौजूदा टेक्स्ट पिछला संस्करण बन जाएगा।","conflictT":"किसी दूसरे R5 ने पहले सेव किया","conflictD":"{who} ने {date} को नया संस्करण सेव किया है। अपने टेक्स्ट से बदलें या नया लोड करें।","overwrite":"मेरे टेक्स्ट से बदलें","loadLatest":"नया लोड करें","linkT":"लिंक जोड़ें","linkOk":"जोड़ें","linkBad":"पता जाँचें (जैसे https://discord.gg/…)।","tooLong":"टेक्स्ट बहुत लंबा है। थोड़ा छोटा करें।","trBtn":"अनुवाद देखें","origBtn":"मूल देखें","trNote":"Claude द्वारा अनुवादित।","trLoading":"अनुवाद हो रहा है…","trFail":"अनुवाद नहीं हो सका। बाद में फिर कोशिश करें।","updated":"अंतिम अपडेट: {date}","tabAbout":"🏰 परिचय","tSmall":"छोटा टेक्स्ट","tNormal":"सामान्य टेक्स्ट","tLarge":"बड़ा टेक्स्ट","tNoColor":"रंग हटाएँ"},
+  al:{"lead": "अलायंस पर टैप करके परिचय, इवेंट समय और माइग्रेशन संपर्क बदलें। सेव करते ही सार्वजनिक पेज पर दिखेगा।", "intro": "अलायंस परिचय", "introPh": "किसी भी भाषा में अपने अलायंस का परिचय लिखें। सिर्फ़ सामान्य टेक्स्ट और इमोजी। दूसरी भाषाओं के लिए Claude अपने-आप अनुवाद करेगा।", "events": "इवेंट समय", "utcNote": "समय UTC में डालें। सार्वजनिक पेज पर हर देखने वाले के स्थानीय समय में दिखेगा।", "none": "तय नहीं", "add": "जोड़ें", "notePh": "नोट (वैकल्पिक) जैसे मंगल और गुरु", "contacts": "माइग्रेशन संपर्क", "ctName": "निकनेम", "ctMemoPh": "नोट (वैकल्पिक) जैसे R4 · अंग्रेज़ी बोलते हैं", "ctAdd": "+ संपर्क जोड़ें", "empty": "अभी कुछ नहीं लिखा", "discardT": "बिना सेव किए बदलाव हटाएँ?", "discard": "हटाएँ", "keep": "बदलाव जारी रखें", "conflict": "किसी दूसरे R5 ने पहले सेव किया। नया संस्करण लोड हो गया है — फिर से बदलाव करें।", "localNote": "समय आपके डिवाइस के टाइम ज़ोन ({tz}) में है।", "trNote": "🌐 दूसरी भाषाओं में लिखा टेक्स्ट Claude ने अपने-आप अनुवाद किया है।", "updated": "अंतिम अपडेट: {date} · {who}", "noContact": "अभी कोई संपर्क नहीं", "bear": "Bear Hunt", "cj": "Crazy Joe", "foundry": "Foundry Battle", "canyon": "Canyon Clash", "infLead": "यह सार्वजनिक स्टेट परिचय पेज पर दिखता है। किसी भी भाषा में लिखें — दूसरी भाषाओं के लिए Claude अपने-आप अनुवाद करेगा।", "tapEdit": "बदलने के लिए टैप करें", "nameReq": "कृपया निकनेम लिखें।"},
   sw:{"toManualQ": "✍️ संख्याएँ खुद लिखना चाहते हैं?", "toManualBtn": "✍️ खुद लिखें", "toPhotoQ": "📸 बस 3 स्क्रीनशॉट अपलोड करें, संख्याएँ हम पढ़ लेंगे।", "toPhotoBtn": "📸 स्क्रीनशॉट से", "redo": "गलती हुई? फिर से जमा करें, सिर्फ़ आख़िरी जमा गिना जाता है।"},
   home:{"lead": "Whiteout Survival के स्टेट #1377 का होम पेज।", "next": "अगली SvS लड़ाई", "today": "आज!", "posT": "📅 तैयारी चरण के पद-दिवस", "applyT": "पद के लिए आवेदन", "applyD": "3 स्क्रीनशॉट से जल्दी आवेदन करें।", "resT": "पद शेड्यूल", "resD": "पक्का शेड्यूल और खाली स्लॉट देखें।"},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "स्टेट #1377 में आपका स्वागत है", "discord": "Discord जॉइन करें", "contact": "माइग्रेशन संपर्क", "stateT": "स्टेट के बारे में", "aboutT": "🏰 #1377 के बारे में", "about": [], "rulesT": "📜 स्टेट के नियम", "rules": [], "contactLead": "माइग्रेट करने के लिए नीचे दिए गए अलायंस माइग्रेशन संपर्क (R5/R4) को इन-गेम चैट में मैसेज करें।", "manager": "संपर्क", "coord": "शहर के निर्देशांक", "allies": [], "alliesT": "🛡️ अलायंस"},
@@ -1106,6 +1164,7 @@ const I18N = {
 },
 "es":{
   inf:{"title":"Escribir y editar info del estado","lead":"Es lo que muestra la página pública de info del estado. Escribe en cualquier idioma; en los demás idiomas aparecerá un botón para traducir.","ph":"Escribe aquí o pega un texto que escribiste en otro sitio.","tBold":"Negrita","tHead":"Subtítulo","tUl":"Lista","tOl":"Lista numerada","tLink":"Enlace","tRed":"Texto rojo","tBlue":"Texto azul","tUndo":"Deshacer","tRedo":"Rehacer","preview":"Vista previa","view":"Ver info del estado (pública)","discard":"Descartar cambios","discardT":"¿Descartar los cambios sin guardar?","revert":"Restaurar versión anterior","revertT":"¿Restaurar la versión anterior?","revertD":"Vuelve al texto que guardó {who} el {date}. El texto actual pasa a ser la versión anterior.","conflictT":"Otro R5 guardó antes","conflictD":"{who} guardó una versión más nueva el {date}. Sobrescríbela con la tuya o carga la más reciente.","overwrite":"Sobrescribir con la mía","loadLatest":"Cargar la más reciente","linkT":"Añadir enlace","linkOk":"Añadir","linkBad":"Revisa la dirección (p. ej., https://discord.gg/…).","tooLong":"El texto es demasiado largo. Acórtalo un poco.","trBtn":"Traducir","origBtn":"Ver original","trNote":"Traducido por Claude.","trLoading":"Traduciendo…","trFail":"No se pudo traducir. Inténtalo más tarde.","updated":"Última actualización: {date}","tabAbout":"🏰 Presentación","tSmall":"Texto pequeño","tNormal":"Texto normal","tLarge":"Texto grande","tNoColor":"Quitar color"},
+  al:{"lead": "Toca una alianza para editar su presentación, horarios de eventos y contactos de migración. Al guardar se muestra al instante en las páginas públicas.", "intro": "Presentación de la alianza", "introPh": "Presenta tu alianza en cualquier idioma. Solo texto normal y emojis. Claude lo traduce automáticamente a otros idiomas.", "events": "Horarios de eventos", "utcNote": "Introduce las horas en UTC. Las páginas públicas las muestran en la hora local de cada visitante.", "none": "Sin definir", "add": "Añadir", "notePh": "Nota (opcional) p. ej. mar y jue", "contacts": "Contactos de migración", "ctName": "Apodo", "ctMemoPh": "Nota (opcional) p. ej. R4 · habla inglés", "ctAdd": "+ Añadir contacto", "empty": "Aún no hay nada escrito", "discardT": "¿Descartar los cambios sin guardar?", "discard": "Descartar", "keep": "Seguir editando", "conflict": "Otro R5 guardó antes. Se cargó la versión más reciente; vuelve a editar.", "localNote": "Las horas están en la zona horaria de tu dispositivo ({tz}).", "trNote": "🌐 Los textos escritos en otros idiomas los tradujo Claude automáticamente.", "updated": "Última actualización: {date} · {who}", "noContact": "Aún no hay contactos", "bear": "Caza del oso", "cj": "Joe el Loco", "foundry": "Batalla de la Fundición", "canyon": "Choque en el Cañón", "infLead": "Es lo que muestra la página pública de info del estado. Escribe en cualquier idioma: Claude lo traduce automáticamente a los demás.", "tapEdit": "Toca para editar", "nameReq": "Escribe un apodo."},
   sw:{"toManualQ": "✍️ ¿Prefieres introducir los números a mano?", "toManualBtn": "✍️ Introducir a mano", "toPhotoQ": "📸 Sube solo 3 capturas y leeremos los números por ti.", "toPhotoBtn": "📸 Usar capturas", "redo": "¿Te equivocaste? Envía de nuevo; solo cuenta el último envío."},
   home:{"lead": "Página del Estado #1377 de Whiteout Survival.", "next": "Próxima batalla SvS", "today": "¡Hoy!", "posT": "📅 Días de cargos en la fase de preparación", "applyT": "Solicitar cargos", "applyD": "Solicita rápido con 3 capturas.", "resT": "Horario de cargos", "resD": "Consulta el horario confirmado y las franjas libres."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Bienvenido al Estado #1377", "discord": "Unirse a Discord", "contact": "Contacto de migración", "stateT": "Sobre el estado", "aboutT": "🏰 Sobre #1377", "about": [], "rulesT": "📜 Reglas del estado", "rules": [], "contactLead": "Para migrar, escribe por el chat del juego a un contacto de migración de la alianza (R5/R4) de abajo.", "manager": "Contacto", "coord": "Coordenadas de la ciudad", "allies": [], "alliesT": "🛡️ Alianzas"},
@@ -1135,6 +1194,7 @@ const I18N = {
 },
 "th":{
   inf:{"title":"เขียนและแก้ไขข้อมูลรัฐ","lead":"ข้อความนี้แสดงในหน้าข้อมูลรัฐสาธารณะ เขียนภาษาไหนก็ได้ ภาษาอื่นจะมีปุ่มแปล","ph":"พิมพ์ที่นี่ หรือวางข้อความที่เขียนไว้ที่อื่น","tBold":"ตัวหนา","tHead":"หัวข้อย่อย","tUl":"รายการ","tOl":"รายการลำดับเลข","tLink":"ลิงก์","tRed":"ตัวอักษรสีแดง","tBlue":"ตัวอักษรสีน้ำเงิน","tUndo":"เลิกทำ","tRedo":"ทำซ้ำ","preview":"ดูตัวอย่าง","view":"ดูข้อมูลรัฐ (สาธารณะ)","discard":"ยกเลิกการแก้ไข","discardT":"ทิ้งการแก้ไขที่ยังไม่บันทึกไหม?","revert":"กู้คืนเวอร์ชันก่อนหน้า","revertT":"กู้คืนเวอร์ชันก่อนหน้าไหม?","revertD":"จะกลับไปเป็นข้อความที่ {who} บันทึกเมื่อ {date} ข้อความปัจจุบันจะกลายเป็นเวอร์ชันก่อนหน้า","conflictT":"R5 คนอื่นบันทึกก่อนแล้ว","conflictD":"{who} บันทึกเวอร์ชันใหม่กว่าเมื่อ {date} เลือกเขียนทับด้วยของคุณ หรือโหลดเวอร์ชันล่าสุด","overwrite":"เขียนทับด้วยของฉัน","loadLatest":"โหลดเวอร์ชันล่าสุด","linkT":"ใส่ลิงก์","linkOk":"ใส่","linkBad":"ตรวจสอบที่อยู่ (เช่น https://discord.gg/…)","tooLong":"ข้อความยาวเกินไป ช่วยตัดให้สั้นลงหน่อย","trBtn":"ดูคำแปล","origBtn":"ดูต้นฉบับ","trNote":"แปลโดย Claude","trLoading":"กำลังแปล…","trFail":"แปลไม่สำเร็จ ลองอีกครั้งภายหลัง","updated":"อัปเดตล่าสุด: {date}","tabAbout":"🏰 แนะนำรัฐ","tSmall":"ตัวเล็ก","tNormal":"ตัวปกติ","tLarge":"ตัวใหญ่","tNoColor":"ลบสี"},
+  al:{"lead": "แตะพันธมิตรเพื่อแก้ไขคำแนะนำ เวลากิจกรรม และผู้ติดต่อย้ายรัฐ บันทึกแล้วจะแสดงในหน้าสาธารณะทันที", "intro": "แนะนำพันธมิตร", "introPh": "แนะนำพันธมิตรด้วยภาษาไหนก็ได้ ใช้ได้แค่ตัวอักษรธรรมดาและอีโมจิ Claude จะแปลเป็นภาษาอื่นให้อัตโนมัติ", "events": "เวลากิจกรรม", "utcNote": "กรอกเวลาเป็น UTC หน้าสาธารณะจะแสดงเป็นเวลาท้องถิ่นของผู้ดูแต่ละคน", "none": "ยังไม่กำหนด", "add": "เพิ่ม", "notePh": "หมายเหตุ (ไม่บังคับ) เช่น อังคาร・พฤหัส", "contacts": "ผู้ติดต่อย้ายรัฐ", "ctName": "ชื่อเล่น", "ctMemoPh": "หมายเหตุ (ไม่บังคับ) เช่น R4 · พูดอังกฤษได้", "ctAdd": "+ เพิ่มผู้ติดต่อ", "empty": "ยังไม่ได้เขียน", "discardT": "ทิ้งการแก้ไขที่ยังไม่บันทึกไหม?", "discard": "ทิ้ง", "keep": "แก้ไขต่อ", "conflict": "R5 คนอื่นบันทึกก่อนแล้ว โหลดเวอร์ชันล่าสุดให้แล้ว ช่วยแก้ไขอีกครั้ง", "localNote": "เวลาแสดงตามเขตเวลาของอุปกรณ์คุณ ({tz})", "trNote": "🌐 ข้อความที่เขียนเป็นภาษาอื่น Claude แปลให้อัตโนมัติ", "updated": "อัปเดตล่าสุด: {date} · {who}", "noContact": "ยังไม่มีผู้ติดต่อ", "bear": "ล่าหมี", "cj": "โจคลั่ง", "foundry": "ศึกโรงหลอม", "canyon": "ศึกหุบเขา", "infLead": "ข้อความนี้แสดงในหน้าข้อมูลรัฐสาธารณะ เขียนภาษาไหนก็ได้ Claude จะแปลเป็นภาษาอื่นให้อัตโนมัติ", "tapEdit": "แตะเพื่อแก้ไข", "nameReq": "กรุณากรอกชื่อเล่น"},
   sw:{"toManualQ": "✍️ อยากพิมพ์ตัวเลขเองไหม?", "toManualBtn": "✍️ พิมพ์เอง", "toPhotoQ": "📸 แค่อัปโหลดภาพหน้าจอ 3 ภาพ เราจะอ่านตัวเลขให้", "toPhotoBtn": "📸 ใช้ภาพหน้าจอ", "redo": "ส่งผิด? ส่งใหม่ได้ ระบบใช้แค่ครั้งล่าสุด"},
   home:{"lead": "หน้าหลักของรัฐ #1377 ใน Whiteout Survival", "next": "การรบ SvS ครั้งถัดไป", "today": "วันนี้!", "posT": "📅 วันตำแหน่งช่วงเตรียมการ", "applyT": "สมัครตำแหน่ง", "applyD": "สมัครง่ายๆ ด้วยภาพหน้าจอ 3 ภาพ", "resT": "ตารางตำแหน่ง", "resD": "ดูตารางที่ยืนยันแล้วและช่องเวลาที่ว่าง"},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "ยินดีต้อนรับสู่รัฐ #1377", "discord": "เข้าร่วม Discord", "contact": "ติดต่อเรื่องย้ายรัฐ", "stateT": "เกี่ยวกับรัฐ", "aboutT": "🏰 เกี่ยวกับ #1377", "about": [], "rulesT": "📜 กฎของรัฐ", "rules": [], "contactLead": "หากต้องการย้ายรัฐ ส่งข้อความในแชทเกมถึงผู้ดูแลการย้ายของพันธมิตร (R5/R4) ด้านล่าง", "manager": "ผู้ติดต่อ", "coord": "พิกัดเมือง", "allies": [], "alliesT": "🛡️ พันธมิตร"},
@@ -1164,6 +1224,7 @@ const I18N = {
 },
 "fr":{
   inf:{"title":"Rédiger et modifier la présentation de l'État","lead":"C'est ce qu'affiche la page publique de présentation de l'État. Écrivez dans n'importe quelle langue : les autres langues auront un bouton Traduire.","ph":"Écrivez ici, ou collez un texte rédigé ailleurs.","tBold":"Gras","tHead":"Sous-titre","tUl":"Liste","tOl":"Liste numérotée","tLink":"Lien","tRed":"Texte rouge","tBlue":"Texte bleu","tUndo":"Annuler","tRedo":"Rétablir","preview":"Aperçu","view":"Voir la présentation (publique)","discard":"Annuler les modifications","discardT":"Abandonner les modifications non enregistrées ?","revert":"Restaurer la version précédente","revertT":"Restaurer la version précédente ?","revertD":"Revient au texte enregistré par {who} le {date}. Le texte actuel devient la version précédente.","conflictT":"Un autre R5 a enregistré avant vous","conflictD":"{who} a enregistré une version plus récente le {date}. Remplacez-la par la vôtre ou chargez la plus récente.","overwrite":"Remplacer par la mienne","loadLatest":"Charger la plus récente","linkT":"Ajouter un lien","linkOk":"Ajouter","linkBad":"Vérifiez l'adresse (ex. https://discord.gg/…).","tooLong":"Le texte est trop long. Raccourcissez-le un peu.","trBtn":"Traduire","origBtn":"Voir l'original","trNote":"Traduit par Claude.","trLoading":"Traduction…","trFail":"Traduction impossible. Réessayez plus tard.","updated":"Dernière mise à jour : {date}","tabAbout":"🏰 Présentation","tSmall":"Petit texte","tNormal":"Texte normal","tLarge":"Grand texte","tNoColor":"Retirer la couleur"},
+  al:{"lead": "Touchez une alliance pour modifier sa présentation, ses horaires d'événements et ses contacts de migration. L'enregistrement s'affiche aussitôt sur les pages publiques.", "intro": "Présentation de l'alliance", "introPh": "Présentez votre alliance dans n'importe quelle langue. Texte simple et emojis uniquement. Claude le traduit automatiquement dans les autres langues.", "events": "Horaires des événements", "utcNote": "Saisissez les heures en UTC. Les pages publiques les affichent à l'heure locale de chaque visiteur.", "none": "Non défini", "add": "Ajouter", "notePh": "Note (facultatif) ex. mar. et jeu.", "contacts": "Contacts de migration", "ctName": "Pseudo", "ctMemoPh": "Note (facultatif) ex. R4 · parle anglais", "ctAdd": "+ Ajouter un contact", "empty": "Rien d'écrit pour l'instant", "discardT": "Abandonner les modifications non enregistrées ?", "discard": "Abandonner", "keep": "Continuer", "conflict": "Un autre R5 a enregistré avant vous. La dernière version est chargée — modifiez à nouveau.", "localNote": "Les heures sont dans le fuseau de votre appareil ({tz}).", "trNote": "🌐 Les textes écrits dans d'autres langues ont été traduits automatiquement par Claude.", "updated": "Dernière mise à jour : {date} · {who}", "noContact": "Aucun contact pour l'instant", "bear": "Chasse à l'ours", "cj": "Joe le Fou", "foundry": "Bataille de la Fonderie", "canyon": "Choc du Canyon", "infLead": "C'est ce qu'affiche la page publique de présentation de l'État. Écrivez dans n'importe quelle langue : Claude le traduit automatiquement dans les autres.", "tapEdit": "Touchez pour modifier", "nameReq": "Saisissez un pseudo."},
   sw:{"toManualQ": "✍️ Vous préférez saisir les chiffres à la main ?", "toManualBtn": "✍️ Saisir", "toPhotoQ": "📸 Envoyez seulement 3 captures et nous lirons les chiffres pour vous.", "toPhotoBtn": "📸 Utiliser des captures", "redo": "Une erreur ? Soumettez à nouveau : seule la dernière soumission compte."},
   home:{"lead": "Page de l'État #1377 de Whiteout Survival.", "next": "Prochaine bataille SvS", "today": "Aujourd'hui !", "posT": "📅 Jours des postes en phase de préparation", "applyT": "Postuler aux postes", "applyD": "Postulez vite avec 3 captures.", "resT": "Planning des postes", "resD": "Voir le planning confirmé et les créneaux libres."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Bienvenue dans l'État #1377", "discord": "Rejoindre Discord", "contact": "Contact migration", "stateT": "À propos de l'État", "aboutT": "🏰 À propos de #1377", "about": [], "rulesT": "📜 Règles de l'État", "rules": [], "contactLead": "Pour migrer, contactez via le chat du jeu un responsable migration d'alliance (R5/R4) ci-dessous.", "manager": "Contact", "coord": "Coordonnées de la ville", "allies": [], "alliesT": "🛡️ Alliances"},
@@ -1193,6 +1254,7 @@ const I18N = {
 },
 "de":{
   inf:{"title":"Staatsinfo schreiben & bearbeiten","lead":"Dieser Text steht auf der öffentlichen Staatsinfo-Seite. Schreib in einer beliebigen Sprache – andere Sprachen bekommen einen Übersetzen-Button.","ph":"Hier schreiben oder anderswo geschriebenen Text einfügen.","tBold":"Fett","tHead":"Zwischenüberschrift","tUl":"Liste","tOl":"Nummerierte Liste","tLink":"Link","tRed":"Roter Text","tBlue":"Blauer Text","tUndo":"Rückgängig","tRedo":"Wiederholen","preview":"Vorschau","view":"Staatsinfo ansehen (öffentlich)","discard":"Änderungen verwerfen","discardT":"Nicht gespeicherte Änderungen verwerfen?","revert":"Vorherige Version wiederherstellen","revertT":"Vorherige Version wiederherstellen?","revertD":"Der Text, den {who} am {date} gespeichert hat, wird wiederhergestellt. Der aktuelle Text wird zur vorherigen Version.","conflictT":"Ein anderer R5 hat zuerst gespeichert","conflictD":"{who} hat am {date} eine neuere Version gespeichert. Mit deiner überschreiben oder die neueste laden.","overwrite":"Mit meiner überschreiben","loadLatest":"Neueste laden","linkT":"Link einfügen","linkOk":"Einfügen","linkBad":"Adresse prüfen (z. B. https://discord.gg/…).","tooLong":"Der Text ist zu lang. Bitte etwas kürzen.","trBtn":"Übersetzen","origBtn":"Original anzeigen","trNote":"Übersetzt von Claude.","trLoading":"Wird übersetzt…","trFail":"Übersetzung fehlgeschlagen. Bitte später erneut versuchen.","updated":"Zuletzt aktualisiert: {date}","tabAbout":"🏰 Über uns","tSmall":"Kleine Schrift","tNormal":"Normale Schrift","tLarge":"Große Schrift","tNoColor":"Farbe entfernen"},
+  al:{"lead": "Tippe auf eine Allianz, um Vorstellung, Eventzeiten und Migrationskontakte zu bearbeiten. Nach dem Speichern erscheint alles sofort auf den öffentlichen Seiten.", "intro": "Allianzvorstellung", "introPh": "Stell deine Allianz in einer beliebigen Sprache vor. Nur normaler Text und Emojis. Claude übersetzt automatisch in andere Sprachen.", "events": "Eventzeiten", "utcNote": "Zeiten in UTC eingeben. Öffentliche Seiten zeigen sie in der Ortszeit jedes Besuchers.", "none": "Offen", "add": "Hinzufügen", "notePh": "Notiz (optional) z. B. Di & Do", "contacts": "Migrationskontakte", "ctName": "Nickname", "ctMemoPh": "Notiz (optional) z. B. R4 · spricht Englisch", "ctAdd": "+ Kontakt hinzufügen", "empty": "Noch nichts geschrieben", "discardT": "Nicht gespeicherte Änderungen verwerfen?", "discard": "Verwerfen", "keep": "Weiter bearbeiten", "conflict": "Ein anderer R5 hat zuerst gespeichert. Die neueste Version ist geladen – bitte erneut bearbeiten.", "localNote": "Zeiten in der Zeitzone deines Geräts ({tz}).", "trNote": "🌐 Texte in anderen Sprachen hat Claude automatisch übersetzt.", "updated": "Zuletzt aktualisiert: {date} · {who}", "noContact": "Noch keine Kontakte", "bear": "Bärenjagd", "cj": "Verrückter Joe", "foundry": "Gießerei-Schlacht", "canyon": "Canyon-Clash", "infLead": "Dieser Text steht auf der öffentlichen Staatsinfo-Seite. Schreib in einer beliebigen Sprache – Claude übersetzt automatisch in andere Sprachen.", "tapEdit": "Zum Bearbeiten tippen", "nameReq": "Bitte einen Nickname eingeben."},
   sw:{"toManualQ": "✍️ Lieber die Zahlen selbst eingeben?", "toManualBtn": "✍️ Selbst eingeben", "toPhotoQ": "📸 Lade einfach 3 Screenshots hoch – wir lesen die Zahlen für dich aus.", "toPhotoBtn": "📸 Screenshots nutzen", "redo": "Fehler gemacht? Einfach neu einreichen – nur die letzte Einreichung zählt."},
   home:{"lead": "Startseite von Staat #1377 in Whiteout Survival.", "next": "Nächste SvS-Schlacht", "today": "Heute!", "posT": "📅 Positionstage der Vorbereitungsphase", "applyT": "Für Positionen bewerben", "applyD": "Schnell bewerben mit 3 Screenshots.", "resT": "Positionsplan", "resD": "Bestätigten Plan und freie Slots ansehen."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Willkommen in Staat #1377", "discord": "Discord beitreten", "contact": "Migrationskontakt", "stateT": "Über den Staat", "aboutT": "🏰 Über #1377", "about": [], "rulesT": "📜 Staatsregeln", "rules": [], "contactLead": "Zum Migrieren schreib einem Migrationskontakt der Allianz (R5/R4) unten im Spielchat.", "manager": "Kontakt", "coord": "Stadtkoordinaten", "allies": [], "alliesT": "🛡️ Allianzen"},
@@ -1222,6 +1284,7 @@ const I18N = {
 },
 "nl":{
   inf:{"title":"Staatsinfo schrijven & bewerken","lead":"Dit staat op de openbare staatsinfopagina. Schrijf in elke taal; andere talen krijgen een knop Vertalen.","ph":"Typ hier, of plak tekst die je ergens anders hebt geschreven.","tBold":"Vet","tHead":"Tussenkop","tUl":"Lijst","tOl":"Genummerde lijst","tLink":"Link","tRed":"Rode tekst","tBlue":"Blauwe tekst","tUndo":"Ongedaan maken","tRedo":"Opnieuw","preview":"Voorbeeld","view":"Staatsinfo bekijken (openbaar)","discard":"Wijzigingen weggooien","discardT":"Niet-opgeslagen wijzigingen weggooien?","revert":"Vorige versie terugzetten","revertT":"Vorige versie terugzetten?","revertD":"Je gaat terug naar de tekst die {who} op {date} opsloeg. De huidige tekst wordt de vorige versie.","conflictT":"Een andere R5 heeft eerst opgeslagen","conflictD":"{who} heeft op {date} een nieuwere versie opgeslagen. Overschrijf die met de jouwe of laad de nieuwste.","overwrite":"Overschrijven met de mijne","loadLatest":"Nieuwste laden","linkT":"Link toevoegen","linkOk":"Toevoegen","linkBad":"Controleer het adres (bijv. https://discord.gg/…).","tooLong":"De tekst is te lang. Maak hem iets korter.","trBtn":"Vertalen","origBtn":"Origineel tonen","trNote":"Vertaald door Claude.","trLoading":"Bezig met vertalen…","trFail":"Vertalen is mislukt. Probeer het later opnieuw.","updated":"Laatst bijgewerkt: {date}","tabAbout":"🏰 Over ons","tSmall":"Kleine tekst","tNormal":"Normale tekst","tLarge":"Grote tekst","tNoColor":"Kleur verwijderen"},
+  al:{"lead": "Tik op een alliantie om de introductie, eventtijden en migratiecontacten te bewerken. Na opslaan staat het meteen op de openbare pagina's.", "intro": "Alliantie-introductie", "introPh": "Stel je alliantie voor in elke taal. Alleen gewone tekst en emoji's. Claude vertaalt het automatisch naar andere talen.", "events": "Eventtijden", "utcNote": "Voer tijden in UTC in. Openbare pagina's tonen ze in de lokale tijd van elke bezoeker.", "none": "Niet ingesteld", "add": "Toevoegen", "notePh": "Notitie (optioneel) bijv. di & do", "contacts": "Migratiecontacten", "ctName": "Nickname", "ctMemoPh": "Notitie (optioneel) bijv. R4 · spreekt Engels", "ctAdd": "+ Contact toevoegen", "empty": "Nog niets geschreven", "discardT": "Niet-opgeslagen wijzigingen weggooien?", "discard": "Weggooien", "keep": "Verder bewerken", "conflict": "Een andere R5 heeft eerst opgeslagen. De nieuwste versie is geladen – bewerk opnieuw.", "localNote": "Tijden in de tijdzone van je apparaat ({tz}).", "trNote": "🌐 Teksten in andere talen zijn automatisch vertaald door Claude.", "updated": "Laatst bijgewerkt: {date} · {who}", "noContact": "Nog geen contacten", "bear": "Bear Hunt", "cj": "Crazy Joe", "foundry": "Foundry Battle", "canyon": "Canyon Clash", "infLead": "Dit staat op de openbare staatsinfopagina. Schrijf in elke taal – Claude vertaalt het automatisch naar andere talen.", "tapEdit": "Tik om te bewerken", "nameReq": "Vul een nickname in."},
   sw:{"toManualQ": "✍️ Liever de getallen zelf invullen?", "toManualBtn": "✍️ Zelf invullen", "toPhotoQ": "📸 Upload gewoon 3 screenshots en wij lezen de getallen voor je uit.", "toPhotoBtn": "📸 Screenshots gebruiken", "redo": "Foutje? Stuur opnieuw in; alleen je laatste inzending telt."},
   home:{"lead": "Startpagina van Staat #1377 in Whiteout Survival.", "next": "Volgende SvS-strijd", "today": "Vandaag!", "posT": "📅 Positiedagen in de voorbereidingsfase", "applyT": "Posities aanvragen", "applyD": "Snel aanvragen met 3 screenshots.", "resT": "Positieschema", "resD": "Bekijk het bevestigde schema en vrije slots."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Welkom in Staat #1377", "discord": "Discord joinen", "contact": "Migratiecontact", "stateT": "Over de staat", "aboutT": "🏰 Over #1377", "about": [], "rulesT": "📜 Staatsregels", "rules": [], "contactLead": "Wil je migreren? Stuur via de in-game chat een bericht naar een migratiecontact van de alliantie (R5/R4) hieronder.", "manager": "Contact", "coord": "Stadscoördinaten", "allies": [], "alliesT": "🛡️ Allianties"},
@@ -1251,6 +1314,7 @@ const I18N = {
 },
 "tr":{
   inf:{"title":"Eyalet tanıtımını yaz ve düzenle","lead":"Herkese açık Eyalet tanıtımı sayfasında bu yazı görünür. İstediğin dilde yaz; diğer dillerde Çevir düğmesi çıkar.","ph":"Buraya yaz veya başka yerde yazdığın metni yapıştır.","tBold":"Kalın","tHead":"Alt başlık","tUl":"Liste","tOl":"Numaralı liste","tLink":"Bağlantı","tRed":"Kırmızı yazı","tBlue":"Mavi yazı","tUndo":"Geri al","tRedo":"Yinele","preview":"Önizleme","view":"Eyalet tanıtımını gör (herkese açık)","discard":"Değişiklikleri iptal et","discardT":"Kaydedilmemiş değişiklikler silinsin mi?","revert":"Önceki sürümü geri yükle","revertT":"Önceki sürüm geri yüklensin mi?","revertD":"{who} tarafından {date} tarihinde kaydedilen metne dönülür. Şu anki metin önceki sürüm olur.","conflictT":"Başka bir R5 önce kaydetti","conflictD":"{who}, {date} tarihinde daha yeni bir sürüm kaydetti. Kendi metninle üzerine yaz veya en yenisini yükle.","overwrite":"Benimkiyle üzerine yaz","loadLatest":"En yenisini yükle","linkT":"Bağlantı ekle","linkOk":"Ekle","linkBad":"Adresi kontrol et (ör. https://discord.gg/…).","tooLong":"Metin çok uzun. Lütfen biraz kısalt.","trBtn":"Çevir","origBtn":"Orijinali göster","trNote":"Claude tarafından çevrildi.","trLoading":"Çevriliyor…","trFail":"Çevrilemedi. Lütfen daha sonra tekrar dene.","updated":"Son güncelleme: {date}","tabAbout":"🏰 Tanıtım","tSmall":"Küçük yazı","tNormal":"Normal yazı","tLarge":"Büyük yazı","tNoColor":"Rengi kaldır"},
+  al:{"lead": "İttifaka dokunarak tanıtımını, etkinlik saatlerini ve göç sorumlularını düzenle. Kaydedince herkese açık sayfalarda hemen görünür.", "intro": "İttifak tanıtımı", "introPh": "İttifakını istediğin dilde tanıt. Yalnızca normal yazı ve emoji. Diğer diller için Claude otomatik çevirir.", "events": "Etkinlik saatleri", "utcNote": "Saatleri UTC olarak gir. Herkese açık sayfalar her ziyaretçinin yerel saatinde gösterir.", "none": "Belirsiz", "add": "Ekle", "notePh": "Not (isteğe bağlı) ör. Salı ve Perşembe", "contacts": "Göç sorumluları", "ctName": "Takma ad", "ctMemoPh": "Not (isteğe bağlı) ör. R4 · İngilizce konuşur", "ctAdd": "+ Sorumlu ekle", "empty": "Henüz bir şey yazılmadı", "discardT": "Kaydedilmemiş değişiklikler silinsin mi?", "discard": "Sil", "keep": "Düzenlemeye devam et", "conflict": "Başka bir R5 önce kaydetti. En yeni sürüm yüklendi, lütfen tekrar düzenle.", "localNote": "Saatler cihazının saat dilimindedir ({tz}).", "trNote": "🌐 Başka dillerde yazılan metinleri Claude otomatik çevirdi.", "updated": "Son güncelleme: {date} · {who}", "noContact": "Henüz sorumlu yok", "bear": "Ayı Avı", "cj": "Çılgın Joe", "foundry": "Dökümhane Savaşı", "canyon": "Kanyon Çatışması", "infLead": "Herkese açık Eyalet tanıtımı sayfasında bu yazı görünür. İstediğin dilde yaz; Claude diğer dillere otomatik çevirir.", "tapEdit": "Düzenlemek için dokun", "nameReq": "Lütfen takma ad gir."},
   sw:{"toManualQ": "✍️ Sayıları elle mi girmek istersin?", "toManualBtn": "✍️ Elle gir", "toPhotoQ": "📸 Sadece 3 ekran görüntüsü yükle, sayıları biz okuyalım.", "toPhotoBtn": "📸 Ekran görüntüsüyle", "redo": "Hata mı yaptınız? Tekrar gönderin, sadece son başvuru geçerlidir."},
   home:{"lead": "Whiteout Survival #1377 eyaletinin ana sayfası.", "next": "Sonraki SvS savaşı", "today": "Bugün!", "posT": "📅 Hazırlık aşaması makam günleri", "applyT": "Makam başvurusu", "applyD": "3 ekran görüntüsüyle hızlıca başvur.", "resT": "Makam programı", "resD": "Kesinleşen programı ve boş slotları gör."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "#1377 eyaletine hoş geldin", "discord": "Discord'a katıl", "contact": "Göç iletişimi", "stateT": "Eyalet hakkında", "aboutT": "🏰 #1377 hakkında", "about": [], "rulesT": "📜 Eyalet kuralları", "rules": [], "contactLead": "Göç etmek için aşağıdaki ittifak göç sorumlusuna (R5/R4) oyun içi sohbetten yaz.", "manager": "Sorumlu", "coord": "Şehir koordinatı", "allies": [], "alliesT": "🛡️ İttifaklar"},
@@ -1280,6 +1344,7 @@ const I18N = {
 },
 "pt-BR":{
   inf:{"title":"Escrever e editar a apresentação do estado","lead":"É o que aparece na página pública de apresentação do estado. Escreva em qualquer idioma; nos outros idiomas aparece um botão Traduzir.","ph":"Digite aqui ou cole um texto que você escreveu em outro lugar.","tBold":"Negrito","tHead":"Subtítulo","tUl":"Lista","tOl":"Lista numerada","tLink":"Link","tRed":"Texto vermelho","tBlue":"Texto azul","tUndo":"Desfazer","tRedo":"Refazer","preview":"Prévia","view":"Ver apresentação do estado (pública)","discard":"Descartar alterações","discardT":"Descartar as alterações não salvas?","revert":"Restaurar versão anterior","revertT":"Restaurar a versão anterior?","revertD":"Volta ao texto que {who} salvou em {date}. O texto atual vira a versão anterior.","conflictT":"Outro R5 salvou antes","conflictD":"{who} salvou uma versão mais nova em {date}. Substitua pela sua ou carregue a mais recente.","overwrite":"Substituir pela minha","loadLatest":"Carregar a mais recente","linkT":"Inserir link","linkOk":"Inserir","linkBad":"Confira o endereço (ex.: https://discord.gg/…).","tooLong":"O texto está longo demais. Encurte um pouco.","trBtn":"Traduzir","origBtn":"Ver original","trNote":"Traduzido pelo Claude.","trLoading":"Traduzindo…","trFail":"Não foi possível traduzir. Tente de novo mais tarde.","updated":"Última atualização: {date}","tabAbout":"🏰 Apresentação","tSmall":"Texto pequeno","tNormal":"Texto normal","tLarge":"Texto grande","tNoColor":"Remover cor"},
+  al:{"lead": "Toque em uma aliança para editar a apresentação, os horários de eventos e os contatos de migração. Ao salvar, aparece na hora nas páginas públicas.", "intro": "Apresentação da aliança", "introPh": "Apresente sua aliança em qualquer idioma. Só texto comum e emojis. O Claude traduz automaticamente para outros idiomas.", "events": "Horários dos eventos", "utcNote": "Digite os horários em UTC. As páginas públicas mostram no horário local de cada visitante.", "none": "Indefinido", "add": "Adicionar", "notePh": "Nota (opcional) ex.: ter e qui", "contacts": "Contatos de migração", "ctName": "Apelido", "ctMemoPh": "Nota (opcional) ex.: R4 · fala inglês", "ctAdd": "+ Adicionar contato", "empty": "Nada escrito ainda", "discardT": "Descartar as alterações não salvas?", "discard": "Descartar", "keep": "Continuar editando", "conflict": "Outro R5 salvou antes. A versão mais recente foi carregada — edite de novo.", "localNote": "Horários no fuso do seu dispositivo ({tz}).", "trNote": "🌐 Textos escritos em outros idiomas foram traduzidos automaticamente pelo Claude.", "updated": "Última atualização: {date} · {who}", "noContact": "Nenhum contato ainda", "bear": "Caça ao Urso", "cj": "Joe Maluco", "foundry": "Batalha da Fundição", "canyon": "Confronto no Cânion", "infLead": "É o que aparece na página pública de apresentação do estado. Escreva em qualquer idioma — o Claude traduz automaticamente para os outros.", "tapEdit": "Toque para editar", "nameReq": "Digite um apelido."},
   sw:{"toManualQ": "✍️ Prefere preencher os números à mão?", "toManualBtn": "✍️ Preencher à mão", "toPhotoQ": "📸 É só enviar 3 capturas de tela que a gente lê os números para você.", "toPhotoBtn": "📸 Usar capturas", "redo": "Errou? Envie de novo; só o último envio conta."},
   home:{"lead": "Página do Estado #1377 do Whiteout Survival.", "next": "Próxima batalha SvS", "today": "Hoje!", "posT": "📅 Dias de cargos na fase de preparação", "applyT": "Inscrição para cargos", "applyD": "Inscreva-se rápido com 3 capturas de tela.", "resT": "Agenda de cargos", "resD": "Veja a agenda confirmada e os horários livres."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Bem-vindo ao Estado #1377", "discord": "Entrar no Discord", "contact": "Contato para migração", "stateT": "Sobre o estado", "aboutT": "🏰 Sobre o #1377", "about": [], "rulesT": "📜 Regras do estado", "rules": [], "contactLead": "Para migrar, mande mensagem no chat do jogo para um responsável de migração da aliança (R5/R4) abaixo.", "manager": "Responsável", "coord": "Coordenadas da cidade", "allies": [], "alliesT": "🛡️ Alianças"},
@@ -1309,6 +1374,7 @@ const I18N = {
 },
 "pt":{
   inf:{"title":"Escrever e editar a apresentação do estado","lead":"É o que aparece na página pública de apresentação do estado. Escreva em qualquer idioma; nos outros idiomas aparece um botão Traduzir.","ph":"Escreva aqui ou cole um texto que escreveu noutro sítio.","tBold":"Negrito","tHead":"Subtítulo","tUl":"Lista","tOl":"Lista numerada","tLink":"Ligação","tRed":"Texto vermelho","tBlue":"Texto azul","tUndo":"Anular","tRedo":"Refazer","preview":"Pré-visualizar","view":"Ver apresentação do estado (pública)","discard":"Descartar alterações","discardT":"Descartar as alterações não guardadas?","revert":"Restaurar versão anterior","revertT":"Restaurar a versão anterior?","revertD":"Volta ao texto que {who} guardou em {date}. O texto atual passa a ser a versão anterior.","conflictT":"Outro R5 guardou primeiro","conflictD":"{who} guardou uma versão mais recente em {date}. Substitua-a pela sua ou carregue a mais recente.","overwrite":"Substituir pela minha","loadLatest":"Carregar a mais recente","linkT":"Inserir ligação","linkOk":"Inserir","linkBad":"Verifique o endereço (ex.: https://discord.gg/…).","tooLong":"O texto é demasiado longo. Encurte-o um pouco.","trBtn":"Traduzir","origBtn":"Ver original","trNote":"Traduzido pelo Claude.","trLoading":"A traduzir…","trFail":"Não foi possível traduzir. Tente novamente mais tarde.","updated":"Última atualização: {date}","tabAbout":"🏰 Apresentação","tSmall":"Texto pequeno","tNormal":"Texto normal","tLarge":"Texto grande","tNoColor":"Remover cor"},
+  al:{"lead": "Toque numa aliança para editar a apresentação, os horários de eventos e os contactos de migração. Ao guardar, aparece logo nas páginas públicas.", "intro": "Apresentação da aliança", "introPh": "Apresente a sua aliança em qualquer idioma. Só texto simples e emojis. O Claude traduz automaticamente para outros idiomas.", "events": "Horários dos eventos", "utcNote": "Introduza os horários em UTC. As páginas públicas mostram-nos na hora local de cada visitante.", "none": "Por definir", "add": "Adicionar", "notePh": "Nota (opcional) ex.: ter. e qui.", "contacts": "Contactos de migração", "ctName": "Alcunha", "ctMemoPh": "Nota (opcional) ex.: R4 · fala inglês", "ctAdd": "+ Adicionar contacto", "empty": "Ainda nada escrito", "discardT": "Descartar as alterações não guardadas?", "discard": "Descartar", "keep": "Continuar a editar", "conflict": "Outro R5 guardou primeiro. A versão mais recente foi carregada — edite novamente.", "localNote": "Horários no fuso horário do seu dispositivo ({tz}).", "trNote": "🌐 Os textos escritos noutros idiomas foram traduzidos automaticamente pelo Claude.", "updated": "Última atualização: {date} · {who}", "noContact": "Ainda sem contactos", "bear": "Caça ao Urso", "cj": "Joe Louco", "foundry": "Batalha da Fundição", "canyon": "Confronto no Desfiladeiro", "infLead": "É o que aparece na página pública de apresentação do estado. Escreva em qualquer idioma — o Claude traduz automaticamente para os outros.", "tapEdit": "Toque para editar", "nameReq": "Introduza uma alcunha."},
   sw:{"toManualQ": "✍️ Prefere preencher os números manualmente?", "toManualBtn": "✍️ Preencher manualmente", "toPhotoQ": "📸 Basta enviar 3 capturas de ecrã que nós lemos os números para você.", "toPhotoBtn": "📸 Usar capturas", "redo": "Enganou-se? Envie de novo; só o último envio conta."},
   home:{"lead": "Página do Estado #1377 do Whiteout Survival.", "next": "Próxima batalha SvS", "today": "Hoje!", "posT": "📅 Dias de cargos na fase de preparação", "applyT": "Inscrição para cargos", "applyD": "Inscreva-se rápido com 3 capturas de ecrã.", "resT": "Agenda de cargos", "resD": "Veja a agenda confirmada e os horários livres."},
   mig:{"heroK": "❄️ WOS #1377", "heroT": "Bem-vindo ao Estado #1377", "discord": "Entrar no Discord", "contact": "Contacto para migração", "stateT": "Sobre o estado", "aboutT": "🏰 Sobre o #1377", "about": [], "rulesT": "📜 Regras do estado", "rules": [], "contactLead": "Para migrar, envie mensagem no chat do jogo para um responsável de migração da aliança (R5/R4) abaixo.", "manager": "Responsável", "coord": "Coordenadas da cidade", "allies": [], "alliesT": "🛡️ Alianças"},
@@ -1340,7 +1406,7 @@ const I18N = {
 
 /* ========================================================= */
 const PAGES = ["home","apply","results"];           // 메뉴에 보이는 페이지
-const ALL_PAGES = ["home","state","contact","apply","manual","pscore","pscoreman","results","arank","fort","rew","r5","r5sched","r5edit","r5rank","r5prank","r5plist","r5fort","r5plan","r5pedit","r5pos","r5apps","r5rew","r5rewedit","r5info"];
+const ALL_PAGES = ["home","state","contact","apply","manual","pscore","pscoreman","results","arank","fort","rew","r5","r5sched","r5edit","r5rank","r5prank","r5plist","r5fort","r5plan","r5pedit","r5pos","r5apps","r5rew","r5rewedit","r5info","r5ally"];
 let lang = "ko";
 let PFX = "m_";
 let schedule = null, schedState = "idle", activeDay = "mon", schedMode = "current", schedInfo = null;
@@ -1416,7 +1482,7 @@ function pubGet(q){
   PF[q]=n; return n.p;
 }
 function pubPrefetch(){
-  const run=()=>{ if(currentPage()!=="home") return; ["arank","schedule","fort","reward","info"].forEach(q=>pubGet(q).catch(()=>{})); };
+  const run=()=>{ if(currentPage()!=="home") return; ["arank","schedule","fort","reward",infoQ()].forEach(q=>pubGet(q).catch(()=>{})); };
   (window.requestIdleCallback||((f)=>setTimeout(f,300)))(()=>setTimeout(run,800));
 }
 function go(page){
@@ -1425,7 +1491,7 @@ function go(page){
   // 상단에는 홈 버튼만 (홈 화면에서는 없음) — 페이지가 늘어나도 메인 화면 버튼으로 이동
   const nav = document.getElementById("nav");
   nav.innerHTML = page==="home" ? `<button data-page="r5">🔒 R5</button>`
-    : `<button data-page="home" aria-label="${esc(t("nav.home"))}">🏠<span class="navTxt"> ${esc(t("nav.home"))}</span></button>` + (page==="r5sched"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5rew"||page==="r5rewedit"||page==="r5info" ? `<button data-page="r5" aria-label="${esc(t("nav.r5home"))}">🔒<span class="navTxt"> ${esc(t("nav.r5home"))}</span></button>` : "");
+    : `<button data-page="home" aria-label="${esc(t("nav.home"))}">🏠<span class="navTxt"> ${esc(t("nav.home"))}</span></button>` + (page==="r5sched"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5rew"||page==="r5rewedit"||page==="r5info"||page==="r5ally" ? `<button data-page="r5" aria-label="${esc(t("nav.r5home"))}">🔒<span class="navTxt"> ${esc(t("nav.r5home"))}</span></button>` : "");
   nav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   if(location.hash.slice(1)!==page) history.replaceState(null,"","#"+page);
   if(prev && prev!==page) window.scrollTo(0,0);
@@ -1442,6 +1508,8 @@ function go(page){
   if(page==="arank") arLoad();
   if(page==="fort"){ FP.state=FP.state==="loading"?"loading":"idle"; fortRender(); }
   if(page==="state"){ STI.state=STI.state==="loading"?"loading":"idle"; renderState(); }
+  if(page==="contact"){ STI.state=STI.state==="loading"?"loading":"idle"; renderContact(); }
+  if(prev && prev!==page) document.querySelectorAll(".overlay").forEach(o=>{ if(o.querySelector(".alPop")) o.remove(); });
   if(page==="rew"){ RWP.state=RWP.state==="loading"?"loading":"idle"; rewPubRender(); }
   if(page.startsWith("r5")) renderR5();
 }
@@ -2157,6 +2225,7 @@ function r5Fresh(page){
   else if(page==="r5edit" && !Object.keys(ED.pend).length && !ED.saving){ ED.data=null; ED.err=""; R5.si=false; }
   else if(page==="r5sched" && !R5.running){ R5.si=false; }
   else if(page==="r5info" && !INF.dirty && !INF.saving){ INF.data=null; INF.err=false; }
+  else if(page==="r5ally" && !document.querySelector(".alPop")){ AL.data=null; AL.err=false; }
   else if((page==="r5rew"||page==="r5rewedit") && !RW.running && !RW.saving && !Object.keys(RW.edit).length){ RW.data=null; RW.err=false; }
 }
 // 앞 단계 확인 상태만 새로 받아옴 (고치던 내용은 그대로)
@@ -3696,7 +3765,7 @@ function r5EdBind(root){
 async function renderR5(){
   const box = document.getElementById("r5Box"); if(!box) return;
   if(R5.token && !R5.checked){
-    ({r5sched:document.getElementById("r5sBox"), r5edit:document.getElementById("r5eBox"), r5rank:document.getElementById("r5rBox"), r5prank:document.getElementById("r5prBox"), r5plist:document.getElementById("r5plBox"), r5fort:document.getElementById("r5fBox"), r5plan:document.getElementById("r5pBox"), r5pedit:document.getElementById("r5eFBox"), r5pos:document.getElementById("r5posBox"), r5apps:document.getElementById("r5appsBox"), r5info:document.getElementById("r5infoBox")}[currentPage()] || box).innerHTML = `<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`;
+    ({r5sched:document.getElementById("r5sBox"), r5edit:document.getElementById("r5eBox"), r5rank:document.getElementById("r5rBox"), r5prank:document.getElementById("r5prBox"), r5plist:document.getElementById("r5plBox"), r5fort:document.getElementById("r5fBox"), r5plan:document.getElementById("r5pBox"), r5pedit:document.getElementById("r5eFBox"), r5pos:document.getElementById("r5posBox"), r5apps:document.getElementById("r5appsBox"), r5info:document.getElementById("r5infoBox"), r5ally:document.getElementById("r5allyBox")}[currentPage()] || box).innerHTML = `<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`;
     // 순위 페이지면 저장된 순위도 로그인 확인과 동시에 불러옴
     if(currentPage()==="r5rank" && !RK.data && !RK.loading) rkLoad();
     if(currentPage()==="r5prank" && !PR.data && !PR.loading) prLoad();
@@ -3707,6 +3776,7 @@ async function renderR5(){
       if(pg==="r5apps" && !AP.data && !AP.loading) apLoad();
       if((pg==="r5rew"||pg==="r5rewedit") && !RW.data && !RW.loading) rwLoad();
       if(pg==="r5info" && !INF.data && !INF.loading) infLoad();
+      if(pg==="r5ally" && !AL.data && !AL.loading) alLoad();
       if((pg==="r5sched"||pg==="r5edit") && !R5.si && !R5.siLoading) siLoad(); }
     // 확인 요청은 한 번만 (동시에 여러 번 그려도 같은 결과를 기다림)
     if(!R5.pending) R5.pending = r5Call({type:"r5_me", token:R5.token})
@@ -3725,7 +3795,7 @@ async function renderR5(){
       box.innerHTML = `
         <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.who||"R5")}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
         <div class="homeLinks two r5menu">
-          ${linkCard("#r5info","📝","inf.title","soon.stInfoD")}${soonCard("🤝","soon.alInfo","soon.alInfoD")}
+          ${linkCard("#r5info","📝","inf.title","soon.stInfoD")}${linkCard("#r5ally","🤝","soon.alInfo","soon.alInfoD")}
           <hr class="r5div">
           <a class="card homeLink" href="#r5pos"><span class="ic">⚙️</span><div><b>${esc(t("ap.title"))}</b><span>${esc(t("ap.cardD"))}</span></div><span class="arr">›</span></a>
           <a class="card homeLink" href="#r5apps"><span class="ic">📋</span><div><b>${esc(t("ap.title2"))}</b><span>${esc(t("ap.cardD2"))}</span></div><span class="arr">›</span></a>
@@ -3748,6 +3818,7 @@ async function renderR5(){
     if(page==="r5fort"||page==="r5plan"||page==="r5pedit"){ foRender(); if(!FO.data && !FO.loading && !FO.err) foLoad(); return; }
     if(page==="r5plist"){ if(!PL.data&&!PL.loading&&!PL.err) plLoad(); plRender(); return; }
     if(page==="r5info"){ if(!INF.data&&!INF.loading&&!INF.err) infLoad(); infRender(); return; }
+    if(page==="r5ally"){ if(!AL.data&&!AL.loading&&!AL.err) alLoad(); alRender(); return; }
     if(page==="r5rew"||page==="r5rewedit"){ if(!RW.data&&!RW.loading&&!RW.err) rwLoad(); if(page==="r5rew") rwRunRender(); else rwEditRender(); return; }
     if(page==="r5prank"){
       const pb=document.getElementById("r5prBox");
@@ -3903,7 +3974,7 @@ async function renderR5(){
     return;
   }
   // 로그인 안 됨: 스케줄 화면으로 바로 오면 R5 로그인 화면으로
-  if(page==="r5sched"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5rew"||page==="r5rewedit"||page==="r5info"){ location.hash="#r5"; return; }
+  if(page==="r5sched"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5rew"||page==="r5rewedit"||page==="r5info"||page==="r5ally"){ location.hash="#r5"; return; }
   if(R5.step==="code"){
     box.innerHTML = `<div class="card">
       <p class="help" style="margin:0 0 10px">${esc(t("r5.sent"))}<br><b>${esc(R5.email)}</b></p>
@@ -4220,49 +4291,154 @@ function infConflict(cur){
   ov.querySelector("#cfMine").onclick=()=>{ ov.remove(); infSave(cur?cur.v:0); };
 }
 
-/* ---------- 일반 탭: 주 소개 ---------- */
-const STI={data:null, state:"idle", tr:{}, showTr:false, trBusy:false, trErr:false};
+/* ---------- 일반 탭: 서버 소개 · 이민 문의 (보는 사람 언어로 자동 번역) ---------- */
+const STI={data:null, state:"idle", trTried:{}, trBusy:false};
+const infoQ=()=>"info&lang="+encodeURIComponent(lang);
 async function stiLoad(){
-  if(STI.state==="loading") return; STI.state="loading"; renderState();
-  try{ const j=await pubGet("info"); STI.data=j&&j.ok?j:null; STI.state=STI.data?"ready":"error"; }
+  if(STI.state==="loading") return; STI.state="loading"; stiPaint();
+  try{ const j=await pubGet(infoQ()); STI.data=j&&j.ok?j:null; STI.state=STI.data?"ready":"error"; }
   catch(e){ STI.state="error"; }
-  if(currentPage()==="state") renderState();
+  stiPaint(); stiAutoTr();
 }
-async function stiTranslate(){
-  const c=STI.data&&STI.data.cur; if(!c||STI.trBusy) return;
-  const k=lang+"|"+c.v; if(STI.tr[k]){ STI.showTr=true; renderState(); return; }
-  STI.trBusy=true; STI.trErr=false; renderState();
-  try{ const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"info_tr",lang})}); const j=await r.json();
-    if(j.ok&&j.v===c.v){ STI.tr[k]=j; STI.showTr=true; } else STI.trErr=true; }
-  catch(e){ STI.trErr=true; }
-  STI.trBusy=false; if(currentPage()==="state") renderState();
+function stiPaint(){ const p=currentPage(); if(p==="state") renderState(); if(p==="contact") renderContact(); }
+// 아직 이 언어로 번역 안 된 글이 있으면 Claude 번역을 받아서 바꿔 보여줌 (한 번 번역하면 서버에 저장돼 다음부터는 바로 나옴)
+async function stiAutoTr(){
+  const d=STI.data, lg=lang; if(!d||!d.miss||STI.trBusy||STI.trTried[lg]) return;
+  STI.trTried[lg]=true; STI.trBusy=true; stiPaint();
+  try{ const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"info_tr",lang:lg})}); const j=await r.json();
+    if(j&&j.ok&&lg===lang){ STI.data=j; PF[infoQ()]={at:Date.now(),busy:false,p:Promise.resolve(j)}; } }
+  catch(e){}
+  STI.trBusy=false; stiPaint();
+}
+const AL_TAGS=["M90","SSS","SUS","IMM"], AL_EVS=[["bear","🐻"],["cj","💣"],["foundry","⚔️"],["canyon","💨"]];
+const alHasEv=a=>!!a&&AL_EVS.some(([k])=>a.ev&&a.ev[k]&&a.ev[k].t.length);
+const alEmpty=a=>!a||(!(a.intro||"").trim()&&!alHasEv(a)&&!(a.ct||[]).length);
+// UTC "HH:MM" → 이 기기 시간대 "HH:MM"
+function utcToLocal(hm){ const [h,m]=hm.split(":").map(Number), d=new Date(); d.setUTCHours(h,m,0,0); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function tzShort(){ try{ return new Intl.DateTimeFormat(LOC(),{timeZoneName:"short"}).formatToParts(new Date()).find(x=>x.type==="timeZoneName").value; }catch(e){ return tzName(); } }
+function alEvLines(a, local){
+  return AL_EVS.filter(([k])=>a.ev&&a.ev[k]&&a.ev[k].t.length).map(([k,ic])=>{ const e=a.ev[k], ts=local?e.t.map(utcToLocal).sort():e.t;
+    return `<div><span class="nm">${ic} ${esc(t("al."+k))}</span><span class="tm">${ts.join(" · ")}${local?"":" UTC"}</span>${e.n?`<span class="nt">${esc(e.n)}</span>`:""}</div>`; }).join("");
+}
+function alPubHtml(al){
+  const list=AL_TAGS.map(tg=>[tg,al&&al[tg]]).filter(([,a])=>!alEmpty(a));
+  if(!list.length) return `<p class="help">Coming soon</p>`;
+  return list.map(([tg,a])=>{ const ev=alEvLines(a,true);
+    return `<div class="alBlk"><div class="alPubTag">${esc(tg)}</div>${a.intro?`<p class="alIntro">${esc(a.intro)}</p>`:""}${ev?`<div class="alEvs">${ev}</div>`:""}${a.ct.length?`<a class="alCts" href="#contact">📨 ${esc(t("al.contacts"))}: ${a.ct.map(c=>esc(c.name)).join(", ")}</a>`:""}</div>`; }).join("")
+    + (list.some(([,a])=>alHasEv(a))?`<p class="help alTz">🕒 ${esc(t("al.localNote").replace("{tz}",tzShort()))}</p>`:"");
 }
 function renderState(){
   const box = document.getElementById("stateBox"); if(!box) return;
   if(STI.state==="idle"){ if(currentPage()==="state") stiLoad(); else box.innerHTML=""; return; }
-  const c=STI.data&&STI.data.cur;
-  const tr=c&&STI.showTr&&lang!==c.lang?STI.tr[lang+"|"+c.v]:null;
-  const src=tr||c;
-  // 연맹 소개는 아직 i18n (mig.allies) — 비어 있으면 Coming soon
-  const list = k => { const v=t(k); return Array.isArray(v)&&v.length ? `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="help">Coming soon</p>`; };
-  const rich = h => rteEmpty(h) ? `<p class="help">Coming soon</p>` : `<div class="rich">${rteClean(h)}</div>`;
   if(STI.state==="loading"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
-  const trRow = c&&lang!==c.lang&&(!rteEmpty(c.about)||!rteEmpty(c.rules)) ? `<div class="stiTr">${STI.trBusy?`<span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span>`
-      : tr?`<span class="help">${esc(t("inf.trNote"))}</span><button class="btn ghost small" id="stiOrig">${esc(t("inf.origBtn"))}</button>`
-      : `<button class="btn ghost small" id="stiTr">🌐 ${esc(t("inf.trBtn"))}</button>${STI.trErr?`<span class="help" style="color:var(--err)">${esc(t("inf.trFail"))}</span>`:""}`}</div>` : "";
-  box.innerHTML = trRow + [["mig.aboutT", rich(src&&src.about)],["mig.alliesT", list("mig.allies")],["mig.rulesT", rich(src&&src.rules)]]
+  const d=STI.data||{}, c=d.cur;
+  const rich = h => rteEmpty(h) ? `<p class="help">Coming soon</p>` : `<div class="rich">${rteClean(h)}</div>`;
+  const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
+  box.innerHTML = trRow + [["mig.aboutT", rich(c&&c.about)],["mig.alliesT", alPubHtml(d.al)],["mig.rulesT", rich(c&&c.rules)]]
     .map(([h,b])=>`<div class="card infoCard"><h3>${esc(t(h))}</h3>${b}</div>`).join("")
+    + (d.tr?`<p class="help" style="text-align:center;margin-top:6px">${esc(t("al.trNote"))}</p>`:"")
     + (c&&c.at?`<p class="help" style="text-align:center;margin-top:6px">${esc(t("inf.updated").replace("{date}",fmtStamp(c.at,true)))}</p>`:"");
-  const b1=box.querySelector("#stiTr"); if(b1) b1.onclick=stiTranslate;
-  const b2=box.querySelector("#stiOrig"); if(b2) b2.onclick=()=>{ STI.showTr=false; renderState(); };
 }
 function renderContact(){
   const box = document.getElementById("contactBox"); if(!box) return;
-  const cs = v => esc(v||"Coming soon");
-  box.innerHTML = `
-    <p class="lead">${esc(t("mig.contactLead"))}</p>
-    <div class="contacts big">${CONFIG.contacts.map(c=>`<div class="card"><b>${esc(c.tag)}</b>
-      <dl><dt>${esc(t("mig.manager"))}</dt><dd>${cs(c.name)}</dd><dt>${esc(t("mig.coord"))}</dt><dd>${cs(c.coord)}</dd></dl></div>`).join("")}</div>`;
+  const lead=`<p class="lead">${esc(t("mig.contactLead"))}</p>`;
+  if(STI.state==="idle"){ if(currentPage()==="contact") stiLoad(); else box.innerHTML=lead; return; }
+  if(STI.state==="loading"){ box.innerHTML=lead+`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
+  const al=(STI.data&&STI.data.al)||{};
+  box.innerHTML = lead + `<div class="contacts big">${AL_TAGS.map(tg=>{ const cs=(al[tg]&&al[tg].ct)||[];
+    return `<div class="card"><b>${esc(tg)}</b>${cs.length?`<ul class="ctList">${cs.map(c=>`<li><button type="button" data-ctcopy="${esc(c.name)}">${esc(c.name)} <span aria-hidden="true">📋</span></button>${c.memo?`<small>${esc(c.memo)}</small>`:""}</li>`).join("")}</ul>`:`<p class="help" style="margin:8px 0 0">${esc(t("al.noContact"))}</p>`}</div>`; }).join("")}</div>`;
+  box.querySelectorAll("[data-ctcopy]").forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.ctcopy); toast(t("res.copied")); }catch(e){} });
+}
+
+/* ---------- R5: 연맹 소개 · 이벤트 시간 · 이민 담당자 (연맹마다 팝업에서 수정 → 저장하면 바로 공지) ---------- */
+const AL={data:null, loading:false, err:false};
+async function alLoad(){
+  if(AL.loading) return; AL.loading=true; AL.err=false; if(currentPage()==="r5ally") alRender();
+  try{ const j=await r5Call({type:"r5_info", token:R5.token});
+    if(j.ok) AL.data=j.al||{}; else if(j.error==="r5_auth"){ AL.loading=false; r5Clear(); renderR5(); return; } else AL.err=true; }
+  catch(e){ AL.err=true; }
+  AL.loading=false; if(currentPage()==="r5ally") alRender();
+}
+function alRender(){
+  const box=document.getElementById("r5allyBox"); if(!box) return;
+  if(!AL.data){
+    box.innerHTML = AL.err ? `<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="alRetry">${esc(t("r5.retry"))}</button></div></div>` : `<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`;
+    const rb=box.querySelector("#alRetry"); if(rb) rb.onclick=()=>{ AL.err=false; alLoad(); };
+    return;
+  }
+  box.innerHTML=`<div class="alGrid">${AL_TAGS.map(tg=>{ const a=AL.data[tg], ev=a?alEvLines(a,false):"";
+    return `<button type="button" class="card alCard" data-al="${tg}"><div class="alTag">${tg}<small>✏️ ${esc(t("al.tapEdit"))}</small></div>
+      ${alEmpty(a)?`<p class="help" style="margin:6px 0 0">${esc(t("al.empty"))}</p>`
+        :`${a.intro?`<div class="alClamp">${esc(a.intro)}</div>`:""}${ev?`<div class="alEvs">${ev}</div>`:""}<span class="alCts">📨 ${a.ct.length?a.ct.map(c=>esc(c.name)).join(", "):esc(t("al.noContact"))}</span>`}
+      ${a&&a.at?`<p class="help alUpd">${esc(t("al.updated").replace("{date}",fmtStamp(a.at,true)).replace("{who}",a.by||""))}</p>`:""}</button>`; }).join("")}</div>`;
+  box.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>alPopup(b.dataset.al));
+}
+function alPopup(tag){
+  const a=AL.data&&AL.data[tag];
+  const M={intro:a?a.intro:"", ev:{}, ct:a?a.ct.map(c=>({name:c.name, memo:c.memo||""})):[], base:a?a.v:0, open:null, dirty:false, h:"00", m:"00"};
+  AL_EVS.forEach(([k])=>{ const e=a&&a.ev&&a.ev[k]; M.ev[k]={t:e?e.t.slice():[], n:e?e.n||"":""}; });
+  if(!M.ct.length) M.ct.push({name:"",memo:""});
+  const HH=[...Array(24)].map((_,i)=>String(i).padStart(2,"0")), MM=[...Array(12)].map((_,i)=>String(i*5).padStart(2,"0"));
+  const ov=overlay(`<div class="card alPop" role="dialog" aria-modal="true" aria-label="${tag}">
+    <h2>${tag}</h2>
+    <label class="t" for="alIntro">${esc(t("al.intro"))}</label>
+    <textarea id="alIntro" maxlength="2000" placeholder="${esc(t("al.introPh"))}"></textarea>
+    <h3>🕒 ${esc(t("al.events"))}</h3><p class="help">${esc(t("al.utcNote"))}</p>
+    <div id="alEvs"></div>
+    <h3>📨 ${esc(t("al.contacts"))}</h3>
+    <div id="alCts"></div>
+    <p class="help alMsg" id="alMsg"></p>
+    <div class="alFoot" id="alFoot"></div></div>`);
+  const $=q=>ov.querySelector(q), msg=x=>{ $("#alMsg").textContent=x||""; }, dirty=()=>{ M.dirty=true; msg(""); };
+  const onKey=e=>{ if(e.key==="Escape") tryClose(); };
+  const close=()=>{ ov.remove(); document.removeEventListener("keydown",onKey); };
+  const tryClose=()=>{ if(M.dirty) foot(true); else close(); };
+  document.addEventListener("keydown",onKey);
+  ov.addEventListener("click",e=>{ if(e.target===ov) tryClose(); });
+  $("#alIntro").value=M.intro; $("#alIntro").oninput=e=>{ M.intro=e.target.value; dirty(); };
+  const evRender=()=>{
+    $("#alEvs").innerHTML=AL_EVS.map(([k,ic])=>{ const e=M.ev[k], on=M.open===k;
+      return `<button type="button" class="alEvRow${on?" on":""}" data-ev="${k}" aria-expanded="${on}"><span class="nm">${ic} ${esc(t("al."+k))}</span><span class="tm">${e.t.length?e.t.join(" · ")+" UTC":esc(t("al.none"))}</span><span aria-hidden="true">${on?"▴":"▾"}</span></button>`
+        + (on?`<div class="alEvEd"><div class="alChips">${e.t.map((x,i)=>`<span class="alChip">${x}<button type="button" data-rm="${i}" aria-label="${x} ×">×</button></span>`).join("")}</div>
+          <div class="alAddT"><select id="alH" aria-label="UTC hour">${HH.map(h=>`<option${h===M.h?" selected":""}>${h}</option>`).join("")}</select><b>:</b><select id="alM" aria-label="UTC minute">${MM.map(x=>`<option${x===M.m?" selected":""}>${x}</option>`).join("")}</select><span class="help" style="margin:0">UTC</span><button type="button" class="btn ghost small" id="alAdd">+ ${esc(t("al.add"))}</button></div>
+          <input type="text" id="alNote" maxlength="80" placeholder="${esc(t("al.notePh"))}"></div>`:"");
+    }).join("");
+    $("#alEvs").querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{ M.open=M.open===b.dataset.ev?null:b.dataset.ev; evRender(); });
+    if(!M.open) return;
+    const e=M.ev[M.open];
+    $("#alEvs").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ e.t.splice(Number(b.dataset.rm),1); dirty(); evRender(); });
+    $("#alH").onchange=x=>{ M.h=x.target.value; }; $("#alM").onchange=x=>{ M.m=x.target.value; };
+    $("#alAdd").onclick=()=>{ const v=M.h+":"+M.m; if(!e.t.includes(v)&&e.t.length<8){ e.t.push(v); e.t.sort(); dirty(); } evRender(); };
+    $("#alNote").value=e.n; $("#alNote").oninput=x=>{ e.n=x.target.value; dirty(); };
+  };
+  const ctRender=(focus)=>{
+    $("#alCts").innerHTML=M.ct.map((c,i)=>`<div class="alCt"><input type="text" maxlength="40" data-ci="${i}" data-f="name" placeholder="${esc(t("al.ctName"))}" aria-label="${esc(t("al.ctName"))}"><input type="text" maxlength="80" data-ci="${i}" data-f="memo" placeholder="${esc(t("al.ctMemoPh"))}" aria-label="${esc(t("al.ctMemoPh"))}"><button type="button" class="alX" data-cx="${i}" aria-label="×">×</button></div>`).join("")
+      + (M.ct.length<10?`<button type="button" class="btn ghost small" id="alCtAdd">${esc(t("al.ctAdd"))}</button>`:"");
+    $("#alCts").querySelectorAll("[data-ci]").forEach(inp=>{ const c=M.ct[Number(inp.dataset.ci)]; inp.value=c[inp.dataset.f]; inp.oninput=()=>{ c[inp.dataset.f]=inp.value; dirty(); }; });
+    $("#alCts").querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{ M.ct.splice(Number(b.dataset.cx),1); dirty(); ctRender(); });
+    const ad=$("#alCtAdd"); if(ad) ad.onclick=()=>{ M.ct.push({name:"",memo:""}); ctRender(true); };
+    if(focus){ const last=$("#alCts").querySelectorAll('[data-f="name"]'); if(last.length) last[last.length-1].focus(); }
+  };
+  const foot=(ask)=>{
+    $("#alFoot").innerHTML = ask
+      ? `<span class="help">${esc(t("al.discardT"))}</span><button class="btn ghost" id="alKeep">${esc(t("al.keep"))}</button><button class="btn primary" id="alDrop">${esc(t("al.discard"))}</button>`
+      : `<button class="btn ghost" id="alCancel">${esc(t("r5.cancel"))}</button><button class="btn primary" id="alSave">💾 ${esc(t("ck.save"))}</button>`;
+    if(ask){ $("#alKeep").onclick=()=>foot(false); $("#alDrop").onclick=close; return; }
+    $("#alCancel").onclick=tryClose; $("#alSave").onclick=save;
+  };
+  async function save(){
+    const ct=M.ct.map(c=>({name:c.name.trim(), memo:c.memo.trim()})).filter(c=>c.name||c.memo);
+    if(ct.some(c=>!c.name)){ msg(t("al.nameReq")); return; }
+    const b=$("#alSave"); btnBusy(b);
+    try{ const j=await r5Call({type:"r5_ally_save", token:R5.token, tag, base:M.base, intro:M.intro, ev:M.ev, ct});
+      if(j.ok){ AL.data=j.al; close(); toast(t("ck.saved")); STI.state="idle"; alRender(); return; }
+      if(j.error==="r5_auth"){ close(); r5Clear(); renderR5(); return; }
+      if(j.error==="conflict"){ AL.data=j.al; close(); alRender(); alPopup(tag); toast(t("al.conflict")); return; }
+      msg(t(j.error==="too_long"?"inf.tooLong":"rk.saveFail"));
+    }catch(e){ msg(t("rk.saveFail")); }
+    b.disabled=false; b.textContent="💾 "+t("ck.save");
+  }
+  evRender(); ctRender(); foot(false);
 }
 // "준비 중" 항목 / 연락처 바로가기 (모든 페이지 공통)
 document.addEventListener("click",e=>{
