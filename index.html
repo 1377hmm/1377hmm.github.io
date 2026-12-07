@@ -3278,7 +3278,7 @@ function facRender(){
     <div class="card facMapCard">
       <div class="facZoom"><button type="button" data-z="-1" aria-label="-">－</button><span>${Math.round(FAC.zoom*100)}%</span><button type="button" data-z="1" aria-label="+">＋</button>
         <button type="button" id="facUndo" ${FAC.hist.length?"":"disabled"}>↶ ${esc(t("fac.undo"))}</button>
-        <button type="button" id="facClear" class="${FAC.clearSure?"sure":""}">🗑 ${esc(t(FAC.clearSure?"fac.clearSure":"fac.clear"))}</button></div>
+        <button type="button" id="facClear" class="${FAC.clearSure?"sure":""}">🗑 ${esc(t("fac.clear"))}</button></div>
       <div class="facWrap"><svg id="facSvg" viewBox="-40 -40 1279 943" class="facSvg ver${FAC.ver} bm-${FAC.bmode}" style="width:${Math.round(FAC.zoom*100)}%">${facSvgInner(null)}</svg></div>
     </div>
     <div class="facBar">
@@ -3296,7 +3296,7 @@ function facRender(){
     const cx=(w.scrollLeft+w.clientWidth/2)/f, cy=(w.scrollTop+w.clientHeight/2)/f; facRender(); const w2=box.querySelector(".facWrap"); w2.scrollLeft=cx*FAC.zoom-w2.clientWidth/2; w2.scrollTop=cy*FAC.zoom-w2.clientHeight/2; });
   box.querySelector("#facUndo").onclick=()=>{ if(!FAC.hist.length) return; FAC.map=JSON.parse(FAC.hist.pop()); FAC.dirty=true; FAC.clearSure=false; if(!FAC.map.al[FAC.al]) FAC.al=Object.keys(FAC.map.al)[0]||""; facRender(); };
   // 모든 연결 지우기: 두 번 눌러야 지움 (A는 모든 연맹의 선택, B는 모든 연맹의 선). 되돌리기로 살릴 수 있음
-  box.querySelector("#facClear").onclick=()=>{ if(!FAC.clearSure){ FAC.clearSure=true; facRender(); return; }
+  box.querySelector("#facClear").onclick=()=>{ if(!FAC.clearSure){ FAC.clearSure=true; facRender(); toast(t("fac.clearSure")); return; }
     facChange(m=>{ if(FAC.ver==="A") Object.keys(m.sel).forEach(k=>m.sel[k]=[]); else m.edges=[]; }); toast(t("fac.cleared")); facRender(); };
   box.querySelector("#facReset").onclick=()=>{ if(!FAC.data) return; facApply(FAC.data); facRender(); };
   box.querySelector("#facSave").onclick=facSave;
@@ -5260,4 +5260,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612072039 -->
+<!-- build 202612080110 -->
