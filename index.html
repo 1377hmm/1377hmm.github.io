@@ -4308,7 +4308,7 @@ function infBar(){
     ${btn("h3","H",t("inf.tHead"))}
     <span class="sep"></span>${btn("color",`<span class="colA">A<i id="infColBar"></i></span>`,t("inf.tColor"))}
     <span class="sep"></span>${btn("ul","•≡",t("inf.tUl"))}${btn("ol","1.",t("inf.tOl"))}${btn("hr","—",t("inf.tHr"))}
-    <span class="sep"></span>${btn("link","🔗",t("inf.tLink"))}${btn("img","🖼️",t("inf.tImg"))}</div><input type="file" id="infImgIn" accept="image/*" hidden>`;
+    <span class="sep"></span>${btn("link","🔗",t("inf.tLink"))}</div>`;
 }
 function infSaveBar(){
   const c=INF.data&&INF.data.cur, p=INF.data&&INF.data.prev;
@@ -4352,7 +4352,7 @@ function infRender(){
     if(clean) document.execCommand("insertHTML",false,clean); });
   ed.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&/^[biu]$/.test(e.key.toLowerCase())) e.preventDefault(); });
   rteImgUi(ed, box.querySelector(".rteWrap"), changed);
-  box.querySelector("#infImgIn").onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(f) infImgAdd(f, ed, changed); };
+  const imgIn=box.querySelector("#infImgIn"); if(imgIn) imgIn.onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(f) infImgAdd(f, ed, changed); };
   let raf=0; const stateSoon=()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; infState(); }); };
   if(INF.selFn) document.removeEventListener("selectionchange",INF.selFn);
   INF.selFn=()=>{ const sl=window.getSelection(); if(sl&&sl.rangeCount&&ed.isConnected&&ed.contains(sl.anchorNode)){ INF.lastRange=sl.getRangeAt(0).cloneRange(); stateSoon(); } };
