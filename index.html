@@ -4557,7 +4557,7 @@ const alEmpty=a=>!a||(!(a.name||"").trim()&&!(a.intro||"").trim()&&!(a.line||"")
 function utcToLocal(hm){ const [h,m]=hm.split(":").map(Number), d=new Date(); d.setUTCHours(h,m,0,0); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
 function tzShort(){ try{ return new Intl.DateTimeFormat(LOC(),{timeZoneName:"short"}).formatToParts(new Date()).find(x=>x.type==="timeZoneName").value; }catch(e){ return tzName(); } }
 function alEvLines(a, local){
-  return AL_EVS.filter(([k])=>a.ev&&a.ev[k]&&a.ev[k].t.length).map(([k,ic])=>{ const e=a.ev[k], ts=local?e.t.map(utcToLocal).sort():e.t;
+  return AL_EVS.filter(([k])=>a.ev&&a.ev[k]&&a.ev[k].t.length).map(([k,ic])=>{ const e=a.ev[k], ts=local?e.t.map(x=>utcToLocal(x).replace(/^00:/,"24:")).sort():e.t;
     return `<div><span class="nm">${ic} ${esc(t("al."+k))}</span><span class="tm">${ts.join(" · ")}${local?"":" UTC"}</span></div>`; }).join("");
 }
 function alPubHtml(al){
