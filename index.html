@@ -141,7 +141,8 @@
   .hero .svsDate{font-size:clamp(26px,5vw,32px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;margin:6px 0 12px}
   .dday{display:inline-block;background:var(--badge);color:var(--onBadge);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
   .hero .sched{margin-top:18px;text-align:start}
-  .liveDot{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;background:var(--err);color:#fff;font-size:12px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}
+  .liveDot{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;font-size:12px;font-weight:700;color:var(--err);vertical-align:middle}
+  .liveDot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--err)}
   .overlay .card.ppPop{max-width:360px;align-self:center;position:relative;padding:16px 18px 10px}
   .ppX{position:absolute;top:6px;inset-inline-end:6px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
   .ppK{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
