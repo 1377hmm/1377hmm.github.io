@@ -656,7 +656,8 @@
   .rich hr,.rteEd hr,.rich h3 ~ hr{border:0;border-top:1px solid var(--line);margin:14px 0;margin-inline-start:0}
   #p-ally .alIntro{white-space:pre-line;color:var(--text2);margin:0!important;font-size:14.5px}
   .allyName{margin:-2px 0 6px;font-size:14.5px;font-weight:600;color:var(--text)}
-  .allyNameBig{margin:-6px 0 6px;font-size:17px;font-weight:700;color:var(--text)}
+  .allyLineIn{margin:0;font-size:15px;font-weight:700;color:var(--text);line-height:1.5}
+  .allyNameBig{margin:-6px 0 16px;font-size:17px;font-weight:700;color:var(--text)}
   .allyCt{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
   .allyCt dt{color:var(--muted);font-size:13px;margin-bottom:4px}
   .alPubTag + .allyCt{border-top:0;padding-top:0;margin-top:8px}
@@ -4605,8 +4606,7 @@ function renderAlly(){
   if(STI.state==="loading"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
   const d=STI.data||{}, a=(d.al||{})[tg], ev=a?alEvLines(a,true):"";
   const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
-  box.innerHTML = trRow + (a&&a.name?`<p class="allyNameBig">${esc(a.name)}</p>`:"") + (a&&a.line?`<p class="allyLineBig">${esc(a.line)}</p>`:"")
-    + `<div class="card infoCard"><h3>${esc(t("al.introL"))}</h3>${a&&a.intro?`<p class="alIntro">${esc(a.intro)}</p>`:`<p class="help cs">Coming soon</p>`}</div>`
+  box.innerHTML = trRow + (a&&a.name?`<p class="allyNameBig">${esc(a.name)}</p>`:"") + `<div class="card infoCard"><h3>${esc(t("al.introL"))}</h3>${a&&a.line?`<p class="allyLineIn">${esc(a.line)}</p>`:""}${a&&a.line&&a.intro?`<div class="allyDiv"></div>`:""}${a&&a.intro?`<p class="alIntro">${esc(a.intro)}</p>`:a&&a.line?"":`<p class="help cs">Coming soon</p>`}</div>`
     + `<div class="card infoCard"><h3>${esc(t("al.events"))}</h3>${ev?`<div class="alEvs">${ev}</div><p class="help alTz">${esc(t("al.localNote").replace("{tz}",tzShort()))}</p>`:`<p class="help cs">Coming soon</p>`}</div>`
     + `<div class="card infoCard allyCtCard"><h3>${esc(t("al.contacts"))}</h3>${((a&&a.ct)||[]).length?a.ct.map(c=>`<div class="ctRow"><span>${esc(c.name)}</span>${allyXY(c)?`<button type="button" class="xyCopy" data-xy="${esc(allyXY(c))}" title="${esc(t("al.copyT"))}">${esc(allyXY(c))}</button>`:""}${c.memo?`<em>${esc(c.memo)}</em>`:""}</div>`).join(""):`<p class="help cs">Coming soon</p>`}</div>`
     + (d.tr?`<p class="help" style="text-align:center;margin-top:6px">${esc(t("al.trNote"))}</p>`:"")
