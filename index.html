@@ -631,7 +631,7 @@
   .swipe table{min-width:100%;width:max-content}
   .swipe th,.swipe td,.fpGrid .plTbl th,.fpGrid .plTbl td{white-space:nowrap}
   .swipe td.local,.swipe th.local{display:table-cell}
-  .plRow.pend{background:var(--warnSoft)}
+  .plRow.pend,.apRow.pend{background:var(--warnSoft)}
   .plPend{font-size:12px}
   .prevStep{display:inline-block;margin:0 0 6px;padding:4px 0;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
   .prevStep:hover{color:var(--accentText)}
@@ -2137,7 +2137,7 @@ const FO_TOP=10, FO_SH_TOP=4, FO_SH_EACH=4, FO_FT=48;
 function r5Fresh(page){
   if(!R5.token) return;
   if(page==="r5plist" && !PL.running && !PL.saving){ PL.data=null; PL.err=false; }
-  else if(page==="r5apps"){ AP.data=null; AP.err=false; }
+  else if(page==="r5apps" && !AP.saving){ AP.data=null; AP.err=false; }
   else if(page==="r5prank" && !PR.dirty && !PR.reading && !PR.saving){ PR.data=null; PR.rows=null; PR.err=""; }
   else if(page==="r5rank" && !RK.dirty && !RK.reading && !RK.saving){ RK.data=null; RK.rows=null; RK.err=""; }
   else if((page==="r5fort"||page==="r5plan"||page==="r5pedit") && !FO.saving && !(FO.edit&&(Object.keys(FO.edit.sh||{}).length||Object.keys(FO.edit.ft||{}).length)) && !FO.holdDirty){ FO.data=null; FO.fort=null; FO.err=false; }
@@ -2775,7 +2775,11 @@ function posRender(){
     PS.saving=false; posRender(); };
 }
 /* ---------- R5 관직: 신청자 확인 (같은 ID는 최신 응답만) ---------- */
-const AP={data:null, loading:false, err:false, q:"", busy:{}};
+const AP={data:null, loading:false, err:false, q:"", busy:{}, saving:false};
+// 관직 신청자 제외 / 제외 취소도 이 기기에만 기록 → 저장을 눌러야 반영 (통합 순위와 같음)
+const APP={svs:"", ex:{}};
+function apPendLoad(svs){ if(APP.svs===svs) return; APP.svs=svs; APP.ex={}; try{ const o=JSON.parse(localStorage.getItem("ap_pend")||"null"); if(o&&o.svs===svs) APP.ex=o.ex||{}; }catch(e){} }
+function apPendPut(){ try{ if(Object.keys(APP.ex).length) localStorage.setItem("ap_pend",JSON.stringify({svs:APP.svs,ex:APP.ex})); else localStorage.removeItem("ap_pend"); }catch(e){} }
 async function apLoad(){
   AP.loading=true; AP.err=false;
   try{ const j=await r5Call({type:"r5_apps", token:R5.token}); if(j.ok) AP.data=j; else if(j.error==="r5_auth"){ r5Clear(); } else AP.err=true; }
@@ -2785,7 +2789,9 @@ async function apLoad(){
 function apRender(){
   const box=document.getElementById("r5appsBox"); if(!box) return;
   if(!AP.data){ box.innerHTML=AP.err?`<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="apRetry">${esc(t("r5.retry"))}</button></div></div>`:`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; const ar=box.querySelector("#apRetry"); if(ar) ar.onclick=()=>{ AP.err=false; apLoad(); renderR5(); }; return; }
-  const ex=AP.data.excluded||{}, apps=AP.data.apps||[];
+  apPendLoad(AP.data.svs||"");
+  const ex0=AP.data.excluded||{}, apps=AP.data.apps||[], dirty=Object.keys(APP.ex).length>0;
+  const isEx=id=>Object.prototype.hasOwnProperty.call(APP.ex,id)?APP.ex[id]:!!ex0[id], ex=new Proxy({},{get:(_,id)=>isEx(id)});
   const q=AP.q.trim().toLowerCase();
   // 정해진 연맹 순서 (본맹 바로 뒤에 그 부맹) → 그 외 연맹은 이름순
   const APP_ORDER=["M90","SSS","SUS","IMM","NYX","AcK"];
@@ -2805,20 +2811,29 @@ function apRender(){
     <div class="apTop"><b>${esc(t("ap.count").replace("{n}",apps.length).replace("{x}",nEx))}${nF?` · <span class="ckN">${esc(t("ck.needN").replace("{n}",nF))}</span>`:""}</b><input type="search" id="apQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(AP.q)}"></div>
     ${apps.length?`<div class="apList">${list.map(a=>{ const x=a.id&&ex[a.id];
       const fl=!x&&a.flags&&a.flags.length;
-      return `<div class="apRow${x?" ex":""}${fl?" flag":""}"><div class="apWho"><b>${esc(a.name)}</b><span>[${esc(a.alliance)}]${fl?` <span class="ckTag">⚠️ ${esc(t("ck.need"))}</span>`:""}</span>${fl?`<small class="ckWhy">${a.flags.map(f=>esc(t("ck.r_"+f))).join(" · ")}</small>`:""}${a.comment?`<small>💬 ${esc(a.comment)}</small>`:""}</div>
-        ${a.id?`<button class="btn ${x?"ghost":"ghost"} small apBtn" data-id="${esc(a.id)}" data-ex="${x?0:1}" ${AP.busy[a.id]?"disabled":""}>${esc(t(x?"ap.unex":"ap.ex"))}</button>`:""}</div>`; }).join("")}</div>`
+      const pd=a.id&&Object.prototype.hasOwnProperty.call(APP.ex,a.id);
+      return `<div class="apRow${x?" ex":""}${fl?" flag":""}${pd?" pend":""}"><div class="apWho"><b>${pd?`<span class="plPend">✏️</span> `:""}${esc(a.name)}</b><span>[${esc(a.alliance)}]${fl?` <span class="ckTag">⚠️ ${esc(t("ck.need"))}</span>`:""}</span>${fl?`<small class="ckWhy">${a.flags.map(f=>esc(t("ck.r_"+f))).join(" · ")}</small>`:""}${a.comment?`<small>💬 ${esc(a.comment)}</small>`:""}</div>
+        ${a.id?`<button class="btn ${x?"ghost":"ghost"} small apBtn" data-id="${esc(a.id)}" data-ex="${x?0:1}" ${AP.saving?"disabled":""}>${esc(t(x?"ap.unex":"ap.ex"))}</button>`:""}</div>`; }).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("ap.none"))}</div>`}
     ${nEx?`<p class="help" style="margin:10px 0 0">${esc(t("ap.exNote"))}</p>`:""}
-    ${ckFoot(AP.data.confirmed,"apOk")}${AP.data.confirmed?nextBtn("r5.schedT","#r5sched"):""}
+    ${dirty?`<div class="foSaveBar" style="margin-top:16px"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="apSave" ${AP.saving?"disabled":""}>${AP.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${AP.saving?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="apDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
+      :ckFoot(AP.data.confirmed,"apOk")+(AP.data.confirmed?nextBtn("r5.schedT","#r5sched"):"")}
     ${AP.data.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(AP.data.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}</div>`;
   const aok=box.querySelector("#apOk"); if(aok) aok.onclick=async()=>{ aok.disabled=true; aok.innerHTML=`<span class="spin sm"></span>${esc(t("ck.done"))}`;
     try{ const j=await r5Call({type:"r5_apps_ok", token:R5.token}); if(j.ok){ AP.data.confirmed=j.confirmed; if(R5.me) R5.me.applyOk=j.confirmed; } else if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; } else toast(t("rk.saveFail")); }
     catch(e){ toast(t("rk.saveFail")); } apRender(); };
   const qi=box.querySelector("#apQ"); if(qi){ qi.oninput=()=>{ AP.q=qi.value; const pos=qi.selectionStart; apRender(); const n=document.getElementById("apQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }; }
-  box.querySelectorAll(".apBtn").forEach(b=>b.onclick=async()=>{ const id=b.dataset.id, on=b.dataset.ex==="1"; AP.busy[id]=1; apRender();
-    try{ const j=await r5Call({type:"r5_apps_excl", token:R5.token, id, ex:on}); if(j.ok){ AP.data.excluded=j.excluded; AP.data.confirmed=j.confirmed||null; if(R5.me) R5.me.applyOk=j.confirmed||null; } else if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; } else toast(t("rk.saveFail")); }
+  box.querySelectorAll(".apBtn").forEach(b=>b.onclick=()=>{ const id=b.dataset.id, on=b.dataset.ex==="1";
+    if(!!ex0[id]===on) delete APP.ex[id]; else APP.ex[id]=on; apPendPut(); apRender(); });
+  const sv=box.querySelector("#apSave"); if(sv) sv.onclick=async()=>{ if(AP.saving) return; AP.saving=true; apRender();
+    try{ const j=await r5Call({type:"r5_apps_save", token:R5.token, ex:APP.ex});
+      if(j.ok){ AP.data=j; APP.ex={}; apPendPut(); if(R5.me) R5.me.applyOk=j.confirmed||null; toast(t("ck.saved")); }
+      else if(j.error==="r5_auth"){ AP.saving=false; r5Clear(); renderR5(); return; } else toast(t("rk.saveFail")); }
     catch(e){ toast(t("rk.saveFail")); }
-    delete AP.busy[id]; apRender(); });
+    AP.saving=false; if(currentPage()==="r5apps") apRender(); };
+  const dc=box.querySelector("#apDiscard"); if(dc) dc.onclick=()=>{ const ov=overlay(`<div class="card" role="dialog" aria-modal="true" style="align-self:center;max-width:420px"><h2>${esc(t("inf.discardT"))}</h2>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="dcNo">${esc(t("r5.cancel"))}</button><button class="btn primary" id="dcYes">${esc(t("inf.discard"))}</button></div></div>`);
+    ov.querySelector("#dcNo").onclick=()=>ov.remove(); ov.querySelector("#dcYes").onclick=()=>{ ov.remove(); APP.ex={}; apPendPut(); apRender(); }; };
 }
 function renderResults(){
   const box=document.getElementById("resBox");
