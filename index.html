@@ -141,8 +141,7 @@
   .hero .svsDate{font-size:clamp(26px,5vw,32px);line-height:1.25;font-weight:800;letter-spacing:-0.03em;margin:6px 0 12px}
   .dday{display:inline-block;background:var(--badge);color:var(--onBadge);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
   .hero .sched{margin-top:18px;text-align:start}
-  .liveDot{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;font-size:12px;font-weight:700;color:var(--err);vertical-align:middle}
-  .liveDot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--err)}
+  .liveDot{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;background:var(--err);color:#fff;font-size:12px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}
   .overlay .card.ppPop{max-width:360px;align-self:center;position:relative;padding:16px 18px 10px}
   .ppX{position:absolute;top:6px;inset-inline-end:6px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
   .ppK{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
@@ -633,7 +632,7 @@
   .contacts.big dd{margin:0 0 6px;font-size:15px;font-weight:600}
   .contacts.big dd.ctRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:8px}
   .contacts.big dd.ctRow span{color:var(--text);font-weight:700}
-  .contacts.big dd.ctRow small{font-size:13px;font-weight:500;color:var(--text2)}
+  .contacts.big dd.ctRow small{font-size:13px;font-weight:600;color:var(--text)}
   .contacts.big dd.ctRow em{flex-basis:100%;font-style:normal;font-size:12.5px;font-weight:400;color:var(--muted)}
   .contacts.big b{font-size:18px;font-weight:800;margin-bottom:2px}
   .infoCard{margin-bottom:12px}
@@ -728,8 +727,7 @@
   .alAddT select{width:auto;min-width:68px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;font-size:16px}
   .infoCard h3+.alBlk{margin-top:0}
   .alEvEd input,.alCt input{width:100%;box-sizing:border-box}
-  .alCt{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px auto;gap:6px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-  .alCt .alMemo{grid-column:1 / -1}
+  .alCt{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px auto;gap:6px;align-items:center;margin-bottom:6px}
   .alMsg{color:var(--err);min-height:1em;margin:12px 0 0}
   .alFoot{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:10px}
   .alFoot .help{margin:0;flex:1 1 100%;text-align:end}
@@ -4524,7 +4522,7 @@ function renderContact(){
   const al=(STI.data&&STI.data.al)||{};
   const xy=c=>c.x||c.y?`X:${c.x||"-"} Y:${c.y||"-"}`:"";
   box.innerHTML = lead + `<div class="contacts big">${AL_TAGS.map(tg=>{ const cs=(al[tg]&&al[tg].ct)||[];
-    return `<div class="card"><b>${esc(tg)}</b><dl><dt>${esc(t("mig.manager"))}</dt>${cs.length?cs.map(c=>`<dd class="ctRow"><span>${esc(c.name)}</span>${xy(c)?`<small>${esc(xy(c))}</small>`:""}${c.memo?`<em>${esc(c.memo)}</em>`:""}</dd>`).join(""):`<dd>Coming soon</dd>`}</dl></div>`; }).join("")}</div>`;
+    return `<div class="card"><b>${esc(tg)}</b><dl><dt>${esc(t("mig.manager"))}</dt>${cs.length?cs.map(c=>`<dd class="ctRow"><span>${esc(c.name)}</span>${xy(c)?`<small>${esc(xy(c))}</small>`:""}</dd>`).join(""):`<dd>Coming soon</dd>`}</dl></div>`; }).join("")}</div>`;
 }
 
 /* ---------- R5: 연맹 소개 · 이벤트 시간 · 이민 담당자 (연맹마다 팝업에서 수정 → 저장하면 바로 공지) ---------- */
@@ -4552,9 +4550,9 @@ function alRender(){
 }
 function alPopup(tag){
   const a=AL.data&&AL.data[tag];
-  const M={intro:a?a.intro:"", ev:{}, ct:a?a.ct.map(c=>({name:c.name, x:c.x||"", y:c.y||"", memo:c.memo||""})):[], base:a?a.v:0, open:null, dirty:false, h:"00", m:"00"};
+  const M={intro:a?a.intro:"", ev:{}, ct:a?a.ct.map(c=>({name:c.name, x:c.x||"", y:c.y||""})):[], base:a?a.v:0, open:null, dirty:false, h:"00", m:"00"};
   AL_EVS.forEach(([k])=>{ const e=a&&a.ev&&a.ev[k]; M.ev[k]={t:e?e.t.slice():[]}; });
-  if(!M.ct.length) M.ct.push({name:"",x:"",y:"",memo:""});
+  if(!M.ct.length) M.ct.push({name:"",x:"",y:""});
   const HH=[...Array(24)].map((_,i)=>String(i).padStart(2,"0")), MM=[...Array(12)].map((_,i)=>String(i*5).padStart(2,"0"));
   const ov=overlay(`<div class="card alPop" role="dialog" aria-modal="true" aria-label="${tag}">
     <h2>${tag}</h2>
@@ -4587,11 +4585,11 @@ function alPopup(tag){
     $("#alAdd").onclick=()=>{ const v=M.h+":"+M.m; if(!e.t.includes(v)&&e.t.length<8){ e.t.push(v); e.t.sort(); dirty(); } evRender(); };
   };
   const ctRender=(focus)=>{
-    $("#alCts").innerHTML=M.ct.map((c,i)=>`<div class="alCt"><input type="text" maxlength="40" data-ci="${i}" data-f="name" placeholder="${esc(t("al.ctName"))}" aria-label="${esc(t("al.ctName"))}"><input type="text" inputmode="numeric" maxlength="5" data-ci="${i}" data-f="x" placeholder="X" aria-label="${esc(t("al.ctX"))}"><input type="text" inputmode="numeric" maxlength="5" data-ci="${i}" data-f="y" placeholder="Y" aria-label="${esc(t("al.ctY"))}"><button type="button" class="alX" data-cx="${i}" aria-label="×">×</button><input type="text" class="alMemo" maxlength="100" data-ci="${i}" data-f="memo" placeholder="${esc(t("al.ctMemo"))}" aria-label="${esc(t("al.ctMemo"))}"></div>`).join("")
+    $("#alCts").innerHTML=M.ct.map((c,i)=>`<div class="alCt"><input type="text" maxlength="40" data-ci="${i}" data-f="name" placeholder="${esc(t("al.ctName"))}" aria-label="${esc(t("al.ctName"))}"><input type="text" inputmode="numeric" maxlength="5" data-ci="${i}" data-f="x" placeholder="X" aria-label="${esc(t("al.ctX"))}"><input type="text" inputmode="numeric" maxlength="5" data-ci="${i}" data-f="y" placeholder="Y" aria-label="${esc(t("al.ctY"))}"><button type="button" class="alX" data-cx="${i}" aria-label="×">×</button></div>`).join("")
       + (M.ct.length<10?`<button type="button" class="btn ghost small" id="alCtAdd">${esc(t("al.ctAdd"))}</button>`:"");
     $("#alCts").querySelectorAll("[data-ci]").forEach(inp=>{ const c=M.ct[Number(inp.dataset.ci)]; inp.value=c[inp.dataset.f]; inp.oninput=()=>{ if(inp.dataset.f==="x"||inp.dataset.f==="y"){ const v=inp.value.replace(/\D/g,""); if(v!==inp.value) inp.value=v; } c[inp.dataset.f]=inp.value; dirty(); }; });
     $("#alCts").querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{ M.ct.splice(Number(b.dataset.cx),1); dirty(); ctRender(); });
-    const ad=$("#alCtAdd"); if(ad) ad.onclick=()=>{ M.ct.push({name:"",x:"",y:"",memo:""}); ctRender(true); };
+    const ad=$("#alCtAdd"); if(ad) ad.onclick=()=>{ M.ct.push({name:"",x:"",y:""}); ctRender(true); };
     if(focus){ const last=$("#alCts").querySelectorAll('[data-f="name"]'); if(last.length) last[last.length-1].focus(); }
   };
   const foot=(ask)=>{
@@ -4602,7 +4600,7 @@ function alPopup(tag){
     $("#alCancel").onclick=tryClose; $("#alSave").onclick=save;
   };
   async function save(){
-    const ct=M.ct.map(c=>({name:c.name.trim(), x:String(c.x).trim(), y:String(c.y).trim(), memo:c.memo.trim()})).filter(c=>c.name||c.x||c.y||c.memo);
+    const ct=M.ct.map(c=>({name:c.name.trim(), x:String(c.x).trim(), y:String(c.y).trim()})).filter(c=>c.name||c.x||c.y);
     if(ct.some(c=>!c.name)){ msg(t("al.nameReq")); return; }
     const b=$("#alSave"); btnBusy(b);
     try{ const j=await r5Call({type:"r5_ally_save", token:R5.token, tag, base:M.base, intro:M.intro, ev:M.ev, ct});
