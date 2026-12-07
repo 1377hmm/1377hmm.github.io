@@ -4296,7 +4296,7 @@ function infBar(){
     ${btn("h3","H",t("inf.tHead"))}
     <span class="sep"></span>${btn("color",`<span class="colA">A<i id="infColBar"></i></span>`,t("inf.tColor"))}
     <span class="sep"></span>${btn("ul","•≡",t("inf.tUl"))}${btn("ol","1.",t("inf.tOl"))}
-    <span class="sep"></span>${btn("link","🔗",t("inf.tLink"))}${btn("img","📷",t("inf.tImg"))}</div><input type="file" id="infImgIn" accept="image/*" hidden>`;
+    <span class="sep"></span>${btn("link","🔗",t("inf.tLink"))}${btn("img","🖼️",t("inf.tImg"))}</div><input type="file" id="infImgIn" accept="image/*" hidden>`;
 }
 function infSaveBar(){
   const c=INF.data&&INF.data.cur, p=INF.data&&INF.data.prev;
@@ -4421,7 +4421,7 @@ async function infImgAdd(file, ed, changed){
         rteImgs(ed); changed(); ok=true; }
       else if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; } }
   }catch(e){}
-  if(bb){ bb.disabled=false; bb.textContent="📷"; }
+  if(bb){ bb.disabled=false; bb.textContent="🖼️"; }
   if(!ok) toast(t("inf.imgFail"));
 }
 // 편집기에서 사진을 누르면 테두리 + 오른쪽 아래 손잡이(끌어서 크기) + × (빼기)
