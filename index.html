@@ -1561,7 +1561,7 @@ function pubGet(q){
   PF[q]=n; return n.p;
 }
 function pubPrefetch(){
-  const run=()=>{ if(currentPage()!=="home") return; ["arank","schedule","fort","reward",infoQ()].forEach(q=>pubGet(q).catch(()=>{})); };
+  const run=()=>{ if(currentPage()!=="home") return; ["arank","schedule","fort","reward"].forEach(q=>pubGet(q).catch(()=>{})); const iq=infoQ(), lg=lang; pubGet(iq).then(j=>{ if(j&&j.ok&&lg===lang&&!STI.busy&&!STI.stale){ STI.data=j; STI.lang=lg; } }).catch(()=>{}); };
   (window.requestIdleCallback||((f)=>setTimeout(f,300)))(()=>setTimeout(run,800));
 }
 function go(page){
@@ -1586,9 +1586,7 @@ function go(page){
   if(page==="results" && schedState==="idle") loadSchedule();
   if(page==="arank") arLoad();
   if(page==="fort"){ FP.state=FP.state==="loading"?"loading":"idle"; fortRender(); }
-  if(page==="state"){ STI.state=STI.state==="loading"?"loading":"idle"; renderState(); }
-  if(page==="contact"){ STI.state=STI.state==="loading"?"loading":"idle"; renderContact(); }
-  if(page==="ally"){ if(prev!=="contact"&&prev!=="ally") STI.state=STI.state==="loading"?"loading":"idle"; renderAlly(); }
+  if(page==="state"||page==="contact"||page==="ally") stiLoad();
   if(page==="home" && configLoaded) setTimeout(posPopMaybe, 300);
   if(prev && prev!==page) document.querySelectorAll(".overlay").forEach(o=>{ if(o.querySelector(".alPop,.ppPop")) o.remove(); });
   if(page==="rew"){ RWP.state=RWP.state==="loading"?"loading":"idle"; rewPubRender(); }
@@ -4259,7 +4257,9 @@ function imgLoad(id){
   if(!IMGP[id]) IMGP[id]=fetch(CONFIG.endpoint+"?action=img&id="+encodeURIComponent(id)).then(r=>r.json()).then(j=>{ if(!j||!j.ok) return ""; const u="data:"+j.mime+";base64,"+j.data; IMGC[id]=u; try{ localStorage.setItem("img_"+id,u); }catch(e){} return u; }).catch(()=>"").finally(()=>{ delete IMGP[id]; });
   return IMGP[id];
 }
-function rteImgs(root){ if(!root) return; root.querySelectorAll("img[data-img]").forEach(im=>{ im.style.width=(+im.dataset.w||100)+"%"; im.alt=""; if(!im.getAttribute("src")) imgLoad(im.dataset.img).then(u=>{ if(u) im.src=u; }); }); }
+const IMGB={};
+function imgBlob(id,u){ if(IMGB[id]) return IMGB[id]; try{ const [h,b]=u.split(","), bin=atob(b), a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); IMGB[id]=URL.createObjectURL(new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||"image/jpeg"})); return IMGB[id]; }catch(e){ return u; } }
+function rteImgs(root){ if(!root) return; root.querySelectorAll("img[data-img]").forEach(im=>{ im.style.width=(+im.dataset.w||100)+"%"; im.alt=""; if(!im.getAttribute("src")||/^data:/.test(im.getAttribute("src"))) imgLoad(im.dataset.img).then(u=>{ if(u) im.src=imgBlob(im.dataset.img,u); }); }); }
 
 /* ---------- R5: 주 소개 작성·수정하기 ---------- */
 const INF={data:null, loading:false, err:false, tab:"about", html:{about:"",rules:""}, dirty:false, saving:false, preview:false};
@@ -4273,7 +4273,7 @@ function infDetect(h){
 }
 function infDraftGet(){ try{ return JSON.parse(localStorage.getItem(INF_KEY)||"null"); }catch(e){ return null; } }
 function infDraftPut(){ try{ if(INF.dirty) localStorage.setItem(INF_KEY,JSON.stringify({base:INF.base,about:INF.html.about,rules:INF.html.rules})); else localStorage.removeItem(INF_KEY); }catch(e){} }
-function infSaved(){ const c=INF.data&&INF.data.cur; return {about:rteClean(c?c.about:""), rules:rteClean(c?c.rules:"")}; }
+function infSaved(){ const c=INF.data&&INF.data.cur; if(INF._sv&&INF._sv.c===c) return INF._sv.v; const v={about:rteClean(c?c.about:""), rules:rteClean(c?c.rules:"")}; INF._sv={c,v}; return v; }
 function infCheckDirty(){ const s=infSaved(); INF.dirty=rteClean(INF.html.about)!==s.about||rteClean(INF.html.rules)!==s.rules; }
 function infApply(j){
   INF.data=j; INF.base=j.cur?j.cur.v:0;
@@ -4292,10 +4292,10 @@ async function infLoad(){
 function infBar(){
   const btn=(cmd,label,title)=>`<button type="button" data-cmd="${cmd}" title="${esc(title)}" aria-label="${esc(title)}">${label}</button>`;
   return `<div class="rteBar" role="toolbar">
-    ${btn("h3","H",t("inf.tHead"))}${btn("ul","•≡",t("inf.tUl"))}${btn("ol","1.",t("inf.tOl"))}${btn("link","🔗",t("inf.tLink"))}${btn("img","🖼",t("inf.tImg"))}
-    <span class="sep"></span>${btn("fsS",`<span style="font-size:12px">A</span>`,t("inf.tSmall"))}${btn("fsM",`<span style="font-size:15px">A</span>`,t("inf.tNormal"))}${btn("fsL",`<span style="font-size:18px">A</span>`,t("inf.tLarge"))}
-    <span class="sep"></span>${btn("color",`<span class="colA">A<i id="infColBar"></i></span>`,t("inf.tColor"))}
-    <span class="sep"></span>${btn("undo","↶",t("inf.tUndo"))}${btn("redo","↷",t("inf.tRedo"))}</div><input type="file" id="infImgIn" accept="image/*" hidden>`;
+    ${btn("h3","H",t("inf.tHead"))}
+    <span class="sep"></span>${btn("fsS",`<span style="font-size:12px">A</span>`,t("inf.tSmall"))}${btn("fsM",`<span style="font-size:15px">A</span>`,t("inf.tNormal"))}${btn("fsL",`<span style="font-size:18px">A</span>`,t("inf.tLarge"))}${btn("color",`<span class="colA">A<i id="infColBar"></i></span>`,t("inf.tColor"))}
+    <span class="sep"></span>${btn("ul","•≡",t("inf.tUl"))}${btn("ol","1.",t("inf.tOl"))}
+    <span class="sep"></span>${btn("link","🔗",t("inf.tLink"))}${btn("img","🖼",t("inf.tImg"))}</div><input type="file" id="infImgIn" accept="image/*" hidden>`;
 }
 function infSaveBar(){
   const c=INF.data&&INF.data.cur, p=INF.data&&INF.data.prev;
@@ -4310,6 +4310,7 @@ function infSaveBar(){
 function infUpdateBar(){ const b=document.getElementById("infBar"); if(b){ b.innerHTML=infSaveBar(); infWireBar(); } }
 function infRender(){
   const box=document.getElementById("r5infoBox"); if(!box) return;
+  if(INF.flush) INF.flush();
   if(!INF.data){
     if(INF.err){ box.innerHTML=`<div class="card state">${esc(t("r5.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="infRetry">${esc(t("r5.retry"))}</button></div></div>`; box.querySelector("#infRetry").onclick=()=>{ INF.err=false; infLoad(); infRender(); }; }
     else box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`;
@@ -4321,12 +4322,16 @@ function infRender(){
     : `<div class="rteWrap">${infBar()}<div class="rteEd rich" id="infEd" contenteditable="true" spellcheck="false" data-ph="${esc(t("inf.ph"))}"></div></div>`;
   box.innerHTML=`${tabs}${body}<div class="foSaveBar" id="infBar" style="margin-top:22px"></div>`;
   rteImgs(box.querySelector(".infPrev"));
-  box.querySelectorAll("[data-inftab]").forEach(b=>b.onclick=()=>{ const k=b.dataset.inftab; if(k==="preview") INF.preview=true; else { INF.preview=false; INF.tab=k; } infRender(); });
+  box.querySelectorAll("[data-inftab]").forEach(b=>b.onclick=()=>{ if(INF.flush) INF.flush(); const k=b.dataset.inftab; if(k==="preview") INF.preview=true; else { INF.preview=false; INF.tab=k; } infRender(); });
   infUpdateBar();
   const ed=box.querySelector("#infEd"); if(!ed) return;
   ed.innerHTML=rteToEdit(INF.html[INF.tab]||""); ed.classList.toggle("empty",rteEmpty(ed.innerHTML)); rteImgs(ed);
   try{ document.execCommand("defaultParagraphSeparator",false,"p"); document.execCommand("styleWithCSS",false,false); }catch(e){}
-  const changed=()=>{ INF.html[INF.tab]=ed.innerHTML.replace(/\ssrc="data:[^"]*"/g,""); ed.classList.toggle("empty",rteEmpty(ed.innerHTML)); const was=INF.dirty; infCheckDirty(); infDraftPut(); if(was!==INF.dirty) infUpdateBar(); infState(); };
+  let tmr=0;
+  const flush=()=>{ clearTimeout(tmr); tmr=0; if(!INF.pend) return; INF.pend=false;
+    INF.html[INF.tab]=ed.innerHTML.replace(/\ssrc="(?:data|blob):[^"]*"/g,""); const was=INF.dirty; infCheckDirty(); infDraftPut(); if(was!==INF.dirty) infUpdateBar(); };
+  INF.flush=flush;
+  const changed=()=>{ INF.pend=true; ed.classList.toggle("empty",!ed.textContent.trim()&&!ed.querySelector("img")); clearTimeout(tmr); tmr=setTimeout(flush,500); if(!INF.dirty){ INF.dirty=true; infUpdateBar(); } };
   ed.addEventListener("input",changed);
   ed.addEventListener("paste",e=>{ const cd=e.clipboardData; if(!cd) return; e.preventDefault();
     const html=cd.getData("text/html"), txt=cd.getData("text/plain");
@@ -4335,7 +4340,10 @@ function infRender(){
   ed.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&/^[biu]$/.test(e.key.toLowerCase())) e.preventDefault(); });
   rteImgUi(ed, box.querySelector(".rteWrap"), changed);
   box.querySelector("#infImgIn").onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(f) infImgAdd(f, ed, changed); };
-  ed.addEventListener("keyup",infState); ed.addEventListener("mouseup",infState);
+  let raf=0; const stateSoon=()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; infState(); }); };
+  if(INF.selFn) document.removeEventListener("selectionchange",INF.selFn);
+  INF.selFn=()=>{ const sl=window.getSelection(); if(sl&&sl.rangeCount&&ed.isConnected&&ed.contains(sl.anchorNode)){ INF.lastRange=sl.getRangeAt(0).cloneRange(); stateSoon(); } };
+  document.addEventListener("selectionchange",INF.selFn);
   box.querySelectorAll("[data-cmd]").forEach(b=>{ b.onmousedown=e=>e.preventDefault(); b.onclick=()=>infCmd(b.dataset.cmd,ed,changed); });
 }
 function infColorNow(){ let v=""; try{ v=String(document.queryCommandValue("foreColor")||""); }catch(e){} const d=document.createElement("span"); d.style.color=v; const c=rteColor(d); if(c) return c; return infColorNow0(); }
@@ -4352,6 +4360,7 @@ function infState(){
 }
 function infCmd(cmd,ed,changed){
   ed.focus();
+  { const sl=window.getSelection(), r=INF.lastRange; if(r&&ed.contains(r.startContainer)&&!(sl.rangeCount&&ed.contains(sl.anchorNode))){ sl.removeAllRanges(); sl.addRange(r); } }
   const ex=(c,v)=>{ try{ document.execCommand(c,false,v); }catch(e){} };
   if(cmd==="color"){ infPalette(ed,changed); return; }
   if(cmd==="img"){ INF.imgRange=(()=>{ const s=window.getSelection(); return s&&s.rangeCount&&ed.contains(s.anchorNode)?s.getRangeAt(0).cloneRange():null; })(); document.getElementById("infImgIn").click(); return; }
@@ -4361,7 +4370,7 @@ function infCmd(cmd,ed,changed){
   else if(cmd==="undo"||cmd==="redo") ex(cmd);
   else if(cmd==="fsS"||cmd==="fsM"||cmd==="fsL"){ ex("styleWithCSS",false); ex("fontSize", cmd==="fsS"?"2":cmd==="fsL"?"5":"3"); }
   else if(cmd==="link"){ infLink(ed,changed); return; }
-  changed();
+  changed(); infState();
 }
 // 글자색 팔레트: 도구 막대 아래에 뜨고, 고르면 바로 칠함
 function infPalette(ed,changed){
@@ -4408,7 +4417,7 @@ async function infImgAdd(file, ed, changed){
     if(p){ const j=await r5Call({type:"r5_img_put", token:R5.token, mime:p.mime, data:p.data});
       if(j.ok){ IMGC[j.id]=p.url; try{ localStorage.setItem("img_"+j.id,p.url); }catch(e){}
         ed.focus(); const sel=window.getSelection(); if(INF.imgRange){ sel.removeAllRanges(); sel.addRange(INF.imgRange); }
-        document.execCommand("insertHTML",false,`<img data-img="${j.id}" data-w="100" src="${p.url}"><br>`);
+        document.execCommand("insertHTML",false,`<img data-img="${j.id}" data-w="100" src="${imgBlob(j.id,p.url)}"><br>`);
         rteImgs(ed); changed(); ok=true; }
       else if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; } }
   }catch(e){}
@@ -4463,7 +4472,7 @@ function infWireBar(){
     const ov=overlay(`<div class="card" role="dialog" aria-modal="true" style="align-self:center;max-width:420px"><h2>${esc(t("inf.discardT"))}</h2>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="dcNo">${esc(t("r5.cancel"))}</button><button class="btn primary" id="dcYes">${esc(t("inf.discard"))}</button></div></div>`);
     ov.querySelector("#dcNo").onclick=()=>ov.remove();
-    ov.querySelector("#dcYes").onclick=()=>{ ov.remove(); INF.html=infSaved(); INF.base=INF.data.cur?INF.data.cur.v:0; INF.dirty=false; infDraftPut(); infRender(); };
+    ov.querySelector("#dcYes").onclick=()=>{ ov.remove(); INF.pend=false; INF.html=Object.assign({},infSaved()); INF.base=INF.data.cur?INF.data.cur.v:0; INF.dirty=false; infDraftPut(); infRender(); };
   };
   const rv=document.getElementById("infRevert"); if(rv) rv.onclick=()=>{
     const p=INF.data.prev;
@@ -4472,7 +4481,7 @@ function infWireBar(){
     ov.querySelector("#rvNo").onclick=()=>ov.remove();
     ov.querySelector("#rvYes").onclick=async()=>{ const b=ov.querySelector("#rvYes"); btnBusy(b);
       try{ const j=await r5Call({type:"r5_info_revert", token:R5.token, base:INF.data.cur?INF.data.cur.v:0});
-        if(j.ok){ ov.remove(); INF.html={about:"",rules:""}; try{ localStorage.removeItem(INF_KEY); }catch(e){} infApply(j); STI.state="idle"; toast(t("ck.saved")); infRender(); return; }
+        if(j.ok){ ov.remove(); INF.html={about:"",rules:""}; try{ localStorage.removeItem(INF_KEY); }catch(e){} infApply(j); stiPatch(d=>{ d.cur=j.cur?{about:j.cur.about,rules:j.cur.rules,at:j.cur.at}:null; }); toast(t("ck.saved")); infRender(); return; }
         if(j.error==="r5_auth"){ ov.remove(); r5Clear(); renderR5(); return; }
         if(j.error==="conflict"){ ov.remove(); INF.data=null; infLoad(); return; } }
       catch(e){}
@@ -4480,12 +4489,13 @@ function infWireBar(){
   };
 }
 async function infSave(force){
+  if(INF.flush) INF.flush();
   if(INF.saving) return; INF.saving=true; infUpdateBar();
   const about=rteClean(INF.html.about), rules=rteClean(INF.html.rules);
   try{
     const j=await r5Call({type:"r5_info_save", token:R5.token, base:force?force:INF.base, lang:infDetect(about+" "+rules), about, rules});
     INF.saving=false;
-    if(j.ok){ try{ localStorage.removeItem(INF_KEY); }catch(e){} INF.html={about,rules}; INF.data=j; INF.base=j.cur.v; INF.dirty=false; STI.state="idle"; toast(t("ck.saved")); infRender(); return; }
+    if(j.ok){ try{ localStorage.removeItem(INF_KEY); }catch(e){} INF.html={about,rules}; INF.data=j; INF.base=j.cur.v; INF.dirty=false; stiPatch(d=>{ d.cur={about:j.cur.about,rules:j.cur.rules,at:j.cur.at}; }); toast(t("ck.saved")); infRender(); return; }
     if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; }
     if(j.error==="too_long"){ toast(t("inf.tooLong")); infUpdateBar(); return; }
     if(j.error==="conflict"){ infConflict(j.cur); infUpdateBar(); return; }
@@ -4503,19 +4513,28 @@ function infConflict(cur){
 /* ---------- 일반 탭: 서버 소개 · 이민 문의 (보는 사람 언어로 자동 번역) ---------- */
 const STI={data:null, state:"idle", trTried:{}, trBusy:false};
 const infoQ=()=>"info&lang="+encodeURIComponent(lang);
+// 이미 받은 내용이 있으면 바로 보여주고, 뒤에서 새로 받아 달라진 게 있을 때만 다시 그림 (로딩 화면 없음)
 async function stiLoad(){
-  if(STI.state==="loading") return; STI.state="loading"; stiPaint();
-  try{ const j=await pubGet(infoQ()); STI.data=j&&j.ok?j:null; STI.state=STI.data?"ready":"error"; }
-  catch(e){ STI.state="error"; }
-  stiPaint(); stiAutoTr();
+  const q=infoQ();
+  if(STI.stale){ STI.stale=false; delete PF[q]; }
+  const have=STI.data&&STI.lang===lang, lg=lang;
+  STI.state=have?"ready":"loading"; stiPaint();
+  if(STI.busy) return; STI.busy=true;
+  try{ const j=await pubGet(q);
+    if(j&&j.ok){ if(lg!==lang){ STI.busy=false; return; } const ch=!have||JSON.stringify(j)!==JSON.stringify(STI.data); STI.data=j; STI.lang=lg; STI.state="ready"; if(ch) stiPaint(); }
+    else if(!have){ STI.state="error"; stiPaint(); } }
+  catch(e){ if(!have){ STI.state="error"; stiPaint(); } }
+  STI.busy=false; stiAutoTr();
 }
+// R5가 저장하면: 지금 보는 화면 데이터에 바로 반영하고, 다음에 열 때는 서버에서 새로 받음
+function stiPatch(fn){ STI.stale=true; delete PF[infoQ()]; if(STI.data){ try{ fn(STI.data); }catch(e){} } }
 function stiPaint(){ const p=currentPage(); if(p==="state") renderState(); if(p==="contact") renderContact(); if(p==="ally") renderAlly(); }
 // 아직 이 언어로 번역 안 된 글이 있으면 Claude 번역을 받아서 바꿔 보여줌 (한 번 번역하면 서버에 저장돼 다음부터는 바로 나옴)
 async function stiAutoTr(){
   const d=STI.data, lg=lang; if(!d||!d.miss||STI.trBusy||STI.trTried[lg]) return;
   STI.trTried[lg]=true; STI.trBusy=true; stiPaint();
   try{ const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"info_tr",lang:lg})}); const j=await r.json();
-    if(j&&j.ok&&lg===lang){ STI.data=j; PF[infoQ()]={at:Date.now(),busy:false,p:Promise.resolve(j)}; } }
+    if(j&&j.ok&&lg===lang){ STI.data=j; STI.lang=lg; PF[infoQ()]={at:Date.now(),busy:false,p:Promise.resolve(j)}; } }
   catch(e){}
   STI.trBusy=false; stiPaint();
 }
@@ -4664,7 +4683,7 @@ function alPopup(tag){
     if(ct.some(c=>!c.name)){ msg(t("al.nameReq")); return; }
     const b=$("#alSave"); btnBusy(b); M.saving=true; $("#alCancel").disabled=true;
     try{ const j=await r5Call({type:"r5_ally_save", token:R5.token, tag, base:M.base, line:M.line, intro:M.intro, ev:M.ev, ct});
-      if(j.ok){ AL.data=j.al; close(); toast(t("ck.saved")); STI.state="idle"; alRender(); return; }
+      if(j.ok){ AL.data=j.al; close(); toast(t("ck.saved")); stiPatch(d=>{ d.al=Object.assign({},d.al,{[tag]:j.al[tag]}); }); alRender(); return; }
       if(j.error==="r5_auth"){ close(); r5Clear(); renderR5(); return; }
       if(j.error==="conflict"){ AL.data=j.al; close(); alRender(); alPopup(tag); toast(t("al.conflict")); return; }
       msg(t(j.error==="too_long"?"inf.tooLong":"rk.saveFail"));
