@@ -3391,8 +3391,8 @@ function rewPubRender(){
   const block=([k,list],bi)=>`<div class="card block">
       <div class="block-head"><h3>${k?`<span class="rwBadge rw${k}">${k}</span>`:`<span class="rwBadge">${esc(t("rw.noRew"))}</span>`} <small class="help">${esc(t("r5.people").replace("{n}",list.length))}</small></h3>
         ${k?`<button class="btn ghost small" data-rwcopy="${bi}">📋 ${esc(t("res.copy"))}</button>`:""}</div>
-      <table><thead><tr><th>#</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.name"))}</th><th class="num">${esc(t("rk.colPts"))}</th></tr></thead>
-      <tbody>${list.map(r=>`<tr><td class="time">${r.rank}</td><td>${esc(r.alliance||"")}</td><td class="name">${esc(r.name)}</td><td class="num">${rkFmt(r.total)}</td></tr>`).join("")}</tbody></table></div>`;
+      <table><thead><tr><th>#</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.name"))}</th><th>${esc(t("res.id"))}</th><th class="num">${esc(t("rk.colPts"))}</th></tr></thead>
+      <tbody>${list.map(r=>`<tr><td class="time">${r.rank}</td><td>${esc(r.alliance||"")}</td><td class="name">${esc(r.name)}</td><td class="id">${esc(r.id||"")}</td><td class="num">${rkFmt(r.total)}</td></tr>`).join("")}</tbody></table></div>`;
   box.innerHTML=(d.status==="NONE"?`<div class="card state" style="margin-bottom:14px">${esc(t("rw.noneNote"))}</div>`:"")+meta+groups.map(block).join("");
   box.querySelectorAll("[data-rwcopy]").forEach(b=>b.onclick=()=>{ const [k,list]=groups[+b.dataset.rwcopy]; copyText(`${k}: ${list.map(r=>r.name).join(", ")}`); });
 }
