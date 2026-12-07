@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" id="favIcon">
-<link rel="apple-touch-icon" href="icon-180.png" id="appleIcon">
-<link rel="manifest" href="manifest.json" id="appManifest">
-<meta name="apple-mobile-web-app-title" content="WOS #1377" id="appTitle">
+<script>
+// 홈 화면 아이콘: 브라우저가 페이지를 읽자마자 정하므로 처음부터 주소에 맞춰 넣음 (#r5… 또는 ?app=r5 → R5 아이콘)
+(function(){ var r=/^#r5/.test(location.hash)||/[?&]app=r5/.test(location.search);
+  document.write('<link rel="icon" type="image/png" sizes="192x192" href="'+(r?'icon-r5-192.png':'icon-192.png')+'" id="favIcon">'
+    +'<link rel="apple-touch-icon" href="'+(r?'icon-r5-180.png':'icon-180.png')+'" id="appleIcon">'
+    +'<link rel="manifest" href="'+(r?'manifest-r5.json':'manifest.json')+'" id="appManifest">'
+    +'<meta name="apple-mobile-web-app-title" content="'+(r?'1377 R5':'WOS #1377')+'" id="appTitle">'); })();
+</script>
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <title>WOS #1377 · SvS</title>
