@@ -146,8 +146,8 @@
   .overlay .card.ppPop{max-width:360px;align-self:center;position:relative;padding:16px 18px 10px}
   .ppX{position:absolute;top:6px;inset-inline-end:6px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
   .ppK{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
-  .ppT{font-size:17px;font-weight:700;color:var(--text);padding-inline-end:28px}
-  .ppD{font-size:34px;font-weight:800;letter-spacing:-0.02em;color:var(--err);margin:6px 0 14px;line-height:1.1}
+  .ppT{font-size:17px;font-weight:700;color:var(--text);text-align:center;padding:14px 26px 0}
+  .ppD{font-size:34px;font-weight:800;letter-spacing:-0.02em;color:var(--err);margin:6px 0 16px;line-height:1.1;text-align:center}
   .ppFoot{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
   .ppFoot button{border:0;background:none;padding:8px 0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
   .homeLinks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
@@ -631,8 +631,10 @@
   .contacts.big dl{margin:8px 0 0}
   .contacts.big dt{color:var(--muted);font-size:13px}
   .contacts.big dd{margin:0 0 6px;font-size:15px;font-weight:600}
-  .contacts.big dl+dl{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-  .contacts.big dd.ctMemo{font-size:13px;font-weight:400;color:var(--muted)}
+  .contacts.big dd.ctRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:8px}
+  .contacts.big dd.ctRow span{color:var(--text);font-weight:700}
+  .contacts.big dd.ctRow small{font-size:13px;font-weight:500;color:var(--text2)}
+  .contacts.big dd.ctRow em{flex-basis:100%;font-style:normal;font-size:12.5px;font-weight:400;color:var(--muted)}
   .contacts.big b{font-size:18px;font-weight:800;margin-bottom:2px}
   .infoCard{margin-bottom:12px}
   .stepNo{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accentSoft);color:var(--accentText);font-size:12px;font-weight:800;margin-inline-end:6px;vertical-align:1px}
@@ -703,8 +705,8 @@
   .alCts{display:block;font-size:13px;color:var(--muted);margin-top:4px}
   a.alCts{text-decoration:none}
   .alUpd{margin:8px 0 0;font-size:12px}
-  .alBlk{padding:14px 0;border-top:1px solid var(--line)}
-  .alBlk:first-child{border-top:0;padding-top:2px}
+  .alBlk{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:10px}
+  .alBlk .alEvs{margin-bottom:0}
   .alPubTag{font-size:17px;font-weight:800;margin-bottom:4px}
   .alIntro{white-space:pre-line;margin:4px 0 8px!important}
   .alTz{margin:10px 0 0;font-size:12px}
@@ -724,7 +726,7 @@
   .alChip button,.alX{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px}
   .alAddT{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .alAddT select{width:auto;min-width:68px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;font-size:16px}
-  .infoCard h3+.alBlk{border-top:0;padding-top:2px}
+  .infoCard h3+.alBlk{margin-top:0}
   .alEvEd input,.alCt input{width:100%;box-sizing:border-box}
   .alCt{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px auto;gap:6px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .alCt .alMemo{grid-column:1 / -1}
@@ -4103,7 +4105,6 @@ function posPopMaybe(){
   const href=kind==="pos"?"#apply":"#pscore";
   const ov=overlay(`<div class="card ppPop" role="dialog" aria-modal="true" aria-labelledby="ppT">
     <button type="button" class="ppX" aria-label="${esc(t("pp.close"))}">×</button>
-    <div class="ppK">📢 ${esc(t("pp.notice"))}</div>
     <div class="ppT" id="ppT">${esc(t(kind==="pos"?"pp.kPos":"pp.kPs"))}</div>
     <div class="ppD">${esc(dd)}</div>
     <a class="btn primary wide" href="${href}" id="ppGo">${esc(t("pp.go"))}</a>
@@ -4496,10 +4497,10 @@ function alEvLines(a, local){
     return `<div><span class="nm">${ic} ${esc(t("al."+k))}</span><span class="tm">${ts.join(" · ")}${local?"":" UTC"}</span></div>`; }).join("");
 }
 function alPubHtml(al){
-  const list=AL_TAGS.map(tg=>[tg,al&&al[tg]]).filter(([,a])=>!alEmpty(a));
+  const list=AL_TAGS.map(tg=>[tg,al&&al[tg]]).filter(([,a])=>a&&((a.intro||"").trim()||alHasEv(a)));
   if(!list.length) return `<p class="help">Coming soon</p>`;
   return list.map(([tg,a])=>{ const ev=alEvLines(a,true);
-    return `<div class="alBlk"><div class="alPubTag">${esc(tg)}</div>${a.intro?`<p class="alIntro">${esc(a.intro)}</p>`:""}${ev?`<div class="alEvs">${ev}</div>`:""}${a.ct.length?`<a class="alCts" href="#contact">📨 ${esc(t("al.contacts"))}: ${a.ct.map(c=>esc(c.name)).join(", ")}</a>`:""}</div>`; }).join("")
+    return `<div class="alBlk"><div class="alPubTag">${esc(tg)}</div>${a.intro?`<p class="alIntro">${esc(a.intro)}</p>`:""}${ev?`<div class="alEvs">${ev}</div>`:""}</div>`; }).join("")
     + (list.some(([,a])=>alHasEv(a))?`<p class="help alTz">🕒 ${esc(t("al.localNote").replace("{tz}",tzShort()))}</p>`:"");
 }
 function renderState(){
@@ -4522,9 +4523,8 @@ function renderContact(){
   if(STI.state==="loading"){ box.innerHTML=lead+`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
   const al=(STI.data&&STI.data.al)||{};
   const xy=c=>c.x||c.y?`X:${c.x||"-"} Y:${c.y||"-"}`:"";
-  const dl=c=>`<dl><dt>${esc(t("mig.manager"))}</dt><dd>${esc(c?c.name:"Coming soon")}</dd><dt>${esc(t("mig.coord"))}</dt><dd>${esc(c?(xy(c)||"-"):"Coming soon")}</dd>${c&&c.memo?`<dd class="ctMemo">${esc(c.memo)}</dd>`:""}</dl>`;
   box.innerHTML = lead + `<div class="contacts big">${AL_TAGS.map(tg=>{ const cs=(al[tg]&&al[tg].ct)||[];
-    return `<div class="card"><b>${esc(tg)}</b>${cs.length?cs.map(dl).join(""):dl(null)}</div>`; }).join("")}</div>`;
+    return `<div class="card"><b>${esc(tg)}</b><dl><dt>${esc(t("mig.manager"))}</dt>${cs.length?cs.map(c=>`<dd class="ctRow"><span>${esc(c.name)}</span>${xy(c)?`<small>${esc(xy(c))}</small>`:""}${c.memo?`<em>${esc(c.memo)}</em>`:""}</dd>`).join(""):`<dd>Coming soon</dd>`}</dl></div>`; }).join("")}</div>`;
 }
 
 /* ---------- R5: 연맹 소개 · 이벤트 시간 · 이민 담당자 (연맹마다 팝업에서 수정 → 저장하면 바로 공지) ---------- */
