@@ -201,7 +201,7 @@
   .r5Row .ic{font-size:22px;width:28px}
   .r5Row b{margin:0}
   .r5St{margin-inline-start:auto;font-size:12.5px;font-weight:700;white-space:nowrap}
-  .r5St.ok{color:var(--accentText)}.r5St.todo,.r5St.re{color:var(--err)}
+  .r5St.ok{color:var(--accentText)}.r5St.todo{color:var(--err)}.r5St.re{color:var(--gapText)}
   .hRow.r5Row .arr{margin-inline-start:4px}
   .r5me{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:12px}
   .steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:st}
@@ -4683,7 +4683,7 @@ async function infSave(force){
   try{
     const j=await r5Call({type:"r5_info_save", token:R5.token, doc:INF.doc, base:force?force:INF.base, lang:infDetect(about+" "+rules), about, rules});
     INF.saving=false;
-    if(j.ok){ try{ localStorage.removeItem(INF_KEY); }catch(e){} INF.html={about,rules}; INF.data=j; INF.base=j.cur.v; INF.dirty=false; infPatchPub(j); toast(t("ck.saved")); infRender(); trWarm(); return; }
+    if(j.ok){ try{ localStorage.removeItem(INF_KEY); }catch(e){} INF.html={about,rules}; INF.data=j; INF.base=j.cur.v; INF.dirty=false; infPatchPub(j); toast(t("ck.saved")); infRender(); return; }
     if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; }
     if(j.error==="too_long"){ toast(t("inf.tooLong")); infUpdateBar(); return; }
     if(j.error==="conflict"){ infConflict(j.cur); infUpdateBar(); return; }
@@ -4717,8 +4717,6 @@ async function stiLoad(){
 // R5가 저장하면: 지금 보는 화면 데이터에 바로 반영하고, 다음에 열 때는 서버에서 새로 받음
 function stiPatch(fn){ STI.stale=true; delete PF[infoQ()]; if(STI.data){ try{ fn(STI.data); }catch(e){} } }
 function stiPaint(){ const p=currentPage(); if(p==="state") renderState(); if(p==="contact") renderContact(); if(p==="ally") renderAlly(); if(p==="nsvs") renderNotice("svs"); if(p==="nde") renderNotice("de"); }
-// 저장 직후 모든 언어 번역을 한꺼번에 요청 (보는 사람이 기다리지 않게 미리 번역해 둠). 페이지를 닫아도 서버는 계속 번역
-function trWarm(){ Object.keys(I18N).forEach(lg=>{ try{ fetch(CONFIG.endpoint,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"info_tr",lang:lg})}).catch(()=>{}); }catch(e){} }); }
 // 아직 이 언어로 번역 안 된 글이 있으면 Claude 번역을 받아서 바꿔 보여줌 (한 번 번역하면 서버에 저장돼 다음부터는 바로 나옴)
 async function stiAutoTr(){
   const d=STI.data, lg=lang; if(!d||!d.miss||STI.trBusy||STI.trTried[lg]) return;
@@ -4945,7 +4943,7 @@ function alPopup(tag){
     if(ct.some(c=>!c.name)){ msg(t("al.nameReq")); return; }
     const b=$("#alSave"); btnBusy(b); M.saving=true; $("#alCancel").disabled=true;
     try{ const j=await r5Call({type:"r5_ally_save", token:R5.token, tag, base:M.base, name:M.name, line:M.line, intro:M.intro, ev:M.ev, ct});
-      if(j.ok){ AL.data=j.al; AL.order=j.alOrder||AL.order; close(); toast(t("ck.saved")); stiPatch(d=>{ d.al=Object.assign({},d.al,{[tag]:j.al[tag]}); }); alRender(); trWarm(); return; }
+      if(j.ok){ AL.data=j.al; AL.order=j.alOrder||AL.order; close(); toast(t("ck.saved")); stiPatch(d=>{ d.al=Object.assign({},d.al,{[tag]:j.al[tag]}); }); alRender(); return; }
       if(j.error==="r5_auth"){ close(); r5Clear(); renderR5(); return; }
       if(j.error==="conflict"){ AL.data=j.al; AL.order=j.alOrder||AL.order; close(); alRender(); alPopup(tag); toast(t("al.conflict")); return; }
       if(j.error==="bad_tag"&&j.al){ AL.data=j.al; AL.order=j.alOrder||AL.order; close(); alRender(); toast(t("al.gone")); return; }
