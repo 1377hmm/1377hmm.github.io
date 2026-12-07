@@ -299,7 +299,7 @@
   .facBfRow>b{width:52px;flex:none;font-size:14px;display:flex;align-items:center;gap:5px;padding-top:3px}.facBfRow>b i{width:10px;height:10px;border-radius:99px;border:1px solid rgba(0,0,0,.35)}
   .facBfRow>div{display:flex;flex-wrap:wrap;gap:5px}.facBfC{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);font-size:13px;font-weight:700}
   .facBfC i{width:9px;height:9px;border-radius:99px;border:1px solid rgba(0,0,0,.35)}.facBfC small{color:var(--gapText);font-weight:700}
-  .facSecT{margin:22px 2px 10px}
+  .facSecT{margin:22px 2px 10px}.facSecT.facSecGap{margin-top:40px}
   .facCredit{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 4px}
   .facCp{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
   .facCp canvas{width:100%;display:block;border-radius:8px;touch-action:none;cursor:crosshair}.facCp .cpSV{height:150px}.facCp .cpH{height:20px}
@@ -3395,7 +3395,7 @@ function facSumHtml(m){
       return `<div class="facBfRow"><b>${dot(tg)}${esc(tg)}</b><div>${FAC_TYPES.filter(([k])=>sum[k]).map(([k,c])=>`<span class="facBfC"><i style="background:${c}"></i>${esc(t("fac.t_"+k))} +${+sum[k].toFixed(1)}%${shs[k]?`<small>${esc(t("fac.sumShB").replace("{n}","+"+(+shs[k].toFixed(1))+"%"))}</small>`:""}</span>`).join("")||`<span class="help">${esc(t("fac.none"))}</span>`}</div></div>`; }).join("")}</div>`;
   }
   const note=v===2?t("fac.sumNote2"):v===3?t("fac.sumNote3"):t("fac.sumNote1");
-  return `<h2 class="secT facSecT">${esc(t("fac.sumT"))}</h2><div class="card facSum"><div class="facSumTabs">${[1,3].map(i=>`<button type="button" data-sv="${i}" class="${v===i?"on":""}">${esc(t("fac.sumV"+i))}</button>`).join("")}</div>${body}<p class="help" style="margin:10px 2px 0">${esc(note)}</p></div>`;
+  return `<h2 class="secT facSecT facSecGap">${esc(t("fac.sumT"))}</h2><div class="card facSum"><div class="facSumTabs">${[1,3].map(i=>`<button type="button" data-sv="${i}" class="${v===i?"on":""}">${esc(t("fac.sumV"+i))}</button>`).join("")}</div>${body}<p class="help" style="margin:10px 2px 0">${esc(note)}</p></div>`;
 }
 // 색 고르기: 채도·밝기 판 + 색상 띠 + 자주 쓰는 색
 const facHex=(r,g,b)=>"#"+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
@@ -5340,4 +5340,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612080715 -->
+<!-- build 202612080720 -->
