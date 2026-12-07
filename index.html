@@ -2110,7 +2110,6 @@ function psReview(d, via){
       catch(e){ b.disabled=false; b.textContent=t(editable?"photo.submit":"confirm.ok"); const m=card.querySelector("#rvBad"); m.textContent=t("form.fail"); m.style.display="block"; }
     };
   };
-  ov.addEventListener("click",e=>{ if(e.target===ov) ov.remove(); });
   draw();
 }
 function psDone(via,d){
