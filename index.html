@@ -4655,7 +4655,7 @@ function r5HomeRender(box){
   const row=([href,ic,tk,st],n)=>`<a class="hRow r5Row" href="${href}">${n?`<span class="stepNo">${n}</span>`:""}<span class="ic">${ic}</span><div><b>${esc(t(tk))}</b></div><span class="r5St ${st}">${st==="ok"?esc(t("r5h.done")):st==="todo"?esc(t("r5h.todo")):st==="re"?esc(t("r5h.redo")):""}</span><span class="arr">›</span></a>`;
   const grp=(titleK,k)=>`<div class="r5Sec">${esc(t(titleK))}</div><div class="card homeList">${G[k].map((r,i)=>row(r,i+1)).join("")}</div>`;
   const tab=R5H.tab;
-  const body= tab==="info" ? `<div class="card homeList">${row(["#r5info","📝","inf.title",""])}${row(["#r5ally","🤝","soon.alInfo",""])}${rowSoon("🏭","fac.title","fac.rowD")}</div>`
+  const body= tab==="info" ? `<div class="card homeList">${row(["#r5info","📝","inf.title",""])}${row(["#r5ally","🤝","soon.alInfo",""])}${row(["#r5fac","🏭","fac.title",""])}</div>`
     : tab==="de" ? `<div class="card homeList">${row(["#r5nde","📢","ntc.editDe",""])}${rowSoon("🗺️","r5h.deMap","home.deMapD")}${rowSoon("🛡️","r5h.deTier","home.deTierD")}</div>`
     : `<div class="card homeList">${row(["#r5nsvs","📢","ntc.editSvs",""])}${rowSoon("🗺️","r5h.deMap","home.svsMapD")}</div>`+grp("soon.gPos","pos")+grp("r5h.gPs","ps")+grp("r5h.gFort","fort");
   const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 "+t("r5h.tabInfo"),false],["svs","⚔️ SvS",anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 "+t("home.deTab"),false]].map(([k,l,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}">${esc(l)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
@@ -5340,4 +5340,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612080720 -->
+<!-- build 202612080725 -->
