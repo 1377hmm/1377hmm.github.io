@@ -3387,7 +3387,7 @@ function rewPubRender(){
   if(d.notYet||!d.rows){ const cd=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):""; box.innerHTML=`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("rw.notReadyT").replace("{date}",cd))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p></div>`; return; }
   const rows=d.rows, svsTxt=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
   const groups=(d.status==="NONE"?[]:RW_KINDS.map(k=>[k,rows.filter(r=>r.reward===k)])).concat([["",rows.filter(r=>!r.reward)]]).filter(g=>g[1].length);
-  const meta=`<div class="meta">${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}<span>${rwModeTxt(d.status)}</span></div>`;
+  const meta=`<div class="meta">${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}<span>${d.status==="NONE"?esc(t("rw.noRew")):`${esc(RW_MODE[d.status])}${d.quota?` · ${esc(t("rw.quota").replace("{g}",d.quota.general).replace("{o}",d.quota.officer).replace("{s}",d.quota.soldier))}`:""}`}</span></div>`;
   const block=([k,list],bi)=>`<div class="card block">
       <div class="block-head"><h3>${k?`<span class="rwBadge rw${k}">${k}</span>`:`<span class="rwBadge">${esc(t("rw.noRew"))}</span>`} <small class="help">${esc(t("r5.people").replace("{n}",list.length))}</small></h3>
         ${k?`<button class="btn ghost small" data-rwcopy="${bi}">📋 ${esc(t("res.copy"))}</button>`:""}</div>
