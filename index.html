@@ -3152,7 +3152,7 @@ function apRender(){
   const ymd=v=>v?fmtDay(Date.parse(v+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
   const rg=AP.data.range||{};
   const apF=off=>fmtDay(Date.parse(AP.data.svs+"T00:00:00Z")+off*DAY_MS,{month:"long",day:"numeric"});
-  box.innerHTML=`${AP.data.svs?`<p class="help" style="margin:0 0 10px">📅 ${esc(t("ap.range").replace("{date}",ymd(AP.data.svs)).replace("{from}",ymd(rg.from)).replace("{to}",ymd(rg.to)))}<br>⏰ ${esc(t("pl.applyT"))}: ${esc(apF(-14))} ~ ${esc(apF(-8))}</p>`:""}<div class="card"><p class="help foDesc" style="margin-top:0">${esc(t("ap.desc2"))}</p>
+  box.innerHTML=`${AP.data.svs?`<p class="help" style="margin:0 0 10px">📅 ${esc(t("ap.range").split(" · ")[0].replace("{date}",ymd(AP.data.svs)))}<br>⏰ ${esc(t("pl.applyT"))}: ${esc(apF(-14))} ~ ${esc(apF(-8))} (${esc(t("pl.rangeT"))}: ${esc(ymd(rg.from))} ~ ${esc(ymd(rg.to))})</p>`:""}<div class="card"><p class="help foDesc" style="margin-top:0">${esc(t("ap.desc2"))}</p>
     <div class="apTop"><b>${esc(t("ap.count").replace("{n}",apps.length).replace("{x}",nEx))}${nF?` · <span class="ckN">${esc(t("ck.needN").replace("{n}",nF))}</span>`:""}</b><input type="search" id="apQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(AP.q)}"></div>
     ${apps.length?`<div class="apList">${list.map(a=>{ const x=a.id&&ex[a.id];
       const fl=!x&&a.flags&&a.flags.length;
@@ -4440,8 +4440,8 @@ async function renderR5(){
       <div class="card" style="margin-bottom:14px">
         <div class="r5info">
           <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fd(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fd(svsMs,{weekday:"short"})+")"):"-"}<br><small class="help">${esc(prep)}</small></div>
-          <div><b>⏰ ${esc(t("r5.dlT"))}</b>${deadline?esc(fmtStamp(deadline,true)):"-"}<br><small class="help">(${esc(tzName())})</small><br><small class="help">${closed?esc(t("r5.closed")):esc(left)} · ${esc(t("r5.dlUtc"))}</small></div>
-          <div><b>👥 ${esc(t("r5.applyT"))}</b>${ap?esc(t("r5.people").replace("{n}",ap.total)):"-"}${ap&&ap.sinceRun&&ranAfter?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",ap.sinceRun))}</small>`:""}${svsMs?`<br><small class="help">${esc(t("pl.applyT"))}: ${esc(fd(svsMs-14*DAY_MS))} ~ ${esc(fd(svsMs-8*DAY_MS))}</small><br><small class="help">${esc(t("pl.rangeT"))}: ${esc(fd(svsMs-19*DAY_MS))} ~ ${esc(fd(svsMs-6*DAY_MS))}</small>`:""}</div>
+          <div><b>⏰ ${esc(t("r5.dlT"))}</b>${deadline?esc(fmtStamp(deadline,true)):"-"}<br><small class="help">(${esc(tzName())})</small><br><small class="help">${closed?esc(t("r5.closed")):esc(left)} · ${esc(t("r5.dlUtc"))}</small>${svsMs?`<br><small class="help">${esc(t("pl.applyT"))}: ${esc(fd(svsMs-14*DAY_MS))} ~ ${esc(fd(svsMs-8*DAY_MS))} UTC</small>`:""}</div>
+          <div><b>👥 ${esc(t("r5.applyT"))}</b>${ap?esc(t("r5.people").replace("{n}",ap.total)):"-"}${ap&&ap.sinceRun&&ranAfter?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",ap.sinceRun))}</small>`:""}${svsMs?`<br><small class="help">${esc(t("pl.rangeT"))}: ${esc(fd(svsMs-19*DAY_MS))} ~ ${esc(fd(svsMs-6*DAY_MS))}</small>`:""}</div>
           ${lastTile}
         </div>
         ${ap&&ap.sinceRun&&ranAfter?`<p class="note" style="margin:0 0 14px"><b>${esc(t("r5.sinceRun").replace("{n}",ap.sinceRun))}</b> — ${esc(t("r5.sinceHint"))}</p>`:""}
@@ -5341,4 +5341,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612080750 -->
+<!-- build 202612080755 -->
