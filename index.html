@@ -679,6 +679,7 @@
   .contacts.big dt{color:var(--muted);font-size:13px}
   .contacts.big dd{margin:0 0 6px;font-size:15px;font-weight:600}
   .allyGrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:359px){ .allyGrid{grid-template-columns:1fr} }
   .card.allyCard{display:flex;flex-direction:column;margin:0;padding:16px}
   .allyLine{margin:6px 0 0;color:var(--text2);font-size:14px}
   .allyDiv{border-top:1px solid var(--line);margin:12px 0 10px}
