@@ -927,7 +927,6 @@
   <!-- CONTACT -->
 
   <section class="page" id="p-ally">
-    <a class="prevStep" href="#contact" id="allyBack"></a>
     <h1 id="allyT"></h1>
     <div id="allyBox"></div>
   </section>
@@ -986,7 +985,6 @@
 
   <!-- R5: schedule tool -->
   <section class="page" id="p-r5sched">
-    <a class="prevStep" href="#r5apps" data-prev="r5apps"></a>
     <h1 data-i="r5.schedT"></h1>
     <p class="lead" data-i="r5.schedLead"></p>
     <div id="r5sBox"></div>
@@ -994,7 +992,6 @@
 
   <!-- R5: edit guide -->
   <section class="page" id="p-r5edit">
-    <a class="prevStep" href="#r5sched" data-prev="r5sched"></a>
     <h1 data-i="r5.editT"></h1>
     <div id="r5eBox"></div>
   </section>
@@ -1015,7 +1012,6 @@
 
   <!-- R5: 통합 순위 확인 -->
   <section class="page" id="p-r5plist">
-    <a class="prevStep" href="#r5prank" data-prev="r5prank"></a>
     <h1 data-i="soon.ra"></h1>
     <p class="lead" data-i="pl.lead"></p>
     <div id="r5plBox"></div>
@@ -1023,14 +1019,12 @@
 
   <!-- R5: fortress allocation -->
   <section class="page" id="p-r5fort">
-    <a class="prevStep" href="#r5rank" data-prev="r5rank"></a>
     <h1 data-i="soon.fortRun"></h1>
     <div id="r5fBox"></div>
   </section>
 
   <!-- R5: 주차별 배치 -->
   <section class="page" id="p-r5plan">
-    <a class="prevStep" href="#r5fort" data-prev="r5fort"></a>
     <h1 data-i="plan.title"></h1>
     <p class="lead" data-i="plan.desc"></p>
     <div id="r5pBox"></div>
@@ -1042,27 +1036,23 @@
     <div id="r5posBox"></div>
   </section>
   <section class="page" id="p-r5apps">
-    <a class="prevStep" href="#r5pos" data-prev="r5pos"></a>
     <h1 data-i="ap.title2"></h1>
     <div id="r5appsBox"></div>
   </section>
 
   <!-- R5: 요새 스케줄 수정하기 -->
   <section class="page" id="p-r5pedit">
-    <a class="prevStep" href="#r5plan" data-prev="r5plan"></a>
     <h1 data-i="pe.title"></h1>
     <div id="r5eFBox"></div>
   </section>
 
   <!-- R5: 포상 알고리즘 실행 / 포상 목록 확인 및 수정하기 -->
   <section class="page" id="p-r5rew">
-    <a class="prevStep" href="#r5plist" data-prev="r5plist"></a>
     <h1 data-i="soon.rewRun"></h1>
     <p class="lead" data-i="rw.runFoot"></p>
     <div id="r5rwBox"></div>
   </section>
   <section class="page" id="p-r5rewedit">
-    <a class="prevStep" href="#r5rew" data-prev="r5rew"></a>
     <h1 data-i="soon.rewEdit"></h1>
     <div id="r5reBox"></div>
   </section>
@@ -1751,6 +1741,7 @@ function setLang(code){
   document.documentElement.dir = meta && meta.rtl ? "rtl" : "ltr";
   document.getElementById("langSel").value = code;
   render();
+  if(typeof NAVS!=="undefined"&&NAVS.length) backPaint(currentPage());
 }
 function currentPage(){ const h=location.hash.slice(1); if(h==="survey"||h==="photo") return "apply"; if(/^ally-[A-Z0-9]+$/.test(h)) return "ally"; return ALL_PAGES.includes(h)&&h!=="ally"?h:"home"; }
 /* 일반 탭 공개 데이터: 홈에서 미리 받아 두고, 3분 안에 들어가면 그대로 씀 */
@@ -1765,6 +1756,18 @@ function pubPrefetch(){
   const run=()=>{ if(currentPage()!=="home") return; ["arank","schedule","fort","reward"].forEach(q=>pubGet(q).catch(()=>{})); const iq=infoQ(), lg=lang; pubGet(iq).then(j=>{ if(j&&j.ok&&lg===lang&&!STI.busy&&!STI.stale){ const nw=ntcNew("svs")||ntcNew("de")||ntcNew("tal"), tw=JSON.stringify((STI.data||{}).tal||null); STI.data=j; STI.lang=lg; if(currentPage()==="home"&&((ntcNew("svs")||ntcNew("de")||ntcNew("tal"))!==nw||JSON.stringify(j.tal||null)!==tw)) renderHome(); } }).catch(()=>{}); };
   (window.requestIdleCallback||((f)=>setTimeout(f,300)))(()=>setTimeout(run,800));
 }
+const NAVS=[];
+function navKey(page){ const h=location.hash.slice(1); return page==="ally"&&/^ally-/.test(h)?h:page; }
+function backOf(page){ return page==="home"?null:page==="r5"?"home":page.startsWith("r5")?"r5":page==="ally"?"contact":"home"; }
+function backLabel(k){ if(k==="home") return t("nav.home"); if(k==="r5") return t("nav.r5home"); if(/^ally-/.test(k)) return k.slice(5);
+  const h=document.querySelector("#p-"+k+" h1"); return h&&h.textContent.trim()||t("nav.home"); }
+function backPaint(page){
+  const sec=document.getElementById("p-"+page); if(!sec) return;
+  let a=sec.querySelector(":scope>a.backLink"); const k=NAVS.length>1?NAVS[NAVS.length-2]:backOf(page);
+  if(!k){ if(a) a.remove(); return; }
+  if(!a){ a=document.createElement("a"); a.className="prevStep backLink"; sec.prepend(a); }
+  a.href="#"+k; a.textContent=(document.documentElement.dir==="rtl"?"› ":"‹ ")+backLabel(k);
+}
 function go(page){
   document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on", s.id==="p-"+page));
   const prev = document.body.dataset.page;
@@ -1778,6 +1781,7 @@ function go(page){
   // 페이지에 들어올 때마다 최신 내용을 받아서 보여 줌 (받는 동안은 로딩 화면). 저장 안 한 수정은 그대로 둠
   if(prev!==page) r5Fresh(page);
   document.body.dataset.page = page;
+  { const k=navKey(page); if(NAVS.length>1&&NAVS[NAVS.length-2]===k) NAVS.pop(); else if(NAVS[NAVS.length-1]!==k) NAVS.push(k); if(NAVS.length>30) NAVS.splice(0,NAVS.length-30); backPaint(page); }
   // 홈 화면에 추가할 때: R5 페이지에서는 R5 아이콘·이름 (열면 R5 홈으로)
   { const r5=page.startsWith("r5"), set=(id,at,v)=>{ const el=document.getElementById(id); if(el&&el.getAttribute(at)!==v) el.setAttribute(at,v); };
     set("appleIcon","href",r5?"icon-r5-180.png":"icon-180.png"); set("favIcon","href",r5?"icon-r5-192.png":"icon-192.png");
@@ -5285,7 +5289,6 @@ function renderAlly(){
   const box=document.getElementById("allyBox"); if(!box) return;
   const tg=allyTag();
   document.getElementById("allyT").textContent=tg;
-  const back=document.getElementById("allyBack"); back.textContent=(document.documentElement.dir==="rtl"?"› ":"‹ ")+t("mig.contact");
   if(STI.state==="idle"){ if(currentPage()==="ally") stiLoad(); return; }
   if(STI.state==="loading"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
   const d=STI.data||{}, a=(d.al||{})[tg], ev=a?alEvLines(a,alTzLocal()):"";
@@ -5462,7 +5465,6 @@ async function loadConfig(){
 const R5_STEP_T={r5pos:"ap.title",r5apps:"ap.title2",r5sched:"r5.schedT",r5prank:"soon.rpIn",r5plist:"soon.ra",r5rew:"soon.rewRun",r5rank:"soon.arankIn",r5fort:"soon.fortRun",r5plan:"plan.title"};
 function render(){
   document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
-  document.querySelectorAll("[data-prev]").forEach(a=>a.textContent=(document.documentElement.dir==="rtl"?"› ":"‹ ")+t("ck.prev").replace("{step}",t(R5_STEP_T[a.dataset.prev])));
   renderPosDays();
   renderHome(); renderState(); renderContact();
   renderManual(false);
@@ -5506,4 +5508,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612081645 -->
+<!-- build 202612081720 -->
