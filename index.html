@@ -952,6 +952,8 @@
   .contacts div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
   .contacts b{display:block}
   .contacts span{color:var(--muted);font-size:14px}
+.page.apOff .titleRow,.page.apOff .redo,.page.apOff .card.info,.page.apOff #phoBox,.page.apOff #manBox,.page.apOff #psBox,.page.apOff #psmBox,.page.apOff #deBox,.page.apOff #demBox{display:none}
+.apOffCard{text-align:center;padding:26px 16px}.apOffCard .aoT{font-size:18px;font-weight:700}.apOffCard .aoS{margin-top:6px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -1265,7 +1267,7 @@ const I18N = {
 },
 "en":{
   pd:{"t":"Prep schedule","con":"Construction","res":"Research","beast":"Beast Slay","tra":"Training","pow":"Power Boost"},
-  ph:{"join":"Sign up to join","team":"Team assembly","place":"Positioning","nextB":"Next battle","inB":"Battle in progress","over":"Battle over","match":"Matchmaking","prep":"Preparation","battle":"Battle","heal":"Field Triage","sign":"Alliance sign-up","dispatch":"Combatant dispatch","ready":"Predictions","svsNow":"SvS in progress","deNow":"Frostdragon Tyrant in progress"},
+  ph:{"join":"Sign-up","team":"Team assembly","place":"Positioning","nextB":"Next battle","inB":"Battle in progress","over":"Battle over","match":"Matchmaking","prep":"Preparation","battle":"Battle","heal":"Field Triage","sign":"Alliance sign-up","dispatch":"Combatant dispatch","ready":"Predictions","svsNow":"SvS in progress","deNow":"Frostdragon Tyrant in progress"},
   tal:{"hTbd":"Match time TBD","rndElim":"Elimination R{n}","rndChamp":"Championship R{n}","addRnd":"Add round","rPend":"Upcoming","rWin":"Won","rOut":"Out","outT":"Out in {s}","endT":"League over","champT":"Champion","delRnd":"Remove","roundsT":"Rounds","needDate":"A round has no date.","schedT":"Tundra Arms League schedule","matchNext":"Next match","inDHM":"in {d}d {h}h {m}m","inHM":"in {h}h {m}m","inM":"in {m}m","inNow":"Live now","mdL":"Next match date","mhL":"Match time (UTC)","tlMatch":"TAL match","next": "Next league", "nowT": "League in progress", "tbd": "Not scheduled", "tbdD": "It will show here once R5 sets the dates.", "live": "Live", "slotsT": "Match times (UTC)", "slotsD": "Small text is your device time. R4/R5 pick 3 of these at sign-up; the actual time is set from both alliances' choices.", "pPreview": "Preview", "pVote": "Time voting", "pSign": "Alliance sign-up", "pMatch": "Matchmaking", "pElim": "Elimination (4 rounds)", "pChamp": "Championship (3 rounds)", "pResult": "Results", "matchT": "Match schedule", "matchD": "See each alliance's opponent and match time", "editT": "Edit Tundra Arms League dates", "editLead": "There's no fixed cycle, so R5 sets the dates. Pick the Monday of week 1 and the other phases follow the official schedule.", "monL": "Week 1 Monday (time voting starts)", "notMon": "That's not a Monday. The league starts on a Monday.", "preview": "Schedule preview", "empty": "No dates yet. Pick a date to see each phase.", "clear": "Clear dates", "saved": "Saved · {w}", "savedOk": "Saved. It shows on the public home now.", "cleared": "Dates cleared.", "saving": "Saving…", "conflict": "Another R5 saved first. The latest dates are loaded.", "tlVote": "TAL time voting", "tlSign": "TAL alliance sign-up", "tlElim": "TAL elimination", "tlChamp": "TAL championship"},
   ntc:{"titleTal":"Tundra Arms League announcements","editTal":"Edit Tundra Arms League announcements","titleSvs":"SvS announcements","titleDe":"Frostdragon Tyrant announcements","editSvs":"Edit SvS announcements","editDe":"Edit Frostdragon Tyrant announcements","lead":"Shown on the public announcements page. Write in any language — Claude translates it automatically for other languages.","tab":"📢 Announcement","like":"Like","by":"Posted {date} · {who}"},
   fac:{"title": "Edit facility info", "rowD": "Track the facilities each alliance holds or shares", "lead": "Edit each alliance's facilities and HQ position. Shared facilities show a split ring.", "verA": "Tap to select", "verB": "Drag to link", "pickT": "Alliance", "alMgr": "Manage alliances", "alAdd": "Add alliance", "hintA": "Tap a facility {al} holds to select it; tap again to unselect. Lines are drawn automatically. Drag the {al} label to move its HQ.", "hintB_draw": "Press the HQ label or a facility and drag to another facility to draw a {al} link.", "hintB_del": "Tap a {al} link to remove it.", "hintB_hq": "Drag the {al} label to move its HQ.", "b_draw": "Draw", "b_del": "Erase", "b_hq": "Move HQ", "cntA": "{n} selected", "cntB": "{n} links", "undo": "Undo", "clear": "Clear all links", "clearSure": "Tap again to clear all", "cleared": "Cleared. Use Undo to restore", "unsaved": "Not saved", "saved": "Saved · {w}", "reset": "Discard changes", "resetDone": "Back to the saved version. Use Undo to restore", "sumT": "Facilities by alliance", "sumCnt": "{n} held", "sumSh": "{n} shared", "sumShB": "{n} shared", "shared": "shared", "none": "No facilities", "sumV1": "List", "sumV2": "Icons", "sumV3": "Buff totals", "sumNote1": "Orange = shared with another alliance.", "sumNote2": "Circle color is the facility type, the number is its level. Orange ring = shared.", "sumNote3": "Buffs from held facilities, added up by type. Orange = the shared part.", "credit": "Thanks to [M90] Lepard", "legT": "Facility buffs", "t_con": "Construction", "t_gat": "Gathering", "t_pro": "Production", "t_tech": "Tech", "t_wpn": "Weapons", "t_trn": "Training", "t_def": "Defense", "t_exp": "Expedition", "del": "Delete", "delSure": "Again", "done": "Done", "pickAl": "Choose an alliance first", "dragHint": "Press and drag to another facility to link", "alMoved": "The new alliance is in the middle of the map. Drag its label into place", "conflict": "Another R5 saved first. Loaded the latest version"},
@@ -2064,6 +2066,7 @@ function go(page){
   document.title = `WOS #1377 · ${page.startsWith("r5") ? "R5" : page==="ally" ? allyTag() : page==="fort" ? t("soon.arFortT") : t("nav."+page)}`;
   if(page==="home"){ if(prev&&prev!==page) renderHome(); pubPrefetch(); }
   if(page==="results"){ if(!R5.token){ location.hash="#r5"; return; } if(schedState!=="loading") loadSchedule(); }
+  if(AP_PAGE[page]) apGate(page);
   if(page==="arank") arLoad();
   if(page==="fort"){ FP.state=FP.state==="loading"?"loading":"idle"; fortRender(); arLoad(); }
   if(page==="state"||page==="contact"||page==="ally"||page==="nsvs"||page==="nde"||page==="ntal") stiLoad();
@@ -5144,6 +5147,18 @@ function ppWin(kind){
   for(const sv of [next, next-28*DAY_MS]){ const s=sv, e=sv+4*DAY_MS-60000; if(now>=s&&now<=e) return {svs:sv, s, e, st:"open"}; }
   return {svs:next, s:next, e:next+4*DAY_MS-60000, st:"soon"};
 }
+// 신청 기간 (홈 버튼과 신청 페이지가 같은 기준을 씀)
+function apWins(){ const now=Date.now(), D=DAY_MS, pos=ppWin("pos"), ps=ppWin("ps"), dj=evInfo("de").ph.find(x=>x[0]==="ph.join");
+  return { apply:{href:"#apply",open:pos.st==="open",e:pos.e+1,s:now<pos.s?pos.s:pos.s+28*D,cy:28},
+    pscore:{href:"#pscore",open:ps.st==="open",e:ps.e+1,s:ps.s>now?ps.s:ps.s+28*D,cy:28},
+    deapply:{href:"#deapply",open:!!(dj&&dj[1]<=now&&now<dj[2]),e:dj?dj[2]:0,s:dj?(dj[1]>now?dj[1]:dj[1]+DE_CYCLE*D):0,cy:DE_CYCLE} }; }
+const AP_PAGE={apply:"apply",manual:"apply",pscore:"pscore",pscoreman:"pscore",deapply:"deapply",deapplyman:"deapply"};
+function apGate(page){ const k=AP_PAGE[page], sec=document.getElementById("p-"+page); if(!k||!sec) return;
+  const w=apWins()[k], off=!w.open; sec.classList.toggle("apOff",off);
+  let c=sec.querySelector(".apOffCard"); if(!off){ if(c) c.remove(); return; }
+  if(!c){ c=document.createElement("div"); c.className="card apOffCard"; const tr=sec.querySelector(".titleRow"); tr.insertAdjacentElement("afterend",c); }
+  const d=new Date(w.s), md=(d.getUTCMonth()+1)+"/"+d.getUTCDate();
+  c.innerHTML=`<div class="aoT">🔒 ${esc(t("home.apClosed"))}</div>${w.s?`<div class="aoS">${esc(t("home.starts").replace("{d}",md))}</div>`:""}`; }
 function renderHome(){
   const box = document.getElementById("homeBox"); if(!box) return;
   const today=todayUtcMs(), md=x=>{ const d=new Date(x); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); }, wd=x=>fmtDay(x,{weekday:"short"});
@@ -5157,11 +5172,10 @@ function renderHome(){
   const btn=(href,ic,label,open,nw)=>`<a class="hBtn" href="${href}"><span class="ic">${ic}</span><span class="lb">${esc(label)}${nw?`<span class="newTag">New</span>`:""}</span><span class="arr">›</span></a>`;
   // 신청: 모집 중(마감 빠른 순, 노란 D-day) → 아직 기간 아님(시작 빠른 순, 회색) → 준비 중
   const dayOf=x=>Math.floor(x/D)*D, ddl=e=>{ const n=Math.round((dayOf(e-1)-today)/D); return n>0?`D-${n}`:"D-Day"; };
-  const pos=ppWin("pos"), ps=ppWin("ps");
-  const ap=[
-    {href:"#apply",ic:"📸",lb:t("home.posApply"),open:pos.st==="open",e:pos.e+1,s:now<pos.s?pos.s:pos.s+28*D,cy:28},
-    {href:"#pscore",ic:"📝",lb:t("soon.p200"),open:ps.st==="open",e:ps.e+1,s:ps.s>now?ps.s:ps.s+28*D,cy:28},
-    {href:"#deapply",ic:"🐉",lb:t("nav.deapply"),open:!!(dj&&dj[1]<=now&&now<dj[2]),e:dj?dj[2]:0,s:dj?(dj[1]>now?dj[1]:dj[1]+DE_CYCLE*D):0,cy:DE_CYCLE},
+  const AW=apWins(), ap=[
+    Object.assign({ic:"📸",lb:t("home.posApply")},AW.apply),
+    Object.assign({ic:"📝",lb:t("soon.p200")},AW.pscore),
+    Object.assign({ic:"🐉",lb:t("nav.deapply")},AW.deapply),
   ];
   // 신청 가능(노랑, 마감 빠른 순) → M/D 시작(시작 7일 전부터, 회색) → 신청 마감(회색)
   const due=e=>{ const n=Math.round((dayOf(e-1)-today)/D); const on=t("home.dueOn").replace("{d}",md(e-1)); return n<=0?`<span class="due urg">⏰ ${esc(t("home.dueToday")+" · "+on)}</span>`:`<span class="due">${esc(on)}</span>`; };
@@ -6009,7 +6023,7 @@ async function loadConfig(){
     if(j && j.news) CFG_NEWS = j.news;
   }catch(e){ OCR_ON = false; }
   configLoaded = true;
-  renderPosDays(); renderManual(false); renderPhoto(false); renderHome(); psRender(); deRender();
+  renderPosDays(); renderManual(false); renderPhoto(false); renderHome(); psRender(); deRender(); apGate(currentPage());
 }
 const R5_STEP_T={r5pos:"ap.title",r5apps:"ap.title2",r5sched:"r5.schedT",r5prank:"soon.rpIn",r5plist:"soon.ra",r5rew:"soon.rewRun",r5rank:"soon.arankIn",r5fort:"soon.fortRun",r5plan:"plan.title"};
 function render(){
@@ -6057,4 +6071,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612091200 -->
+<!-- build 202612091400 -->
