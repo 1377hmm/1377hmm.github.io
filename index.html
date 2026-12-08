@@ -87,6 +87,7 @@
   .opts{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
   .opts.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
   .opts.pos{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  @media (max-width:640px){ .opts.pos{grid-template-columns:1fr} } /* 한 줄에 다 안 들어가면 하나씩 세로로 */
   .opt{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:var(--surface);user-select:none;min-height:44px}
   .opt:hover{border-color:var(--accentLine)}
   .opt input{accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none}
@@ -5849,4 +5850,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082400 -->
+<!-- build 202612082410 -->
