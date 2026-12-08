@@ -3532,12 +3532,13 @@ ${ruleHtml(sc2,rowsX)}</div>
       ${blocked?`<div class="rkUnsaved plBlock">🚫 ${esc(t("plan.saveBlocked"))}</div>${saveBtn.replace("<button ","<button disabled ")}`
         :pubBar(FO.fort&&FO.fort.pub, sc.runAt||sc.at, pdirty, saveBtn, "peOk", "peOff")}
       ${!pdirty&&!blocked&&foPubCur(sc)?`<div style="margin-top:10px">${nextBtn("home.fpT","#r5fortpub")}</div>`:""}
-      <div class="btnRow left" style="margin-top:12px">${FO.fort&&FO.fort.url?`<a class="btn ghost small" href="${esc(FO.fort.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}</div></div>`;
+      <div class="btnRow left" style="margin-top:12px">${FO.fort&&FO.fort.url?`<a class="btn ghost small" href="${esc(FO.fort.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}${!pdirty?pubLinks(FO.fort&&FO.fort.pub,"#fort","peOff"):""}</div></div>`;
     box.innerHTML=head+card+bar;
     // 칸을 벗어나면 정리해서 다시 그림 (다음 칸 포커스는 유지)
     box.querySelectorAll(".peIn").forEach(el=>el.onchange=()=>{ const b=el.dataset.b, w=+el.dataset.w, p=foParseCell(el.value, g2[b][w]); g2[b][w]=p.g; by2[b][w]=p.o;
       try{ localStorage.setItem(dKey, JSON.stringify({base:sc.at, grid:g2, by:by2})); }catch(e){}
       setTimeout(()=>{ const a=document.activeElement, fb=a&&a.dataset&&a.dataset.b, fw=a&&a.dataset&&a.dataset.w; foRender(); const n=fb&&box.querySelector(`.peIn[data-b="${fb}"][data-w="${fw}"]`); if(n){ n.focus(); n.select(); } },0); });
+    const poff=box.querySelector("#peOff"); if(poff) poff.onclick=()=>pubOffAsk("fort", FO.fort&&FO.fort.svs, ()=>{ FO.fort.pub=null; FP.state="idle"; foRender(); });
     const rv=box.querySelector("#peRevert"); if(rv) rv.onclick=()=>{ FO.pedit=null; try{ localStorage.removeItem(dKey); }catch(e){} foRender(); };
     const pok=box.querySelector("#peOk"); if(pok) pok.onclick=async()=>{ btnBusy(pok);
       try{ const j=await r5Call({type:"r5_pub", token:R5.token, what:"fort", svs:FO.fort&&FO.fort.svs}); if(j.ok){ FO.fort.pub=j.pub; FP.state="idle"; toast(t("ck.done")); } else if(j.error==="r5_auth"){ r5Clear(); renderR5(); return; } else toast(t("rk.saveFail")); }
@@ -4464,7 +4465,8 @@ function pubOffAsk(what, svs, done){
 // 5단계(공지 확인하기) 아래: 일반 탭 공지 상태 + 일반 탭에서 보기 + 공지 내리기
 function pubCtlHtml(pub, href, offId){ if(!pub) return "";
   return `<div class="card pubCtl" style="margin-top:22px"><div class="ckDone" style="margin:0">📢 ${esc(t(pub.kind==="save"?"ck.pubSaved":"ck.pubBy").replace("{who}",pub.by||"").replace("{time}",fmtStamp(pub.at,true)))}</div>
-    <div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${href}">👀 ${esc(t("home.pubView"))} ›</a>${pubOffBtn(pub,offId)}</div></div>`; }
+    <div class="btnRow left" style="margin-top:12px">${pubLinks(pub,href,offId)}</div></div>`; }
+function pubLinks(pub, href, offId){ return pub?`<a class="btn ghost small" href="${href}">👀 ${esc(t("home.pubView"))} ›</a>${pubOffBtn(pub,offId)}`:""; }
 function foPubCur(sc){ const p=FO.fort&&FO.fort.pub, ra=sc&&(sc.runAt||sc.at); return !!(p&&(!ra||!p.base||p.base===ra)); }
 function fortR5Render(){
   const box=document.getElementById("r5fpBox"); if(!box) return;
@@ -4712,10 +4714,11 @@ function rwEditRender(){
     <div class="foSaveBar" style="margin-top:22px">
       ${pubBar(d.pub, rw.runAt, dirty, saveBtn, "rwOk", "rwOff")}
       ${!dirty&&d.pub&&(!rw.runAt||!d.pub.base||d.pub.base===rw.runAt)?`<div style="margin-top:10px">${nextBtn("home.rpT","#r5rewpub")}</div>`:""}
-      <div class="btnRow left" style="margin-top:12px">${rw.url?`<a class="btn ghost small" href="${esc(rw.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}</div>
+      <div class="btnRow left" style="margin-top:12px">${rw.url?`<a class="btn ghost small" href="${esc(rw.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}${!dirty?pubLinks(d.pub,"#rew","rwOff"):""}</div>
     </div>`;
   const qi=box.querySelector("#rwQ"); if(qi) qi.oninput=()=>{ RW.q=qi.value; const pos=qi.selectionStart; rwEditRender(); const n=document.getElementById("rwQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
   box.querySelectorAll(".rwSel").forEach(sel=>sel.onchange=()=>{ RW.edit[sel.dataset.key]=sel.value; rwEditRender(); });
+  const off=box.querySelector("#rwOff"); if(off) off.onclick=()=>pubOffAsk("rew", d.svs, ()=>{ d.pub=null; RWP.state="idle"; RWQ.state="idle"; rwEditRender(); });
   const sv=box.querySelector("#rwSave"); if(sv) sv.onclick=async()=>{ if(RW.saving) return; RW.saving=true; rwEditRender();
     try{ const j=await r5Call({type:"r5_rew_save", token:R5.token, runAt:rw.runAt, rewards:RW.edit});
       if(j.ok){ RW.data=j; RW.edit={}; RWP.state="idle"; toast(t("ck.saved")); }
@@ -6107,4 +6110,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612091800 -->
+<!-- build 202612091900 -->
