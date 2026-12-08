@@ -925,18 +925,6 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="page" id="p-nsvs">
-    <h1 data-i="ntc.titleSvs"></h1>
-    <div id="nBox-svs"></div>
-  </section>
-  <section class="page" id="p-nde">
-    <h1 data-i="ntc.titleDe"></h1>
-    <div id="nBox-de"></div>
-  </section>
-  <section class="page" id="p-ntal">
-    <h1 data-i="ntc.titleTal"></h1>
-    <div id="nBox-tal"></div>
-  </section>
 
   <section class="page" id="p-ally">
     <a class="prevStep" href="#contact" id="allyBack"></a>
@@ -1084,21 +1072,6 @@
     <h1 data-i="inf.title"></h1>
     <p class="lead" data-i="al.infLead"></p>
     <div id="r5infoBox"></div>
-  </section>
-  <section class="page" id="p-r5nsvs">
-    <h1 data-i="ntc.editSvs"></h1>
-    <p class="lead" data-i="ntc.lead"></p>
-    <div id="r5nsvsBox"></div>
-  </section>
-  <section class="page" id="p-r5nde">
-    <h1 data-i="ntc.editDe"></h1>
-    <p class="lead" data-i="ntc.lead"></p>
-    <div id="r5ndeBox"></div>
-  </section>
-  <section class="page" id="p-r5ntal">
-    <h1 data-i="ntc.editTal"></h1>
-    <p class="lead" data-i="ntc.lead"></p>
-    <div id="r5ntalBox"></div>
   </section>
   <section class="page" id="p-r5tal">
     <h1 data-i="tal.editT"></h1>
@@ -1713,7 +1686,7 @@ const I18N = {
 
 /* ========================================================= */
 const PAGES = ["home","apply","results"];           // 메뉴에 보이는 페이지
-const ALL_PAGES = ["home","state","contact","apply","manual","pscore","pscoreman","results","arank","fort","rew","r5","r5sched","r5edit","r5rank","r5prank","r5plist","r5fort","r5plan","r5pedit","r5pos","r5apps","r5rew","r5rewedit","r5info","r5ally","ally","nsvs","nde","r5nsvs","r5nde","r5fac","ntal","r5ntal","r5tal"];
+const ALL_PAGES = ["home","state","contact","apply","manual","pscore","pscoreman","results","arank","fort","rew","r5","r5sched","r5edit","r5rank","r5prank","r5plist","r5fort","r5plan","r5pedit","r5pos","r5apps","r5rew","r5rewedit","r5info","r5ally","ally","r5fac","r5tal"];
 let lang = "ko";
 let PFX = "m_";
 let schedule = null, schedState = "idle", activeDay = "mon", schedMode = "current", schedInfo = null;
@@ -4651,8 +4624,8 @@ function renderHome(){
   const TM = talMon(), tn = TM ? talNext(TM) : null;
   // 탭 빨간 점: 그 탭 안에 New!·모집 중이 있을 때 (리그는 연맹원이 게임에서 시간 투표하는 기간도)
   const dot = on => on ? `<i class="tDot"></i>` : "";
-  const svsDot = ppWin("pos").st==="open"||ppWin("ps").st==="open"||ntcNew("svs")||isNew("sched")||isNew("rew")||isNew("arank")||isNew("fort");
-  const deDot = ntcNew("de"), talDot = ntcNew("tal")||(!!TM&&todayUtcMs()>=TM&&todayUtcMs()<=TM+DAY_MS);
+  const svsDot = ppWin("pos").st==="open"||ppWin("ps").st==="open"||isNew("sched")||isNew("rew")||isNew("arank")||isNew("fort");
+  const deDot = false, talDot = (!!TM&&todayUtcMs()>=TM&&todayUtcMs()<=TM+DAY_MS);
   const seg = `<div class="homeSeg" role="tablist">
       <button type="button" role="tab" data-htab="svs" class="${tab==="svs"?"on":""}" aria-selected="${tab==="svs"}">⚔️ SvS${dot(svsDot)}<small>${esc(dd)}</small></button>
       <button type="button" role="tab" data-htab="de" class="${tab==="de"?"on":""}" aria-selected="${tab==="de"}">🐉 ${esc(t("home.deTab"))}${dot(deDot)}<small>${esc(deD)}</small></button>
@@ -4667,7 +4640,6 @@ function renderHome(){
       <div class="sched">${pos}</div>
     </div>
     <div class="card homeList">
-      ${rowLink("#nsvs","📢","home.ntcT","home.ntcSvsD",false,ntcNew("svs"))}
       ${rowSoon("🏰","home.svsMapT","home.svsMapD")}
       ${rowLink("#apply","📸","home.applyT","home.applyD",ppWin("pos").st==="open")}
       ${rowLink("#results","📋","home.resT","home.resD",false,isNew("sched"))}
@@ -4682,7 +4654,6 @@ function renderHome(){
       <span class="dday">${esc(deD)}</span>
     </div>
     <div class="card homeList">
-      ${rowLink("#nde","📢","home.ntcT","home.ntcDeD",false,ntcNew("de"))}
       ${rowSoon("🗺️","home.deMapT","home.deMapD")}
       ${rowSoon("🛡️","home.deTierT","home.deTierD")}
     </div>`;
@@ -4737,9 +4708,9 @@ function r5HomeRender(box){
   const grp=(titleK,k)=>`<div class="r5Sec">${esc(t(titleK))}</div><div class="card homeList">${G[k].map((r,i)=>row(r,i+1)).join("")}</div>`;
   const tab=R5H.tab;
   const body= tab==="info" ? `<div class="card homeList">${row(["#r5info","📝","inf.title",""])}${row(["#r5ally","🤝","soon.alInfo",""])}${row(["#r5fac","🏭","fac.title",""])}</div>`
-    : tab==="tal" ? `<div class="card homeList">${row(["#r5ntal","📢","ntc.titleTal",""])}${row(["#r5tal","🗓️","tal.schedT",""])}${rowSoon("🛡️","r5h.deTier","home.deTierD")}</div>`
-    : tab==="de" ? `<div class="card homeList">${row(["#r5nde","📢","ntc.titleDe",""])}${rowSoon("🗺️","r5h.deMap","home.deMapD")}${rowSoon("🛡️","r5h.deTier","home.deTierD")}</div>`
-    : `<div class="card homeList">${row(["#r5nsvs","📢","ntc.titleSvs",""])}${rowSoon("🗺️","r5h.deMap","home.svsMapD")}</div>`+grp("soon.gPos","pos")+grp("r5h.gPs","ps")+grp("r5h.gFort","fort");
+    : tab==="tal" ? `<div class="card homeList">${row(["#r5tal","🗓️","tal.schedT",""])}${rowSoon("🛡️","r5h.deTier","home.deTierD")}</div>`
+    : tab==="de" ? `<div class="card homeList">${rowSoon("🗺️","r5h.deMap","home.deMapD")}${rowSoon("🛡️","r5h.deTier","home.deTierD")}</div>`
+    : `<div class="card homeList">${rowSoon("🗺️","r5h.deMap","home.svsMapD")}</div>`+grp("soon.gPos","pos")+grp("r5h.gPs","ps")+grp("r5h.gFort","fort");
   const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 "+t("r5h.tabInfo"),false],["svs","⚔️ SvS",anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 "+t("home.deTab"),false],["tal","🛡️ "+t("home.talTab"),false]].map(([k,l,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}">${esc(l)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
   box.innerHTML=`
     <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.who||"R5")}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
@@ -4803,7 +4774,6 @@ function talHomeBody(M){
       ${talTl(M)}
     </div>` : `<div class="card hero"><div class="k">${esc(t("tal.next"))}</div><div class="svsDate">D-?</div><p class="help" style="margin:-4px 0 0">${esc(t("tal.tbdD"))}</p></div>`;
   return hero+`<div class="card homeList">
-      ${rowLink("#ntal","📢","home.ntcT","home.ntcTalD",false,ntcNew("tal"))}
       ${rowSoon("🛡️","home.deTierT","home.deTierD")}
     </div>`;
 }
@@ -5538,4 +5508,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612081550 -->
+<!-- build 202612081640 -->
