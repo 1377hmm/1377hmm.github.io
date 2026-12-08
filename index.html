@@ -863,7 +863,7 @@
   .alBlk .alEvs{margin-bottom:0}
   .alPubTag{font-size:17px;font-weight:800;margin-bottom:4px}
   .alIntro{white-space:pre-line;margin:4px 0 8px!important}
-  .alTz{margin:10px 0 0;font-size:12px}.alTzC{text-align:center;margin-top:12px}.alTzSw{display:inline-flex;gap:2px;padding:3px;margin-top:10px;border-radius:10px;background:var(--surface)}.alTzSw button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}.alTzSw button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}.alTzC .alTzSw{margin-top:0}#p-home .homeList .hRow .d{display:none}.alTzRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}.alTzRow>b{font-size:15px}.alTzRow .alTzSw{margin:0}.alTzRow.in{margin:0 0 4px}.alTzRow.in h3{margin:0}
+  .alTz{margin:10px 0 0;font-size:12px}.alTzC{text-align:center;margin-top:12px}.alTzSw{display:inline-flex;gap:2px;padding:3px;margin-top:10px;border-radius:10px;background:var(--surface)}.alTzSw button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}.alTzSw button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}.alTzC .alTzSw{margin-top:0}#p-home .homeList .hRow .d,#p-r5 .homeList .hRow .d{display:none}.alTzRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}.alTzRow>b{font-size:15px}.alTzRow .alTzSw{margin:0}.alTzRow.in{margin:0 0 4px}.alTzRow.in h3{margin:0}
   .overlay .card.alPop{max-width:560px}
   .alPop h2{margin:0 0 12px}
   .alPop h3{font-size:15px;margin:20px 0 4px}
@@ -4751,7 +4751,7 @@ function r5HomeRender(box){
   const grp=(titleK,k)=>`<div class="r5Sec">${esc(t(titleK))}</div><div class="card homeList">${G[k].map((r,i)=>row(r,i+1)).join("")}</div>`;
   const tab=R5H.tab;
   const body= tab==="info" ? `<div class="card homeList">${row(["#r5info","📝","inf.title",""])}${row(["#r5ally","🤝","soon.alInfo",""])}${row(["#r5fac","🏭","fac.title",""])}</div>`
-    : tab==="tal" ? `<div class="card homeList">${row(["#r5tal","🗓️","tal.schedT",""])}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`
+    : tab==="tal" ? `<div class="card homeList">${row(["#r5tal","🗓️","tal.schedT",""])}${rowSoon("⚔️","r5h.plan","r5h.planD")}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`
     : tab==="de" ? `<div class="card homeList">${rowSoon("⚔️","r5h.plan","r5h.planD")}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`
     : `<div class="card homeList">${rowSoon("⚔️","r5h.plan","r5h.planD")}</div>`+grp("soon.gPos","pos")+grp("r5h.gPs","ps")+grp("r5h.gFort","fort");
   const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 "+t("r5h.tabInfo"),false],["svs","⚔️ SvS",anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 "+t("home.deTab"),false],["tal","🛡️ "+t("home.talTab"),false]].map(([k,l,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}">${esc(l)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
@@ -5576,4 +5576,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082235 -->
+<!-- build 202612082240 -->
