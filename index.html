@@ -863,7 +863,7 @@
   .alBlk .alEvs{margin-bottom:0}
   .alPubTag{font-size:17px;font-weight:800;margin-bottom:4px}
   .alIntro{white-space:pre-line;margin:4px 0 8px!important}
-  .alTz{margin:10px 0 0;font-size:12px}.alTzC{text-align:center;margin-top:12px}.alTzSw{display:inline-flex;gap:2px;padding:3px;margin-top:10px;border-radius:10px;background:var(--surface)}.alTzSw button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}.alTzSw button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}.alTzC .alTzSw{margin-top:0}.alTzC.top{margin:0 0 12px;text-align:end}
+  .alTz{margin:10px 0 0;font-size:12px}.alTzC{text-align:center;margin-top:12px}.alTzSw{display:inline-flex;gap:2px;padding:3px;margin-top:10px;border-radius:10px;background:var(--surface)}.alTzSw button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer}.alTzSw button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}.alTzC .alTzSw{margin-top:0}.alTzRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}.alTzRow>b{font-size:15px}.alTzRow .alTzSw{margin:0}.alTzRow.in{margin:0 0 4px}.alTzRow.in h3{margin:0}
   .overlay .card.alPop{max-width:560px}
   .alPop h2{margin:0 0 12px}
   .alPop h3{font-size:15px;margin:20px 0 4px}
@@ -5281,7 +5281,7 @@ function renderContact(){
   const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
   let anyEv=false;
   const anyEv0=alTagsOf(d).some(tg=>alHasEv(al[tg]));
-  box.innerHTML = lead + trRow + (anyEv0?`<div class="alTzC top">${alTzSw()}</div>`:"") + `<div class="allyGrid">${alTagsOf(d).map(tg=>{ const a=al[tg], ev=a?alEvLines(a,alTzLocal()):""; if(ev) anyEv=true;
+  box.innerHTML = lead + trRow + (anyEv0?`<div class="alTzRow"><b>🕒 ${esc(t("al.events"))}</b>${alTzSw()}</div>`:"") + `<div class="allyGrid">${alTagsOf(d).map(tg=>{ const a=al[tg], ev=a?alEvLines(a,alTzLocal()):""; if(ev) anyEv=true;
     return `<div class="card allyCard"><div class="alPubTag">${esc(tg)}</div>${a&&a.name?`<p class="allyName">${esc(a.name)}</p>`:""}${!(a&&a.line)&&!ev?`<p class="allyLine help cs">Coming soon</p>`:`${a&&a.line?`<p class="allyLine">${esc(a.line)}</p>`:""}${ev?`<div class="allyDiv"></div><div class="alEvs">${ev}</div>`:""}`}<a class="btn ghost small allyBtn" href="#ally-${tg}">${esc(t("al.more"))}</a></div>`; }).join("")}</div>`
     + (d.tr?`<p class="help" style="text-align:center;margin-top:6px">${esc(t("al.trNote"))}</p>`:"");
   alTzBind(box,renderContact);
@@ -5323,7 +5323,7 @@ function renderAlly(){
   const d=STI.data||{}, a=(d.al||{})[tg], ev=a?alEvLines(a,alTzLocal()):"";
   const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
   box.innerHTML = trRow + (a&&a.name?`<p class="allyNameBig">${esc(a.name)}</p>`:"") + `<div class="card infoCard"><h3>${esc(t("al.introL"))}</h3>${a&&a.line?`<p class="allyLineIn">${esc(a.line)}</p>`:""}${a&&a.line&&a.intro?`<div class="allyDiv"></div>`:""}${a&&a.intro?`<p class="alIntro">${esc(a.intro)}</p>`:a&&a.line?"":`<p class="help cs">Coming soon</p>`}</div>`
-    + `<div class="card infoCard"><h3>${esc(t("al.events"))}</h3>${ev?`<div class="alEvs">${ev}</div>${alTzSw()}`:`<p class="help cs">Coming soon</p>`}</div>`
+    + `<div class="card infoCard">${ev?`<div class="alTzRow in"><h3>${esc(t("al.events"))}</h3>${alTzSw()}</div><div class="alEvs">${ev}</div>`:`<h3>${esc(t("al.events"))}</h3><p class="help cs">Coming soon</p>`}</div>`
     + `<div class="card infoCard allyCtCard"><h3>${esc(t("al.contacts"))}</h3>${((a&&a.ct)||[]).length?a.ct.map(c=>`<div class="ctRow"><span>${esc(c.name)}</span>${allyXY(c)?`<button type="button" class="xyCopy" data-xy="${esc(allyXY(c))}" title="${esc(t("al.copyT"))}">${esc(allyXY(c))}</button>`:""}${c.memo?`<em>${esc(c.memo)}</em>`:""}</div>`).join(""):`<p class="help cs">Coming soon</p>`}</div>`
     + (d.tr?`<p class="help" style="text-align:center;margin-top:6px">${esc(t("al.trNote"))}</p>`:"")
     + (a&&a.at?`<p class="allyEdited">${esc(t("al.edited").replace("{date}",allyDay(a.at)))}</p>`:"");
@@ -5538,4 +5538,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612081545 -->
+<!-- build 202612081550 -->
