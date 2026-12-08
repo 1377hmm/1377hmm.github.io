@@ -5276,8 +5276,8 @@ function r5HomeRender(box){
   const N=S?ms(S.svsN):Date.parse(svsNext()+"T00:00:00Z"), P=S?ms(S.svsP):0, F=S?ms(S.svsF):0, DE=deNextMs();
   const md=x=>{ const d=new Date(x); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); }, wd=x=>fmtDay(x,{weekday:"short"});
   // 단계 상태: 완료 / 미완료(할 때가 됐는데 안 함) / 공란(아직 할 때가 아님)
-  // 그룹마다 같은 날(관직·포상: 신청 마감 직후, 요새: 서버전 당일)부터 1~4단계 상태가 같이 뜸. 그 전엔 빈칸
-  const stOf=(done,due)=>!S||now<due?"":done&&!done.early?"ok":done?"re":"todo";
+  // 한 일은 언제든 바로 표시(완료 / 마감 전에 했으면 마감 후 다시). 미완료는 그룹마다 같은 날(관직·포상: 신청 마감 직후, 요새: 서버전 당일)부터
+  const stOf=(done,due)=>!S?"":done&&!done.early?"ok":done?"re":(now>=due?"todo":"");
   const G={
     pos:[["#r5pos","⚙️","ap.title",""],["#r5apps","📋","ap.title2",stOf(S&&S.pos.apps,N-7*D)],["#r5sched","🗓️","r5.schedT",stOf(S&&S.pos.run,N-7*D)],["#r5edit","✏️","r5.editT",stOf(S&&S.pos.pub,N-7*D)],["#results","📣","res.title",""]],
     ps:[["#r5prank","🏅","soon.rpIn",stOf(S&&S.ps.top,P+4*D)],["#r5plist","🔗","soon.ra",stOf(S&&S.ps.list,P+4*D)],["#r5rew","🎁","soon.rewRun",stOf(S&&S.ps.rew,P+4*D)],["#r5rewedit","✏️","soon.rewEdit",stOf(S&&S.ps.pub,P+4*D)],["#r5rewpub","📣","home.rpT",""]],
@@ -6132,4 +6132,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612092300 -->
+<!-- build 202612092400 -->
