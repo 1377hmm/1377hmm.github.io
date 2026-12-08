@@ -4737,7 +4737,7 @@ function r5HomeRender(box){
     ev.push([P,P,"r5h.svs",null],[N,N,"r5h.svs",null],[DE,DE,"r5h.de",null],
       [P,P,"r5h.psOpen",null],[P+3*D,P+3*D,"r5h.psDl",null],[P+4*D,P+8*D,"r5h.rewRun",S.ps.rew],[P+7*D,P+7*D,"r5h.rewPub",S.ps.pub],
       [F+D,F+3*D,"r5h.fortRun",S.fort.plan],[F+3*D,F+3*D,"r5h.fortPub",S.fort.pub],
-      [N-14*D,N-14*D,"r5h.posOpen",null],[N-8*D,N-8*D,"r5h.posDl",null],[N-7*D,N-6*D,"r5h.posRun",S.pos.run],[N-7*D,N-7*D,"r5h.schedPub",S.pos.pub]);
+      [N-14*D,N-14*D,"r5h.posOpen",null],[N-5*D,N,"SvS|ph.prep",null],[DE-13*D,DE-7*D,"home.deTab|ph.join",null],[DE-6*D,DE-5*D,"home.deTab|ph.sign",null],[DE-4*D,DE-3*D,"home.deTab|ph.dispatch",null],[N-8*D,N-8*D,"r5h.posDl",null],[N-7*D,N-6*D,"r5h.posRun",S.pos.run],[N-7*D,N-7*D,"r5h.schedPub",S.pos.pub]);
     const TMx=talMatchMs(); if(TMx){ const dd=Math.floor(TMx/DAY_MS)*DAY_MS; ev.push([dd,dd,"tal.tlMatch",null]); }
     const TM=talMon(); if(TM) ev.push([TM,TM+D,"tal.tlVote",null],[TM+2*D,TM+4*D,"tal.tlSign",null],[TM+6*D,TM+13*D,"tal.tlElim",null],[TM+14*D,TM+20*D,"tal.tlChamp",null]);
   }
@@ -4746,7 +4746,7 @@ function r5HomeRender(box){
   const past=all.filter(e=>e[1]<today), next=all.filter(e=>e[1]>=today);
   const evs=past.slice(-3).concat(next.slice(0,8));
   const evHtml=evs.map(([a,b,k,done])=>{ const cls=b<today?"ok":a<=today?"now":""; const lab=a===b?`${md(a)} (${wd(a)})`:`${md(a)}~${md(b)}`;
-    return `<div class="tli ${cls}"><span class="d">${esc(lab)}</span><span${done&&!done.early?' class="tDone"':""}>${esc(t(k))}${cls==="now"?` <span class="tToday">${esc(t("r5h.today"))}</span>`:""}</span></div>`; }).join("");
+    return `<div class="tli ${cls}"><span class="d">${esc(lab)}</span><span${done&&!done.early?' class="tDone"':""}>${esc(k.split("|").map(x=>/\./.test(x)?t(x):x).join(" "))}${cls==="now"?` <span class="tToday">${esc(t("r5h.today"))}</span>`:""}</span></div>`; }).join("");
   const row=([href,ic,tk,st],n)=>`<a class="hRow r5Row" href="${href}">${n?`<span class="stepNo">${n}</span>`:""}<span class="ic">${ic}</span><div><b>${esc(t(tk))}</b></div><span class="r5St ${st}">${st==="ok"?esc(t("r5h.done")):st==="todo"?esc(t("r5h.todo")):st==="re"?esc(t("r5h.redo")):""}</span><span class="arr">›</span></a>`;
   const grp=(titleK,k)=>`<div class="r5Sec">${esc(t(titleK))}</div><div class="card homeList">${G[k].map((r,i)=>row(r,i+1)).join("")}</div>`;
   const tab=R5H.tab;
@@ -5576,4 +5576,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082225 -->
+<!-- build 202612082235 -->
