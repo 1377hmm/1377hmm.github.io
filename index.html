@@ -4640,7 +4640,6 @@ function renderHome(){
       <div class="sched">${pos}</div>
     </div>
     <div class="card homeList">
-      ${rowSoon("🏰","home.svsMapT","home.svsMapD")}
       ${rowLink("#apply","📸","home.applyT","home.applyD",ppWin("pos").st==="open")}
       ${rowLink("#results","📋","home.resT","home.resD",false,isNew("sched"))}
       ${rowLink("#pscore","📝","soon.p200","soon.p200D",ppWin("ps").st==="open")}
@@ -4654,7 +4653,6 @@ function renderHome(){
       <span class="dday">${esc(deD)}</span>
     </div>
     <div class="card homeList">
-      ${rowSoon("🗺️","home.deMapT","home.deMapD")}
       ${rowSoon("🛡️","home.deTierT","home.deTierD")}
     </div>`;
   box.innerHTML = `
@@ -5508,4 +5506,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612081640 -->
+<!-- build 202612081645 -->
