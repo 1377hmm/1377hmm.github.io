@@ -5251,7 +5251,7 @@ function r5HomeRender(box){
   const N=S?ms(S.svsN):Date.parse(svsNext()+"T00:00:00Z"), P=S?ms(S.svsP):0, F=S?ms(S.svsF):0, DE=deNextMs();
   const md=x=>{ const d=new Date(x); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); }, wd=x=>fmtDay(x,{weekday:"short"});
   // 단계 상태: 완료 / 미완료(할 때가 됐는데 안 함) / 공란(아직 할 때가 아님)
-  const stOf=(done,due)=>done&&!done.early?"ok":done?"re":(S?"todo":"");
+  const stOf=(done,due)=>done&&!done.early?"ok":done?"re":(S&&now>=due?"todo":"");
   const G={
     pos:[["#r5pos","⚙️","ap.title",stOf(S&&S.pos.days,N-21*D)],["#r5apps","📋","ap.title2",stOf(S&&S.pos.apps,N-7*D)],["#r5sched","🗓️","r5.schedT",stOf(S&&S.pos.run,N-7*D)],["#r5edit","✏️","r5.editT",stOf(S&&S.pos.pub,N-7*D)],["#results","📣","res.title",""]],
     ps:[["#r5prank","🏅","soon.rpIn",stOf(S&&S.ps.top,P)],["#r5plist","🔗","soon.ra",stOf(S&&S.ps.list,P+4*D)],["#r5rew","🎁","soon.rewRun",stOf(S&&S.ps.rew,P+4*D)],["#r5rewedit","✏️","soon.rewEdit",stOf(S&&S.ps.pub,P+4*D)],["#r5rewpub","📣","home.rpT",""]],
@@ -6106,4 +6106,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612091600 -->
+<!-- build 202612091700 -->
