@@ -3646,10 +3646,11 @@ function renderResults(){
       <div class="swipe"><table><thead><tr><th>${esc(t("res.time"))}</th><th class="local">${esc(t("res.local"))}</th><th>${esc(t("res.name"))}</th><th>${esc(t("res.alliance"))}</th><th>${esc(t("res.id"))}</th></tr></thead>
       <tbody>${rows.map(r=>{ const [h,m]=String(r.time).split(":").map(Number); const gap=![r.name,r.alliance,r.id].some(x=>String(x||"").trim());
         return `<tr class="${gap?"gap":""}"><td class="time">${esc(r.time)}</td><td class="local">${esc(fmtLocal(h,m))}</td>
-          ${gap?`<td class="name" colspan="3">${esc(t("res.gap"))}</td>`:`<td class="name">${esc(r.name)}</td><td>${esc(r.alliance)}</td><td class="id">${esc(r.id||"-")}</td>`}</tr>`; }).join("")}</tbody></table></div>
+          ${gap?`<td class="name" colspan="3">${esc(t("res.gap"))}</td>`:`<td class="name">${r.name?`<button type="button" class="cpCell" data-cp="${esc(r.name)}">${esc(r.name)}</button>`:""}</td><td>${esc(r.alliance)}</td><td class="id">${r.id?`<button type="button" class="cpCell" data-cp="${esc(r.id)}">${esc(r.id)}</button>`:"-"}</td>`}</tr>`; }).join("")}</tbody></table></div>
     </div>`).join("");
   const prevBar = schedule.prev ? `<div class="banner prevBar"><span>📂 ${esc(dayDateText("sat") ? t("res.prevBanner").replace("{date}",dayDateText("sat")) : t("res.prevBanner0"))}</span><button class="btn ghost small" id="curBtn">${esc(t("res.backCur"))}</button></div>` : "";
-  box.innerHTML = prevBar + tabs + meta + blocks;
+  box.innerHTML = prevBar + tabs + `<p class="help" style="margin:0 0 10px">👆 ${esc(t("home.rpTap"))}</p>` + meta + blocks;
+  box.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>copyText(b.dataset.cp));
   const cb=box.querySelector("#curBtn"); if(cb) cb.onclick=()=>loadSchedule("current");
   box.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ activeDay=b.dataset.day; renderResults(); });
   const bl = blocksFor(activeDay);
@@ -4559,7 +4560,7 @@ function rwEditRender(){
     <div class="foSaveBar" style="margin-top:22px">
       ${pubBar(d.pub, rw.runAt, dirty, saveBtn, "rwOk", "rwOff")}
       ${!dirty&&d.pub&&(!rw.runAt||!d.pub.base||d.pub.base===rw.runAt)?`<div style="margin-top:10px">${nextBtn("home.rpT","#r5rewpub")}</div>`:""}
-      <div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="#rew">🏅 ${esc(t("rw.view"))} ›</a>${rw.url?`<a class="btn ghost small" href="${esc(rw.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}${!dirty?pubOffBtn(d.pub,"rwOff"):""}</div>
+      <div class="btnRow left" style="margin-top:12px">${rw.url?`<a class="btn ghost small" href="${esc(rw.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a>`:""}${!dirty?pubOffBtn(d.pub,"rwOff"):""}</div>
     </div>`;
   const qi=box.querySelector("#rwQ"); if(qi) qi.oninput=()=>{ RW.q=qi.value; const pos=qi.selectionStart; rwEditRender(); const n=document.getElementById("rwQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } };
   box.querySelectorAll(".rwSel").forEach(sel=>sel.onchange=()=>{ RW.edit[sel.dataset.key]=sel.value; rwEditRender(); });
@@ -5938,4 +5939,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612090700 -->
+<!-- build 202612090800 -->
