@@ -4978,7 +4978,7 @@ function renderHome(){
     {href:"#deapply",ic:"🐉",lb:t("nav.deapply"),open:!!(dj&&dj[1]<=now&&now<dj[2]),e:dj?dj[2]:0,s:dj?(dj[1]>now?dj[1]:dj[1]+DE_CYCLE*D):0,cy:DE_CYCLE},
   ];
   // 신청 가능(노랑, 마감 빠른 순) → M/D 시작(시작 7일 전부터, 회색) → 신청 마감(회색)
-  const due=e=>{ const n=Math.round((dayOf(e-1)-today)/D); return n<=1?`<span class="due urg">⏰ ${esc(t(n<=0?"home.dueToday":"home.dueTmr"))}</span>`:`<span class="due">${esc(t("home.dueOn").replace("{d}",md(e-1)))}</span>`; };
+  const due=e=>{ const n=Math.round((dayOf(e-1)-today)/D); const on=t("home.dueOn").replace("{d}",md(e-1)); return n<=0?`<span class="due urg">⏰ ${esc(t("home.dueToday")+" · "+on)}</span>`:`<span class="due">${esc(on)}</span>`; };
   ap.forEach(x=>{ x.cl=!x.open&&x.s&&now<x.s-7*D; });
   const openA=ap.filter(x=>x.open).sort((a,b)=>a.e-b.e), clA=ap.filter(x=>x.cl).sort((a,b)=>a.s-b.s), waitA=ap.filter(x=>!x.open&&!x.cl).sort((a,b)=>a.s-b.s);
   const apHtml=openA.map(x=>`<a class="hBtn rec${x.last?" last":""}" href="${x.href}"><span class="ic">${x.ic}</span><span class="lb">${esc(x.lb)}${due(x.e)}</span><span class="ddy">${esc(t("home.apOpen"))}</span><span class="arr">›</span></a>`).join("")
@@ -5869,4 +5869,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612083200 -->
+<!-- build 202612083300 -->
