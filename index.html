@@ -4675,12 +4675,12 @@ function renderHome(){
   const TM = talMon(), tn = TM ? talNext(TM) : null;
   // 탭 빨간 점: 그 탭 안에 New!·모집 중이 있을 때 (리그는 연맹원이 게임에서 시간 투표하는 기간도)
   const dot = on => on ? `<i class="tDot"></i>` : "";
-  const svsDot = ppWin("pos").st==="open"||ppWin("ps").st==="open"||isNew("rew")||isNew("arank")||isNew("fort");
-  const deDot = false, talDot = (!!TM&&todayUtcMs()>=TM&&todayUtcMs()<=TM+DAY_MS);
+  const svsDot = ppWin("pos").st==="open"||ppWin("ps").st==="open";
+  const deDot = DI.ph.some(x=>x[4]&&x[1]<=Date.now()&&Date.now()<x[2]), talDot = (!!TM&&todayUtcMs()>=TM&&todayUtcMs()<=TM+DAY_MS);
   const seg = `<div class="homeSeg" role="tablist">
-      <button type="button" role="tab" data-htab="svs" class="${tab==="svs"?"on":""}" aria-selected="${tab==="svs"}">⚔️ SvS${dot(svsDot)}<small>${esc(evTabSub(SI))}</small></button>
-      <button type="button" role="tab" data-htab="de" class="${tab==="de"?"on":""}" aria-selected="${tab==="de"}">🐉 ${esc(t("home.deTab"))}${dot(deDot)}<small>${esc(evTabSub(DI))}</small></button>
-      <button type="button" role="tab" data-htab="tal" class="${tab==="tal"?"on":""}" aria-selected="${tab==="tal"}">🛡️ ${esc(t("home.talTab"))}${dot(talDot)}<small>${esc(talTabSub(TM,tn))}</small></button>
+      <button type="button" role="tab" data-htab="svs" class="${tab==="svs"?"on":""}" aria-selected="${tab==="svs"}">⚔️ SvS${dot(svsDot)}</button>
+      <button type="button" role="tab" data-htab="de" class="${tab==="de"?"on":""}" aria-selected="${tab==="de"}">🐉 ${esc(t("home.deTab"))}${dot(deDot)}</button>
+      <button type="button" role="tab" data-htab="tal" class="${tab==="tal"?"on":""}" aria-selected="${tab==="tal"}">🛡️ ${esc(t("home.talTab"))}${dot(talDot)}</button>
     </div>`;
   const body = tab==="tal" ? talHomeBody(TM) : tab==="svs" ? `
     <div class="card hero">
@@ -5576,4 +5576,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082215 -->
+<!-- build 202612082225 -->
