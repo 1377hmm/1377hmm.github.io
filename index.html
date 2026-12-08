@@ -2121,6 +2121,7 @@ function buildPhoto(){
       <p class="help">${esc(t("photo.upHelp"))}</p>
       <div class="slots">${ex.map(([a],i)=>`<label class="slot" data-slot="${i}"><input type="file" accept="image/*" data-file="${i}" aria-label="${esc(t("photo."+a))}"><b>${esc(t("photo."+a))}</b><small>${esc(t("photo.pick"))}</small></label>`).join("")}</div>
       <div class="err-msg" id="p_filesMsg">${esc(t("photo.needFiles"))}</div>
+      <div id="p_profWarn"></div>
     </div>
     <h3 class="sec"><span class="step">3</span>${esc(t("svs.positions"))}</h3>
     ${positionsField()}
@@ -2135,6 +2136,7 @@ function setSlot(box,i,file){
   const slot = box.querySelector(`[data-slot="${i}"]`); if(!slot) return;
   slot.querySelectorAll("img").forEach(x=>x.remove());
   slot.classList.toggle("has", !!file); slot.classList.remove("bad");
+  if(i===0){ const w=box.querySelector("#p_profWarn"); if(w) w.innerHTML=""; }
   slot.querySelector("small").textContent = file ? t("photo.picked") : t("photo.pick");
   if(file){ const img=document.createElement("img"); img.src=URL.createObjectURL(file); img.alt=""; slot.prepend(img); }
 }
@@ -2163,8 +2165,8 @@ function wirePhoto(box){
       const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"ocr",images})});
       const j = await r.json();
       const st = j.ok ? (j.data&&j.data.state) : j.state;
-      if(j.error==="other_state" || (st && st!=="1377")){ otherStatePopup(st); return; }
-      if(j.error==="not_own" || j.error==="no_state"){ otherStatePopup("", j.error); return; }
+      const pk = (j.error==="other_state" || (st && st!=="1377")) ? "other_state" : (j.error==="not_own" || j.error==="no_state") ? j.error : "";
+      if(pk){ const sl=box.querySelector('[data-slot="0"]'), w=box.querySelector("#p_profWarn"); sl&&sl.classList.add("bad"); if(w){ w.innerHTML=profWarnHtml(pk); w.scrollIntoView({behavior:"smooth",block:"center"}); } return; }
       if(!j.ok){ bad.textContent = t(j.error==="ocr_limit"?"photo.limit":"photo.fail"); bad.style.display="block"; return; }
       base.state = st || "";
       openReview(box, base, j.data);
@@ -2173,6 +2175,10 @@ function wirePhoto(box){
   });
 }
 // 소속 왕국이 1377이 아니면 사진 신청 불가
+// 영주 정보 캡처 문제: 1377 아님 / 본인 프로필 아님 / 소속 왕국 못 읽음 → 칸 아래 빨간 경고 박스 (제출 막음)
+function profWarnHtml(kind){ if(!kind) return "";
+  const k=kind==="not_own"?"notOwn":kind==="no_state"?"noState":"";
+  return `<div class="rkWarn">⚠️ ${esc(t(k?"photo."+k+"T":"photo.otherT"))}${k?`<div class="rkWarnItem">${esc(t("photo."+k+"D"))}</div>`:""}</div>`; }
 function otherStatePopup(st, kind){
   const k=kind==="not_own"?"notOwn":kind==="no_state"?"noState":"";
   const ov=overlay(`<div class="card" role="alertdialog" aria-modal="true" style="text-align:center">
@@ -2319,7 +2325,7 @@ function psWarnAlt(){ const w=PSC.warnAlt; if(!w) return ""; const lst=a=>t("ps.
 function psPhotoHtml(){
   if(configLoaded && !OCR_ON) return `<div class="card state">${esc(t("photo.off"))}<div style="margin-top:12px"><a class="btn primary" href="#pscoreman">${esc(t("photo.toManual"))}</a></div></div>`;
   const ex=[["ex-profile-cap.jpg","ps.ex1","ps.ex1s",1],["ex-pscore1.jpg?v=2","ps.ex2","ps.ex2s",0],["ex-pscore2.jpg?v=2","ps.ex3","ps.ex3s",1,"ps.ex3n"]];
-  const slot=(i,k)=>{ const f=PSC.main[i]; return `<label class="slot${f?" has":""}" data-pslot="${i}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-psmain="${i}"><b>${esc(t(k))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
+  const slot=(i,k)=>{ const f=PSC.main[i], bad=i===0?!!PSC.warnProf:!!PSC.warnMain; return `<label class="slot${f?" has":""}${bad?" bad":""}" data-pslot="${i}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-psmain="${i}"><b>${esc(t(k))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
   const n=PSC.alts.length;
   return `
   <div class="card info" style="margin-bottom:12px">
@@ -2330,7 +2336,7 @@ function psPhotoHtml(){
   <div class="card">
     <p class="help">${esc(t("ps.mainHelp"))}</p>
     <div class="slots psSlots">${slot(0,"ps.slotP")}${slot(1,"ps.slotS")}</div>
-    ${psWarnMain()}
+    ${profWarnHtml(PSC.warnProf)}${psWarnMain()}
   </div>
   <h3 class="sec"><span class="step">3</span>${esc(t("ps.altT"))}</h3>
   <div class="card">
@@ -2346,7 +2352,7 @@ function psPhotoHtml(){
 function psRenderPhoto(){
   const box=document.getElementById("psBox"); if(!box||box.dataset.done) return;
   box.innerHTML=psPhotoHtml(); psZoomWire(box);
-  box.querySelectorAll("[data-psmain]").forEach(inp=>inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; PSC.main[+inp.dataset.psmain]={file:f,url:URL.createObjectURL(f)}; PSC.err=""; if(+inp.dataset.psmain===1) PSC.warnMain=null; psRenderPhoto(); });
+  box.querySelectorAll("[data-psmain]").forEach(inp=>inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; PSC.main[+inp.dataset.psmain]={file:f,url:URL.createObjectURL(f)}; PSC.err=""; if(+inp.dataset.psmain===1) PSC.warnMain=null; else PSC.warnProf=null; psRenderPhoto(); });
   const al=box.querySelector("#psAlts"); if(al) al.onchange=()=>{ const add=[...al.files].filter(f=>/^image\//.test(f.type)), room=PS_MAX-PSC.alts.length;
     add.slice(0,room).forEach(f=>PSC.alts.push({file:f,url:URL.createObjectURL(f)})); PSC.warnAlt=null; PSC.err=add.length>room?t("ps.tooMany").replace("{n}",PS_MAX):""; psRenderPhoto(); };
   const cl=box.querySelector("#psClear"); if(cl) cl.onclick=()=>{ PSC.alts=[]; PSC.warnAlt=null; PSC.err=""; psRenderPhoto(); };
@@ -2364,7 +2370,8 @@ async function psRead(){
     const chunks=[]; for(let i=0;i<PSC.alts.length;i+=10) chunks.push(PSC.alts.slice(i,i+10));
     const [m,...ar]=await Promise.all([psCall({type:"pscore_ocr",mode:"main",images:mainImgs}),
       ...chunks.map(async c=>psCall({type:"pscore_ocr",mode:"alts",images:await Promise.all(c.map(f=>fileToB64(f.file)))}))]);
-    if(m.error==="other_state"||m.error==="not_own"||m.error==="no_state"){ PSC.busy=false; psRenderPhoto(); otherStatePopup(m.state, m.error); return; }
+    PSC.warnProf=(m.error==="other_state"||m.error==="not_own"||m.error==="no_state")?m.error:null;
+    if(PSC.warnProf){ PSC.busy=false; PSC.warnMain=null; psRenderPhoto(); const x=document.querySelector("#psBox .rkWarn"); x&&x.scrollIntoView({behavior:"smooth",block:"center"}); return; }
     PSC.warnMain=m.error==="wrong_tab"?{phase:!!m.phase,stage:!!m.stage}:null;
     if(!m.ok&&!PSC.warnMain){ throw new Error(m.error==="ocr_limit"?"limit":"fail"); }
     const alts=[], wa={phase:[],stage:[]}; chunks.forEach((c,k)=>{ const r=ar[k]; c.forEach((_,i)=>{ const a=r&&r.ok&&r.accounts&&r.accounts[i]||{}, tb=a.tab||{}; if(tb.phase) wa.phase.push(alts.length); else if(tb.stage) wa.stage.push(alts.length); alts.push({name:a.name||"",score:a.score==null?"":String(a.score)}); }); });
@@ -5617,4 +5624,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082010 -->
+<!-- build 202612082025 -->
