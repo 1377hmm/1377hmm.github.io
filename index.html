@@ -400,11 +400,6 @@
   .welcome.hWel{padding:24px 18px}
   .welcome .hK{font-size:30px;font-weight:800;color:var(--text);margin:0 0 16px}
   .hBtn .ddy{flex:none;font-size:13px;font-weight:800;color:#8a5a00;background:#ffd25a;border-radius:8px;padding:4px 9px}
-  .scrDn{position:fixed;left:0;right:0;bottom:0;height:72px;z-index:24;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;background:linear-gradient(to bottom,transparent,var(--bg) 85%);transition:opacity .25s}
-  .scrDn[hidden]{display:flex!important;opacity:0;visibility:hidden}
-  .scrDn button{pointer-events:auto;border:0;background:none;color:var(--text);opacity:.55;padding:6px 18px;cursor:pointer;animation:scrBob 1.6s ease-in-out infinite}
-  @keyframes scrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-  @media (min-width:641px){.scrDn{display:none!important}}
   .hBtn .due{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:3px}.hBtn .due.urg{color:#d1242f;font-weight:700}
   .hBtn .ddn{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--line);border-radius:8px;padding:4px 9px;white-space:nowrap}
   .hEvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
@@ -1175,7 +1170,6 @@
 </main>
 
 <div class="toast" id="toast"></div>
-<div class="scrDn" id="scrDn" hidden><button type="button" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <button class="themeBtn" id="themeBtn" type="button" aria-label="Light / Dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg></button>
 <footer><span data-i="footer"></span></footer>
 
@@ -5870,19 +5864,9 @@ loadConfig();
     mq.addEventListener&&mq.addEventListener("change",()=>{d.textContent=`브라우저: ${app} · 브라우저가 알려준 모드: ${mq.matches?"다크":"라이트"}`;});
   }
 })();
-
-// 폰 홈: 화면 아래 내용이 더 있을 때만 '아래로' 화살표 (조금이라도 내리면 사라짐)
-(function(){ const el=document.getElementById("scrDn"); if(!el) return;
-  const upd=()=>{ let home=false; try{ home=currentPage()==="home"; }catch(e){}
-    const more=document.documentElement.scrollHeight-innerHeight-scrollY>80;
-    el.hidden=!(home&&scrollY<30&&more&&innerWidth<=640); };
-  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); addEventListener("hashchange",()=>setTimeout(upd,60));
-  el.querySelector("button").addEventListener("click",()=>scrollBy({top:Math.round(innerHeight*0.7),behavior:"smooth"}));
-  setTimeout(upd,300); setTimeout(upd,1500);
-})();
 </script>
 </body>
 </html>
 
 
-<!-- build 202612090000 -->
+<!-- build 202612090100 -->
