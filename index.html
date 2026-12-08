@@ -2088,7 +2088,11 @@ function wireManual(box){
     if(!validate(f)){ bad.style.display="block"; const first=f.querySelector(".q.bad"); first&&first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
     bad.style.display="none";
     const d = collect(f);
-    if(d.state!=="1377"){ otherStatePopup(d.state); return; }
+    const sq = f.querySelector('[data-q="state"]'), sm = sq && sq.querySelector(".err-msg");
+    if(sm) sm.textContent = t("form.number");
+    if(d.state!=="1377"){ // 1377 아님 → 왕국 칸 빨간 테두리 + 빨간 글씨 (제출 막음)
+      if(sq){ sq.classList.add("bad"); sm.textContent = t("photo.otherT"); sq.scrollIntoView({behavior:"smooth",block:"center"}); }
+      bad.style.display="block"; return; }
     const ov = overlay(`<div class="card" role="dialog" aria-modal="true"><h2>${esc(t("confirm.title"))}</h2><p class="help">${esc(t("confirm.lead"))}</p>
       <table class="sum"><tbody>${summaryRows(d).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="cfEdit">${esc(t("confirm.edit"))}</button><button class="btn primary" id="cfOk">${esc(t("confirm.ok"))}</button></div></div>`);
@@ -2179,15 +2183,6 @@ function wirePhoto(box){
 function profWarnHtml(kind){ if(!kind) return "";
   const k=kind==="not_own"?"notOwn":kind==="no_state"?"noState":"";
   return `<div class="rkWarn">⚠️ ${esc(t(k?"photo."+k+"T":"photo.otherT"))}${k?`<div class="rkWarnItem">${esc(t("photo."+k+"D"))}</div>`:""}</div>`; }
-function otherStatePopup(st, kind){
-  const k=kind==="not_own"?"notOwn":kind==="no_state"?"noState":"";
-  const ov=overlay(`<div class="card" role="alertdialog" aria-modal="true" style="text-align:center">
-    <div style="font-size:40px;line-height:1;margin:6px 0 10px">🚫</div>
-    <h3 style="margin:0 0 ${k?8:18}px">${esc(t(k?"photo."+k+"T":"photo.otherT"))}</h3>${k?`<p class="help" style="margin:0 0 18px">${esc(t("photo."+k+"D"))}</p>`:""}
-    <button class="btn primary" id="osOk">${esc(t("photo.otherOk"))}</button></div>`);
-  ov.querySelector("#osOk").onclick=()=>ov.remove();
-  ov.onclick=e=>{ if(e.target===ov) ov.remove(); };
-}
 function fileToB64(file){
   return new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(file); const img=new Image();
@@ -2236,9 +2231,9 @@ function openReview(box, base, o){
       el.parentElement.classList.toggle("missing", wrong); if(wrong) bad=true;
       d[el.dataset.k]=v;
     });
-    ov.querySelector("#rv_bad").style.display = bad ? "block" : "none";
+    ov.querySelector("#rv_bad").textContent = t("form.badFix"); ov.querySelector("#rv_bad").style.display = bad ? "block" : "none";
     if(bad) return;
-    if(d.state!=="1377"){ otherStatePopup(d.state); return; }
+    if(d.state!=="1377"){ const rb=ov.querySelector("#rv_bad"); rb.textContent=t("photo.otherT"); rb.style.display="block"; const si=ov.querySelector("#rv_state"); si&&si.parentElement.classList.add("missing"); return; }
     const b=ov.querySelector("#rvOk"); b.disabled=true; b.innerHTML=`<span class="spin sm"></span>${esc(t("form.sending"))}`;
     try{ await sendPayload(toPayload(d)); ov.remove(); phoFiles=[null,null,null]; doneScreen(box, ()=>renderPhoto(true), d); }
     catch(err){ b.disabled=false; b.textContent=t("photo.submit"); ov.querySelector("#rv_bad").textContent=t("form.fail"); ov.querySelector("#rv_bad").style.display="block"; }
@@ -5624,4 +5619,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082025 -->
+<!-- build 202612082030 -->
