@@ -5585,8 +5585,10 @@ function alTzLocal(){ try{ return localStorage.getItem("alTz")==="local"; }catch
 function alTzSw(){ const L=alTzLocal();
   return `<div class="alTzSw" role="group"><button type="button" data-tz="utc" class="${L?"":"on"}" aria-pressed="${!L}">UTC</button><button type="button" data-tz="local" class="${L?"on":""}" aria-pressed="${L}">${esc(t("al.myTime"))} · ${esc(tzShort())}</button></div>`; }
 function alTzBind(box,re){ box.querySelectorAll("[data-tz]").forEach(b=>b.onclick=()=>{ try{ localStorage.setItem("alTz",b.dataset.tz); }catch(e){} re(); }); }
+// 내 시간 보기: 자정은 한국 시간대만 24:00, 그 외는 00:00 (순서는 둘 다 맨 뒤)
+function alKst(){ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone==="Asia/Seoul"; }catch(e){ return false; } }
 function alEvLines(a, local){
-  return AL_EVS.filter(([k])=>a.ev&&a.ev[k]&&a.ev[k].t.length).map(([k,ic])=>{ const e=a.ev[k], ts=local?e.t.map(x=>utcToLocal(x).replace(/^00:00$/,"24:00")).sort():e.t;
+  return AL_EVS.filter(([k])=>a.ev&&a.ev[k]&&a.ev[k].t.length).map(([k,ic])=>{ const e=a.ev[k], ts=local?e.t.map(x=>utcToLocal(x).replace(/^00:00$/,"24:00")).sort().map(x=>x==="24:00"&&!alKst()?"00:00":x):e.t;
     return `<div><span class="nm">${ic} ${esc(t("al."+k))}</span><span class="tm">${ts.join(" · ")}${local?"":" UTC"}</span></div>`; }).join("");
 }
 function renderState(){
@@ -5869,4 +5871,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612090100 -->
+<!-- build 202612090200 -->
