@@ -1148,7 +1148,7 @@ const CONFIG = {
   contacts: [ {tag:"M90",name:"",coord:""}, {tag:"SSS",name:"",coord:""}, {tag:"SUS",name:"",coord:""}, {tag:"IMM",name:"",coord:""} ],
   endpoint: "https://script.google.com/macros/s/AKfycbzRObXEk3V0pUgtL5E3CmR2JWlkJ_0uVXfyypUpoo5sgjgT1pQ3BI6TEwEGuyo4FYrV/exec",
   furnace: ["Below 30","30","FC1","FC2","FC3","FC4","FC5","FC6","FC7","FC8","FC9","FC10"],
-  examples: ["ex-profile.jpg?v=8","ex-bag.jpg?v=2","ex-speed.jpg?v=2"],
+  examples: ["ex-profile.jpg?v=10","ex-bag.jpg?v=2","ex-speed.jpg?v=2"],
   languages: [
     {code:"en", label:"English"},
     {code:"ko", label:"한국어"},
@@ -2514,13 +2514,13 @@ function psRender(){ psRenderInfo(); psRenderPhoto(); psRenderManual(); }
 /* ---------- 드래곤 엠페러 참가 신청 (캡처) ---------- */
 // 캡처 3종: ① 영주 정보(본인·1377 확인) ② 부대 보기 '전부' 탭(병종별 최고 티어·FC) ③ 화염 과학 기술(광휘 레벨, 광휘가 있을 때만)
 const DE_T=["infantry","lancer","marksman"], DE_TK={infantry:"de.inf",lancer:"de.lan",marksman:"de.mar"};
-const DE_FLIMG={infantry:"ex-de-flame-inf.jpg?v=8",lancer:"ex-de-flame-lan.jpg?v=8",marksman:"ex-de-flame-mar.jpg?v=8"};
+const DE_FLIMG={infantry:"ex-de-flame-inf.jpg?v=10",lancer:"ex-de-flame-lan.jpg?v=10",marksman:"ex-de-flame-mar.jpg?v=10"};
 const DEC={stage:"main", main:[null,null], need:[], fl:{}, flBad:[], busy:false, err:"", warnProf:null, warnTroops:null, ans:null};
 function deInfoHtml(){ const I=evInfo("de"), j=I.ph.find(x=>x[0]==="ph.join"), md=x=>{ const d=new Date(x); return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${fmtDay(x,{weekday:"short"})})`; };
   return `<p class="help dlLines" style="margin:0">⏰ ${esc(t("de.period").replace("{from}",md(j[1])).replace("{to}",md(j[2]-1)))}<br>⚔️ ${esc(t("de.battle").replace("{date}",md(I.B)))}</p>`; }
 // 예시 그림: 관직·개인 점수 신청과 같은 모양 (캡처/이동 태그 + 화살표, 눌러서 크게)
 function deExHtml(ex){ return exFigs(ex); }
-function exFigs(ex){ return `<div class="examples exU" style="grid-template-columns:repeat(${ex.length},minmax(0,1fr))">${ex.map(([src,a,b,cap,note])=>`<figure><span class="psTag${cap?"":" nav"}">${esc(t(cap?"ps.tagCap":"ps.tagNav"))}</span><img src="${src}" alt="${esc(a)}" data-zoom="${src}" loading="lazy"><figcaption>${esc(a)}${b?`<small>${esc(b)}</small>`:""}${note?`<small class="psNote">${esc(note)}</small>`:""}</figcaption></figure>`).join("")}</div>`; }
+function exFigs(ex){ const n=ex.length; return `<div class="examples exU" style="grid-template-columns:${n<3?`repeat(${n},calc((100% - 24px)/3));justify-content:center`:`repeat(${n},minmax(0,1fr))`}">${ex.map(([src,a,b,cap,note])=>`<figure><span class="psTag${cap?"":" nav"}">${esc(t(cap?"ps.tagCap":"ps.tagNav"))}</span><img src="${src}" alt="${esc(a)}" data-zoom="${src}" loading="lazy"><figcaption>${esc(a)}${b?`<small>${esc(b)}</small>`:""}${note?`<small class="psNote">${esc(note)}</small>`:""}</figcaption></figure>`).join("")}</div>`; }
 const deWarn=(txt,items)=>`<div class="rkWarn">⚠️ ${esc(txt)}${(items||[]).map(x=>`<div class="rkWarnItem">- ${esc(x)}</div>`).join("")}</div>`;
 const deSubmitBtn=()=>`<button class="btn primary" type="submit" id="deGo" ${DEC.busy?"disabled":""}>${DEC.busy?`<span class="spin sm"></span>${esc(t("de.reading"))}`:esc(t("svs.submit"))}</button>`;
 function deQHtml(){
@@ -2538,7 +2538,7 @@ function deRestore(f,ans){ if(!f||!ans) return; Object.entries(ans).forEach(([k,
 function deHtml(){
   if(configLoaded && !OCR_ON) return `<div class="card state">${esc(t("photo.off"))}</div>`;
   if(DEC.stage==="flame") return deFlameHtml();
-  const ex=[["ex-profile-cap.jpg",t("de.ex1"),t("de.ex1s"),1],["ex-de-nav-troops.jpg?v=8",t("de.exNav"),t("de.exNavS"),0],["ex-de-troops-all.jpg?v=8",t("de.ex2"),t("de.ex2s"),1]];
+  const ex=[["ex-profile-cap.jpg",t("de.ex1"),t("de.ex1s"),1],["ex-de-nav-troops.jpg?v=10",t("de.exNav"),t("de.exNavS"),0],["ex-de-troops-all.jpg?v=10",t("de.ex2"),t("de.ex2s"),1]];
   const slot=(i,k)=>{ const f=DEC.main[i], bad=i===0?!!DEC.warnProf:!!DEC.warnTroops; return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deslot="${i}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-demain="${i}"><b>${esc(t(k))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
   const tw=DEC.warnTroops?deWarn(t(DEC.warnTroops==="troops_tab"?"de.wTab":"de.wTroops")):"";
   const o=(k,opts)=>opts.map(v=>({v,l:t("de."+k+"_"+v)}));
@@ -2564,7 +2564,7 @@ function deHtml(){
 }
 // 서브 페이지: 광휘 병사가 있는 병종만, 병종마다 캡처 1장
 function deFlameHtml(){
-  const need=DEC.need, N="①②③④", ex=[["ex-de-nav-flame.jpg?v=8","① "+t("de.flNav"),"",0]].concat(need.map((k,i)=>[DE_FLIMG[k],N[i+1]+" "+t("de.flCap").replace("{t}",t(DE_TK[k])),t("de.flCapS"),1]));
+  const need=DEC.need, N="①②③④", ex=[["ex-de-nav-flame.jpg?v=10","① "+t("de.flNav"),"",0]].concat(need.map((k,i)=>[DE_FLIMG[k],N[i+1]+" "+t("de.flCap").replace("{t}",t(DE_TK[k])),t("de.flCapS"),1]));
   const slot=k=>{ const f=DEC.fl[k], bad=DEC.flBad.includes(k); return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deflslot="${k}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-defl="${k}"><b>${N[need.indexOf(k)+1]} ${esc(t("de.flWord"))}<br>${esc(t(DE_TK[k]))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
   return `<form id="deForm" novalidate>
   <div class="card info" style="margin-bottom:12px">
@@ -5831,4 +5831,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082320 -->
+<!-- build 202612082330 -->
