@@ -4623,7 +4623,6 @@ const discordBtn=()=>CONFIG.discord?`<a class="btn primary" href="${esc(CONFIG.d
 const ctaBtns=()=>`<div class="cta">
     <a class="btn ghost" href="#state">🏰 ${esc(t("mig.stateT"))}</a>
     <a class="btn ghost" href="#contact">🛡️ ${esc(t("mig.contact"))}</a>
-    ${discordBtn()}
   </div>`;
 // 모집 기간 (UTC)
 //  pos(관직 신청): 서버전 2주 전 토요일 00:00 ~ 서버전 전 주 금요일 23:59
@@ -4686,8 +4685,6 @@ function renderHome(){
   const body = tab==="tal" ? talHomeBody(TM) : tab==="svs" ? `
     <div class="card hero">
       ${evTop("svs",SI)}
-      <div class="posLabel">📅 ${esc(t("pd.t"))}</div>
-      <div class="sched prepD">${prep}</div>
       ${evTl(SI)}
     </div>
     <div class="card homeList">
@@ -4822,19 +4819,20 @@ function evPhases(kind,B){ const D=DAY_MS, H=H_MS;
 function evInfo(kind){ const now=Date.now(), cyc=(kind==="svs"?28:DE_CYCLE)*DAY_MS;
   let B=kind==="svs"?Date.parse(svsNext()+"T00:00:00Z"):deNextMs(); const pv=evPhases(kind,B-cyc); if(now<Math.max(...pv.map(x=>x[2]))) B-=cyc; const endOf=b=>Math.max(...evPhases(kind,b).map(x=>x[2])); for(let i=0;i<3&&now>=endOf(B);i++) B+=cyc;
   const ph=evPhases(kind,B), bt=ph.find(x=>x[3]); return {B, ph, bS:bt[1], bE:bt[2], s:ph.find(x=>!x[4])[1], e:Math.max(...ph.map(x=>x[2]))}; }
+const phName=k=>k.startsWith("prep:")?t("ph.prep")+" · "+t(k.slice(5)):t(k);
 function evTabSub(I){ const now=Date.now(); if(now<I.s) return `D-${Math.round((I.B-todayUtcMs())/DAY_MS)}`; return t("tal.live"); }
 function evTl(I){ const now=Date.now(), md=x=>{ const d=new Date(x); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); }, wd=x=>fmtDay(x,{weekday:"short"});
   const lt=x=>new Date(x).toLocaleTimeString(LOC(),{hour:"numeric",minute:"2-digit"});
   return `<div class="tl">${I.ph.map(([k,a,b,bt])=>{ const a0=Math.floor(a/DAY_MS)*DAY_MS, b0=Math.floor((b-1)/DAY_MS)*DAY_MS;
     const cls=b<=now?"ok":a<=now?"now":"", lab=a0===b0?`${md(a0)} (${wd(a0)})`:`${md(a0)}~${md(b0)}`;
-    return `<div class="tli ${cls}"><span class="d">${esc(lab)}</span><span>${esc(t(k))}${cls==="now"?` <span class="tToday">${esc(t("tal.live"))}</span>`:""}</span></div>`; }).join("")}</div>`; }
+    return `<div class="tli ${cls}"><span class="d">${esc(lab)}</span><span>${esc(phName(k))}${cls==="now"?` <span class="tToday">${esc(t("tal.live"))}</span>`:""}</span></div>`; }).join("")}</div>`; }
 // 상단: 전투 날짜 + D-day. 행사 중에는 지금 단계, 전투 당일(UTC 0시부터)에는 전투까지 남은 시간
 function evTop(kind,I){ const now=Date.now(), today=todayUtcMs();
   const date=`<div class="svsDate">${esc(fmtDay(I.B,{year:"numeric",month:"long",day:"numeric",weekday:"short"}))}</div>`;
   if(now<I.s) return `<div class="k">${esc(t(kind==="svs"?"home.next":"home.deNext"))}</div>${date}<span class="dday">D-${Math.round((I.B-today)/DAY_MS)}</span>`;
   const on=I.ph.filter(x=>x[1]<=now&&now<x[2]), cur=on.find(x=>x[3])||on.find(x=>!x[4])||on[0];
   const badge=(today===I.B&&now<I.bS)?`<span class="dday" data-cd="${I.bS}" data-cdk="ph.inB">${esc(talCd(I.bS,"ph.inB"))}</span>`
-    :`<span class="dday">${esc(cur?t(cur[3]?"ph.inB":cur[0]):t("tal.live"))}</span>`;
+    :`<span class="dday">${esc(cur?(cur[3]?t("ph.inB"):phName(cur[0])):t("tal.live"))}</span>`;
   return `<div class="k">${esc(t(kind==="svs"?"ph.svsNow":"ph.deNow"))}</div>${date}${badge}`; }
 
 function talHomeBody(M){
@@ -5577,4 +5575,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082030 -->
+<!-- build 202612082055 -->
