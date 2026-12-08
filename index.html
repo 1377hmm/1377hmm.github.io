@@ -1899,7 +1899,6 @@ function go(page){
   if(page==="arank") arLoad();
   if(page==="fort"){ FP.state=FP.state==="loading"?"loading":"idle"; fortRender(); arLoad(); }
   if(page==="state"||page==="contact"||page==="ally"||page==="nsvs"||page==="nde"||page==="ntal") stiLoad();
-  if(page==="home" && configLoaded) setTimeout(posPopMaybe, 300);
   if(prev && prev!==page) document.querySelectorAll(".overlay").forEach(o=>{ if(o.querySelector(".alPop,.ppPop")) o.remove(); });
   if(page==="rew"){ RWP.state=RWP.state==="loading"?"loading":"idle"; rewPubRender(); }
   if(page.startsWith("r5")) renderR5();
@@ -4846,31 +4845,6 @@ function ppWin(kind){
   for(const sv of [next, next-28*DAY_MS]){ const s=sv, e=sv+4*DAY_MS-60000; if(now>=s&&now<=e) return {svs:sv, s, e, st:"open"}; }
   return {svs:next, s:next, e:next+4*DAY_MS-60000, st:"soon"};
 }
-// 홈에 처음 들어올 때 모집 기간이면 아주 간단한 공지 팝업 (오늘 하루 / 다음 시즌까지 안 보기)
-let PP_SHOWN=false;
-function posPopMaybe(){
-  if(PP_SHOWN || currentPage()!=="home" || document.querySelector(".ppPop")) return;
-  const kind=["pos","ps"].find(k=>ppWin(k).st==="open"); if(!kind) return;
-  const w=ppWin(kind), sv=new Date(w.svs).toISOString().slice(0,10), today=new Date().toDateString();
-  try{ if(localStorage.getItem("pp_hideSvs_"+kind)===sv || localStorage.getItem("pp_hideDay_"+kind)===today) return; }catch(e){}
-  PP_SHOWN=true;
-  const d0=new Date(); d0.setHours(0,0,0,0); const d1=new Date(w.e); d1.setHours(0,0,0,0);
-  const n=Math.round((d1-d0)/DAY_MS), dd=n<=0?t("pp.dday"):`D-${n}`;
-  const href=kind==="pos"?"#apply":"#pscore";
-  const ov=overlay(`<div class="card ppPop" role="dialog" aria-modal="true" aria-labelledby="ppT">
-    <button type="button" class="ppX" aria-label="${esc(t("pp.close"))}">×</button>
-    <div class="ppT" id="ppT">${esc(t(kind==="pos"?"pp.kPos":"pp.kPs"))}</div>
-    <div class="ppD">${esc(dd)}</div>
-    <a class="btn primary wide" href="${href}" id="ppGo">${esc(t("pp.go"))}</a>
-    <div class="ppFoot"><button type="button" data-pph="day">${esc(t("pp.hideToday"))}</button><button type="button" data-pph="svs">${esc(t("pp.hideSeason"))}</button></div></div>`);
-  const onKey=e=>{ if(e.key==="Escape") close(); };
-  const close=()=>{ ov.remove(); document.removeEventListener("keydown",onKey); };
-  document.addEventListener("keydown",onKey);
-  ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
-  ov.querySelector(".ppX").onclick=close;
-  ov.querySelector("#ppGo").onclick=close;
-  ov.querySelectorAll("[data-pph]").forEach(b=>b.onclick=()=>{ try{ if(b.dataset.pph==="day") localStorage.setItem("pp_hideDay_"+kind,today); else localStorage.setItem("pp_hideSvs_"+kind,sv); }catch(e){} close(); });
-}
 function renderHome(){
   const box = document.getElementById("homeBox"); if(!box) return;
   const svsMs = evInfo("svs").B;
@@ -5742,7 +5716,6 @@ async function loadConfig(){
     if(j && j.news) CFG_NEWS = j.news;
   }catch(e){ OCR_ON = false; }
   configLoaded = true;
-  setTimeout(posPopMaybe, 400);
   renderPosDays(); renderManual(false); renderPhoto(false); renderHome(); psRender(); deRender();
 }
 const R5_STEP_T={r5pos:"ap.title",r5apps:"ap.title2",r5sched:"r5.schedT",r5prank:"soon.rpIn",r5plist:"soon.ra",r5rew:"soon.rewRun",r5rank:"soon.arankIn",r5fort:"soon.fortRun",r5plan:"plan.title"};
@@ -5791,4 +5764,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082100 -->
+<!-- build 202612082105 -->
