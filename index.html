@@ -5309,7 +5309,7 @@ function r5HomeRender(box){
     : tab==="tal" ? `<div class="card homeList">${row(["#r5tal","🗓️","tal.schedT",""])}${rowSoon("⚔️","r5h.plan","r5h.planD")}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`
     : tab==="de" ? `<div class="card homeList">${rowSoon("⚔️","r5h.plan","r5h.planD")}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`
     : `<div class="card homeList">${rowSoon("⚔️","r5h.plan","r5h.planD")}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`+grp("soon.gPos","pos")+grp("r5h.gPs","ps")+grp("r5h.gFort","fort");
-  const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 "+t("r5h.tabInfo"),false],["svs","⚔️ SvS",anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 "+t("home.deTab"),(()=>{ const I=evInfo("de"), n=Date.now(); return I.ph.some(x=>(x[0]==="ph.join"||x[0]==="ph.sign")&&x[1]<=n&&n<x[2]); })()],["tal","🛡️ "+t("home.talTab"),false]].map(([k,l,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}">${esc(l)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
+  const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 "+t("r5h.tabInfo"),false],["svs","⚔️ SvS",anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 "+t("home.deTab"),false],["tal","🛡️ "+t("home.talTab"),false]].map(([k,l,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}">${esc(l)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
   box.innerHTML=`
     <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.who||"R5")}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
     <div class="card r5Top"><h3>🗓️ ${esc(t("r5h.sched"))}</h3>${S?`<div class="tl">${evHtml}</div>`:`<div class="state" style="padding:10px"><div class="spin sm"></div></div>`}</div>
@@ -6134,4 +6134,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612092500 -->
+<!-- build 202612092600 -->
