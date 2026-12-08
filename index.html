@@ -5280,10 +5280,12 @@ function r5HomeRender(box){
   const stOf=(done,due)=>!S?"":done&&!done.early?"ok":done?"re":(now>=due?"todo":"");
   const G={
     pos:[["#r5pos","⚙️","ap.title",""],["#r5apps","📋","ap.title2",stOf(S&&S.pos.apps,N-7*D)],["#r5sched","🗓️","r5.schedT",stOf(S&&S.pos.run,N-7*D)],["#r5edit","✏️","r5.editT",stOf(S&&S.pos.pub,N-7*D)],["#results","📣","res.title",""]],
-    ps:[["#r5prank","🏅","soon.rpIn",stOf(S&&S.ps.top,P+4*D)],["#r5plist","🔗","soon.ra",stOf(S&&S.ps.list,P+4*D)],["#r5rew","🎁","soon.rewRun",stOf(S&&S.ps.rew,P+4*D)],["#r5rewedit","✏️","soon.rewEdit",stOf(S&&S.ps.pub,P+4*D)],["#r5rewpub","📣","home.rpT",""]],
+    ps:[["#r5prank","🏅","soon.rpIn",stOf(S&&S.ps.top,P)],["#r5plist","🔗","soon.ra",stOf(S&&S.ps.list,P+4*D)],["#r5rew","🎁","soon.rewRun",stOf(S&&S.ps.rew,P+4*D)],["#r5rewedit","✏️","soon.rewEdit",stOf(S&&S.ps.pub,P+4*D)],["#r5rewpub","📣","home.rpT",""]],
     fort:[["#r5rank","📊","soon.arankIn",stOf(S&&S.fort.rank,F)],["#r5fort","🏯","soon.fortRun",stOf(S&&S.fort.count,F)],["#r5plan","🗓️","plan.title",stOf(S&&S.fort.plan,F)],["#r5pedit","✏️","pe.title",stOf(S&&S.fort.pub,F)],["#r5fortpub","📣","home.fpT",""]]
   };
-  const anyTodo=k=>G[k].some(r=>r[3]==="todo"||r[3]==="re");
+  // 빨간 점: 미완료(할 때가 된 일)가 있거나, 신청 마감이 지났는데 마감 후 다시가 남은 경우
+  const DL={pos:N-7*D, ps:P+4*D, fort:F};
+  const anyTodo=k=>G[k].some(r=>r[3]==="todo"||(r[3]==="re"&&now>=DL[k]));
   // 일정: 이벤트 D-day · 모집 시작/마감 · 만들기/공지하기 (지난 일 몇 개도 흐리게, 오늘 걸친 일은 빨간 점)
   const ev=[];
   if(S){
@@ -6132,4 +6134,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612092400 -->
+<!-- build 202612092500 -->
