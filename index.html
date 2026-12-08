@@ -397,8 +397,6 @@
     .exU.n4::-webkit-scrollbar{display:none} .exU.n4 figure{scroll-snap-align:start}
     .exBar{display:block;position:relative;height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden} .exBar i{position:absolute;top:0;bottom:0;left:0;width:75%;border-radius:3px;background:var(--accent)} }
   /* 홈: 이벤트 3칸 · 신청 · 공지 */
-  .welcome.hWel{padding:18px 4px 6px;margin-bottom:6px;background:none;border:0;box-shadow:none}
-  .welcome.hWel h1{margin:0 0 14px}
   .hEvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
   .hEv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
   .hEv .t{font-size:13.5px;font-weight:700;color:var(--text2);line-height:1.3}
@@ -4968,14 +4966,14 @@ function renderHome(){
   const deOpen=!!(dj&&dj[1]<=now&&now<dj[2]);
   const btn=(href,ic,label,open,nw)=>`<a class="hBtn${open?" rec":""}" href="${href}"><span class="ic">${ic}</span><span class="lb">${esc(label)}${open?`<span class="recTag">${esc(t("pp.open"))}</span>`:""}${nw?`<span class="newTag">New</span>`:""}</span><span class="arr">›</span></a>`;
   box.innerHTML = `
-    <div class="welcome hWel">
+    <div class="card welcome">
+      <div class="k">${esc(t("mig.heroK"))}</div>
       <h1>${esc(t("mig.heroT"))}</h1>
       ${ctaBtns()}
     </div>
     <div class="hEvs">
-      ${evCell("⚔️","SvS",t("home.svsFull"),nextB("svs"))}
-      ${evCell("🐉","FDT",t("home.deFull"),nextB("de"))}
-      ${evCell("🛡️","TAL",t("home.talFull"),talB())}
+      ${[["⚔️","SvS",t("home.svsFull"),nextB("svs")],["🐉","FDT",t("home.deFull"),nextB("de")],["🛡️","TAL",t("home.talFull"),talB()]]
+        .sort((a,b)=>(a[3]||Infinity)-(b[3]||Infinity)).map(x=>evCell(...x)).join("")}
     </div>
     <h2 class="hSec">${esc(t("home.secApply"))}</h2>
     <div class="hGrid">
@@ -5857,4 +5855,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082510 -->
+<!-- build 202612082520 -->
