@@ -387,6 +387,14 @@
   .psEx .arr{color:var(--muted);font-size:22px;font-weight:700;text-align:center;line-height:1}
   .psTag{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
   .exU figure{position:relative}
+  .examples.exU{--g:12px;gap:var(--g)}
+  .exU.n2{grid-template-columns:repeat(2,calc((100% - 2*var(--g))/3));justify-content:center}
+  .exU.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .exBar{display:none}
+  @media (max-width:640px){ .examples.exU{--g:6px} .exU.n2{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:1024px){ .exU.n4{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*var(--g))*0.3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .exU.n4::-webkit-scrollbar{display:none} .exU.n4 figure{scroll-snap-align:start}
+    .exBar{display:block;position:relative;height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden} .exBar i{position:absolute;top:0;bottom:0;left:0;width:75%;border-radius:3px;background:var(--accent)} }
   .psTag.nav{background:rgba(25,31,40,.78)}
   .examples figcaption small.psNote{color:var(--accentText);font-weight:700}
   @media (max-width:640px){ .examples figcaption small.psNote{display:block;font-size:10.5px;margin-top:3px} }
@@ -2520,7 +2528,13 @@ function deInfoHtml(){ const I=evInfo("de"), j=I.ph.find(x=>x[0]==="ph.join"), m
   return `<p class="help dlLines" style="margin:0">⏰ ${esc(t("de.period").replace("{from}",md(j[1])).replace("{to}",md(j[2]-1)))}<br>⚔️ ${esc(t("de.battle").replace("{date}",md(I.B)))}</p>`; }
 // 예시 그림: 관직·개인 점수 신청과 같은 모양 (캡처/이동 태그 + 화살표, 눌러서 크게)
 function deExHtml(ex){ return exFigs(ex); }
-function exFigs(ex){ const n=ex.length; return `<div class="examples exU" style="grid-template-columns:${n<3?`repeat(${n},calc((100% - 24px)/3));justify-content:center`:`repeat(${n},minmax(0,1fr))`}">${ex.map(([src,a,b,cap,note])=>`<figure><span class="psTag${cap?"":" nav"}">${esc(t(cap?"ps.tagCap":"ps.tagNav"))}</span><img src="${src}" alt="${esc(a)}" data-zoom="${src}" loading="lazy"><figcaption>${esc(a)}${b?`<small>${esc(b)}</small>`:""}${note?`<small class="psNote">${esc(note)}</small>`:""}</figcaption></figure>`).join("")}</div>`; }
+function exFigs(ex){ const n=ex.length, c=n===2?" n2":n>=4?" n4":"", st=n===3?"":n===2?"":n>=4?"":`grid-template-columns:repeat(${n},minmax(0,1fr))`;
+  return `<div class="examples exU${c}"${st?` style="${st}"`:""}>${ex.map(([src,a,b,cap,note])=>`<figure><span class="psTag${cap?"":" nav"}">${esc(t(cap?"ps.tagCap":"ps.tagNav"))}</span><img src="${src}" alt="${esc(a)}" data-zoom="${src}" loading="lazy"><figcaption>${esc(a)}${b?`<small>${esc(b)}</small>`:""}${note?`<small class="psNote">${esc(note)}</small>`:""}</figcaption></figure>`).join("")}</div>${n>=4?`<div class="exBar" aria-hidden="true"><i></i></div>`:""}`; }
+// 4장 이상: 폰·태블릿에서 옆으로 넘기기 + 아래 진행 바
+function exBars(root){ (root||document).querySelectorAll(".exU.n4").forEach(el=>{ const bar=el.nextElementSibling&&el.nextElementSibling.querySelector("i"); if(!bar) return;
+  const up=()=>{ const w=el.scrollWidth||1; bar.style.width=Math.min(100,el.clientWidth/w*100)+"%"; bar.style.left=(el.scrollLeft/w*100)+"%"; };
+  el.onscroll=up; up(); requestAnimationFrame(up); el.querySelectorAll("img").forEach(i=>i.addEventListener("load",up,{once:true})); }); }
+window.addEventListener("resize",()=>exBars());
 const deWarn=(txt,items)=>`<div class="rkWarn">⚠️ ${esc(txt)}${(items||[]).map(x=>`<div class="rkWarnItem">- ${esc(x)}</div>`).join("")}</div>`;
 const deSubmitBtn=()=>`<button class="btn primary" type="submit" id="deGo" ${DEC.busy?"disabled":""}>${DEC.busy?`<span class="spin sm"></span>${esc(t("de.reading"))}`:esc(t("svs.submit"))}</button>`;
 function deQHtml(){
@@ -2589,7 +2603,7 @@ function deRender(){
   box.innerHTML=deHtml();
   const f=box.querySelector("form"); if(f&&DEC.stage==="flame") f.dataset.fl="1";
   if(f&&DEC.stage==="main"&&DEC.ans){ Object.entries(DEC.ans).forEach(([k,v])=>{ (Array.isArray(v)?v:[v]).forEach(x=>{ const el=f.querySelector(`[name="${k}"][value="${CSS.escape(x)}"]`); if(el) el.checked=true; }); const ta=f.querySelector(`textarea[name="${k}"]`); if(ta) ta.value=v||""; }); }
-  psZoomWire(box);
+  psZoomWire(box); exBars(box);
   box.querySelectorAll("[data-demain]").forEach(inp=>inp.onchange=()=>{ const fl=inp.files[0]; if(!fl) return; const i=+inp.dataset.demain; DEC.main[i]={file:fl,url:URL.createObjectURL(fl)}; DEC.err=""; if(i===0) DEC.warnProf=null; else DEC.warnTroops=null; deRender(); });
   box.querySelectorAll("[data-defl]").forEach(inp=>inp.onchange=()=>{ const fl=inp.files[0]; if(!fl) return; const k=inp.dataset.defl; DEC.fl[k]={file:fl,url:URL.createObjectURL(fl)}; DEC.err=""; DEC.flBad=DEC.flBad.filter(x=>x!==k); deRender(); });
   const bk=box.querySelector("#deBackMain"); if(bk) bk.onclick=()=>{ DEC.stage="main"; DEC.err=""; DEC.flBad=[]; deRender(); window.scrollTo({top:0,behavior:"smooth"}); };
@@ -2627,7 +2641,7 @@ async function deRead(f){
   }catch(e){ DEC.busy=false; DEC.err=t("photo.fail"); deRender(); }
 }
 /* --- 드래곤 엠페러 직접 입력 --- */
-const DEM={v:{alliance:"",name:"",gameId:""}, tr:{infantry:{tier:null,fc:null,ex:null},lancer:{tier:null,fc:null,ex:null},marksman:{tier:null,fc:null,ex:null}}, ans:null};
+const DEM={v:{state:"",alliance:"",name:"",gameId:""}, tr:{infantry:{tier:null,fc:null,ex:null},lancer:{tier:null,fc:null,ex:null},marksman:{tier:null,fc:null,ex:null}}, ans:null};
 function demRender(){
   const box=document.getElementById("demBox"); if(!box||box.dataset.done) return;
   const f0=box.querySelector("form"); if(f0) DEM.ans=collect(f0);
@@ -2637,6 +2651,7 @@ function demRender(){
   const sel=(k,fld,opts,val,lab)=>`<select data-k="${k}" data-f="${fld}"><option value=""></option>${opts.map(x=>`<option value="${x}"${String(x)===String(val)?" selected":""}>${esc(lab(x))}</option>`).join("")}</select>`;
   box.innerHTML=`<form id="demForm" novalidate>
     <div class="grid2 fix2">
+      <div>${q("state",t("svs.state"),`<input type="text" inputmode="numeric" id="dem_state" value="${esc(v.state)}" maxlength="5" placeholder="${esc(t("svs.stateEx"))}" autocomplete="off">`)}</div>
       <div>${q("alliance",t("ps.alliance"),`<input type="text" id="dem_alliance" value="${esc(v.alliance)}" maxlength="12" placeholder="${esc(t("svs.allianceEx"))}" autocomplete="off">`)}</div>
       <div>${q("name",t("svs.name"),`<input type="text" id="dem_name" value="${esc(v.name)}" maxlength="40" autocomplete="off">`)}</div>
       <div>${q("gameId",t("svs.gameId"),`<input type="text" inputmode="numeric" id="dem_gameId" value="${esc(v.gameId)}" autocomplete="off">`)}</div>
@@ -2649,16 +2664,18 @@ function demRender(){
     <div class="err-msg" id="dem_bad" style="margin:0 4px 10px">${esc(t("form.badFix"))}</div>
     <div class="submitRow"><button class="btn primary" type="submit">${esc(t("svs.submit"))}</button></div></form>`;
   const f=box.querySelector("form"); deRestore(f,DEM.ans);
-  const pull=()=>{ v.alliance=f.querySelector("#dem_alliance").value; v.name=f.querySelector("#dem_name").value; v.gameId=f.querySelector("#dem_gameId").value; };
+  const pull=()=>{ v.state=f.querySelector("#dem_state").value; v.alliance=f.querySelector("#dem_alliance").value; v.name=f.querySelector("#dem_name").value; v.gameId=f.querySelector("#dem_gameId").value; };
   f.addEventListener("input",e=>{ pull(); const c=e.target.closest(".q"); if(c&&c.dataset.q!=="troops") c.classList.remove("bad"); });
   f.querySelectorAll("select").forEach(el=>el.onchange=()=>{ pull(); const x=DEM.tr[el.dataset.k]; x[el.dataset.f]=el.value===""?null:+el.value; if(el.dataset.f==="tier"&&x.tier!==12) x.ex=null; demRender(); });
   f.onsubmit=e=>{ e.preventDefault(); pull(); DEM.ans=collect(f); let bad=!validate(f);
     const mark=(id,ok)=>{ const c=f.querySelector(`[data-q="${id}"]`); c.classList.toggle("bad",!ok); if(!ok) bad=true; };
+    const stv=v.state.replace(/\D/g,""), sq=f.querySelector('[data-q="state"]'), sm=sq.querySelector(".err-msg");
+    sm.textContent=t(stv&&stv!=="1377"?"photo.otherT":"form.required"); mark("state",stv==="1377");
     mark("alliance",!!v.alliance.trim()); mark("name",!!v.name.trim()); mark("gameId",v.gameId.replace(/\D/g,"").length>=3);
     let tok=true; f.querySelectorAll(".deTr select").forEach(el=>{ const ok=el.value!==""; el.parentElement.classList.toggle("missing",!ok); if(!ok) tok=false; }); mark("troops",tok);
     f.querySelector("#dem_bad").style.display=bad?"block":"none";
     if(bad){ const x=f.querySelector(".q.bad,.missing"); x&&x.scrollIntoView({behavior:"smooth",block:"center"}); return; }
-    deReview(Object.assign({},DEM.ans,{alliance:v.alliance.trim(),name:v.name.trim(),gameId:v.gameId.replace(/\D/g,""),troops:JSON.parse(JSON.stringify(DEM.tr))}),"manual"); };
+    deReview(Object.assign({},DEM.ans,{state:"1377",alliance:v.alliance.trim(),name:v.name.trim(),gameId:v.gameId.replace(/\D/g,""),troops:JSON.parse(JSON.stringify(DEM.tr))}),"manual"); };
 }
 function deReview(d,via){
   const tiers=[12,11,10,9], fcs=[10,9,8,7,6,5,4,3,2,1,0];
@@ -2671,6 +2688,7 @@ function deReview(d,via){
     card.innerHTML=`<h2>${esc(t(via==="manual"?"confirm.title":"photo.rvTitle"))}</h2><p class="help">${esc(t(via==="manual"?"confirm.lead":"photo.rvLead"))}</p>
       ${any?`<div class="note">${esc(t("photo.missing"))}</div>`:""}
       <div class="grid2 fix2">
+        <div><label for="deS">${esc(t("svs.state"))}</label><input type="text" id="deS" value="${esc(d.state||"1377")}" disabled></div>
         <div class="${d.alliance?"":"missing"}"><label for="deA">${esc(t("ps.alliance"))}</label><input type="text" id="deA" value="${esc(d.alliance||"")}" maxlength="12"></div>
         <div class="${d.name?"":"missing"}"><label for="deN">${esc(t("svs.name"))}</label><input type="text" id="deN" value="${esc(d.name||"")}" maxlength="40"></div>
         <div class="${d.gameId?"":"missing"}"><label for="deI">${esc(t("svs.gameId"))}</label><input type="text" id="deI" inputmode="numeric" value="${esc(d.gameId||"")}"></div>
@@ -2701,11 +2719,11 @@ function deReview(d,via){
 function deDone(d,via){
   const box=document.getElementById(via==="manual"?"demBox":"deBox"); box.dataset.done="1";
   const tr=k=>{ const x=d.troops[k]; return `T${x.tier} · FC${x.fc}${x.tier===12?` · ${t("de.ex")} Lv.${x.ex}`:""}`; };
-  const rows=[[t("ps.alliance"),d.alliance],[t("svs.name"),d.name],[t("svs.gameId"),d.gameId]].concat(DE_T.map(k=>[t(DE_TK[k]),tr(k)]));
+  const rows=[[t("svs.state"),d.state||"1377"],[t("ps.alliance"),d.alliance],[t("svs.name"),d.name],[t("svs.gameId"),d.gameId]].concat(DE_T.map(k=>[t(DE_TK[k]),tr(k)]));
   box.innerHTML=`<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("de.doneP"))}</p>
     <table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="deAgain">${esc(t("svs.again"))}</button><button class="btn primary" id="deHome">${esc(t("svs.toHome"))}</button></div></div>`;
-  const reset=()=>{ delete box.dataset.done; if(via==="manual"){ DEM.v={alliance:"",name:"",gameId:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.stage="main"; DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.err=""; deRender(); };
+  const reset=()=>{ delete box.dataset.done; if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.stage="main"; DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.err=""; deRender(); };
   box.querySelector("#deAgain").onclick=reset; box.querySelector("#deHome").onclick=()=>{ reset(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -5831,4 +5849,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082340 -->
+<!-- build 202612082400 -->
