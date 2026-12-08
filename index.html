@@ -260,7 +260,7 @@
   .facHint{margin:10px 0 0;line-height:1.5}.facHint b{color:var(--text)}
   .facMapCard{padding:8px}.facZoom{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}.facZoom span{min-width:46px;text-align:center;font-size:13px;color:var(--muted)}
   .facZoom #facUndo{margin-inline-start:auto}.facZoom button:disabled{opacity:.4}.facZoom #facClear.sure{background:var(--err);border-color:var(--err);color:#fff}
-  .facWrap{overflow:auto;max-height:72vh;border-radius:10px;background:transparent;-webkit-overflow-scrolling:touch}
+  .facWrap{overflow:auto;max-height:72vh;border-radius:10px;background:transparent;-webkit-overflow-scrolling:touch;scrollbar-width:none}.facWrap::-webkit-scrollbar{display:none}.facSb{position:relative;height:22px;margin-top:8px;cursor:pointer;touch-action:none}.facSb::before{content:'';position:absolute;left:0;right:0;top:8px;height:6px;border-radius:3px;background:var(--line)}.facSb i{position:absolute;left:0;top:5px;height:12px;border-radius:6px;background:var(--muted);opacity:.7}.facSb.on i,.facSb:hover i{opacity:1}.facSb[hidden]{display:none}
   .facSvg{display:block;max-width:none;user-select:none;-webkit-user-select:none;cursor:grab}.facSvg [data-k],.facSvg [data-e]{cursor:pointer}.facSvg.panning,.facSvg.panning *{cursor:grabbing}
   .facLand{fill:#dfe4ee;stroke:var(--line2);stroke-width:3}.facCo{font-size:14px;fill:var(--muted);text-anchor:middle;font-weight:700}
   .facCastle{fill:#c7ccd8;stroke:#9aa1b2;stroke-width:2}.facLmT{font-size:26px;text-anchor:middle}
@@ -3356,6 +3356,7 @@ function facRender(){
         <button type="button" id="facUndo" ${FAC.hist.length?"":"disabled"}>↶ ${esc(t("fac.undo"))}</button>
         <button type="button" id="facClear" class="${FAC.clearSure?"sure":""}">🗑 ${esc(t("fac.clear"))}</button></div>
       <div class="facWrap"><svg id="facSvg" viewBox="-40 -40 1279 943" class="facSvg ver${FAC.ver} bm-${FAC.bmode}" style="width:${Math.round(FAC.zoom*100)}%">${facSvgInner(null)}</svg></div>
+      <div class="facSb" hidden><i></i></div>
     </div>
     <div class="facBar">
       <span class="help">${FAC.dirty?esc(t("fac.unsaved")):when?esc(t("fac.saved").replace("{w}",when)):""}</span>
@@ -3382,6 +3383,20 @@ function facRender(){
   box.querySelector("#facReset").onclick=()=>{ if(!FAC.data) return; const snap=facSnap(), hist=FAC.hist.slice(), al=FAC.al; facApply(FAC.data); hist.push(snap); FAC.hist=hist; if(FAC.map.al[al]) FAC.al=al; facRender(); toast(t("fac.resetDone")); };
   box.querySelector("#facSave").onclick=facSave;
   facBindSvg(box.querySelector("#facSvg"));
+  facBindSb(box);
+}
+// 지도 아래 가로 막대: 지금 보이는 위치를 보여주고, 끌거나 눌러서 옮김
+function facBindSb(box){
+  const w=box.querySelector(".facWrap"), sb=box.querySelector(".facSb"), th=sb.firstChild;
+  const max=()=>w.scrollWidth-w.clientWidth;
+  const upd=()=>{ const r=w.clientWidth/w.scrollWidth; if(r>=0.995){ sb.hidden=true; return; } sb.hidden=false;
+    const tw=sb.clientWidth, thw=Math.max(36,tw*r); th.style.width=thw+"px"; th.style.transform=`translateX(${(tw-thw)*(w.scrollLeft/max())}px)`; };
+  w.addEventListener("scroll",upd,{passive:true}); window.addEventListener("resize",upd); upd();
+  let off=null;
+  const go=e=>{ const R=sb.getBoundingClientRect(), thw=th.offsetWidth, x=e.clientX-R.left-off; w.scrollLeft=Math.max(0,Math.min(1,x/(R.width-thw)))*max(); };
+  sb.onpointerdown=e=>{ e.preventDefault(); const R=th.getBoundingClientRect(); off=(e.clientX>=R.left&&e.clientX<=R.right)?e.clientX-R.left:th.offsetWidth/2; sb.setPointerCapture(e.pointerId); sb.classList.add("on"); go(e); };
+  sb.onpointermove=e=>{ if(off!=null) go(e); };
+  sb.onpointerup=sb.onpointercancel=()=>{ off=null; sb.classList.remove("on"); };
 }
 function facBindSvg(svg){
   const pt=e=>{ const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
@@ -3414,7 +3429,8 @@ function facBindSvg(svg){
     if(Math.abs(e.clientX-x.x)+Math.abs(e.clientY-x.y)>8) return;   // 화면을 밀어 움직인 경우
     facTap(x.k,x.edge);
   });
-  svg.addEventListener("pointercancel",()=>{ if(d&&d.moved&&d.snap){ FAC.map=JSON.parse(d.snap); } d=null; facRender(); });
+  // 손가락으로 지도를 밀면 브라우저가 pointercancel을 보냄 → 이때 다시 그리면 스크롤이 끊기므로, 끌던 게 있을 때만 되돌림
+  svg.addEventListener("pointercancel",()=>{ const x=d; d=null; svg.classList.remove("panning"); if(x&&x.grab&&x.moved&&x.snap){ FAC.map=JSON.parse(x.snap); facRender(); } });
 }
 function facTap(k,edge){
   const sel=FAC.al; if(!sel){ toast(t("fac.pickAl")); return; }
@@ -4752,7 +4768,10 @@ function talTl(M){ const today=todayUtcMs(), md=x=>{ const d=new Date(x); return
   return `<div class="tl">${talPhases(M).map(([k,a,b])=>{ const cls=b<today?"ok":a<=today?"now":""; const lab=a===b?`${md(a)} (${wd(a)})`:`${md(a)}~${md(b)}`;
     return `<div class="tli ${cls}"><span class="d">${esc(lab)}</span><span>${esc(t(k))}${cls==="now"?` <span class="tToday">${esc(t("tal.live"))}</span>`:""}</span></div>`; }).join("")}</div>`; }
 // 라운드별 경기: R5가 라운드마다 날짜·경기 시간(UTC)·결과를 적음. 1~4 예선, 5~7 본선
-function talRounds(){ const x=STI.data&&STI.data.tal; return x&&Array.isArray(x.rounds)?x.rounds:[]; }
+// 예선 1라운드 날짜는 1주차 월요일 + 6일로 고정 (월요일만 정하면 정해짐)
+function talR1(mon){ const M=mon?Date.parse(mon+"T00:00:00Z"):0; return M?new Date(M+6*DAY_MS).toISOString().slice(0,10):""; }
+function talRounds(){ const x=STI.data&&STI.data.tal; if(!x) return []; const rs=(Array.isArray(x.rounds)?x.rounds:[]).map(r=>Object.assign({},r)), d1=talR1(x.mon);
+  if(d1){ if(rs.length) rs[0].d=d1; else rs.push({d:d1,h:null,r:""}); } return rs; }
 function talRndName(i){ return i<4?t("tal.rndElim").replace("{n}",i+1):t("tal.rndChamp").replace("{n}",i-3); }
 function talRndMs(r){ return r&&r.d&&r.h!=null&&r.h!==""?Date.parse(r.d+"T"+String(r.h).padStart(2,"0")+":00:00Z"):0; }
 function talEnd(rs){ const i=rs.findIndex(r=>r.r==="x"); if(i>=0) return {out:i}; if(rs.length>=7&&rs[6].r==="w") return {champ:true}; return null; }
@@ -4797,11 +4816,12 @@ function talEditRender(){
   const cur=(STI.data&&STI.data.tal)||null, saved=cur&&cur.mon||"", sR=cur&&Array.isArray(cur.rounds)?cur.rounds:[];
   if(TALE.val==null){ TALE.val=saved; TALE.rounds=sR.length?sR.map(r=>({d:r.d||"",h:r.h==null?"":String(r.h),r:r.r||""})):[{d:"",h:"",r:""}]; }
   const rs=TALE.rounds, v=TALE.val, M=v?Date.parse(v+"T00:00:00Z"):0, notMon=M&&new Date(M).getUTCDay()!==1;
+  if(rs[0]) rs[0].d=talR1(v);
   const end=talEnd(rs), last=rs[rs.length-1], gap=rs.some((r,i)=>!r.d&&(r.h||r.r||i<rs.length-1));
-  const dirty=v!==saved||talRndNorm(rs)!==talRndNorm(sR);
+  const sR1=sR.map((r,i)=>i?r:Object.assign({},r,{d:talR1(saved)})), dirty=v!==saved||talRndNorm(rs)!==talRndNorm(sR1);
   const rows=rs.map((r,i)=>`<div class="talRnd${r.r==="x"?" out":""}" data-i="${i}">
       <div class="trHead"><b>${esc(talRndName(i))}</b>${i===rs.length-1&&rs.length>1?`<button type="button" class="linkBtn trDel">${esc(t("tal.delRnd"))}</button>`:""}</div>
-      <div class="trIn"><input type="date" class="talMonIn trD" value="${esc(r.d)}" aria-label="${esc(t("tal.mdL"))}">
+      <div class="trIn"><input type="date" class="talMonIn trD" value="${esc(r.d)}" aria-label="${esc(t("tal.mdL"))}"${i===0?" disabled":""}>
         <select class="talMonIn trH" aria-label="${esc(t("tal.mhL"))}"><option value="">${esc(t("tal.mhL"))}</option>${TAL_SLOTS.map(h=>`<option value="${h}" ${String(h)===r.h?"selected":""}>${String(h).padStart(2,"0")}:00 UTC</option>`).join("")}</select>
         <select class="talMonIn trR">${[["","tal.rPend"],["w","tal.rWin"],["x","tal.rOut"]].map(([k,l])=>`<option value="${k}" ${k===r.r?"selected":""}>${esc(t(l))}</option>`).join("")}</select></div>
     </div>`).join("");
@@ -4822,7 +4842,7 @@ function talEditRender(){
   const inp=box.querySelector("#talMon");
   inp.onchange=()=>{ TALE.val=inp.value||""; TALE.msg=""; talEditRender(); };
   box.querySelectorAll(".talRnd").forEach(el=>{ const i=+el.dataset.i, r=rs[i];
-    el.querySelector(".trD").onchange=e=>{ r.d=e.target.value||""; TALE.msg=""; talEditRender(); };
+    if(i>0) el.querySelector(".trD").onchange=e=>{ r.d=e.target.value||""; TALE.msg=""; talEditRender(); };
     el.querySelector(".trH").onchange=e=>{ r.h=e.target.value; TALE.msg=""; talEditRender(); };
     el.querySelector(".trR").onchange=e=>{ r.r=e.target.value; if(r.r==="x") rs.length=i+1; TALE.msg=""; talEditRender(); };
     const del=el.querySelector(".trDel"); if(del) del.onclick=()=>{ rs.pop(); TALE.msg=""; talEditRender(); }; });
@@ -5511,4 +5531,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612081520 -->
+<!-- build 202612081540 -->
