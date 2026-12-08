@@ -4977,7 +4977,7 @@ function renderHome(){
     {href:"#deapply",ic:"🐉",lb:t("nav.deapply"),open:!!(dj&&dj[1]<=now&&now<dj[2]),e:dj?dj[2]:0,s:dj?(dj[1]>now?dj[1]:dj[1]+DE_CYCLE*D):0},
   ];
   const openA=ap.filter(x=>x.open).sort((a,b)=>a.e-b.e), waitA=ap.filter(x=>!x.open).sort((a,b)=>a.s-b.s);
-  const apHtml=openA.map(x=>`<a class="hBtn rec" href="${x.href}"><span class="ic">${x.ic}</span><span class="lb">${esc(x.lb)}</span><span class="ddy">${esc(ddl(x.e))}</span><span class="arr">›</span></a>`).join("")
+  const apHtml=openA.map(x=>`<a class="hBtn rec" href="${x.href}"><span class="ic">${x.ic}</span><span class="lb">${esc(x.lb)}</span><span class="ddy">${esc("~"+md(x.e-1))}</span><span class="arr">›</span></a>`).join("")
     +waitA.map(x=>`<div class="hBtn cl" aria-disabled="true"><span class="ic">${x.ic}</span><span class="lb">${esc(x.lb)}</span><span class="ddn">${esc(t("home.starts").replace("{d}",md(x.s)))}</span></div>`).join("")
     +`<div class="hBtn cl" aria-disabled="true"><span class="ic">🛡️</span><span class="lb">${esc(t("home.talApply"))}</span><span class="ddn">${esc(t("soon.badge"))}</span></div>`;
   box.innerHTML = `
@@ -5864,4 +5864,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082800 -->
+<!-- build 202612082900 -->
