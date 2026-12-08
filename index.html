@@ -386,6 +386,7 @@
   .psEx figure{position:relative;height:100%}
   .psEx .arr{color:var(--muted);font-size:22px;font-weight:700;text-align:center;line-height:1}
   .psTag{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none}
+  .exU figure{position:relative}
   .psTag.nav{background:rgba(25,31,40,.78)}
   .examples figcaption small.psNote{color:var(--accentText);font-weight:700}
   @media (max-width:640px){ .examples figcaption small.psNote{display:block;font-size:10.5px;margin-top:3px} }
@@ -1140,7 +1141,7 @@ const CONFIG = {
   contacts: [ {tag:"M90",name:"",coord:""}, {tag:"SSS",name:"",coord:""}, {tag:"SUS",name:"",coord:""}, {tag:"IMM",name:"",coord:""} ],
   endpoint: "https://script.google.com/macros/s/AKfycbzRObXEk3V0pUgtL5E3CmR2JWlkJ_0uVXfyypUpoo5sgjgT1pQ3BI6TEwEGuyo4FYrV/exec",
   furnace: ["Below 30","30","FC1","FC2","FC3","FC4","FC5","FC6","FC7","FC8","FC9","FC10"],
-  examples: ["ex-profile.jpg?v=4","ex-bag.jpg?v=2","ex-speed.jpg?v=2"],
+  examples: ["ex-profile.jpg?v=7","ex-bag.jpg?v=2","ex-speed.jpg?v=2"],
   languages: [
     {code:"en", label:"English"},
     {code:"ko", label:"한국어"},
@@ -2148,7 +2149,7 @@ function buildPhoto(){
   return `
   <div class="card info" style="margin-bottom:12px">
     <h3><span class="step">1</span>${esc(t("photo.exTitle"))}</h3>
-    <div class="examples">${ex.map(([a,b],i)=>`<figure><img src="${CONFIG.examples[i]}" alt="${esc(t("photo."+a))}" data-zoom="${CONFIG.examples[i]}" loading="lazy"><figcaption>${esc(t("photo."+a))}<small>${esc(t("photo."+b))}</small></figcaption></figure>`).join("")}</div>
+    ${exFigs(ex.map(([a,b],i)=>[["ex-profile-cap.jpg?v=1","ex-bag.jpg?v=3","ex-speed.jpg?v=3"][i],t("photo."+a),t("photo."+b),1]))}
   </div>
   <form id="pho" novalidate>
     <h3 class="sec"><span class="step">2</span>${esc(t("photo.upTitle"))}</h3>
@@ -2356,7 +2357,7 @@ function psPhotoHtml(){
   return `
   <div class="card info" style="margin-bottom:12px">
     <h3><span class="step">1</span>${esc(t("ps.exTitle"))}</h3>
-    <div class="examples psEx">${ex.map(([src,a,b,cap,note],i)=>`${i?`<span class="arr" aria-hidden="true">›</span>`:""}<figure><span class="psTag${cap?"":" nav"}">${esc(t(cap?"ps.tagCap":"ps.tagNav"))}</span><img src="${src}" alt="${esc(t(a))}" data-zoom="${src}" loading="lazy"><figcaption>${esc(t(a))}<small>${esc(t(b))}</small>${note?`<small class="psNote">${esc(t(note))}</small>`:""}</figcaption></figure>`).join("")}</div>
+    ${exFigs(ex.map(([src,a,b,cap,note])=>[src,t(a),t(b),cap,note?t(note):""]))}
   </div>
   <h3 class="sec"><span class="step">2</span>${esc(t("ps.mainT"))}</h3>
   <div class="card">
@@ -2506,18 +2507,19 @@ function psRender(){ psRenderInfo(); psRenderPhoto(); psRenderManual(); }
 /* ---------- 드래곤 엠페러 참가 신청 (캡처) ---------- */
 // 캡처 3종: ① 영주 정보(본인·1377 확인) ② 부대 보기 '전부' 탭(병종별 최고 티어·FC) ③ 화염 과학 기술(광휘 레벨, 광휘가 있을 때만)
 const DE_T=["infantry","lancer","marksman"], DE_TK={infantry:"de.inf",lancer:"de.lan",marksman:"de.mar"};
-const DE_FLIMG={infantry:"ex-de-flame-inf.jpg?v=4",lancer:"ex-de-flame-lan.jpg?v=4",marksman:"ex-de-flame-mar.jpg?v=4"};
+const DE_FLIMG={infantry:"ex-de-flame-inf.jpg?v=7",lancer:"ex-de-flame-lan.jpg?v=7",marksman:"ex-de-flame-mar.jpg?v=7"};
 const DEC={stage:"main", main:[null,null], need:[], fl:{}, flBad:[], busy:false, err:"", warnProf:null, warnTroops:null, ans:null};
 function deInfoHtml(){ const I=evInfo("de"), j=I.ph.find(x=>x[0]==="ph.join"), md=x=>{ const d=new Date(x); return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${fmtDay(x,{weekday:"short"})})`; };
   return `<p class="help dlLines" style="margin:0">⏰ ${esc(t("de.period").replace("{from}",md(j[1])).replace("{to}",md(j[2]-1)))}<br>⚔️ ${esc(t("de.battle").replace("{date}",md(I.B)))}</p>`; }
 // 예시 그림: 관직·개인 점수 신청과 같은 모양 (캡처/이동 태그 + 화살표, 눌러서 크게)
-function deExHtml(ex){ return `<div class="examples deEx2" style="grid-template-columns:repeat(${ex.length},minmax(0,1fr))">${ex.map(([src,a,b])=>`<figure><img src="${src}" alt="${esc(a)}" data-zoom="${src}" loading="lazy"><figcaption>${esc(a)}${b?`<small>${esc(b)}</small>`:""}</figcaption></figure>`).join("")}</div>`; }
+function deExHtml(ex){ return exFigs(ex); }
+function exFigs(ex){ return `<div class="examples exU" style="grid-template-columns:repeat(${ex.length},minmax(0,1fr))">${ex.map(([src,a,b,cap,note])=>`<figure><span class="psTag${cap?"":" nav"}">${esc(t(cap?"ps.tagCap":"ps.tagNav"))}</span><img src="${src}" alt="${esc(a)}" data-zoom="${src}" loading="lazy"><figcaption>${esc(a)}${b?`<small>${esc(b)}</small>`:""}${note?`<small class="psNote">${esc(note)}</small>`:""}</figcaption></figure>`).join("")}</div>`; }
 const deWarn=(txt,items)=>`<div class="rkWarn">⚠️ ${esc(txt)}${(items||[]).map(x=>`<div class="rkWarnItem">- ${esc(x)}</div>`).join("")}</div>`;
 const deSubmitBtn=()=>`<button class="btn primary" type="submit" id="deGo" ${DEC.busy?"disabled":""}>${DEC.busy?`<span class="spin sm"></span>${esc(t("de.reading"))}`:esc(t("svs.submit"))}</button>`;
 function deHtml(){
   if(configLoaded && !OCR_ON) return `<div class="card state">${esc(t("photo.off"))}</div>`;
   if(DEC.stage==="flame") return deFlameHtml();
-  const ex=[["ex-profile-cap.jpg",t("de.ex1"),t("de.ex1s"),1],["ex-de-nav-troops.jpg?v=4",t("de.exNav"),t("de.exNavS"),0],["ex-de-troops-all.jpg?v=4",t("de.ex2"),t("de.ex2s"),1]];
+  const ex=[["ex-profile-cap.jpg",t("de.ex1"),t("de.ex1s"),1],["ex-de-nav-troops.jpg?v=7",t("de.exNav"),t("de.exNavS"),0],["ex-de-troops-all.jpg?v=7",t("de.ex2"),t("de.ex2s"),1]];
   const slot=(i,k)=>{ const f=DEC.main[i], bad=i===0?!!DEC.warnProf:!!DEC.warnTroops; return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deslot="${i}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-demain="${i}"><b>${esc(t(k))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
   const tw=DEC.warnTroops?deWarn(t(DEC.warnTroops==="troops_tab"?"de.wTab":"de.wTroops")):"";
   const o=(k,opts)=>opts.map(v=>({v,l:t("de."+k+"_"+v)}));
@@ -2548,7 +2550,7 @@ function deHtml(){
 }
 // 서브 페이지: 광휘 병사가 있는 병종만, 병종마다 캡처 1장
 function deFlameHtml(){
-  const need=DEC.need, N="①②③④", ex=[["ex-de-nav-flame.jpg?v=4","① "+t("de.flNav"),"",0]].concat(need.map((k,i)=>[DE_FLIMG[k],N[i+1]+" "+t("de.flCap").replace("{t}",t(DE_TK[k])),t("de.flCapS"),1]));
+  const need=DEC.need, N="①②③④", ex=[["ex-de-nav-flame.jpg?v=7","① "+t("de.flNav"),"",0]].concat(need.map((k,i)=>[DE_FLIMG[k],N[i+1]+" "+t("de.flCap").replace("{t}",t(DE_TK[k])),t("de.flCapS"),1]));
   const slot=k=>{ const f=DEC.fl[k], bad=DEC.flBad.includes(k); return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deflslot="${k}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-defl="${k}"><b>${N[need.indexOf(k)+1]} ${esc(t("de.flWord"))}<br>${esc(t(DE_TK[k]))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
   return `<form id="deForm" novalidate>
   <div class="card info" style="margin-bottom:12px">
@@ -3849,7 +3851,7 @@ function rkWarnHtml(){
   return `<div class="rkWarn">⚠️ ${esc(t("rk.wMulti"))}${w.map(x=>`<div class="rkWarnItem">- ${esc(f(x[1]))}</div>`).join("")}</div>`;
 }
 function rkHtml(){
-  const ex=[["ex-sop.jpg?v=1","rk.ex1","rk.ex1D"],["ex-rank.jpg?v=1","rk.ex2","rk.ex2D"],["ex-rank5.jpg?v=2","rk.ex3","rk.ex3D"]];
+  const ex=[["ex-sop.jpg?v=3","rk.ex1","rk.ex1D",0],["ex-rank.jpg?v=2","rk.ex2","rk.ex2D",0],["ex-rank5.jpg?v=2","rk.ex3","rk.ex3D",1]];
   const d=RK.data, cur=d&&d.current, saved=cur&&cur.saved;
   const svs = d&&d.svs ? Date.parse(d.svs+"T00:00:00Z") : null;
   const n=RK.files.length;
@@ -3858,7 +3860,7 @@ function rkHtml(){
   return `
   <div class="card info rkCard">
     <h3><span class="step">1</span>${esc(t("rk.s1T"))}</h3>
-    <div class="examples">${ex.map(([src,a,b])=>`<figure><img src="${src}" alt="${esc(t(a))}" data-zoom="${src}" loading="lazy"><figcaption>${esc(t(a))}<small>${esc(t(b))}</small></figcaption></figure>`).join("")}</div>
+    ${exFigs(ex.map(([src,a,b,cap],i)=>[src,"①②③"[i]+" "+t(a),t(b),cap]))}
   </div>
   <div class="card rkCard">
     <h3><span class="step">2</span>${esc(t("rk.s2T"))}</h3>
@@ -4027,7 +4029,7 @@ function prWarnHtml(){
   return `<div class="rkWarn">⚠️ ${esc(t("rk.wMulti"))}${w.map(x=>`<div class="rkWarnItem">- ${esc(t(x[1]))}</div>`).join("")}</div>`;
 }
 function prHtml(){
-  const ex=[["ex-sop.jpg?v=1","rk.ex1","rk.ex1D"],["ex-pscore1.jpg?v=3","pr.ex2","pr.ex2D"],["ex-pscore2.jpg?v=2","pr.ex3","pr.ex3D"]];
+  const ex=[["ex-sop.jpg?v=3","rk.ex1","rk.ex1D",0],["ex-pscore1.jpg?v=3","pr.ex2","pr.ex2D",0],["ex-pscore2.jpg?v=2","pr.ex3","pr.ex3D",1]];
   const d=PR.data, cur=d&&d.current, saved=cur&&cur.saved;
   const svs = d&&d.svs ? Date.parse(d.svs+"T00:00:00Z") : null;
   const n=PR.files.length;
@@ -4036,7 +4038,7 @@ function prHtml(){
   return `
   <div class="card info rkCard">
     <h3><span class="step">1</span>${esc(t("rk.s1T"))}</h3>
-    <div class="examples">${ex.map(([src,a,b],i)=>`<figure><img src="${src}" alt="${esc(t(a))}" data-zoom="${src}" loading="lazy"><figcaption>${"①②③"[i]} ${esc(t(a))}<small>${esc(t(b))}</small></figcaption></figure>`).join("")}</div>
+    ${exFigs(ex.map(([src,a,b,cap],i)=>[src,"①②③"[i]+" "+t(a),t(b),cap]))}
   </div>
   <div class="card rkCard">
     <h3><span class="step">2</span>${esc(t("rk.s2T"))}</h3>
@@ -5780,4 +5782,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082240 -->
+<!-- build 202612082300 -->
