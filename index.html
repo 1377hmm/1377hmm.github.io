@@ -2497,7 +2497,7 @@ function afBoth(){ return arNotReady()&&foNotReady(); }
 function arPaint(id,limit){
   const box=document.getElementById(id); if(!box) return;
   if(limit&&afBoth()){ const d=AR.data, cd=fmtDay(Date.parse(d.current+"T00:00:00Z"),{month:"long",day:"numeric"}), hasPrev=(d.svs&&(d.groups||[]).length)||(FP.data&&FP.data.prev);
-    box.innerHTML=`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("fo.bothNotT").replace("{date}",cd))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p>${hasPrev?`<div class="prevAsk"><button class="btn ghost" data-afprev>📂 ${esc(t("fo.bothPrev"))}</button></div>`:""}</div>`;
+    box.innerHTML=`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("fo.bothNotT").replace("{date}",cd))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p></div>`;
     const pb=box.querySelector("[data-afprev]"); if(pb) pb.onclick=()=>{ AR.showPrev=true; FP.showPrev=true; arRender(); fortRender(); };
     return; }
   if(AR.state==="loading"||AR.state==="idle"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
@@ -2507,7 +2507,7 @@ function arPaint(id,limit){
   if(d.current && (!d.svs || d.svs!==d.current) && !AR.showPrev){
     const cd=fmtDay(Date.parse(d.current+"T00:00:00Z"),{month:"long",day:"numeric"});
     box.innerHTML=`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("ar.notReadyT").replace("{date}",cd))}</h3><p class="help" style="margin:0">${esc(t("ar.notReadyD"))}</p>
-      ${d.svs&&g.length?`<div class="prevAsk"><p>${esc(t("ar.prevQ"))}</p><button class="btn ghost" data-arprev>📂 ${esc(t("ar.prevBtn"))}</button></div>`:""}</div>`;
+</div>`;
     const pb=box.querySelector("[data-arprev]"); if(pb) pb.onclick=()=>{ AR.showPrev=true; arRender(); };
     return;
   }
@@ -3142,7 +3142,7 @@ function fortRender(){
       <div class="card"><div class="swipe"><table class="arTbl foTbl plSumTbl"><thead><tr><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th></tr></thead>
         <tbody>${cl.map(([tg,x])=>`<tr><td><b>${esc(tg)}</b></td><td class="num">${x.sh}</td><td class="num">${x.ft}</td></tr>`).join("")}</tbody></table></div></div>
       <h2 class="secT" style="margin-top:22px">${esc(t("fo.schedT"))}</h2><div class="card fpGrid">${foGridHtml(sc,{copy:true,noLegend:true})}<p class="help plLegend plLegendT"><span class="fpBuffRow">${foBuffLegend()}<button type="button" class="plCopy" data-fpbuff>📋 ${esc(t("res.copy"))}</button></span><br>${esc(t("plan.blueNote")).replace("{blue}",`<span class="plTxt nw">${esc(t("plan.blue"))}</span>`)}${FO_BLD.some(b=>(sc.by&&sc.by[b]||[]).some(Boolean))?` · ${esc(t("plan.byNote"))}`:""}</p></div>`
-      :FP.data&&FP.data.svs?`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("fo.pubNotT").replace("{date}",fmtDay(Date.parse(FP.data.svs+"T00:00:00Z"),{month:"long",day:"numeric"})))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p>${FP.data.prev?`<div class="prevAsk"><p>${esc(t("fo.prevQ"))}</p><button class="btn ghost" id="foPrev">📂 ${esc(t("fo.prevBtn"))}</button></div>`:""}</div>`
+      :FP.data&&FP.data.svs?`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("fo.pubNotT").replace("{date}",fmtDay(Date.parse(FP.data.svs+"T00:00:00Z"),{month:"long",day:"numeric"})))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p></div>`
       :`<div class="card state">${esc(t("fo.resSoon"))}</div>`}`;
   if(afBoth()){ box.innerHTML=""; arPaint("arBoxF",10); return; }
   const fpb=box.querySelector("#foPrev"); if(fpb) fpb.onclick=()=>{ FP.showPrev=true; fortRender(); };
@@ -4205,7 +4205,7 @@ function rewPubRender(){
   if(RWP.state==="loading"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
   let d=RWP.data;
   if(!d){ box.innerHTML=`<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="rwpRetry">${esc(t("r5.retry"))}</button></div></div>`; box.querySelector("#rwpRetry").onclick=()=>{ RWP.state="idle"; rewPubRender(); }; return; }
-  if((d.notYet||!d.rows)&&!(RWP.showPrev&&d.prev)){ const cd=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):""; box.innerHTML=`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("rw.notReadyT").replace("{date}",cd))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p>${d.prev?`<div class="prevAsk"><p>${esc(t("rw.prevQ"))}</p><button class="btn ghost" id="rwPrev">📂 ${esc(t("rw.prevBtn"))}</button></div>`:""}</div>`;
+  if((d.notYet||!d.rows)&&!(RWP.showPrev&&d.prev)){ const cd=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):""; box.innerHTML=`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("rw.notReadyT").replace("{date}",cd))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p></div>`;
     const pb=box.querySelector("#rwPrev"); if(pb) pb.onclick=()=>{ RWP.showPrev=true; rewPubRender(); }; return; }
   if(d.notYet||!d.rows) d=d.prev;
   const rows=d.rows, svsTxt=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
@@ -4785,10 +4785,10 @@ function talNextIdx(rs){ const now=Date.now(); for(let i=0;i<rs.length;i++){ con
 function talTop(){ const rs=talRounds(), end=talEnd(rs);
   if(end) return `<div class="k">${esc(t("tal.endT"))}</div><div class="svsDate">${esc(end.champ?"🏆 "+t("tal.champT"):t("tal.outT").replace("{s}",talRndName(end.out)))}</div>`;
   const i=Math.min(talNextIdx(rs),6), r=rs[i]||{}, ms=talRndMs(r), k=`<div class="k">${esc(t("tal.matchNext"))} · ${esc(talRndName(i))}</div>`;
-  if(ms){ const loc=new Date(ms).toLocaleString(LOC(),{month:"long",day:"numeric",weekday:"short",hour:"numeric",minute:"2-digit"});
-    return k+`<div class="tmBig">${String(r.h).padStart(2,"0")}:00 <small>UTC</small></div><div class="tmLoc">${esc(loc)}</div><span class="dday" data-cd="${ms}">${esc(talCd(ms))}</span>`; }
+  if(ms){ const D=Date.parse(r.d+"T00:00:00Z"), dd=Math.round((D-todayUtcMs())/DAY_MS);
+    return k+`<div class="svsDate">${esc(fmtDay(D,{year:"numeric",month:"long",day:"numeric",weekday:"short"}))}</div>`+(dd>0?`<span class="dday">D-${dd}</span>`:`<span class="dday" data-cd="${ms}">${esc(talCd(ms))}</span>`); }
   if(r.d){ const D=Date.parse(r.d+"T00:00:00Z"), dd=Math.round((D-todayUtcMs())/DAY_MS);
-    return k+`<div class="svsDate">${esc(fmtDay(D,{month:"long",day:"numeric",weekday:"short"}))}</div><span class="dday">${dd>0?"D-"+dd:dd===0?"D-Day":esc(t("tal.live"))}</span><p class="help" style="margin:8px 0 0">${esc(t("tal.hTbd"))}</p>`; }
+    return k+`<div class="svsDate">${esc(fmtDay(D,{year:"numeric",month:"long",day:"numeric",weekday:"short"}))}</div><span class="dday">${dd>0?"D-"+dd:dd===0?"D-Day":esc(t("tal.live"))}</span><p class="help" style="margin:8px 0 0">${esc(t("tal.hTbd"))}</p>`; }
   return k+`<div class="svsDate">D-?</div><p class="help" style="margin:-4px 0 0">${esc(t("tal.tbdD"))}</p>`; }
 function talRndList(){ const rs=talRounds(); if(!rs.length) return ""; const cur=talEnd(rs)?-1:talNextIdx(rs);
   return `<ul class="talRnds">${rs.map((r,i)=>{ const ms=talRndMs(r), when=ms?new Date(ms).toLocaleString(LOC(),{month:"numeric",day:"numeric",weekday:"short",hour:"numeric",minute:"2-digit"}):r.d?fmtDay(Date.parse(r.d+"T00:00:00Z"),{month:"numeric",day:"numeric",weekday:"short"}):"";
@@ -5560,4 +5560,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082000 -->
+<!-- build 202612082010 -->
