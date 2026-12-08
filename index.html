@@ -4546,10 +4546,9 @@ async function renderR5(){
               : `<p class="doneSum">${esc(t("r5.doneAllIn"))}</p>`; }
       sbox.innerHTML = `
         <div class="card bigstate" style="margin-bottom:14px"><div class="ic">✅</div><h2>${esc(t("r5.doneT"))}</h2><p class="help" style="margin:0 0 6px">${esc(R5.msg)}</p>${sum}
-          <div class="btnRow" style="margin-top:16px"><a class="btn primary" href="#r5edit" id="r5toEdit">${esc(t("r5.toEditCheck"))} ›</a></div></div>
-        <a class="btn ghost" href="#r5" id="r5reset">🔒 ${esc(t("r5.toR5"))}</a>`;
-      sbox.querySelector("#r5reset").onclick=()=>{ R5.msg=""; R5.msgCls=""; };
-      sbox.querySelector("#r5toEdit").onclick=()=>{ R5.msg=""; R5.msgCls=""; };
+        </div>
+        ${nextBtn("ck.nxSched","#r5edit")}`;
+      sbox.querySelector(".foNext").onclick=()=>{ R5.msg=""; R5.msgCls=""; };
       return;
     }
     if(R5.msgCls==="err"){
@@ -5616,4 +5615,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612082330 -->
+<!-- build 202612081955 -->
