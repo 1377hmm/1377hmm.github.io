@@ -5235,6 +5235,18 @@ function apGate(page,force){ const k=AP_PAGE[page], sec=document.getElementById(
   if(!c){ c=document.createElement("div"); c.className="card apOffCard"; const tr=sec.querySelector(".titleRow"); tr.insertAdjacentElement("afterend",c); }
   const d=new Date(w.s), md=(d.getUTCMonth()+1)+"/"+d.getUTCDate();
   c.innerHTML=`<div class="aoT">🔒 ${esc(t("home.apClosed"))}</div>${w.s?`<div class="aoS">${esc(t("home.starts").replace("{d}",md))}</div>`:""}`; }
+// 화면 자동 갱신: 열어 둔 홈·R5 홈의 신청 가능/마감·D-day·단계 상태를 시간에 맞게 다시 계산 (데이터는 새로 받지 않음, 신청서는 건드리지 않음)
+const AUTO_SIG={};
+function autoSig(){ let w=""; try{ w=Object.values(apWins()).map(x=>x.open?1:0).join(""); }catch(e){} return todayUtcMs()+"|"+w+"|"+Math.floor(Date.now()/3600000); }
+function autoRefresh(){ if(document.hidden) return; const p=currentPage(); if(p!=="home"&&p!=="r5") return;
+  const sig=autoSig(); if(AUTO_SIG[p]===undefined){ AUTO_SIG[p]=sig; return; } if(AUTO_SIG[p]===sig) return; AUTO_SIG[p]=sig;
+  const y=window.scrollY;
+  if(p==="home") renderHome();
+  else { const box=document.getElementById("r5Box"); if(box&&R5.me&&R5H.st) r5HomeRender(box,true); }
+  window.scrollTo(0,y); }
+setInterval(autoRefresh,60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) autoRefresh(); });
+window.addEventListener("focus",autoRefresh);
 function renderHome(){
   const box = document.getElementById("homeBox"); if(!box) return;
   const today=todayUtcMs(), md=x=>{ const d=new Date(x); return (d.getUTCMonth()+1)+"/"+d.getUTCDate(); }, wd=x=>fmtDay(x,{weekday:"short"});
@@ -5285,8 +5297,8 @@ async function r5StLoad(){
   try{ const j=await r5Call({type:"r5_status", token:R5.token}); if(j.ok) R5H.st=j; else if(j.error==="r5_auth"){ R5H.loading=false; r5Clear(); renderR5(); return; } }catch(e){}
   R5H.loading=false; if(currentPage()==="r5") renderR5();
 }
-function r5HomeRender(box){
-  if(!R5H.loading&&(!R5H.st||Date.now()-(R5H.at||0)>5000)){ R5H.at=Date.now(); r5StLoad(); }
+function r5HomeRender(box,noLoad){
+  if(!noLoad&&!R5H.loading&&(!R5H.st||Date.now()-(R5H.at||0)>5000)){ R5H.at=Date.now(); r5StLoad(); }
   const S=R5H.st, D=DAY_MS, today=todayUtcMs(), now=Date.now();
   const ms=v=>v?Date.parse(v+"T00:00:00Z"):0;
   const N=S?ms(S.svsN):Date.parse(svsNext()+"T00:00:00Z"), P=S?ms(S.svsP):0, F=S?ms(S.svsF):0, DE=deNextMs();
@@ -6150,4 +6162,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612093300 -->
+<!-- build 202612093400 -->
