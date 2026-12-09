@@ -3115,7 +3115,7 @@ const MAP_CASTLE=[597,597];
 const MAP_SH={1:[597,800],2:[400,597],3:[597,400],4:[800,597]};
 const MAP_FT={1:[237,828],2:[237,606],3:[237,348],4:[366,237],5:[588,237],6:[846,237],7:[957,348],8:[957,606],9:[957,828],10:[846,957],11:[606,957],12:[366,957]};
 const mapXY=([X,Y])=>[662+(X-Y)/1199*650, 912-(X+Y)/1199*450];
-const MAP_AL=[["SSS",766,452,"#e5484d"],["M90",767,701,"#3e7bfa"],["SUS",440,632,"#12a594"],["IMM",605,764,"#8e4ec6"],["NYX",371,518,"#f76b15","down"],["AcK",727,765,"#d6409f","l"]];
+const MAP_AL=[["SSS",766,452,"#e5484d"],["M90",767,701,"#3e7bfa"],["SUS",440,632,"#12a594"],["IMM",605,764,"#8e4ec6"],["NYX",371,518,"#f76b15","down"],["AcK",727,765,"#d6409f","l"],["NRD",547,476,"#a18072"]];
 function foMapSvg(){
   // 아이콘마다 따로 배치: 위치는 지도 비율(%)로, 크기는 화면에 맞춰 자동으로 (작은 화면에서도 글자가 읽히게)
   const VX=166, VY=86, VW=992, VH=752, C=mapXY(MAP_CASTLE);
@@ -3138,7 +3138,7 @@ const PHASE1_MS=Date.UTC(2026,10,27); // 1페이즈 시작 금요일 (가정)
 const PLAN_COLORS=["#e5484d","#3e7bfa","#12a594","#8e4ec6","#f76b15","#d6409f","#0090ff","#a18072","#5b5bd6","#e5a000"];
 function foWeeks(svs){ const s=Date.parse(svs+"T00:00:00Z");
   return [0,1,2,3].map(i=>{ const ms=s+(6+7*i)*DAY_MS, k=Math.floor((ms-PHASE1_MS)/(7*DAY_MS)); return {ms, phase:((k%8)+8)%8+1}; }); }
-const FIXED_SUBS={NYX:["ASS"]}; // 정해진 부맹
+const FIXED_SUBS={NYX:["ASS"],NRD:["nrd"]}; // 정해진 부맹
 const BUFF_DEFAULT="M90, SSS, SUS"; // 전투 버프 받는 연맹 (기본값)
 const foBuffList=()=>String((FO.hold&&FO.hold.BUFF)||BUFF_DEFAULT).split(/[\s,]+/).filter(x=>x&&x!=="-");
 function foPlan(rows, hold, weeks){
@@ -3736,7 +3736,7 @@ function apRender(){
   const isEx=id=>Object.prototype.hasOwnProperty.call(APP.ex,id)?APP.ex[id]:!!ex0[id], ex=new Proxy({},{get:(_,id)=>isEx(id)});
   const q=AP.q.trim().toLowerCase();
   // 정해진 연맹 순서 (본맹 바로 뒤에 그 부맹) → 그 외 연맹은 이름순
-  const APP_ORDER=["M90","SSS","SUS","IMM","NYX","AcK"];
+  const APP_ORDER=["M90","SSS","SUS","IMM","NYX","NRD","AcK"];
   const grp=(FO.data&&FO.data.groups)||[], ord={};
   APP_ORDER.forEach((tg,i)=>{ ord[tg]=[i,0]; const g=grp.find(x=>x.tag===tg); (g&&g.subs||[]).forEach((s,j)=>{ ord[s.tag]=[i,j+1]; }); });
   // 고정 부맹 (순위 데이터가 없어도 본맹 뒤에 붙음)
@@ -6166,4 +6166,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612093600 -->
+<!-- build 202612093700 -->
