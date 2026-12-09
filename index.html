@@ -2182,7 +2182,7 @@ function toPayload(d){
   const p = {type:"survey", lang, state:String(d.state||""), alliance:d.alliance, name:d.name, gameId:d.gameId, furnace:d.furnace||"",
     wantMon: has("construction")?"yes":"no", wantTue: has("research")?"yes":"no", wantThu: has("training")?"yes":"no",
     genSpeedups:d.genSpeedups, genUse: POSINFO.filter(x=>has(x.pos)).map(x=>x.gen),
-    times:(d.times||[]).map(Number), comments:d.comments||"", warn:d.warn||[]};
+    times:(d.times||[]).map(Number), comments:d.comments||"", warn:d.warn||[], ai:d.ai||""};
   if(has("construction")){ p.fireCrystals=d.fireCrystals; p.refinedCon=d.refined; p.conSpeedups=d.conSpeedups; }
   if(has("research")){ p.shards=d.shards; p.refinedRes=d.refined; p.resSpeedups=d.resSpeedups; }
   if(has("training")){ p.traSpeedups=d.traSpeedups; }
@@ -2438,7 +2438,7 @@ function wirePhoto(box){
       if(!j.ok&&j.error!=="ocr_parse"){ bad.textContent = t(ocrErrKey(j.error)); bad.style.display="block"; return; }
       if(!j.ok){ base.warn=[]; base.state=""; openReview(box, base, {}); return; }
       base.state = st || "";
-      base.warn = warn||[]; base.readState = st||"";
+      base.warn = warn||[]; base.readState = st||""; base.ai = j.ai||"";
       openReview(box, base, j.data);
     }catch(err){ bad.textContent=t("photo.busy"); bad.style.display="block"; }
     finally{ btn.disabled=false; btn.textContent=t("svs.submit"); }
@@ -2644,7 +2644,7 @@ async function psRead(){
     if(PSC.warnMain||PSC.warnAlt){ PSC.busy=false; psRenderPhoto(); const x=document.querySelector("#psBox .rkWarn"); x&&x.scrollIntoView({behavior:"smooth",block:"center"}); return; }
     const o=m.data||{};
     PSC.busy=false; psRenderPhoto();
-    psReview({alliance:o.alliance||"", name:o.name||"", gameId:o.gameId||"", score:o.score==null?"":String(o.score), alts, scoreName:o.scoreName||"", state:o.state||"", warn:PSC.warn}, "photo");
+    psReview({alliance:o.alliance||"", name:o.name||"", gameId:o.gameId||"", score:o.score==null?"":String(o.score), alts, scoreName:o.scoreName||"", state:o.state||"", warn:PSC.warn, ai:[m].concat(ar).some(x=>x&&x.ai==="sonnet")?"sonnet":""}, "photo");
   }catch(e){ PSC.busy=false; PSC.err=t(e.message==="limit"?"photo.limit":"photo.busy"); psRenderPhoto(); }
 }
 // 확인 팝업 (사진: 읽은 값을 고칠 수 있게 / 직접 입력: 요약표) → 제출
@@ -2689,7 +2689,7 @@ function psReview(d, via){
         card.querySelectorAll("[data-alt]").forEach(r=>{ const a=d.alts[+r.dataset.alt]; mark(r.querySelector("[data-an]"),!!a.name); mark(r.querySelector("[data-as]"),!!a.score); });
         const rb=card.querySelector("#rvBad"); rb.textContent=t(d.state&&d.state!=="1377"?"photo.otherT":"form.badFix"); rb.style.display=bad?"block":"none"; if(bad) return; }
       const b=card.querySelector("#rvOk"); b.disabled=true; b.innerHTML=`<span class="spin sm"></span>${esc(t("form.sending"))}`;
-      try{ const j=await psCall({type:"pscore",via,lang,alliance:d.alliance.replace(/^\[|\]$/g,""),name:d.name,gameId:d.gameId,score:d.score,alts:d.alts,warn:d.warn||[]}); if(!j.ok) throw new Error(j.error||"fail");
+      try{ const j=await psCall({type:"pscore",via,lang,alliance:d.alliance.replace(/^\[|\]$/g,""),name:d.name,gameId:d.gameId,score:d.score,alts:d.alts,warn:d.warn||[],ai:d.ai||""}); if(!j.ok) throw new Error(j.error||"fail");
         ov.remove(); psDone(via,d); }
       catch(e){ if(String(e&&e.message)==="closed"){ ov.remove(); apGate(currentPage(),true); window.scrollTo(0,0); return; } b.disabled=false; b.textContent=t(editable?"photo.submit":"confirm.ok"); const m=card.querySelector("#rvBad"); m.textContent=t("form.fail"); m.style.display="block"; }
     };
@@ -2853,14 +2853,14 @@ async function deRead(f){
     const miss=DEC.need.filter(k=>!DEC.fl[k]);
     if(miss.length){ DEC.fileErr=true; DEC.err=""; deRender(); document.querySelector("[data-deflslot].bad")?.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   }
-  DEC.busy=true; DEC.err=""; DEC.fileErr=false; DEC.warnProf=DEC.warnTroops=null; DEC.flBad=[]; if(!flame){ DEC.data=null; DEC.warn=[]; } deRender();
+  DEC.busy=true; DEC.err=""; DEC.fileErr=false; DEC.warnProf=DEC.warnTroops=null; DEC.flBad=[]; if(!flame){ DEC.data=null; DEC.warn=[]; DEC.ai=""; } deRender();
   if(flame&&DEC.data) return deReadFlame();
   try{
     const fls=flame?DEC.need.map(k=>DEC.fl[k]):[];
     const images=await Promise.all(DEC.main.concat(fls).map(x=>fileToB64(x.file)));
     const j=await psCall({type:"de_ocr",images});
     DEC.busy=false;
-    if(j.data){ DEC.data=j.data; DEC.warn=Array.isArray(j.warn)?j.warn:[]; }
+    if(j.data){ DEC.data=j.data; DEC.warn=Array.isArray(j.warn)?j.warn:[]; DEC.ai=j.ai||""; }
     if(j.error==="other_state"||j.error==="not_own"||j.error==="no_state"){ DEC.warnProf=j.error; DEC.stage="main"; }
     else if(j.error==="troops_bad"||j.error==="troops_tab"){ DEC.warnTroops=j.error; DEC.stage="main"; }
     else if(j.error==="flame"){
@@ -2881,6 +2881,7 @@ async function deRead(f){
 async function deReadFlame(){
   let j=null;
   try{ const images=await Promise.all(DEC.need.map(k=>fileToB64(DEC.fl[k].file))); j=await psCall({type:"de_flame",images,need:DEC.need}); }catch(e){ j=null; }
+  if(j&&j.ai==="sonnet") DEC.ai="sonnet";
   DEC.busy=false;
   const d=JSON.parse(JSON.stringify(DEC.data)), fl=(j&&j.ok&&Array.isArray(j.flame))?j.flame:[], wrong=[];
   let miss=false;
@@ -2977,7 +2978,7 @@ function deReview(d,via,o){
       card.querySelectorAll("select:not([data-opt])").forEach(el=>{ const ok=el.value!==""; el.parentElement.classList.toggle("missing",!ok); if(!ok) bad=true; });
       const db=card.querySelector("#deBad"); db.textContent=t(d.state&&d.state!=="1377"?"photo.otherT":"form.badFix"); db.style.display=bad?"block":"none"; if(bad) return;
       const b=card.querySelector("#deOk"); b.disabled=true; b.innerHTML=`<span class="spin sm"></span>${esc(t("form.sending"))}`;
-      try{ const j=await psCall({type:"de_apply",lang,via:via==="manual"?"manual":"photo",alliance:d.alliance,name:d.name,gameId:d.gameId,troops:d.troops,time:d.time,voice:d.voice,role:d.role,rally:(d.role||[]).includes("leader")?String(d.rally||"0"):"",gems:d.gems,heal:d.heal,comments:d.comments||"",warn:(o&&o.warn)||[],skipFlame:!!(o&&o.skip)}); if(!j.ok) throw new Error(j.error||"fail");
+      try{ const j=await psCall({type:"de_apply",lang,via:via==="manual"?"manual":"photo",alliance:d.alliance,name:d.name,gameId:d.gameId,troops:d.troops,time:d.time,voice:d.voice,role:d.role,rally:(d.role||[]).includes("leader")?String(d.rally||"0"):"",gems:d.gems,heal:d.heal,comments:d.comments||"",warn:(o&&o.warn)||[],skipFlame:!!(o&&o.skip),ai:via==="manual"?"":(DEC.ai||"")}); if(!j.ok) throw new Error(j.error||"fail");
         ov.remove(); deDone(d,via); }
       catch(e){ if(String(e&&e.message)==="closed"){ ov.remove(); apGate(currentPage(),true); window.scrollTo(0,0); return; } b.disabled=false; b.textContent=t("photo.submit"); const m=card.querySelector("#deBad"); m.textContent=t("form.fail"); m.style.display="block"; }
     };
@@ -2991,7 +2992,7 @@ function deDone(d,via){
   box.innerHTML=`<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("de.doneP"))}</p>
     <table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="deAgain">${esc(t("svs.again"))}</button><button class="btn primary" id="deHome">${esc(t("svs.toHome"))}</button></div></div>`;
-  const reset=()=>{ delete box.dataset.done; if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.stage="main"; DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.warn=[]; DEC.data=null; DEC.err=""; deRender(); };
+  const reset=()=>{ delete box.dataset.done; if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.stage="main"; DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.warn=[]; DEC.data=null; DEC.ai=""; DEC.err=""; deRender(); };
   box.querySelector("#deAgain").onclick=reset; box.querySelector("#deHome").onclick=()=>{ reset(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -6225,4 +6226,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612100005 -->
+<!-- build 202612100020 -->
