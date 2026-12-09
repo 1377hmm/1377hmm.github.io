@@ -954,6 +954,8 @@
   .contacts span{color:var(--muted);font-size:14px}
 .page.apOff .titleRow,.page.apOff .redo,.page.apOff .card.info,.page.apOff #phoBox,.page.apOff #manBox,.page.apOff #psBox,.page.apOff #psmBox,.page.apOff #deBox,.page.apOff #demBox{display:none}
 .apOffCard{text-align:center;padding:26px 16px}.apOffCard .aoT{font-size:18px;font-weight:700}.apOffCard .aoS{margin-top:6px;color:var(--muted);font-size:14px}
+.fpSw{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.fpSw b{min-width:26px;text-align:left;font-size:12px;color:var(--muted)}.fpSwT{position:relative;width:34px;height:20px;border-radius:999px;background:var(--line2);transition:background .15s}.fpSwT i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}.fpSw.on .fpSwT{background:var(--accent)}.fpSw.on .fpSwT i{left:16px}.fpSw.on b{color:var(--accent)}
+.fpRwW{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.fpRwW>.rwI{width:18px;height:18px;border-radius:4px;margin:0;flex:none}.fpRwW>.rwE{font-size:14px;line-height:18px;flex:none}.fpRwW>.rwX{display:inline-block;visibility:hidden}
 .fpRwC{gap:4px;font-size:11px;font-weight:700;color:var(--text2);white-space:nowrap}.fpRwC .rwI{width:18px;height:18px;border-radius:4px;margin:0}
 .fpMode button{min-width:0;padding:6px 12px;font-size:13px}
 .rwTabs{margin:4px 0 10px}.rwTabs .rwSeg{display:inline-flex}.rwMini{min-width:0;padding:2px 7px}.rwAll th,.rwAll td{padding-left:6px;padding-right:6px}
@@ -3527,7 +3529,7 @@ function foRender(){
     const known=new Set(["377","SIM"]); rows.forEach(r=>{ known.add(r.tag); (r.subs||[]).forEach(x=>known.add(x.tag)); (FIXED_SUBS[r.tag]||[]).forEach(x=>known.add(x)); });
     const HELP=["377","SIM"];
     const sel=(b,w)=>{ const o=by2[b][w], g=g2[b][w]||"", v=o&&HELP.includes(o)?(g&&g!==o?`${o} (${g})`:o):(o||g); const miss=o&&HELP.includes(o)&&(!g||g===o);
-      return `<input class="peIn ${foBuffCls(sc,b,w)}${isNew[b][w]?" nw":""}${bad[b+"_"+w]?" bad":""}${miss?" bad":(o?!known.has(o):g&&!known.has(g))?" unk":""}" data-b="${b}" data-w="${w}" value="${esc(v)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`; };
+      return `<span class="fpRwW">${foRwI(sc,b,w)}<input class="peIn ${foBuffCls(sc,b,w)}${isNew[b][w]?" nw":""}${bad[b+"_"+w]?" bad":""}${miss?" bad":(o?!known.has(o):g&&!known.has(g))?" unk":""}" data-b="${b}" data-w="${w}" value="${esc(v)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></span>`; };
     const anyBy=FO_BLD.some(b=>by2[b].some(Boolean));
     const card=`<div class="card plRes"><h3 class="plSchedT">🏯 ${esc(t("plan.schedT"))}</h3><p class="help" style="margin:-4px 0 10px">${esc(t("pe.desc"))}</p>${foGridHtml(sc2,{cell:sel,noLegend:true,prev:foPrevCol(sc)})}
       <p class="help plLegend plLegendT">${foBuffLegend()}${esc(t("plan.blueNote")).replace("{blue}",`<span class="plTxt nw">${esc(t("plan.blue"))}</span>`)}${anyBy?` · ${esc(t("plan.byNote"))}`:""}</p>
@@ -3569,6 +3571,7 @@ ${ruleHtml(sc2,rowsX)}</div>
 const foBuffCls=(sc,b,w)=>b[0]==="F"&&sc.weeks&&sc.weeks[w]?(BUFF_CLS[ftRew(b,sc.weeks[w].phase)]||""):"";
 function foCell(sc,b,w){ const tg=sc.grid[b]&&sc.grid[b][w], bc=foBuffCls(sc,b,w); const wrap=h=>bc?`<span class="plBox ${bc}">${h}</span>`:h; if(!tg) return wrap(`<span class="plEmpty">—</span>`); const nw=sc.isNew&&sc.isNew[b]&&sc.isNew[b][w], by=sc.by&&sc.by[b]&&sc.by[b][w]||"";
   return wrap(`<span class="plTxt${nw?" nw":""}">${by?`${esc(by)} (${esc(tg)})`:esc(tg)}</span>`); }
+const foRwI=(sc,b,w)=>{ const wk=sc.weeks[w], k=wk?(b[0]==="S"?shRew(b,wk.phase):ftRew(b,wk.phase)):""; return k?rwIcon(k):`<span class="rwI rwX"></span>`; };
 const foBuffLegend=()=>`<span class="plBL">${["H","D","P"].map(k=>`<span class="plBox ${BUFF_CLS[k]}">${rwIcon(k)}${esc(rwName(k))}</span>`).join("")}</span>`;
 const foMd=ms=>{ const x=new Date(ms); return (x.getUTCMonth()+1)+"/"+x.getUTCDate(); };
 // 주차별 복사 글: 날짜 · 페이즈, 건물별 한 줄 (새로 등록 표시)
@@ -3637,12 +3640,12 @@ async function fortLoad(){
   fortRender();
 }
 // R: R5 공지 확인하기에서 쓸 때 {box, sc, svs, extra} — 일반 탭과 같은 화면 + 연맹/보상 보기 전환
-const FPV={mode:"al"};
+const FPV={rw:false};
 function fortRender(R){
   const box=R?R.box:document.getElementById("fortBox"); if(!box) return;
   if(!R&&FP.state==="idle"){ fortLoad(); return; }
   const fpv=!R&&FP.showPrev&&FP.data&&FP.data.notYet&&FP.data.prev, sc=R?R.sc:fpv?fpv.sched:FP.data&&FP.data.sched, fsvs=R?R.svs:fpv?fpv.svs:FP.data&&FP.data.svs;
-  const rwMode=!!R&&FPV.mode==="rw";
+  const rwMode=false, r5Cell=(b,w)=>`<span class="fpRwW">${foRwI(sc,b,w)}${foCell(sc,b,w)}</span>`;
   const rwCell=(b,w)=>{ const wk=sc.weeks[w], k=wk?(b[0]==="S"?shRew(b,wk.phase):ftRew(b,wk.phase)):"", bc=foBuffCls(sc,b,w); return k?`<span class="plBox fpRwC${bc?" "+bc:""}">${rwIcon(k)}<small>${esc(rwName(k))}</small></span>`:`<span class="plEmpty">—</span>`; };
   const colOf=tg=>{ const a=MAP_AL.find(x=>x[0]===tg); if(a) return a[3]; let h=0; for(const c of String(tg)) h=(h*31+c.charCodeAt(0))>>>0; return PLAN_COLORS[h%PLAN_COLORS.length]; };
   const chip=(tg,nw)=>tg?`<span class="plTxt${nw?" nw":""}">${esc(tg)}</span>`:`<span class="plEmpty">—</span>`;
@@ -3666,11 +3669,11 @@ function fortRender(R){
       <div class="fpHead"><h2 class="secT">${esc(t("plan.countsT"))}</h2><button type="button" class="plCopy" data-fpcnt>📋 ${esc(t("res.copy"))}</button></div>
       <div class="card"><div class="swipe"><table class="arTbl foTbl plSumTbl"><thead><tr><th>${esc(t("rk.colTag"))}</th><th>${esc(t("fo.colSH"))}</th><th>${esc(t("fo.colFT"))}</th></tr></thead>
         <tbody>${cl.map(([tg,x])=>`<tr><td><b>${esc(tg)}</b></td><td class="num">${x.sh}</td><td class="num">${x.ft}</td></tr>`).join("")}</tbody></table></div></div>
-      ${R?`<div class="fpHead" style="margin-top:22px"><h2 class="secT">${esc(t("fo.schedT"))}</h2><div class="rwSeg fpMode" role="group">${["al","rw"].map(m=>`<button type="button" data-fpm="${m}" class="${FPV.mode===m?"on":""}" aria-pressed="${FPV.mode===m}">${m==="al"?"🤝 ":"🎁 "}${esc(t(m==="al"?"home.fpAl":"home.fpRw"))}</button>`).join("")}</div></div>`:`<h2 class="secT" style="margin-top:22px">${esc(t("fo.schedT"))}</h2>`}<div class="card fpGrid${rwMode?" fpRwMode":""}">${foGridHtml(sc,rwMode?{noLegend:true,cell:rwCell}:{copy:true,noLegend:true})}<p class="help plLegend plLegendT"><span class="fpBuffRow">${foBuffLegend()}<button type="button" class="plCopy" data-fpbuff>📋 ${esc(t("res.copy"))}</button></span>${rwMode?"":`<br>${esc(t("plan.blueNote")).replace("{blue}",`<span class="plTxt nw">${esc(t("plan.blue"))}</span>`)}${FO_BLD.some(b=>(sc.by&&sc.by[b]||[]).some(Boolean))?` · ${esc(t("plan.byNote"))}`:""}`}</p></div>${R&&R.extra||""}`
+      ${R?`<div class="fpHead" style="margin-top:22px"><h2 class="secT">${esc(t("fo.schedT"))}</h2><button type="button" class="fpSw${FPV.rw?" on":""}" data-fprw role="switch" aria-checked="${FPV.rw}">🎁 ${esc(t("home.fpRw"))}<span class="fpSwT"><i></i></span></button></div>`:`<h2 class="secT" style="margin-top:22px">${esc(t("fo.schedT"))}</h2>`}<div class="card fpGrid${rwMode?" fpRwMode":""}">${foGridHtml(sc,R&&FPV.rw?{copy:true,noLegend:true,cell:r5Cell}:{copy:true,noLegend:true})}<p class="help plLegend plLegendT"><span class="fpBuffRow">${foBuffLegend()}<button type="button" class="plCopy" data-fpbuff>📋 ${esc(t("res.copy"))}</button></span>${rwMode?"":`<br>${esc(t("plan.blueNote")).replace("{blue}",`<span class="plTxt nw">${esc(t("plan.blue"))}</span>`)}${FO_BLD.some(b=>(sc.by&&sc.by[b]||[]).some(Boolean))?` · ${esc(t("plan.byNote"))}`:""}`}</p></div>${R&&R.extra||""}`
       :FP.data&&FP.data.svs?`<div class="card state notready"><div class="ic">🕒</div><h3>${esc(t("fo.pubNotT").replace("{date}",fmtDay(Date.parse(FP.data.svs+"T00:00:00Z"),{month:"long",day:"numeric"})))}</h3><p class="help" style="margin:0">${esc(t("rw.notReadyD"))}</p></div>`
       :`<div class="card state">${esc(t("fo.resSoon"))}</div>`}`;
   if(!R&&afBoth()){ box.innerHTML=""; arPaint("arBoxF",10); return; }
-  if(R){ box.querySelectorAll("[data-fpm]").forEach(b=>b.onclick=()=>{ FPV.mode=b.dataset.fpm; R.redraw(); }); if(R.bind) R.bind(box); }
+  if(R){ box.querySelectorAll("[data-fprw]").forEach(b=>b.onclick=()=>{ FPV.rw=!FPV.rw; R.redraw(); }); if(R.bind) R.bind(box); }
   const fpb=box.querySelector("#foPrev"); if(fpb) fpb.onclick=()=>{ FP.showPrev=true; fortRender(); };
   if(sc){ box.querySelectorAll("[data-fcopy]").forEach(btn=>btn.onclick=()=>copyText(wkText(+btn.dataset.fcopy))); const cb=box.querySelector("[data-fpcnt]"); if(cb) cb.onclick=()=>copyText(cntText());
     const bb=box.querySelector("[data-fpbuff]"); if(bb) bb.onclick=()=>copyText(buffText()); }
@@ -6135,4 +6138,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612092700 -->
+<!-- build 202612092800 -->
