@@ -3145,8 +3145,13 @@ function foPlan(rows, hold, weeks){
   const dist=(tg,b)=>{ const a=MAP_AL.find(x=>x[0]===tg), p=xy(b); return a?Math.hypot(a[1]-p[0],a[2]-p[1]):1000+parseInt(b.slice(2),10); };
   // 고정 부맹 (순위 데이터에 없어도 부맹으로 씀)
   const rows2=rows.map(r=>{ const fx=(FIXED_SUBS[r.tag]||[]).filter(tg=>!(r.subs||[]).some(s=>s.tag===tg)); return fx.length?Object.assign({},r,{subs:(r.subs||[]).concat(fx.map(tag=>({tag})))}):r; });
-  return foPlan2(rows2, hold, weeks, dist, {buff:foBuffList()});
+  return foPlan2(rows2, hold, weeks, dist, {buff:foBuffList(), prior:foPriorWeeks(hold, weeks)});
 }
+// 페이즈 1~8 한 바퀴 버프 균등용: 이번 달 앞의 주별 주인 (보유 현황 = 직전 주, 지난 달들 스케줄)
+function foPriorWeeks(hold, weeks){ const out=[], add=(ms,vals)=>{ if(!ms||out.some(p=>p.ms===ms)) return; const k=Math.floor((ms-PHASE1_MS)/(7*DAY_MS)); out.push({ms, phase:((k%8)+8)%8+1, vals:vals||{}}); };
+  if(weeks&&weeks[0]) add(weeks[0].ms-7*DAY_MS, hold);
+  ((FO.fort&&FO.fort.prev&&FO.fort.prev.hist)||[]).forEach(h=>{ (h.weeks||[]).forEach((wk,w)=>{ const v={}; Object.keys(h.grid||{}).forEach(b=>{ const g=(h.grid[b]||[])[w], o=h.by&&h.by[b]&&h.by[b][w]; if(g) v[b]=g+(o?":"+o:""); }); add(wk.ms, v); }); if(h.weeks&&h.weeks[0]&&h.hold) add(h.weeks[0].ms-7*DAY_MS, h.hold); });
+  return out; }
 /* 요새 보상 (페이즈 1~8). H/D/P = 전투 버프(Health·Damage·Deployment), PS 펫돌, SP 가속, AT 고급 텔레포트, HX 영웅 장비 경험치, SD 조각 */
 const FT_REW={FT1:["SD","H","SP","AT","PS","H","SP","HX"],FT2:["AT","SD","H","HX","HX","PS","H","SP"],FT3:["SP","AT","SD","H","SP","HX","PS","H"],FT4:["H","SP","AT","PS","AT","SP","HX","PS"],
   FT5:["SD","D","SP","HX","PS","D","SP","HX"],FT6:["AT","SD","D","SP","HX","PS","D","SP"],FT7:["SP","AT","SD","AT","SP","HX","PS","D"],FT8:["D","SP","AT","PS","AT","SP","HX","PS"],
@@ -3327,14 +3332,20 @@ function foPlan2(rows, hold, weeks, dist, opts){
   bList.forEach((tg,i)=>{ bTarget[tg]=Math.floor(buffTot/Math.max(1,bList.length))+(i<buffTot%Math.max(1,bList.length)?1:0); });
   const otherTot={}; FT_OTHER.forEach(k=>{ otherTot[k]=0; }); B.ft.forEach(b=>weeks.forEach((wk,w)=>{ const rw=ftRew(b,wk.phase); if(rw in otherTot&&FG[b][w]) otherTot[rw]++; }));
   const valTot=FT_OTHER.reduce((a,k)=>a+FT_IMP[k]*otherTot[k],0);
+  // 페이즈 1~8 한 바퀴(고정): 버프 종류를 연맹마다 최대한 고르게, 바퀴가 끝나는 달엔 종류별 최소 1개
+  const cyOf=ms=>Math.floor(Math.floor((ms-PHASE1_MS)/(7*DAY_MS))/8), wcy=weeks.map(wk=>cyOf(wk.ms)), cyA={}, cyP={}, cyDone={};
+  wcy.forEach((cy,w)=>{ if(!cyA[cy]){ cyA[cy]={H:0,D:0,P:0}; cyP[cy]={}; cyDone[cy]=false; } if(weeks[w].phase===8) cyDone[cy]=true; B.ft.forEach(b=>{ const rw=ftRew(b,weeks[w].phase); if(FT_BUFF.includes(rw)&&FG[b][w]) cyA[cy][rw]++; }); });
+  (opts.prior||[]).forEach(e=>{ const cy=cyOf(e.ms); if(!cyA[cy]||e.ms>=weeks[0].ms) return; B.ft.forEach(b=>{ const rw=ftRew(b,e.phase); if(!FT_BUFF.includes(rw)) return; cyA[cy][rw]++; const v=e.vals[b]; if(!v) return; const [tg,o]=String(v).split(":"), g=own[tg]||tg; if(!buffSet.has(g)||HELPERS.includes(o)) return; (cyP[cy][g]=cyP[cy][g]||{H:0,D:0,P:0})[rw]++; }); });
   const cost=(G)=>{ const o=ownPass(G); if(!o.ok) return 1e15;
-    let c=2e3*o.regs+2e4*o.subUse; const bc={}, oc={};
+    let c=2e3*o.regs+2e4*o.subUse; const bc={}, oc={}, bcc={};
     for(const b of B.ft) for(let w=0;w<W;w++){ const g=G[b][w]; if(!g) continue; const rw=ftRew(b,weeks[w].phase);
-      if(FT_BUFF.includes(rw)){ if(o.by[b][w]) c+=1e7; if(!buffSet.has(g)) c+=1e6; else { bc[g]=bc[g]||{H:0,D:0,P:0}; bc[g][rw]++; } }
+      if(FT_BUFF.includes(rw)){ if(o.by[b][w]) c+=1e7; if(!buffSet.has(g)) c+=1e6; else { bc[g]=bc[g]||{H:0,D:0,P:0}; bc[g][rw]++; if(!o.by[b][w]){ const q=bcc[wcy[w]]=bcc[wcy[w]]||{}; (q[g]=q[g]||{H:0,D:0,P:0})[rw]++; } } }
       else if(rw){ oc[g]=oc[g]||{}; oc[g][rw]=(oc[g][rw]||0)+1; }
       c+=0.5*dist(g,b)/W; }
     bList.forEach(tg=>{ const x=bc[tg]||{H:0,D:0,P:0}, n=x.H+x.D+x.P; c+=1e5*Math.pow(n-bTarget[tg],2);
       FT_BUFF.forEach(k=>{ c+=3e4*Math.pow(x[k]-(buffTot?n*avail[k]/buffTot:0),2); }); });
+    Object.keys(cyA).forEach(cy=>bList.forEach(tg=>{ const p=cyP[cy][tg]||{}, x=(bcc[cy]&&bcc[cy][tg])||{};
+      FT_BUFF.forEach(k=>{ const v=(p[k]||0)+(x[k]||0); c+=3e4*Math.pow(v-cyA[cy][k]/bList.length,2); if(cyDone[cy]&&v<1&&cyA[cy][k]>=bList.length) c+=1e8; }); }));
     ftG.forEach(r=>{ const x=oc[r.tag]||{}; let v=0; FT_OTHER.forEach(k=>{ c+=15*FT_IMP[k]*FT_IMP[k]*Math.pow((x[k]||0)-otherTot[k]*score[r.tag]/sSum,2); v+=FT_IMP[k]*(x[k]||0); });
       c+=10*Math.pow(v-valTot*score[r.tag]/sSum,2); });
     return c; };
@@ -6138,4 +6149,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612092800 -->
+<!-- build 202612092900 -->
