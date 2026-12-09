@@ -4808,8 +4808,9 @@ function rewTableRender(box, d, withId){
       <div class="swipe"><table>${head(false)}<tbody>${list.map(r=>tr(r)).join("")}</tbody></table></div></div>`;
   const all=rows.slice().sort((a,b)=>(+a.rank||0)-(+b.rank||0));
   const mini=k=>k?`<span class="rwBadge rw${k} rwMini">${k[0]}</span>`:`<span class="help">—</span>`;
-  const rkBlock=`<div class="card block"><div class="block-head"><h3>🏅 ${esc(t("home.rwRk"))} <small class="help">${esc(t("r5.people").replace("{n}",all.length))}</small></h3><span class="rwCpW">${(()=>{ const als=[...new Set(all.map(r=>r.alliance||"-"))]; if(RWV.al&&!als.includes(RWV.al)) RWV.al=""; return `<select class="rwAlSel" data-rwal aria-label="${esc(t("home.rwAllAl"))}"><option value="">${esc(t("home.rwAllAl"))}</option>${als.map(a=>`<option value="${esc(a)}"${RWV.al===a?" selected":""}>${esc(a)}</option>`).join("")}</select>`; })()}<button class="btn ghost small" data-rwall>📋 ${esc(t("res.copy"))}</button></span></div>
-      <div class="swipe"><table class="rwAll">${head(true)}<tbody>${all.map(r=>tr(r,`<td>${mini(r.reward)}</td>`)).join("")}</tbody></table></div></div>`;
+  const rwAls=[...new Set(all.map(r=>r.alliance||"-"))]; if(RWV.al&&!rwAls.includes(RWV.al)) RWV.al=""; const shown=RWV.al?all.filter(r=>(r.alliance||"-")===RWV.al):all;
+  const rkBlock=`<div class="card block"><div class="block-head"><h3>🏅 ${esc(t("home.rwRk"))} <small class="help">${esc(t("r5.people").replace("{n}",shown.length))}</small></h3><span class="rwCpW">${(()=>{ const als=rwAls; return `<select class="rwAlSel" data-rwal aria-label="${esc(t("home.rwAllAl"))}"><option value="">${esc(t("home.rwAllAl"))}</option>${als.map(a=>`<option value="${esc(a)}"${RWV.al===a?" selected":""}>${esc(a)}</option>`).join("")}</select>`; })()}<button class="btn ghost small" data-rwall>📋 ${esc(t("res.copy"))}</button></span></div>
+      <div class="swipe"><table class="rwAll">${head(true)}<tbody>${shown.map(r=>tr(r,`<td>${mini(r.reward)}</td>`)).join("")}</tbody></table></div></div>`;
   const found=q?all.filter(hit):[];
   const cards=q?(found.length?found.slice(0,3).map(r=>`<div class="card rwFound"><div><div class="help" style="margin:0">${esc(r.name)} · ${esc(r.alliance||"-")}</div><b class="rwFoundN">${esc(t("pl.rankN").replace("{n}",r.rank))}</b>${r.reward?` <span class="rwBadge rw${r.reward}">${r.reward}</span>`:""}</div><div style="text-align:right"><div class="help" style="margin:0">${esc(t("rk.colPts"))}</div><b>${rkFmt(r.total)}</b></div></div>`).join("")+(found.length>3?`<p class="help" style="margin:0 0 10px">${esc(t("r5.more").replace("{n}",found.length-3))}</p>`:""):`<p class="help" style="margin:0 0 12px">${esc(t("home.rwNone"))}</p>`):"";
   const tabs=`<div class="rwTabs"><div class="rwSeg">${["rw","rk"].map(k=>`<button type="button" data-rwtab="${k}" class="${RWV.tab===k?"on":""}" aria-pressed="${RWV.tab===k}">${k==="rw"?"🎁 ":"🏅 "}${esc(t(k==="rw"?"home.rwRw":"home.rwRk"))}</button>`).join("")}</div></div>
@@ -4818,7 +4819,7 @@ function rewTableRender(box, d, withId){
   box.innerHTML=(withId?`<p class="help" style="margin:0 0 10px">👆 ${esc(t("home.rpTap"))}</p>`:"")+(d.status==="NONE"?`<div class="card state" style="margin-bottom:14px">${esc(t("rw.noneNote"))}</div>`:"")+meta+tabs+body;
   box.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>copyText(b.dataset.cp));
   box.querySelectorAll("[data-rwcopy]").forEach(b=>b.onclick=()=>{ const [k,list]=groups[+b.dataset.rwcopy]; copyText(`${k}: ${list.map(r=>r.name).join(", ")}`); });
-  const ca=box.querySelector("[data-rwall]"); const sl=box.querySelector("[data-rwal]"); if(sl) sl.onchange=()=>{ RWV.al=sl.value; }; if(ca) ca.onclick=()=>copyText(all.filter(r=>!RWV.al||(r.alliance||"-")===RWV.al).map(r=>`${r.rank} ${r.alliance||"-"} ${r.name} ${rkFmt(r.total)}`).join("\n"));
+  const ca=box.querySelector("[data-rwall]"); const sl=box.querySelector("[data-rwal]"); if(sl) sl.onchange=()=>{ RWV.al=sl.value; rewTableRender(box,d,withId); }; if(ca) ca.onclick=()=>copyText(all.filter(r=>!RWV.al||(r.alliance||"-")===RWV.al).map(r=>`${r.rank} ${r.alliance||"-"} ${r.name} ${rkFmt(r.total)}`).join("\n"));
   box.querySelectorAll("[data-rwtab]").forEach(b=>b.onclick=()=>{ RWV.tab=b.dataset.rwtab; rewTableRender(box,d,withId); });
   const qi=box.querySelector("#rwSq"); if(qi) qi.oninput=()=>{ RWV.q=qi.value; const pos=qi.selectionStart; rewTableRender(box,d,withId); const n=box.querySelector("#rwSq"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } };
 }
@@ -6162,4 +6163,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612093400 -->
+<!-- build 202612093500 -->
