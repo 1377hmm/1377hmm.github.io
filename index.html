@@ -2903,19 +2903,19 @@ function deReview(d,via){
         <div class="${d.gameId?"":"missing"}"><label for="deI">${esc(t("svs.gameId"))}</label><input type="text" id="deI" inputmode="numeric" value="${esc(d.gameId||"")}"></div>
       </div>
       <h3 class="psSub">${esc(t("de.rvTroops"))}</h3>
-      <table class="deTr"><thead><tr><th></th><th>${esc(t("de.tier"))}</th><th>FC</th><th>${esc(t("de.ex"))}</th></tr></thead><tbody>${DE_T.map(k=>{ const x=d.troops[k]; return `<tr><td><b>${esc(t(DE_TK[k]))}</b></td><td>${sel(k,"tier",tiers,x.tier,tl)}</td><td>${sel(k,"fc",fcs,x.fc,v=>v?"FC"+v:"-")}</td><td>${x.tier===12?sel(k,"ex",[0,1,2,3],x.ex,v=>"Lv."+v):`<span class="help">-</span>`}</td></tr>`; }).join("")}</tbody></table>
+      <table class="deTr"><thead><tr><th></th><th>${esc(t("de.tier"))}</th><th>FC</th><th>${esc(t("de.ex"))}</th></tr></thead><tbody>${DE_T.map(k=>{ const x=d.troops[k]; return `<tr><td><b>${esc(t(DE_TK[k]))}</b></td><td>${sel(k,"tier",tiers,x.tier,tl)}</td><td>${sel(k,"fc",fcs,x.fc,v=>v?"FC"+v:"-")}</td><td>${x.tier===12?sel(k,"ex",[0,1,2,3],x.ex,v=>"Lv."+v):`<div><select data-k="${k}" data-f="ex" data-opt="1"><option value="" selected>-</option>${[0,1,2,3].map(v=>`<option value="${v}">Lv.${v}</option>`).join("")}</select></div>`}</td></tr>`; }).join("")}</tbody></table>
       <h3 class="psSub">${esc(t("de.qT"))}</h3>
       <table class="sum"><tbody>${ansRows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
       <div class="err-msg" id="deBad">${esc(t("form.badFix"))}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="deBack">${esc(t("photo.retry"))}</button><button class="btn primary" id="deOk">${esc(t("photo.submit"))}</button></div>`;
     const pull=()=>{ d.alliance=card.querySelector("#deA").value.trim(); d.name=card.querySelector("#deN").value.trim(); d.gameId=card.querySelector("#deI").value.replace(/\D/g,""); };
     card.querySelectorAll("input").forEach(el=>el.oninput=()=>{ el.parentElement.classList.remove("missing"); pull(); });
-    card.querySelectorAll("select").forEach(el=>el.onchange=()=>{ pull(); const x=d.troops[el.dataset.k]; x[el.dataset.f]=el.value===""?null:+el.value; if(el.dataset.f==="tier"&&x.tier!==12) x.ex=null; draw(); });
+    card.querySelectorAll("select").forEach(el=>el.onchange=()=>{ pull(); const x=d.troops[el.dataset.k]; x[el.dataset.f]=el.value===""?null:+el.value; if(el.dataset.f==="ex"&&x.ex!=null) x.tier=12; if(el.dataset.f==="tier"&&x.tier!==12) x.ex=null; draw(); });
     card.querySelector("#deBack").onclick=()=>ov.remove();
     card.querySelector("#deOk").onclick=async()=>{
       pull(); let bad=false; const mark=(sel2,ok)=>{ const el=card.querySelector(sel2); el.parentElement.classList.toggle("missing",!ok); if(!ok) bad=true; };
       mark("#deA",!!d.alliance); mark("#deN",!!d.name); mark("#deI",d.gameId.length>=3);
-      card.querySelectorAll("select").forEach(el=>{ const ok=el.value!==""; el.parentElement.classList.toggle("missing",!ok); if(!ok) bad=true; });
+      card.querySelectorAll("select:not([data-opt])").forEach(el=>{ const ok=el.value!==""; el.parentElement.classList.toggle("missing",!ok); if(!ok) bad=true; });
       card.querySelector("#deBad").style.display=bad?"block":"none"; if(bad) return;
       const b=card.querySelector("#deOk"); b.disabled=true; b.innerHTML=`<span class="spin sm"></span>${esc(t("form.sending"))}`;
       try{ const j=await psCall({type:"de_apply",lang,via:via==="manual"?"manual":"photo",alliance:d.alliance,name:d.name,gameId:d.gameId,troops:d.troops,time:d.time,voice:d.voice,role:d.role,gems:d.gems,heal:d.heal,comments:d.comments||""}); if(!j.ok) throw new Error(j.error||"fail");
@@ -6150,4 +6150,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612093000 -->
+<!-- build 202612093100 -->
