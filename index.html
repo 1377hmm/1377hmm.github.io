@@ -2072,7 +2072,7 @@ function go(page){
     : `<button data-page="home" aria-label="${esc(t("nav.home"))}">🏠<span class="navTxt"> ${esc(t("nav.home"))}</span></button>` + (page==="r5sched"||page==="results"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5rew"||page=="r5rewedit"||page=="r5rewpub"||page==="r5fortpub"||page=="r5info"||page==="r5nsvs"||page==="r5nde"||page==="r5ntal"||page==="r5tal"||page==="r5ally"||page==="r5fac" ? `<button data-page="r5" aria-label="${esc(t("nav.r5home"))}">🔒<span class="navTxt"> ${esc(t("nav.r5home"))}</span></button>` : "");
   nav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   if(location.hash.slice(1)!==page && !(page==="ally"&&/^ally-/.test(location.hash.slice(1)))) history.replaceState(null,"","#"+page);
-  if(prev && prev!==page) window.scrollTo(0,0);
+  if(prev && prev!==page){ window.scrollTo(0,0); if(page==="rew") rwvReset("pub"); if(page==="r5rewpub") rwvReset("r5"); }
   // 페이지에 들어올 때마다 최신 내용을 받아서 보여 줌 (받는 동안은 로딩 화면). 저장 안 한 수정은 그대로 둠
   if(prev!==page) r5Fresh(page);
   document.body.dataset.page = page;
@@ -4793,8 +4793,11 @@ function rewPubRender(){
   rewTableRender(box, d, false);
 }
 // 포상 화면 (일반 탭·R5 5단계 공용): 포상 목록 / 전체 순위 전환 + 닉네임 검색. withId = R5 (ID 칸·눌러서 복사)
-const RWV={tab:"rw", q:"", al:""};
+// 화면마다 따로 (일반 탭 / R5), 들어갈 때마다 기본값으로
+const RWVS={pub:{tab:"rw", q:"", al:""}, r5:{tab:"rw", q:"", al:""}};
+const rwvReset=k=>{ RWVS[k]={tab:"rw", q:"", al:""}; };
 function rewTableRender(box, d, withId){
+  const RWV=RWVS[withId?"r5":"pub"];
   const rows=d.rows, svsTxt=d.svs?fmtDay(Date.parse(d.svs+"T00:00:00Z"),{month:"long",day:"numeric"}):"";
   const groups=(d.status==="NONE"?[]:RW_KINDS.map(k=>[k,rows.filter(r=>r.reward===k)])).concat([["",rows.filter(r=>!r.reward)]]).filter(g=>g[1].length);
   const meta=`<div class="meta">${svsTxt?`<span>⚔️ SvS: <b>${esc(svsTxt)}</b></span>`:""}<span>${d.status==="NONE"?esc(t("rw.noRew")):esc(RW_MODE[d.status])}</span></div>`;
@@ -6163,4 +6166,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612093500 -->
+<!-- build 202612093600 -->
