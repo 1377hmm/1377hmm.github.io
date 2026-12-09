@@ -2800,7 +2800,7 @@ function deHtml(){
   if(configLoaded && !OCR_ON) return `<div class="card state">${esc(t("photo.off"))}</div>`;
   if(DEC.stage==="flame") return deFlameHtml();
   const ex=[["ex-profile-cap.jpg",t("de.ex1"),t("de.ex1s"),1],["ex-de-nav-troops.jpg?v=10",t("de.exNav"),t("de.exNavS"),0],["ex-de-troops-all.jpg?v=10",t("de.ex2"),t("de.ex2s"),1]];
-  const slot=(i,k)=>{ const f=DEC.main[i], bad=(i===0?!!DEC.warnProf||deScr("not_profile"):!!DEC.warnTroops||deScr("troops_tab"))||(DEC.fileErr&&!f); return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deslot="${i}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-demain="${i}"><b>${esc(t(k))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
+  const slot=(i,k)=>{ const f=DEC.main[i], bad=(i===0?!!DEC.warnProf||deScr("not_profile"):!!DEC.warnTroops||deScr("troops_tab")||deScr("troops_not"))||(DEC.fileErr&&!f); return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deslot="${i}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-demain="${i}"><b>${esc(t(k))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
   const tw=DEC.warnTroops?deWarn(t(DEC.warnTroops==="troops_tab"?"de.wTab":"de.wTroops")):"";
   const o=(k,opts)=>opts.map(v=>({v,l:t("de."+k+"_"+v)}));
   const local=t("de.timeLocal").replace("{a}",fmtLocal(11)).replace("{b}",fmtLocal(12)).replace("{c}",fmtLocal(18));
@@ -2915,10 +2915,11 @@ function deLiveHtml(){
   h+=profWarnHtml(DEC.warnProf)+(DEC.warnTroops?deWarn(t(DEC.warnTroops==="troops_tab"?"de.wTab":"de.wTroops")):"");
   // 맞는 화면인지만 여기서 알려줌 (막지는 않음: 그냥 제출하면 확인 화면에서 주황 경고). 못 읽은 값은 확인 화면에서
   if(deScr("not_profile")) h+=deWarn(t("de.wProf"));
-  if(deScr("troops_tab")) h+=deWarn("③ "+t("de.wTab"));
+  if(deScr("troops_not")) h+=deWarn("③ "+t("de.wTroops"));
+  else if(deScr("troops_tab")) h+=deWarn("③ "+t("de.wTab"));
   if(DEL.st==="reading") h+=`<div class="lvSt"><span class="spin sm"></span><span>${esc(t("de.lvReading"))}</span></div>`;
   else if(DEL.st==="err") h+=`<div class="lvSt bad"><span>${esc(t(DEL.errKey||"photo.busy"))}</span>${DEL.errKey==="photo.limit"?"":`<button type="button" class="btn ghost small" id="deLvRetry">${esc(t("de.lvRetry"))}</button>`}</div>`;
-  else if(DEL.st==="done"&&!DEL.blank&&!DEC.need.length&&!deScr("not_profile")&&!deScr("troops_tab")) h+=`<div class="lvSt">✅ <span>${esc(t("de.lvDone"))}</span></div>`;
+  else if(DEL.st==="done"&&!DEL.blank&&!DEC.need.length&&!deScrBad()) h+=`<div class="lvSt">✅ <span>${esc(t("de.lvDone"))}</span></div>`;
   if(DEL.st==="done"&&DEC.data&&DEC.need.length){
     const need=DEC.need, N="①②③④", ex=[["ex-de-nav-flame.jpg?v=10","① "+t("de.flNav"),"",0]].concat(need.map((k,i)=>[DE_FLIMG[k],N[i+1]+" "+t("de.flCap").replace("{t}",t(DE_TK[k])),t("de.flCapS"),1]));
     const slot=k=>{ const f=DEC.fl[k], bad=DEC.flBad.includes(k)||(DEC.flErr&&!f); return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deflslot="${k}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-defl="${k}"><b>${N[need.indexOf(k)+1]} ${esc(t("de.flWord"))}<br>${esc(t(DE_TK[k]))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
@@ -2930,7 +2931,7 @@ function deLiveHtml(){
 }
 const deScr=c=>DEL.st==="done"&&!DEC.busy&&(DEC.warn||[]).includes(c);
 // ①이 영주 정보 화면이 아니거나 ③이 [전부] 탭이 아니면 사진을 바꾸기 전까지 제출 막음
-const deScrBad=()=>DEL.st==="done"&&(DEC.warn||[]).some(x=>x==="not_profile"||x==="troops_tab");
+const deScrBad=()=>DEL.st==="done"&&(DEC.warn||[]).some(x=>x==="not_profile"||x==="troops_tab"||x==="troops_not");
 const deScrTop=()=>document.querySelector("#deForm .deSlots")?.scrollIntoView({behavior:"smooth",block:"start"});
 function deLiveWire(root){
   root.querySelectorAll("[data-defl]").forEach(inp=>inp.onchange=()=>{ const fl=inp.files[0]; if(!fl) return; const k=inp.dataset.defl; DEC.fl[k]={file:fl,url:URL.createObjectURL(fl)}; DEC.err=""; DEC.flBad=DEC.flBad.filter(x=>x!==k);
@@ -2958,7 +2959,7 @@ function deLiveMain(){
       else if(j.error==="flame"&&DEC.data){ DEC.need=DE_T.filter(x=>(j.need||[]).includes(x)); DEL.st="done"; }
       else if(!j.ok||!DEC.data){ DEL.st="err"; DEL.errKey=ocrErrKey(j.error); }
       else DEL.st="done";
-      if((DEC.warn||[]).some(x=>x==="not_profile"||x==="troops_tab")) full=true;
+      if(deScrBad()) full=true;
     }
     if(DEC.busy) return;
     if(full) deRender(); else deLiveUpdate();
@@ -6341,4 +6342,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612100400 -->
+<!-- build 202612100420 -->
