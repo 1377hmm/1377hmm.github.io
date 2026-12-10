@@ -4126,7 +4126,7 @@ function lsRender(kind){
       ${p.added?`<button class="btn ghost small apBtn" data-ld="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.delPend?"dt.undel":"dt.del"))}</button>`:`<button class="btn ghost small apBtn" data-lx="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.ex?"ap.unex":"ap.ex"))}</button>`}</div>`; }).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("ap.none"))}</div>`}
     ${dirty?`<div class="foSaveBar" style="margin-top:16px"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="lsSave" ${S.busy?"disabled":""}>${S.busy?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${S.busy?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="lsDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
-      :ckFoot(d.confirmed,"lsOk")+(d.confirmed&&kind==="pos"?nextBtn("r5.schedT","#r5sched"):"")}
+      :ckFoot(d.confirmed,"lsOk")+(d.confirmed?(kind==="pos"?nextBtn("r5.schedT","#r5sched"):nextBtn("ls.deTeam","#r5deteam")):"")}
     ${d.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}</div>`;
   wireRun();
   const ok=box.querySelector("#lsOk"); if(ok) ok.onclick=async()=>{ ok.disabled=true; ok.innerHTML=`<span class="spin sm"></span>${esc(t("ck.done"))}`;
@@ -6832,4 +6832,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612102310 -->
+<!-- build 202612102320 -->
