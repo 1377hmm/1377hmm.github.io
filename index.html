@@ -5983,6 +5983,7 @@ function r5HomeRender(box,noLoad){
   // 빨간 점: 미완료(할 때가 된 일)가 있거나, 신청 마감이 지났는데 마감 후 다시가 남은 경우
   const DL={pos:N-7*D, ps:P+4*D, fort:F};
   const anyTodo=k=>G[k].some(r=>r[3]==="todo"||(r[3]==="re"&&now>=DL[k]));
+  const deDue=(S&&S.de?ms(S.de.svs):DE)-7*D, deSt=[stOf(S&&S.de&&S.de.apps,deDue),stOf(S&&S.de&&S.de.team,deDue)], deTodo=deSt.some(x=>x==="todo"||(x==="re"&&now>=deDue));
   // 일정: 이벤트 D-day · 모집 시작/마감 · 만들기/공지하기 (지난 일 몇 개도 흐리게, 오늘 걸친 일은 빨간 점)
   const ev=[];
   if(S){
@@ -6004,9 +6005,9 @@ function r5HomeRender(box,noLoad){
   const tab=R5H.tab;
   const body= tab==="info" ? `<div class="card homeList">${row(["#r5info","📝","inf.title",""])}${row(["#r5ally","🤝","soon.alInfo",""])}${row(["#r5fac","🏭","fac.title",""])}</div>`
     : tab==="tal" ? `<div class="card homeList">${row(["#r5tal","🗓️","tal.schedT",""])}${rowSoon("⚔️","r5h.plan","r5h.planD")}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`
-    : tab==="de" ? `<div class="r5Sec">${esc(t("ls.gDe"))}</div><div class="card homeList">${row(["#r5deapps","📋","ls.deTitle",stOf(S&&S.de&&S.de.apps,(S&&S.de?ms(S.de.svs):DE)-7*D)],1)}${row(["#r5deteam","👥","ls.deTeam",stOf(S&&S.de&&S.de.team,(S&&S.de?ms(S.de.svs):DE)-7*D)],2)}${row(["#r5deedit","✏️","ls.deEdit",""],3)}${[["📣","ls.dePub"]].map(([ic,k],i)=>`<button type="button" class="hRow r5Row soon" data-soon><span class="stepNo">${i+4}</span><span class="ic">${ic}</span><div><b>${esc(t(k))}<span class="soonTag">${esc(t("soon.badge"))}</span></b></div></button>`).join("")}</div>`
+    : tab==="de" ? `<div class="r5Sec">${esc(t("ls.gDe"))}</div><div class="card homeList">${row(["#r5deapps","📋","ls.deTitle",deSt[0]],1)}${row(["#r5deteam","👥","ls.deTeam",deSt[1]],2)}${row(["#r5deedit","✏️","ls.deEdit",""],3)}${[["📣","ls.dePub"]].map(([ic,k],i)=>`<button type="button" class="hRow r5Row soon" data-soon><span class="stepNo">${i+4}</span><span class="ic">${ic}</span><div><b>${esc(t(k))}<span class="soonTag">${esc(t("soon.badge"))}</span></b></div></button>`).join("")}</div>`
     : `<div class="card homeList">${rowSoon("⚔️","r5h.plan","r5h.planD")}</div>`+grp("soon.gPos","pos")+grp("r5h.gPs","ps")+grp("r5h.gFort","fort");
-  const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 ",t("r5h.tabInfo"),"",false],["svs","⚔️ ","SvS",t("home.svsFull"),anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 ","FDT",t("home.deFull"),false],["tal","🛡️ ","TAL",t("home.talFull"),false]].map(([k,ic,sh,fu,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}"${fu?` title="${esc(fu)}"`:""}>${ic}${fu?`<span class="tSh">${esc(sh)}</span><span class="tFu">${esc(fu)}</span>`:esc(sh)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
+  const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 ",t("r5h.tabInfo"),"",false],["svs","⚔️ ","SvS",t("home.svsFull"),anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 ","FDT",t("home.deFull"),deTodo],["tal","🛡️ ","TAL",t("home.talFull"),false]].map(([k,ic,sh,fu,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}"${fu?` title="${esc(fu)}"`:""}>${ic}${fu?`<span class="tSh">${esc(sh)}</span><span class="tFu">${esc(fu)}</span>`:esc(sh)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
   box.innerHTML=`
     <div class="r5me"><span>✅ ${esc(t("r5.hello"))}: <b>${esc(R5.me.who||"R5")}</b></span><button class="btn ghost small" id="r5out">${esc(t("r5.logout"))}</button></div>
     <div class="card r5Top"><h3>🗓️ ${esc(t("r5h.sched"))}</h3>${S?`<div class="tl">${evHtml}</div>`:`<div class="state" style="padding:10px"><div class="spin sm"></div></div>`}</div>
@@ -6832,4 +6833,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612102320 -->
+<!-- build 202612102330 -->
