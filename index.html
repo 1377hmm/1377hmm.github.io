@@ -2739,6 +2739,8 @@ function renderPhoto(reset){
 }
 
 /* ---------- 준비전 개인 점수 신청 (사진 / 직접 입력) ---------- */
+// Sonnet으로 다시 읽은 사진들의 이유 합치기: ["sonnet:닉네임","sonnet:광휘 레벨"] → "sonnet:닉네임, 광휘 레벨"
+function aiMerge(list){ const why=[]; let on=false; (list||[]).forEach(a=>{ const m=/^sonnet(?::(.*))?$/.exec(String(a||"")); if(!m) return; on=true; String(m[1]||"").split(/,\s*/).forEach(w=>{ w=w.trim(); if(w&&why.indexOf(w)<0) why.push(w); }); }); return on?"sonnet"+(why.length?":"+why.join(", "):""):""; }
 const PS_ALLIANCES=["M90","SSS","IMM","NYX","SUS","AcK","RFN","m90 (M90 academy)","sss (SSS academy)","imm (IMM academy)","sus (SUS academy)","Other alliance"];
 const PS_MAX=20;
 const PSC={main:[null,null], alts:[], busy:false, err:""};
@@ -2888,7 +2890,7 @@ async function psRead(){
   const o=m.data||{};
   const alts=PSC.alts.map(a=>({name:a.r.name,score:a.r.score}));
   psRenderPhoto();
-  psReview({alliance:o.alliance||"", name:o.name||"", gameId:o.gameId||"", score:o.score==null?"":String(o.score), alts, scoreName:o.scoreName||"", state:o.state||"", warn:PSC.warn, ai:[m].concat(PSC.alts.map(a=>a.r)).some(x=>x&&x.ai==="sonnet")?"sonnet":""}, "photo");
+  psReview({alliance:o.alliance||"", name:o.name||"", gameId:o.gameId||"", score:o.score==null?"":String(o.score), alts, scoreName:o.scoreName||"", state:o.state||"", warn:PSC.warn, ai:aiMerge([m].concat(PSC.alts.map(a=>a.r)).map(x=>x&&x.ai))}, "photo");
 }
 // 확인 팝업 (사진: 읽은 값을 고칠 수 있게 / 직접 입력: 요약표) → 제출
 function psReview(d, via){
@@ -3153,7 +3155,7 @@ async function deSubmitLive(){
         if(j&&(j.ok||j.error==="ocr_limit"||j.error==="ocr_off"||j.error==="bad_image")) return j; }
       return null; };
     const rs=await Promise.all(need.map(one));
-    if(rs.some(j=>j&&j.ai==="sonnet")) DEC.ai="sonnet";
+    DEC.ai=aiMerge([DEC.ai].concat(rs.map(j=>j&&j.ai)));
     const fl=rs.map(j=>(j&&j.ok&&Array.isArray(j.flame)&&j.flame[0])||{});
     DEC.flBad=need.filter((x,i)=>{ const f=fl[i]||{}; return (f.type&&f.type!==x)||f.screen==="other"; });
     if(DEC.flBad.length){ DEC.busy=false; DEC.err=t("form.badFix"); deRender(); deFlTop(); return; }
@@ -6830,4 +6832,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612102255 -->
+<!-- build 202612102310 -->
