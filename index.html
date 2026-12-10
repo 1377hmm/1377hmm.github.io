@@ -6404,6 +6404,8 @@ function ntPop(kind){
 function ntRender(){
   const box=document.getElementById("ntcBox"); if(!box) return;
   if(!NT.data){
+    if(NT.r5w){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
+    if(NT.r5none&&R5.token){ box.innerHTML=`<div class="card state notready"><div class="ic">🔒</div><p class="help" style="margin:0 0 14px">${esc(t("mp.ntNone"))}</p><a class="btn primary" href="#r5deplan">⚔️ ${esc(t("mp.title"))} ›</a></div>`; return; }
     if(NT.busy&&!NT.err&&NT.code){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
     box.innerHTML=`<div class="card ntGate"><div class="ic">🔒</div><p class="help" style="margin:0 0 14px">${esc(t("mp.ntLead"))}</p>
       <input type="text" id="ntIn" class="ncIn" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("mp.ntPh"))}">
@@ -6424,7 +6426,12 @@ function ntRender(){
   const ncp=box.querySelector("#ntCopy"); if(ncp) ncp.onclick=async()=>{ try{ await navigator.clipboard.writeText(NT.code); toast(t("mp.copied")); }catch(e){ toast(NT.code); } };
   box.querySelector("#ntOut").onclick=()=>{ NT.data=null; NT.code=""; NT.err=""; try{ localStorage.removeItem("ntcCode"); }catch(e){} ntRender(); };
 }
-function ntEnter(){ if(NT.data||NT.busy){ ntRender(); return; } if(NT.code) ntLoad(NT.code); else ntRender(); }
+// 로그인한 R5는 코드를 묻지 않고 지금 정해 둔 코드로 바로 열기
+async function ntEnter(){ if(NT.data||NT.busy||NT.r5w){ ntRender(); return; }
+  if(R5.token){ if(!MP.data&&!MP.loading){ NT.r5w=true; ntRender(); await mpLoad(); NT.r5w=false; }
+    const c=MP.data&&MP.data.code; if(c&&c.code&&Date.now()<c.exp){ if(NT.code!==c.code){ NT.code=c.code; NT.data=null; } }
+    else if(R5.token){ NT.r5none=true; ntRender(); return; } }
+  NT.r5none=false; if(NT.code) ntLoad(NT.code); else ntRender(); }
 
 async function renderR5(){
   const box = document.getElementById("r5Box"); if(!box) return;
@@ -7684,4 +7691,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612110535 -->
+<!-- build 202612110540 -->
