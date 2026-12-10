@@ -576,7 +576,7 @@
   .dtAlly{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:12px}.dtAl{margin:0}.dtAlH{display:flex;justify-content:space-between;align-items:baseline}.dtAlH b{font-size:16px}.dtAlH span{color:var(--muted);font-weight:700;font-size:13px}
   .dtStack{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 10px;gap:2px}.dtStack i{display:block}
   .dtAlR{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}.dtChip{flex:0 0 auto;font-weight:800;font-size:12px;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--card));border-radius:999px;padding:2px 8px}.dtNames{color:var(--text2);line-height:1.5}
-  .dtFoot{margin-top:4px}.dtPw{font-weight:700;color:var(--text2)}
+  .dtFoot{margin-top:4px}body.dtDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.dtPw{font-weight:700;color:var(--text2)}
   .dtChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.dtChips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;color:var(--text2);cursor:pointer}.dtChips button b{color:var(--muted);margin-inline-start:2px}.dtChips button.on{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}.dtChips button.on b{color:var(--onAccent)}
   .dtColH{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--tc) 10%,var(--card));margin-bottom:8px}.dtColH b{color:var(--tc);font-size:15px}.dtColH span{font-weight:700;color:var(--muted);font-size:13px}
   .dtAllyPick{margin:0 0 12px}.dtAllyPick select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:15px;padding:0 36px 0 14px;min-width:220px}
@@ -3290,11 +3290,11 @@ function deReview(d,via,o){
 function deDone(d,via){
   const box=document.getElementById(via==="manual"?"demBox":"deBox"); box.dataset.done="1";
   const tr=k=>{ const x=d.troops[k]; return `T${x.tier} · FC${x.fc}${x.tier===12?` · ${t("de.ex")} Lv.${x.ex}`:""}`; };
-  const rows=[[t("svs.state"),d.state||"1377"],[t("ps.alliance"),d.alliance],[t("svs.name"),d.name],[t("svs.gameId"),d.gameId]].concat(DE_T.map(k=>[t(DE_TK[k]),tr(k)]));
+  const rows=[[t("svs.state"),d.state||"1377"],[t("ps.alliance"),d.alliance],[t("svs.name"),d.name],[t("svs.gameId"),d.gameId]].concat(powParse(d.power)?[[t("de.power"),powFmt(powParse(d.power))+" ("+powParse(d.power).toLocaleString("en-US")+")"]]:[]).concat(DE_T.map(k=>[t(DE_TK[k]),tr(k)]));
   box.innerHTML=`<div class="card done"><div class="big">✅</div><h2>${esc(t("svs.doneT"))}</h2><p class="lead">${esc(t("de.doneP"))}</p>
     <table class="sum" style="max-width:520px;margin:6px auto 18px;text-align:start"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="deAgain">${esc(t("svs.again"))}</button><button class="btn primary" id="deHome">${esc(t("svs.toHome"))}</button></div></div>`;
-  const reset=()=>{ delete box.dataset.done; if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.warn=[]; DEC.data=null; DEC.ai=""; DEC.err=""; DEC.fileErr=false; deLiveReset(); deProgClear(); deRender(); };
+  const reset=()=>{ delete box.dataset.done; if(via==="manual"){ DEM.v={state:"",alliance:"",name:"",gameId:"",power:""}; DE_T.forEach(k=>DEM.tr[k]={tier:null,fc:null,ex:null}); DEM.ans=null; demRender(); return; } DEC.main=[null,null]; DEC.need=[]; DEC.fl={}; DEC.flBad=[]; DEC.ans=null; DEC.warnProf=DEC.warnTroops=null; DEC.warn=[]; DEC.data=null; DEC.ai=""; DEC.err=""; DEC.fileErr=false; deLiveReset(); deProgClear(); deRender(); };
   box.querySelector("#deAgain").onclick=reset; box.querySelector("#deHome").onclick=()=>{ reset(); location.hash="#home"; };
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -4343,7 +4343,7 @@ function dtEditRender(){
   const ST={}; tm.forEach(x=>ST[x]=dtStat(of(x)));
   const tmLab={first:"dt.tFirst",second:"dt.tSecond",unsure:"dt.tUnsure"};
   const f1=v=>v?v.toFixed(1):"-";
-  const boxH=(x,mem)=>{ const s=ST[x], over=mem==null&&x!=="wait"&&s.n>d.cap, sel=!wide&&DT.view==="team"&&DT.tab===x;
+  const boxH=(x,mem)=>{ const s=ST[x], over=mem==null&&x!=="wait"&&s.n>d.cap, sel=!wide&&DT.tab===x;
     return `<button type="button" class="dtBox${sel?" on":""}" data-drop="${esc(x)}" data-tab="${esc(x)}" style="--tc:${col(x)}">
       <span class="dtBoxT"><b>${esc(dtName(x))}</b>${x===tm[0]?`<span class="dtMain">${esc(t("dt.mainTag"))}</span>`:""}<span class="dtCnt${over?" over":""}">${mem!=null?esc(t("r5.people").replace("{n}",mem)):x==="wait"?esc(t("r5.people").replace("{n}",s.n)):`${s.n}/${d.cap}`}</span></span>
       <span class="dtBar"${x==="wait"||mem!=null?' style="visibility:hidden"':""}><i style="width:${x==="wait"?0:Math.min(100,s.n/d.cap*100).toFixed(0)}%"></i></span>
@@ -4354,37 +4354,32 @@ function dtEditRender(){
     return `<div class="dtP${pend?" mv":""}${DT.flash===p.key?" flash":""}" data-pk="${esc(p.key)}"><span class="plNo">${p.no}</span>
       <div class="apWho"><b>${pend||p.moved?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${p.lead?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}${pend?`<span class="dtMvT">${esc(t("dt.movedF").replace("{t}",dtName(p.dest)))}</span>`:""}</b>
       <span>[${esc(p.alliance||"-")}]${p.power?` <span class="dtPw">⚔️ ${powFmt(p.power)}</span>`:""} ${lsTroops(p.f)}${tmLab[p.time]?`<span class="dtTm">${esc(t(tmLab[p.time]))}</span>`:""}</span></div><span class="dtGrip" aria-hidden="true">⠿</span></div>`; };
-  const list=x=>{ const ps=of(x).map((p,i)=>Object.assign(p,{no:i+1})).filter(hit); return ps.length?ps.map(card).join(""):`<div class="dtEmpty">-</div>`; };
+  // 연맹별 보기: 팀별 보기와 똑같고, 명단만 고른 연맹 소속으로 제한
+  const G={}; L.forEach(p=>{ const k=p.alliance||"-"; (G[k]=G[k]||[]).push(p); });
+  const keys=Object.keys(G).sort((a,b)=>G[b].length-G[a].length||a.localeCompare(b));
+  if(!DT.ally||!G[DT.ally]) DT.ally=keys[0];
+  const af=p=>DT.view!=="ally"||(p.alliance||"-")===DT.ally;
+  const list=x=>{ const ps=of(x).map((p,i)=>Object.assign(p,{no:i+1})).filter(hit).filter(af); return ps.length?ps.map(card).join(""):`<div class="dtEmpty">-</div>`; };
   let body;
-  if(DT.view==="ally"){
-    const G={}; L.forEach(p=>{ const k=p.alliance||"-"; (G[k]=G[k]||[]).push(p); });
-    const keys=Object.keys(G).sort((a,b)=>G[b].length-G[a].length||a.localeCompare(b));
-    if(!DT.ally||!G[DT.ally]) DT.ally=keys[0];
-    const nos={}; tm.forEach(x=>of(x).forEach((p,i)=>{ nos[p.key]=i+1; }));
-    const mine=x=>(G[DT.ally]||[]).filter(p=>p.to===x);
-    const lst=x=>{ const ps=mine(x).map(p=>Object.assign(p,{no:nos[p.key]})).filter(hit); return ps.length?ps.map(card).join(""):`<div class="dtEmpty">-</div>`; };
-    const hd=x=>`<div class="dtColH" style="--tc:${col(x)}"><b>${esc(dtName(x))}</b><span>${esc(t("r5.people").replace("{n}",mine(x).length))}</span></div>`;
-    body=`<div class="dtAllyPick"><select id="dtAlly" aria-label="${esc(t("dt.vAlly"))}">${keys.map(k=>`<option value="${esc(k)}"${k===DT.ally?" selected":""}>${esc(t("dt.members").replace("{a}",k))} (${G[k].length})</option>`).join("")}</select></div>
-      ${wide?`<div class="dtCols" style="grid-template-columns:repeat(${tm.length},minmax(0,1fr))">${tm.map(x=>`<div class="dtCol" data-drop="${esc(x)}" style="--tc:${col(x)}">${boxH(x,mine(x).length)}<div class="dtList">${lst(x)}</div></div>`).join("")}</div>`
-      :`<div class="dtBoxes">${tm.map(x=>boxH(x,mine(x).length)).join("")}</div>`+tm.map(x=>`<div class="card dtSec" data-drop="${esc(x)}" style="--tc:${col(x)}">${hd(x)}<div class="dtList">${lst(x)}</div></div>`).join("")}`;
-  } else if(wide){
+  if(wide){
     body=`<div class="dtCols" style="grid-template-columns:repeat(${tm.length},minmax(0,1fr))">${tm.map(x=>`<div class="dtCol" data-drop="${esc(x)}">${boxH(x)}<div class="dtList">${list(x)}</div></div>`).join("")}</div>`;
   } else {
     body=`<div class="dtBoxes">${tm.map(x=>boxH(x)).join("")}</div><p class="help" style="margin:-2px 2px 10px">${esc(t("dt.tapHint"))}</p>
-      <div class="card"><div class="apTop"><b>${esc(dtName(DT.tab))} · ${esc(t("r5.people").replace("{n}",ST[DT.tab].n))}</b></div><div class="dtList">${list(DT.tab)}</div></div>`;
+      <div class="card"><div class="apTop"><b>${esc(dtName(DT.tab))} · ${esc(t("r5.people").replace("{n}",DT.view==="ally"?of(DT.tab).filter(af).length:ST[DT.tab].n))}</b></div><div class="dtList">${list(DT.tab)}</div></div>`;
   }
   box.innerHTML=`<p class="help" style="margin:0 0 14px">${esc(t("dt.editDesc"))}</p>
     ${d.stale?`<p class="note" style="margin:0 0 14px"><b>${esc(t("dt.stale"))}</b> <a href="#r5deteam">${esc(t("ls.deTeam"))} ›</a></p>`:""}
     <div class="dtTop"><div class="dtSeg">${[["team","dt.vTeam"],["ally","dt.vAlly"]].map(([k,lk])=>`<button type="button" data-view="${k}" class="${DT.view===k?"on":""}" aria-pressed="${DT.view===k}">${esc(t(lk))}</button>`).join("")}</div><input type="search" id="dtQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(DT.q)}"></div>
     ${tm.some(x=>x!=="wait"&&ST[x].n>d.cap)?`<p class="note" style="margin:0 0 12px">${tm.filter(x=>x!=="wait"&&ST[x].n>d.cap).map(x=>esc(dtName(x)+": "+t("dt.over").replace("{n}",ST[x].n-d.cap))).join(" · ")}</p>`:""}
-    ${DT.view==="ally"?"":cmp}
+    ${DT.view==="ally"?`<div class="dtAllyPick"><select id="dtAlly" aria-label="${esc(t("dt.vAlly"))}">${keys.map(k=>`<option value="${esc(k)}"${k===DT.ally?" selected":""}>${esc(t("dt.members").replace("{a}",k))} (${G[k].length})</option>`).join("")}</select></div>`:""}
+    ${cmp}
     ${body}
     <div class="dtFoot">${dirty?`<div class="foSaveBar"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="dtSave" ${DT.saving?"disabled":""}>${DT.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${DT.saving?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="dtDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
       :d.stale?"":ckFoot(d.confirmed,"dtOk2")+(d.confirmed?nextSoon("ls.dePub"):"")}
     ${d.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}</div>`;
   DT.flash=null;
   box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ DT.view=b.dataset.view; dtEditRender(); });
-  box.querySelectorAll(".dtBox[data-tab]").forEach(b=>b.onclick=()=>{ if(DT.drag) return; if(DT.view!=="team"||dtWide()) return; DT.tab=b.dataset.tab; dtEditRender(); });
+  box.querySelectorAll(".dtBox[data-tab]").forEach(b=>b.onclick=()=>{ if(DT.drag) return; if(dtWide()) return; DT.tab=b.dataset.tab; dtEditRender(); });
   const det=box.querySelector(".dtCmp"); if(det) det.ontoggle=()=>{ DT.cmpOpen=det.open; };
   const qi=box.querySelector("#dtQ"); if(qi) qi.oninput=()=>{ DT.q=qi.value; const pos=qi.selectionStart; dtEditRender(); const nq=document.getElementById("dtQ"); if(nq){ nq.focus(); nq.setSelectionRange(pos,pos); } };
   const dc=box.querySelector("#dtDiscard"); if(dc) dc.onclick=()=>{ DT.mv={}; dtEditRender(); };
@@ -4401,12 +4396,12 @@ function dtDragBind(box,L,tm,col){
   const strip=()=>{ if(dtWide()) return null; const s=document.createElement("div"); s.className="dtStrip"; s.innerHTML=tm.map(x=>`<div data-drop="${esc(x)}" style="--tc:${col(x)}"><b>${esc(dtName(x))}</b><small>${L.filter(p=>p.to===x).length}</small></div>`).join(""); document.body.appendChild(s); return s; };
   const start=(el,x,y)=>{ const p=L.find(z=>z.key===el.dataset.pk); if(!p) return null;
     const g=document.createElement("div"); g.className="dtGhost"; g.innerHTML=`<b>${esc(p.name||"-")}</b><span>[${esc(p.alliance||"-")}] ${p.t12?`T12×${p.t12}`:""}</span>`; document.body.appendChild(g);
-    el.classList.add("dragging"); const D={p,el,g,strip:strip(),over:null}; DT.drag=D; move(x,y); if(navigator.vibrate) try{ navigator.vibrate(15); }catch(e){} return D; };
+    el.classList.add("dragging"); document.body.classList.add("dtDragging"); try{ getSelection().removeAllRanges(); }catch(e){} const D={p,el,g,strip:strip(),over:null}; DT.drag=D; move(x,y); if(navigator.vibrate) try{ navigator.vibrate(15); }catch(e){} return D; };
   const move=(x,y)=>{ const D=DT.drag; if(!D) return; D.g.style.left=(x+12)+"px"; D.g.style.top=(y+(dtWide()?-14:22))+"px";
     D.g.style.display="none"; const el=document.elementFromPoint(x,y); D.g.style.display="";
     const tg=el&&el.closest("[data-drop]"), v=tg?tg.dataset.drop:null;
     if(D.overEl&&D.overEl!==tg) D.overEl.classList.remove("drop"); if(tg&&v!==D.p.to){ tg.classList.add("drop"); D.overEl=tg; D.over=v; } else { D.over=null; D.overEl=null; } };
-  const end=()=>{ const D=DT.drag; if(!D) return; DT.drag=null; D.g.remove(); if(D.strip) D.strip.remove(); D.el.classList.remove("dragging"); if(D.overEl) D.overEl.classList.remove("drop"); drop(D.p,D.over); };
+  const end=()=>{ const D=DT.drag; if(!D) return; DT.drag=null; D.g.remove(); if(D.strip) D.strip.remove(); D.el.classList.remove("dragging"); document.body.classList.remove("dtDragging"); try{ getSelection().removeAllRanges(); }catch(e){} if(D.overEl) D.overEl.classList.remove("drop"); drop(D.p,D.over); };
   box.querySelectorAll(".dtP").forEach(el=>{
     el.addEventListener("mousedown",e=>{ if(e.button!==0) return; e.preventDefault(); const x0=e.clientX,y0=e.clientY; let on=false;
       const mm=ev=>{ if(!on&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>5){ on=!!start(el,ev.clientX,ev.clientY); } else if(on) move(ev.clientX,ev.clientY); };
@@ -6946,4 +6941,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612110030 -->
+<!-- build 202612110045 -->
