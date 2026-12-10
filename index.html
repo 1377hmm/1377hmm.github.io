@@ -4360,11 +4360,11 @@ function dtStat(ps){
 // 수정하기 위쪽 현황: PC는 회색 박스 4개, 모바일은 한 줄. 다시 배정해야 하면 아래에 파란 버튼
 function dtInfo(d,L){ const B=Date.parse(d.svs+"T00:00:00Z"), mv=L.filter(p=>p.moved).length, sv=d.confirmed&&d.confirmed.kind==="save"?d.confirmed:null, rr=!!d.stale, nw=d.listNew||0;
   const go=rr?`<a class="btn primary wide dtGo" href="#r5deteam">👥 ${esc(t("ls.deTeam"))} ›</a>`:"";
-  if(dtWide()) return `<div class="r5info dtInfo">
-      <div><b>🐉 FDT</b>${esc(fmtDay(B,{month:"long",day:"numeric"})+" ("+fmtDay(B,{weekday:"short"})+")")}</div>
+  if(dtWide()) return `<div class="card" style="margin-bottom:12px"><div class="r5info" style="margin:0">
+      <div><b>🐉 FDT</b>${esc(fmtDay(B,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(B,{weekday:"short"})+")")}</div>
+      <div><b>📅 ${esc(t("pl.applyT"))}</b>${esc(fmtDay(B-13*DAY_MS,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(B-8*DAY_MS,{month:"long",day:"numeric"}))}</div>
       <div><b>👥 ${esc(t("dt.target"))}</b>${esc(t("r5.people").replace("{n}",d.apply||0))}${nw?`<br><small class="newApply">${esc(t("dt.newShort").replace("{n}",nw))}</small>`:""}</div>
-      <div class="${rr?"runWarn":""}"><b>🕒 ${esc(t("dt.lastRun"))}</b>${d.run?esc(fmtStamp(d.run.at,true)):"-"}${d.run&&d.run.by?`<br><small class="help">${esc(d.run.by)}</small>`:""}${rr?`<br><small class="help earlyTxt">${esc(t("dt.rerun"))}</small>`:""}</div>
-      <div><b>💾 ${esc(t("dt.lastSave"))}</b>${esc(t("dt.movedN").replace("{n}",mv))}<br><small class="help">${sv?esc(fmtStamp(sv.at,true)+(sv.by?" · "+sv.by:"")):esc(t("dt.noSave"))}</small></div></div>${go}`;
+      ${d.run?runTile(d.run.at,d.run.by,rr):""}</div></div>${go}`;
   const md=x=>{ const z=new Date(x); return (z.getMonth()+1)+"/"+z.getDate()+" "+String(z.getHours()).padStart(2,"0")+":"+String(z.getMinutes()).padStart(2,"0"); };
   return `<div class="dtInfoBar"><span><b>🐉 FDT</b> ${esc((new Date(B).getUTCMonth()+1)+"/"+new Date(B).getUTCDate()+" ("+fmtDay(B,{weekday:"short"})+")")}</span><span><b>👥</b> ${esc(t("r5.people").replace("{n}",d.apply||0))}</span>${d.run?`<span><b>🕒 ${esc(t("dt.lastRun"))}</b> ${esc(md(d.run.at))}</span>`:""}${rr?`<span class="w">⚠️ ${esc(t("dt.rerun"))}</span>`:""}</div>${go}`; }
 function dtEditRender(){
@@ -7009,4 +7009,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612110210 -->
+<!-- build 202612110215 -->
