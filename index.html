@@ -576,7 +576,7 @@
   .dtAlly{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:12px}.dtAl{margin:0}.dtAlH{display:flex;justify-content:space-between;align-items:baseline}.dtAlH b{font-size:16px}.dtAlH span{color:var(--muted);font-weight:700;font-size:13px}
   .dtStack{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 10px;gap:2px}.dtStack i{display:block}
   .dtAlR{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}.dtChip{flex:0 0 auto;font-weight:800;font-size:12px;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--card));border-radius:999px;padding:2px 8px}.dtNames{color:var(--text2);line-height:1.5}
-  .dtFoot{margin-top:4px}body.dtDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.dtPw{font-weight:700;color:var(--text2)}
+  .dtFoot{margin-top:4px}.dtLC{margin:0;padding:12px}.dtLC .apTop{margin:0 0 10px}body.dtDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.dtPw{font-weight:700;color:var(--text2)}
   .dtChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.dtChips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;color:var(--text2);cursor:pointer}.dtChips button b{color:var(--muted);margin-inline-start:2px}.dtChips button.on{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}.dtChips button.on b{color:var(--onAccent)}
   .dtColH{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--tc) 10%,var(--card));margin-bottom:8px}.dtColH b{color:var(--tc);font-size:15px}.dtColH span{font-weight:700;color:var(--muted);font-size:13px}
   .dtAllyPick{margin:0 0 12px}.dtAllyPick select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:15px;padding:0 36px 0 14px;min-width:220px}
@@ -4362,7 +4362,7 @@ function dtEditRender(){
   const list=x=>{ const ps=of(x).map((p,i)=>Object.assign(p,{no:i+1})).filter(hit).filter(af); return ps.length?ps.map(card).join(""):`<div class="dtEmpty">-</div>`; };
   let body;
   if(wide){
-    body=`<div class="dtCols" style="grid-template-columns:repeat(${tm.length},minmax(0,1fr))">${tm.map(x=>`<div class="dtCol" data-drop="${esc(x)}">${boxH(x)}<div class="dtList">${list(x)}</div></div>`).join("")}</div>`;
+    body=`<div class="dtCols" style="grid-template-columns:repeat(${tm.length},minmax(0,1fr))">${tm.map(x=>`<div class="dtCol" data-drop="${esc(x)}">${boxH(x)}<div class="card dtLC"><div class="apTop"><b>${esc(dtName(x))} · ${esc(t("r5.people").replace("{n}",DT.view==="ally"?of(x).filter(af).length:ST[x].n))}</b></div><div class="dtList">${list(x)}</div></div></div>`).join("")}</div>`;
   } else {
     body=`<div class="dtBoxes">${tm.map(x=>boxH(x)).join("")}</div><p class="help" style="margin:-2px 2px 10px">${esc(t("dt.tapHint"))}</p>
       <div class="card"><div class="apTop"><b>${esc(dtName(DT.tab))} · ${esc(t("r5.people").replace("{n}",DT.view==="ally"?of(DT.tab).filter(af).length:ST[DT.tab].n))}</b></div><div class="dtList">${list(DT.tab)}</div></div>`;
@@ -6941,4 +6941,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612110045 -->
+<!-- build 202612110050 -->
