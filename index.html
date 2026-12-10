@@ -982,12 +982,12 @@ tr.rwHit td{background:var(--accentSoft)}
 .r5Seg .tSh{display:none}@media (max-width:640px){.r5Seg .tSh{display:inline}.r5Seg .tFu{display:none}}
 
   /* 신청자 명단 · 앱 안 브라우저 안내 */
-  .apRow.plRow .apWho>span{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
+  .apRow.lsRow .apWho>span{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
   .lsTr{display:inline-flex;align-items:center;gap:2px;margin-inline-start:6px;font-size:12.5px;line-height:1;color:var(--text2);white-space:nowrap}
   .lsTr img{width:14px;height:14px;display:block}.lsIc{width:15px;height:16px;vertical-align:-3px;margin-inline-end:3px}
   .lsQ{color:var(--err)}
   .apWho .lsLead,.lsLead{display:inline-flex;align-items:center;gap:3px;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;background:#fff0e0;color:#b25a00;vertical-align:2px;white-space:nowrap}
-  .apRow.plRow{flex-wrap:nowrap}
+  .apRow.lsRow{flex-wrap:nowrap}
   .pe{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
   .pe.chg{border-color:var(--accent);background:var(--accentSoft)}
   .peG{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
@@ -4033,7 +4033,7 @@ function lsRender(kind){
   box.innerHTML=head+`<div class="card">
     <div class="apTop"><b>${esc(t("ap.count").replace("{n}",all.length).replace("{x}",nEx))}${nF?` · <span class="ckN">${esc(t("ck.needN").replace("{n}",nF))}</span>`:""}</b><input type="search" id="lsQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(S.q)}"></div>
     ${all.length?`<div class="apList">${list.map(p=>{ const fl=!p.ex&&p.flags&&p.flags.length;
-      return `<div class="apRow plRow${p.ex?" ex":""}${fl?" flag":""}" data-lk="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${all.indexOf(p)+1}</span>
+      return `<div class="apRow plRow lsRow${p.ex?" ex":""}${fl?" flag":""}" data-lk="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${all.indexOf(p)+1}</span>
       <div class="apWho"><b>${p.edited?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:""}${fl?` <span class="ckTag">⚠️ ${esc(t("ck.need"))}</span>`:""}</span></div>
       <button class="btn ghost small apBtn" data-lx="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.ex?"ap.unex":"ap.ex"))}</button></div>`; }).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("ap.none"))}</div>`}
@@ -6565,4 +6565,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612102000 -->
+<!-- build 202612102005 -->
