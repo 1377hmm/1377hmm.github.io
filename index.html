@@ -4075,7 +4075,7 @@ function lsRender(kind){
     :`<div class="runNeed"><b>🕒 ${esc(t("r5.last"))}</b>${esc(t("r5.none"))}<br><small class="help needTxt">${esc(t("r5.needRun"))}</small></div>`;
   const head=`<p class="help" style="margin:0 0 14px">${esc(t(kind==="de"?"ls.deDesc":"ls.posDesc"))}</p><div class="card" style="margin-bottom:14px"><div class="r5info">
       <div><b>${kind==="de"?"🐉 FDT":"⚔️ "+esc(t("r5.infoSvs"))}</b>${esc(fmtDay(B,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(B,{weekday:"short"})+")")}</div>
-      <div><b>📅 ${esc(t("pl.applyT"))}</b>${esc(md(per[0]))} ~ ${esc(md(per[1]))}<br><small class="help">${esc(t("pl.rangeT"))}: ${esc(ymd(d.range.from))} ~ ${esc(ymd(d.range.to))}</small></div>
+      <div><b>📅 ${esc(t("pl.applyT"))}</b>${esc(md(per[0]))} ~ ${esc(md(per[1]))}</div>
       <div><b>👥 ${esc(t("r5.applyT"))}</b>${esc(t("r5.people").replace("{n}",d.apply||0))}${newN?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",newN))}</small>`:""}</div>
       ${lastTile}</div>
       ${newN?`<p class="note" style="margin:0 0 14px"><b>${esc(t("r5.sinceRun").replace("{n}",newN))}</b> — ${esc(t("ls.keep"))}</p>`:""}
@@ -4205,8 +4205,8 @@ function dtRunRender(){
   box.innerHTML=`<p class="help" style="margin:0 0 14px">${esc(t("dt.desc"))}</p>
     <div class="card" style="margin-bottom:14px"><div class="r5info">
       <div><b>🐉 FDT</b>${esc(fmtDay(B,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(B,{weekday:"short"})+")")}</div>
-      <div><b>👥 ${esc(t("dt.target"))}</b>${esc(t("r5.people").replace("{n}",d.apply||0))}${d.listNew?`<br><small class="newApply">${esc(t("dt.newShort").replace("{n}",d.listNew))}</small>`:""}<br><small class="help">${esc(t("dt.targetD"))}</small></div>
-      <div><b>📏 ${esc(t("dt.capT"))}</b>${esc(t("dt.capV").replace("{n}",d.cap))}</div>
+      <div><b>📅 ${esc(t("pl.applyT"))}</b>${esc(fmtDay(B-13*DAY_MS,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(B-8*DAY_MS,{month:"long",day:"numeric"}))}</div>
+      <div><b>👥 ${esc(t("dt.target"))}</b>${esc(t("r5.people").replace("{n}",d.apply||0))}${d.listNew?`<br><small class="newApply">${esc(t("dt.newShort").replace("{n}",d.listNew))}</small>`:""}<br><small class="help">${esc(t("dt.capV").replace("{n}",d.cap))}</small></div>
       ${lastTile}</div>
       ${gate||`${d.stale?`<p class="note" style="margin:0 0 14px"><b>${esc(t("dt.stale"))}</b></p>`:""}
       <h3 class="dtH">${esc(t("dt.cfgT"))}</h3>
@@ -4215,13 +4215,10 @@ function dtRunRender(){
       <details style="margin-top:12px"><summary class="help" style="cursor:pointer">${esc(t("dt.orderT"))}</summary><ol class="help" style="margin:8px 0 0;padding-inline-start:20px">${order}</ol><p class="help" style="margin:6px 0 0">${esc(t("dt.orderD"))}</p></details>
       <button class="btn primary wide" id="dtRun" style="min-height:50px;margin-top:14px" ${DT.running||!d.listRun||d.listNew||!d.listOk?"disabled":""}>${DT.running?`<span class="spin sm"></span>${esc(t("dt.running"))}`:`▶ ${esc(t(lr?"r5.rerun":"r5.run"))}`}</button>
       <p class="help" style="margin:8px 0 0;text-align:center">${esc(t("dt.runFoot"))}</p>`}</div>
-    ${lr&&!DT.running?`<div class="card"><h3 class="dtH">${esc(t("dt.resT"))}</h3>${dtSumHtml(d)}
-      ${d.stale||gate?"":ckFoot(d.confirmed,"dtOk")+(d.confirmed?nextBtn("ls.deEdit","#r5deedit"):"")}
-      ${d.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}</div>`:""}`;
+    ${lr&&!DT.running&&!d.stale&&!gate?nextBtn("ls.deEdit","#r5deedit"):""}`;
   box.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ c.n=+b.dataset.n; c.subs=c.subs.slice(0,c.n-1); dtRunRender(); });
   const mi=box.querySelector("#dtMain"); if(mi) mi.oninput=e=>{ c.main=e.target.value.trim(); };
   box.querySelectorAll("[data-sub]").forEach(i=>i.oninput=e=>{ c.subs[+i.dataset.sub]=e.target.value.trim(); });
-  const ok=box.querySelector("#dtOk"); if(ok) ok.onclick=()=>dtOk(ok,dtRunRender);
   const rb=box.querySelector("#dtRun"); if(rb) rb.onclick=()=>{ if(DT.running) return;
     const all=[c.main].concat(c.subs.slice(0,c.n-1)); while(all.length<c.n) all.push(""); const al=all.map(x=>String(x||"").trim()), U=al.map(x=>x.toUpperCase());
     if(al.some(x=>!x)||U.some((x,i)=>U.indexOf(x)!==i)){ toast(t("dt.cfgBad")); return; }
@@ -5087,7 +5084,7 @@ function plRender(){
   const head=`<div class="card" style="margin-bottom:14px">
       <div class="r5info">
         <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fmtDay(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(svsMs,{weekday:"short"})+")"):"-"}</div>
-        <div><b>📅 ${esc(t("pl.applyT"))}</b>${svsMs?`${esc(fmtDay(svsMs,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(svsMs+3*DAY_MS,{month:"long",day:"numeric"}))}`:"-"}<br><small class="help">${esc(t("pl.rangeT"))}: ${esc(ymd(rg0.from))} ~ ${esc(ymd(rg0.to))}</small></div>
+        <div><b>📅 ${esc(t("pl.applyT"))}</b>${svsMs?`${esc(fmtDay(svsMs,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(svsMs+3*DAY_MS,{month:"long",day:"numeric"}))}`:"-"}</div>
         <div><b>👥 ${esc(t("r5.applyT"))}</b>${esc(t("r5.people").replace("{n}",st.apply||0))}${stale&&st.newN?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",st.newN))}</small>`:""}<br><small class="help">🏅 Top 200 ${st.hasTop?"✓":"-"}</small></div>
         ${lastTile}
       </div>
@@ -5251,7 +5248,7 @@ function rwRunRender(){
   box.innerHTML=`<div class="card">
       <div class="r5info">
         <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fmtDay(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fmtDay(svsMs,{weekday:"short"})+")"):"-"}</div>
-        <div><b>📅 ${esc(t("pl.applyT"))}</b>${svsMs?`${esc(fmtDay(svsMs,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(svsMs+3*DAY_MS,{month:"long",day:"numeric"}))}`:"-"}<br><small class="help">${esc(t("pl.rangeT"))}: ${rg.from?esc(ymd(rg.from)):"-"} ~ ${rg.from?esc(ymd(rg.to)):"-"}</small></div>
+        <div><b>📅 ${esc(t("pl.applyT"))}</b>${svsMs?`${esc(fmtDay(svsMs,{month:"long",day:"numeric"}))} ~ ${esc(fmtDay(svsMs+3*DAY_MS,{month:"long",day:"numeric"}))}`:"-"}</div>
         ${appTile}
         ${lastTile}
       </div>
@@ -5261,7 +5258,7 @@ function rwRunRender(){
       <div class="rwRes${st?"":" none"}">${st?rwModeTxt(st):esc(t("rw.pickHint"))}</div>
       <button class="btn primary wide" id="rwRun" style="min-height:50px;margin-top:14px" ${RW.running||!st?"disabled":""}>${RW.running?`<span class="spin sm"></span>${esc(t("rw.running"))}`:`▶ ${esc(t(rw?"plan.rerun":"rw.runBtn"))}`}</button>`}
     </div>
-    ${rw&&!RW.running&&!gate?nextBtn("ck.nxRew","#r5rewedit"):""}`;
+    ${rw&&!RW.running&&!gate&&!rw.stale?nextBtn("ck.nxRew","#r5rewedit"):""}`;
   box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ RW[b.dataset.k]=b.dataset.v; rwRunRender(); });
   const rb=box.querySelector("#rwRun"); if(rb) rb.onclick=()=>{ const stt=rwStatus(); if(RW.running||!stt) return;
     const ed=rw&&rw.edited, warn=ed?t("rw.reEd").replace("{date}",fmtStamp(ed.at,true)).replace("{who}",ed.by||""):"";
@@ -5703,8 +5700,8 @@ async function renderR5(){
       <div class="card" style="margin-bottom:14px">
         <div class="r5info">
           <div><b>⚔️ ${esc(t("r5.infoSvs"))}</b>${svsMs?esc(fd(svsMs,{year:"numeric",month:"long",day:"numeric"})+" ("+fd(svsMs,{weekday:"short"})+")"):"-"}<br><small class="help">${esc(prep)}</small></div>
-          <div><b>⏰ ${esc(t("r5.dlT"))}</b>${deadline?esc(fmtStamp(deadline,true)):"-"}<br><small class="help">(${esc(tzName())})</small>${svsMs?`<br><small class="help">${esc(t("pl.applyT"))}: ${esc(fd(svsMs-14*DAY_MS))} ~ ${esc(fd(svsMs-8*DAY_MS))} UTC</small>`:""}</div>
-          <div><b>👥 ${esc(t("r5.applyT"))}</b>${ap?esc(t("r5.people").replace("{n}",ap.total)):"-"}${ap&&ap.sinceRun&&ranAfter?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",ap.sinceRun))}</small>`:""}${svsMs?`<br><small class="help">${esc(t("pl.rangeT"))}: ${esc(fd(svsMs-19*DAY_MS))} ~ ${esc(fd(svsMs-6*DAY_MS))}</small>`:""}</div>
+          <div><b>📅 ${esc(t("pl.applyT"))}</b>${svsMs?`${esc(fd(svsMs-14*DAY_MS,{month:"long",day:"numeric"}))} ~ ${esc(fd(svsMs-8*DAY_MS,{month:"long",day:"numeric"}))}`:"-"}</div>
+          <div><b>👥 ${esc(t("r5.applyT"))}</b>${ap?esc(t("r5.people").replace("{n}",ap.total)):"-"}${ap&&ap.sinceRun&&ranAfter?`<br><small class="newApply">${esc(t("r5.sinceRunShort").replace("{n}",ap.sinceRun))}</small>`:""}</div>
           ${lastTile}
         </div>
         ${ap&&ap.sinceRun&&ranAfter&&!R5.me.listNew?`<p class="note" style="margin:0 0 14px"><b>${esc(t("r5.sinceRun").replace("{n}",ap.sinceRun))}</b> — ${esc(t("r5.sinceHint"))}</p>`:""}
@@ -5713,7 +5710,7 @@ async function renderR5(){
         <p class="help" style="margin:8px 0 0;text-align:center">${esc(ranAfter?t("r5.runFootRe"):t("r5.runFoot"))}</p>`
         :stepGate("ap.title2","#r5apps","📋")}
       </div>
-      ${R5.me.stats&&ranAfter&&R5.me.applyOk&&!R5.me.listNew?nextBtn("ck.nxSched","#r5edit"):""}`;
+      ${R5.me.stats&&ranAfter&&R5.me.applyOk&&!R5.me.listNew&&!(ap&&ap.sinceRun)?nextBtn("ck.nxSched","#r5edit"):""}`;
     if(sbox.querySelector("#r5run")) sbox.querySelector("#r5run").onclick = ()=>{
       const ov = overlay(`<div class="card" role="dialog" aria-modal="true"><p style="margin:0 0 6px">${esc(t(ranAfter?"r5.confirmRe":"r5.confirm"))}</p>${ranAfter?`<p class="help" style="margin:0 0 14px">${esc(t("r5.confirmReD"))}</p>`:!closed?`<p class="help" style="margin:0 0 14px">${esc(t("r5.confirmEarly"))}</p>`:`<div style="height:8px"></div>`}
         <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="r5no">${esc(t("r5.cancel"))}</button><button class="btn primary" id="r5yes">▶ ${esc(runLabel)}</button></div></div>`);
@@ -6746,4 +6743,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612102115 -->
+<!-- build 202612102120 -->
