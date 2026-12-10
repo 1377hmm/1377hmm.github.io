@@ -557,7 +557,46 @@
   .dtBox div{font-size:13px;color:var(--text2);margin-top:2px}.dtBox.wait{background:var(--card)}
   .dtTabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}.dtTabs button{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;color:var(--text2);cursor:pointer}.dtTabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}.dtTabs button .over{color:var(--err)}.dtTabs button.on .over{color:#fff}
   .dtMv{flex:0 0 auto;max-width:110px;min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 6px;font-weight:700;font-size:13px;color:var(--text)}.dtMv.chg{border-color:var(--accent);background:var(--accentSoft);color:var(--accentText)}
-  .wrap:has(#p-r5deedit.on){max-width:1240px}
+  .wrap:has(#p-r5deedit.on),.wrap:has(#p-r5deplan.on){max-width:1240px}
+  .mpCard{padding:14px}
+  .mpI{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
+  .mpTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .mpSeg{display:inline-flex;background:var(--surface);border-radius:12px;padding:4px;gap:2px}
+  .mpSeg button{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:8px 12px;border-radius:9px;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+  .mpSeg button.on{background:var(--card);color:var(--accentText);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .mpCols{display:flex;gap:6px;align-items:center;padding:0 4px}
+  .mpSw{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px #8b95a1;cursor:pointer;padding:0}
+  .mpSw.on{box-shadow:0 0 0 2px var(--text)}
+  .mpAct{display:flex;gap:6px;margin-inline-start:auto}
+  .mpTb{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer}
+  .mpTb:disabled{opacity:.4;cursor:default}
+  .mpGrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+  .mpGrid.view{grid-template-columns:1fr}
+  .mpMap{border-radius:12px;overflow:hidden;background:#24426e;line-height:0}
+  #mpSvg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+  .mpSide{font-size:13px}
+  .mpPh{font-size:14px;display:block}
+  .mpHint{color:var(--muted);font-size:12px;margin:6px 0 0;line-height:1.5}
+  .mpToolH{background:var(--surface);border-radius:10px;padding:10px 12px;color:var(--text2);margin-top:12px}
+  .mpList{display:flex;flex-direction:column;gap:5px;max-height:300px;overflow:auto}
+  .mpIt{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text2);background:var(--card)}
+  .mpIt.on{border-color:var(--accent);background:var(--accentSoft);color:var(--accentText)}
+  .mpIt.over{border-color:var(--accent);border-style:dashed}.mpIt.drag{opacity:.4}
+  .mpIt .mpN{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+  .mpG{color:var(--muted);opacity:.6;cursor:grab;display:flex}
+  .mpDot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px var(--surface2);flex:none}
+  .mpProps{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  .mpL{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+  .mpProps input[type=text]{width:100%;border:1px solid var(--surface2);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;background:var(--card);color:var(--text)}
+  .mpTwo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mpStep{display:flex;align-items:center;gap:6px}.mpStep b{flex:1;text-align:center;font-size:14px}
+  .mpSb{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text2);cursor:pointer;padding:0}
+  .mpSb:hover,.mpTb:not(:disabled):hover{background:var(--surface)}
+  .mpBg{display:flex;gap:6px}.mpBg button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text2);cursor:pointer}
+  .mpBg button.on{background:var(--accentSoft);border-color:var(--accent);color:var(--accentText)}
+  .mpBar{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .mpBar .btn{display:inline-flex;align-items:center;gap:6px}
+  .mpSt{margin-inline-start:auto;font-size:12.5px;color:var(--muted)}
   .dtTop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.dtTop .apQ{flex:1 1 200px;margin:0}
   .dtSeg{display:inline-flex;background:var(--surface);border-radius:12px;padding:3px}.dtSeg button{white-space:nowrap;border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer}.dtSeg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
   .dtBoxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.dtBoxes.w{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1239,6 +1278,10 @@ tr.rwHit td{background:var(--accentSoft)}
   <section class="page" id="p-r5deedit">
     <h1 data-i="ls.deEdit"></h1>
     <div id="r5dteBox"></div>
+  </section>
+  <section class="page" id="p-r5deplan">
+    <h1 data-i="mp.title"></h1>
+    <div id="r5mpBox"></div>
   </section>
   <section class="page" id="inappPage"></section>
 
@@ -2150,7 +2193,7 @@ const I18N = {
 
 /* ========================================================= */
 const PAGES = ["home","apply"];           // 메뉴에 보이는 페이지
-const ALL_PAGES = ["home","state","contact","apply","manual","pscore","pscoreman","deapply","deapplyman","results","arank","fort","rew","r5","r5sched","r5edit","r5rank","r5prank","r5plist","r5fort","r5plan","r5pedit","r5pos","r5apps","r5deapps","r5deteam","r5deedit","r5rew","r5rewedit","r5rewpub","r5fortpub","r5info","r5ally","ally","r5fac","r5tal"];
+const ALL_PAGES = ["home","state","contact","apply","manual","pscore","pscoreman","deapply","deapplyman","results","arank","fort","rew","r5","r5sched","r5edit","r5rank","r5prank","r5plist","r5fort","r5plan","r5pedit","r5pos","r5apps","r5deapps","r5deteam","r5deedit","r5deplan","r5rew","r5rewedit","r5rewpub","r5fortpub","r5info","r5ally","ally","r5fac","r5tal"];
 let lang = "ko";
 let PFX = "m_";
 let schedule = null, schedState = "idle", activeDay = "mon", schedMode = "current", schedInfo = null;
@@ -2177,6 +2220,8 @@ const WEEK = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sun
 const DAY_ORDER = ["mon","tue","wed","thu","fri","sat","sun"];
 
 const get = (o,p)=>p.split(".").reduce((x,k)=>x==null?undefined:x[k],o);
+const MP_I18N={"ko": {"title": "FDT 전투 계획", "map": "지도", "sel": "선택", "zone": "구역", "text": "글자", "arrow": "화살표", "pin": "핀", "dir": "방향표", "undo": "되돌리기", "del": "지우기", "list": "그린 것", "listD": "눌러서 고르고, 끌어서 순서를 바꿔요", "picked": "고른 것", "txt": "글자", "size": "크기", "ang": "각도", "angD": "한 번에 15°씩 돌아가요", "bg": "배경", "fill": "채우기", "bgS": "진하게", "bgL": "연하게", "bgN": "없음", "hint": "지도에서 ○ 끌면 돌리기 · □ 끌면 크기", "load": "지난번 지도 불러오기", "png": "PNG로 저장", "save": "지도 저장", "saved": "저장됨 · {t} · {by}", "dirty": "저장 안 한 변경이 있어요", "savedT": "지도를 저장했어요", "noLast": "지난번 지도가 없어요", "loadedT": "{d} 지도를 불러왔어요 (되돌리기 가능)", "pc": "지도 편집은 PC에서 해주세요. 여기서는 보기만 돼요.", "selH": "그린 것을 누르면 옮기거나 고칠 수 있어요. 도구를 고르면 새로 그려요.", "zoneH": "지도를 눌러 점을 찍어요. 첫 점을 다시 누르거나 두 번 눌러 마쳐요. (Esc 취소)", "textH": "글자를 넣을 곳을 눌러요", "arrowH": "시작점에서 끝점까지 끌어요", "pinH": "핀을 꽂을 곳을 눌러요", "dirH": "방향표를 둘 곳을 눌러요", "more": "펫 버프 시간 · 공지 · 팀 명단 · 공지하기는 곧 추가돼요", "newText": "글자", "svsCh": "FDT 날짜가 바뀌었어요. 새로고침해주세요"}, "en": {"title": "FDT battle plan", "map": "Map", "sel": "Select", "zone": "Zone", "text": "Text", "arrow": "Arrow", "pin": "Pin", "dir": "Compass", "undo": "Undo", "del": "Delete", "list": "Layers", "listD": "Click to select, drag to reorder", "picked": "Selected", "txt": "Text", "size": "Size", "ang": "Angle", "angD": "Turns 15° per click", "bg": "Background", "fill": "Fill", "bgS": "Solid", "bgL": "Light", "bgN": "None", "hint": "On the map: drag ○ to rotate · □ to resize", "load": "Load last map", "png": "Save as PNG", "save": "Save map", "saved": "Saved · {t} · {by}", "dirty": "You have unsaved changes", "savedT": "Map saved", "noLast": "No previous map", "loadedT": "Loaded the {d} map (you can undo)", "pc": "Please edit the map on a PC. You can only view it here.", "selH": "Click a drawing to move or edit it. Pick a tool to draw something new.", "zoneH": "Click to add points. Click the first point again or double-click to finish. (Esc to cancel)", "textH": "Click where the text should go", "arrowH": "Drag from start to end", "pinH": "Click where the pin should go", "dirH": "Click where the compass should go", "more": "Pet buff times · notice · team roster · publish are coming soon", "newText": "Text", "svsCh": "The FDT date has changed. Please refresh"}, "zh": {"title": "FDT 作戰計畫", "map": "地圖", "sel": "選取", "zone": "區域", "text": "文字", "arrow": "箭頭", "pin": "標記", "dir": "方位", "undo": "復原", "del": "刪除", "list": "已繪製", "listD": "點選選取，拖曳調整順序", "picked": "已選取", "txt": "文字", "size": "大小", "ang": "角度", "angD": "每次轉 15°", "bg": "背景", "fill": "填色", "bgS": "深", "bgL": "淺", "bgN": "無", "hint": "在地圖上拖 ○ 旋轉 · 拖 □ 調整大小", "load": "載入上次地圖", "png": "存成 PNG", "save": "儲存地圖", "saved": "已儲存 · {t} · {by}", "dirty": "有尚未儲存的變更", "savedT": "地圖已儲存", "noLast": "沒有上次的地圖", "loadedT": "已載入 {d} 的地圖（可復原）", "pc": "請在電腦上編輯地圖，這裡只能查看。", "selH": "點一下已繪製的內容即可移動或修改。選擇工具可新增繪製。", "zoneH": "點地圖新增頂點。再點第一個點或雙擊即完成。（Esc 取消）", "textH": "點要放文字的位置", "arrowH": "從起點拖到終點", "pinH": "點要放標記的位置", "dirH": "點要放方位圖的位置", "more": "寵物增益時間 · 公告 · 隊伍名單 · 發布功能即將推出", "newText": "文字", "svsCh": "FDT 日期已變更，請重新整理"}, "zh-CN": {"title": "FDT 作战计划", "map": "地图", "sel": "选择", "zone": "区域", "text": "文字", "arrow": "箭头", "pin": "标记", "dir": "方位", "undo": "撤销", "del": "删除", "list": "已绘制", "listD": "点击选择，拖动调整顺序", "picked": "已选择", "txt": "文字", "size": "大小", "ang": "角度", "angD": "每次转 15°", "bg": "背景", "fill": "填充", "bgS": "深", "bgL": "浅", "bgN": "无", "hint": "在地图上拖 ○ 旋转 · 拖 □ 调整大小", "load": "加载上次地图", "png": "保存为 PNG", "save": "保存地图", "saved": "已保存 · {t} · {by}", "dirty": "有未保存的更改", "savedT": "地图已保存", "noLast": "没有上次的地图", "loadedT": "已加载 {d} 的地图（可撤销）", "pc": "请在电脑上编辑地图，这里只能查看。", "selH": "点击已绘制的内容即可移动或修改。选择工具可新增绘制。", "zoneH": "点击地图添加顶点。再点第一个点或双击完成。（Esc 取消）", "textH": "点击要放文字的位置", "arrowH": "从起点拖到终点", "pinH": "点击要放标记的位置", "dirH": "点击要放方位图的位置", "more": "宠物增益时间 · 公告 · 队伍名单 · 发布功能即将推出", "newText": "文字", "svsCh": "FDT 日期已变更，请刷新"}, "ar": {"title": "خطة معركة FDT", "map": "الخريطة", "sel": "تحديد", "zone": "منطقة", "text": "نص", "arrow": "سهم", "pin": "دبوس", "dir": "البوصلة", "undo": "تراجع", "del": "حذف", "list": "العناصر", "listD": "انقر للتحديد واسحب لتغيير الترتيب", "picked": "المحدد", "txt": "النص", "size": "الحجم", "ang": "الزاوية", "angD": "يدور 15° في كل نقرة", "bg": "الخلفية", "fill": "التعبئة", "bgS": "داكن", "bgL": "فاتح", "bgN": "بدون", "hint": "على الخريطة: اسحب ○ للتدوير · □ لتغيير الحجم", "load": "تحميل الخريطة السابقة", "png": "حفظ كـ PNG", "save": "حفظ الخريطة", "saved": "تم الحفظ · {t} · {by}", "dirty": "لديك تغييرات غير محفوظة", "savedT": "تم حفظ الخريطة", "noLast": "لا توجد خريطة سابقة", "loadedT": "تم تحميل خريطة {d} (يمكنك التراجع)", "pc": "يرجى تعديل الخريطة من الكمبيوتر. يمكنك العرض فقط هنا.", "selH": "انقر على عنصر لتحريكه أو تعديله. اختر أداة لرسم شيء جديد.", "zoneH": "انقر لإضافة نقاط. انقر النقطة الأولى مرة أخرى أو انقر مرتين للإنهاء. (Esc للإلغاء)", "textH": "انقر حيث تريد النص", "arrowH": "اسحب من البداية إلى النهاية", "pinH": "انقر حيث تريد الدبوس", "dirH": "انقر حيث تريد البوصلة", "more": "أوقات تعزيز الحيوانات · الإعلان · قائمة الفرق · النشر قريبًا", "newText": "نص", "svsCh": "تغيّر تاريخ FDT. يرجى التحديث"}, "ru": {"title": "План боя FDT", "map": "Карта", "sel": "Выбор", "zone": "Зона", "text": "Текст", "arrow": "Стрелка", "pin": "Метка", "dir": "Компас", "undo": "Отменить", "del": "Удалить", "list": "Слои", "listD": "Нажмите, чтобы выбрать; перетащите, чтобы изменить порядок", "picked": "Выбрано", "txt": "Текст", "size": "Размер", "ang": "Угол", "angD": "Поворот на 15° за нажатие", "bg": "Фон", "fill": "Заливка", "bgS": "Плотный", "bgL": "Светлый", "bgN": "Нет", "hint": "На карте: ○ — поворот · □ — размер", "load": "Загрузить прошлую карту", "png": "Сохранить PNG", "save": "Сохранить карту", "saved": "Сохранено · {t} · {by}", "dirty": "Есть несохранённые изменения", "savedT": "Карта сохранена", "noLast": "Прошлой карты нет", "loadedT": "Загружена карта {d} (можно отменить)", "pc": "Редактируйте карту на ПК. Здесь доступен только просмотр.", "selH": "Нажмите на элемент, чтобы переместить или изменить его. Выберите инструмент, чтобы нарисовать новый.", "zoneH": "Нажимайте, чтобы ставить точки. Нажмите первую точку или дважды щёлкните, чтобы закончить. (Esc — отмена)", "textH": "Нажмите, где будет текст", "arrowH": "Протяните от начала до конца", "pinH": "Нажмите, где будет метка", "dirH": "Нажмите, где будет компас", "more": "Время баффов питомцев · объявление · составы · публикация — скоро", "newText": "Текст", "svsCh": "Дата FDT изменилась. Обновите страницу"}, "hi": {"title": "FDT युद्ध योजना", "map": "नक्शा", "sel": "चुनें", "zone": "क्षेत्र", "text": "टेक्स्ट", "arrow": "तीर", "pin": "पिन", "dir": "दिशा", "undo": "पूर्ववत", "del": "हटाएँ", "list": "बनाई गई चीज़ें", "listD": "चुनने के लिए क्लिक करें, क्रम बदलने के लिए खींचें", "picked": "चुना गया", "txt": "टेक्स्ट", "size": "आकार", "ang": "कोण", "angD": "हर क्लिक पर 15° घूमता है", "bg": "पृष्ठभूमि", "fill": "भराव", "bgS": "गहरा", "bgL": "हल्का", "bgN": "कोई नहीं", "hint": "नक्शे पर ○ खींचें घुमाने के लिए · □ आकार के लिए", "load": "पिछला नक्शा लोड करें", "png": "PNG में सहेजें", "save": "नक्शा सहेजें", "saved": "सहेजा गया · {t} · {by}", "dirty": "कुछ बदलाव सहेजे नहीं गए", "savedT": "नक्शा सहेजा गया", "noLast": "पिछला नक्शा नहीं है", "loadedT": "{d} का नक्शा लोड हुआ (पूर्ववत कर सकते हैं)", "pc": "नक्शा PC पर बदलें। यहाँ सिर्फ़ देख सकते हैं।", "selH": "किसी चीज़ पर क्लिक करके उसे हिलाएँ या बदलें। नया बनाने के लिए टूल चुनें।", "zoneH": "बिंदु जोड़ने के लिए क्लिक करें। पहले बिंदु पर फिर क्लिक या डबल-क्लिक करके पूरा करें। (Esc रद्द)", "textH": "जहाँ टेक्स्ट चाहिए वहाँ क्लिक करें", "arrowH": "शुरू से अंत तक खींचें", "pinH": "जहाँ पिन चाहिए वहाँ क्लिक करें", "dirH": "जहाँ दिशा चिन्ह चाहिए वहाँ क्लिक करें", "more": "पेट बफ़ समय · सूचना · टीम सूची · प्रकाशन जल्द आ रहे हैं", "newText": "टेक्स्ट", "svsCh": "FDT की तारीख बदल गई। पेज रीफ़्रेश करें"}, "es": {"title": "Plan de batalla FDT", "map": "Mapa", "sel": "Seleccionar", "zone": "Zona", "text": "Texto", "arrow": "Flecha", "pin": "Pin", "dir": "Brújula", "undo": "Deshacer", "del": "Borrar", "list": "Elementos", "listD": "Haz clic para elegir, arrastra para reordenar", "picked": "Elegido", "txt": "Texto", "size": "Tamaño", "ang": "Ángulo", "angD": "Gira 15° por clic", "bg": "Fondo", "fill": "Relleno", "bgS": "Fuerte", "bgL": "Suave", "bgN": "Ninguno", "hint": "En el mapa: arrastra ○ para girar · □ para el tamaño", "load": "Cargar mapa anterior", "png": "Guardar PNG", "save": "Guardar mapa", "saved": "Guardado · {t} · {by}", "dirty": "Hay cambios sin guardar", "savedT": "Mapa guardado", "noLast": "No hay mapa anterior", "loadedT": "Mapa del {d} cargado (puedes deshacer)", "pc": "Edita el mapa en un PC. Aquí solo puedes verlo.", "selH": "Haz clic en un elemento para moverlo o editarlo. Elige una herramienta para dibujar.", "zoneH": "Haz clic para añadir puntos. Vuelve a pulsar el primero o haz doble clic para terminar. (Esc cancela)", "textH": "Haz clic donde irá el texto", "arrowH": "Arrastra del inicio al final", "pinH": "Haz clic donde irá el pin", "dirH": "Haz clic donde irá la brújula", "more": "Horas de buff de mascotas · aviso · equipos · publicar llegarán pronto", "newText": "Texto", "svsCh": "La fecha de FDT cambió. Recarga la página"}, "th": {"title": "แผนรบ FDT", "map": "แผนที่", "sel": "เลือก", "zone": "พื้นที่", "text": "ข้อความ", "arrow": "ลูกศร", "pin": "หมุด", "dir": "ทิศ", "undo": "ย้อนกลับ", "del": "ลบ", "list": "สิ่งที่วาด", "listD": "คลิกเพื่อเลือก ลากเพื่อเปลี่ยนลำดับ", "picked": "ที่เลือก", "txt": "ข้อความ", "size": "ขนาด", "ang": "มุม", "angD": "หมุนครั้งละ 15°", "bg": "พื้นหลัง", "fill": "สีพื้น", "bgS": "เข้ม", "bgL": "อ่อน", "bgN": "ไม่มี", "hint": "บนแผนที่: ลาก ○ เพื่อหมุน · □ เพื่อปรับขนาด", "load": "โหลดแผนที่ครั้งก่อน", "png": "บันทึกเป็น PNG", "save": "บันทึกแผนที่", "saved": "บันทึกแล้ว · {t} · {by}", "dirty": "มีการแก้ไขที่ยังไม่บันทึก", "savedT": "บันทึกแผนที่แล้ว", "noLast": "ไม่มีแผนที่ครั้งก่อน", "loadedT": "โหลดแผนที่ของ {d} แล้ว (ย้อนกลับได้)", "pc": "กรุณาแก้แผนที่บน PC ที่นี่ดูได้อย่างเดียว", "selH": "คลิกสิ่งที่วาดเพื่อย้ายหรือแก้ไข เลือกเครื่องมือเพื่อวาดใหม่", "zoneH": "คลิกเพื่อเพิ่มจุด คลิกจุดแรกอีกครั้งหรือดับเบิลคลิกเพื่อจบ (Esc ยกเลิก)", "textH": "คลิกตรงที่จะใส่ข้อความ", "arrowH": "ลากจากจุดเริ่มไปจุดปลาย", "pinH": "คลิกตรงที่จะปักหมุด", "dirH": "คลิกตรงที่จะวางเข็มทิศ", "more": "เวลาบัฟสัตว์เลี้ยง · ประกาศ · รายชื่อทีม · การประกาศ จะมาเร็วๆ นี้", "newText": "ข้อความ", "svsCh": "วันที่ FDT เปลี่ยนแล้ว กรุณารีเฟรช"}, "fr": {"title": "Plan de bataille FDT", "map": "Carte", "sel": "Sélection", "zone": "Zone", "text": "Texte", "arrow": "Flèche", "pin": "Repère", "dir": "Boussole", "undo": "Annuler", "del": "Supprimer", "list": "Éléments", "listD": "Cliquez pour choisir, glissez pour réordonner", "picked": "Sélection", "txt": "Texte", "size": "Taille", "ang": "Angle", "angD": "Tourne de 15° par clic", "bg": "Fond", "fill": "Remplissage", "bgS": "Plein", "bgL": "Léger", "bgN": "Aucun", "hint": "Sur la carte : ○ pour tourner · □ pour la taille", "load": "Charger la carte précédente", "png": "Enregistrer en PNG", "save": "Enregistrer la carte", "saved": "Enregistré · {t} · {by}", "dirty": "Modifications non enregistrées", "savedT": "Carte enregistrée", "noLast": "Aucune carte précédente", "loadedT": "Carte du {d} chargée (annulable)", "pc": "Modifiez la carte sur PC. Ici, lecture seule.", "selH": "Cliquez sur un élément pour le déplacer ou le modifier. Choisissez un outil pour dessiner.", "zoneH": "Cliquez pour ajouter des points. Recliquez le premier point ou double-cliquez pour finir. (Échap annule)", "textH": "Cliquez à l'endroit du texte", "arrowH": "Glissez du début à la fin", "pinH": "Cliquez à l'endroit du repère", "dirH": "Cliquez à l'endroit de la boussole", "more": "Horaires des buffs de familiers · annonce · équipes · publication bientôt", "newText": "Texte", "svsCh": "La date FDT a changé. Rechargez la page"}, "de": {"title": "FDT-Schlachtplan", "map": "Karte", "sel": "Auswahl", "zone": "Bereich", "text": "Text", "arrow": "Pfeil", "pin": "Pin", "dir": "Kompass", "undo": "Rückgängig", "del": "Löschen", "list": "Elemente", "listD": "Klicken zum Auswählen, ziehen zum Sortieren", "picked": "Ausgewählt", "txt": "Text", "size": "Größe", "ang": "Winkel", "angD": "Dreht 15° pro Klick", "bg": "Hintergrund", "fill": "Füllung", "bgS": "Kräftig", "bgL": "Hell", "bgN": "Keine", "hint": "Auf der Karte: ○ drehen · □ Größe ändern", "load": "Letzte Karte laden", "png": "Als PNG speichern", "save": "Karte speichern", "saved": "Gespeichert · {t} · {by}", "dirty": "Nicht gespeicherte Änderungen", "savedT": "Karte gespeichert", "noLast": "Keine frühere Karte", "loadedT": "Karte vom {d} geladen (rückgängig möglich)", "pc": "Bitte die Karte am PC bearbeiten. Hier nur Ansicht.", "selH": "Element anklicken zum Verschieben oder Bearbeiten. Werkzeug wählen zum Zeichnen.", "zoneH": "Klicken für Punkte. Ersten Punkt erneut klicken oder Doppelklick zum Beenden. (Esc bricht ab)", "textH": "Klicken, wo der Text hin soll", "arrowH": "Vom Start zum Ende ziehen", "pinH": "Klicken, wo der Pin hin soll", "dirH": "Klicken, wo der Kompass hin soll", "more": "Haustier-Buffzeiten · Ankündigung · Teamliste · Veröffentlichen folgen bald", "newText": "Text", "svsCh": "Das FDT-Datum hat sich geändert. Bitte neu laden"}, "nl": {"title": "FDT-strijdplan", "map": "Kaart", "sel": "Selecteren", "zone": "Zone", "text": "Tekst", "arrow": "Pijl", "pin": "Pin", "dir": "Kompas", "undo": "Ongedaan", "del": "Verwijderen", "list": "Elementen", "listD": "Klik om te kiezen, sleep om te ordenen", "picked": "Gekozen", "txt": "Tekst", "size": "Grootte", "ang": "Hoek", "angD": "Draait 15° per klik", "bg": "Achtergrond", "fill": "Vulling", "bgS": "Vol", "bgL": "Licht", "bgN": "Geen", "hint": "Op de kaart: sleep ○ om te draaien · □ voor grootte", "load": "Vorige kaart laden", "png": "Opslaan als PNG", "save": "Kaart opslaan", "saved": "Opgeslagen · {t} · {by}", "dirty": "Niet-opgeslagen wijzigingen", "savedT": "Kaart opgeslagen", "noLast": "Geen vorige kaart", "loadedT": "Kaart van {d} geladen (ongedaan maken kan)", "pc": "Bewerk de kaart op een pc. Hier kun je alleen kijken.", "selH": "Klik op een element om het te verplaatsen of te wijzigen. Kies een tool om te tekenen.", "zoneH": "Klik om punten toe te voegen. Klik het eerste punt opnieuw of dubbelklik om af te ronden. (Esc annuleert)", "textH": "Klik waar de tekst moet komen", "arrowH": "Sleep van begin naar eind", "pinH": "Klik waar de pin moet komen", "dirH": "Klik waar het kompas moet komen", "more": "Huisdierbuff-tijden · mededeling · teamlijst · publiceren komen binnenkort", "newText": "Tekst", "svsCh": "De FDT-datum is gewijzigd. Vernieuw de pagina"}, "tr": {"title": "FDT savaş planı", "map": "Harita", "sel": "Seç", "zone": "Bölge", "text": "Metin", "arrow": "Ok", "pin": "İşaret", "dir": "Pusula", "undo": "Geri al", "del": "Sil", "list": "Öğeler", "listD": "Seçmek için tıkla, sıralamak için sürükle", "picked": "Seçili", "txt": "Metin", "size": "Boyut", "ang": "Açı", "angD": "Her tıklamada 15° döner", "bg": "Arka plan", "fill": "Dolgu", "bgS": "Koyu", "bgL": "Açık", "bgN": "Yok", "hint": "Haritada: ○ döndür · □ boyutlandır", "load": "Önceki haritayı yükle", "png": "PNG olarak kaydet", "save": "Haritayı kaydet", "saved": "Kaydedildi · {t} · {by}", "dirty": "Kaydedilmemiş değişiklikler var", "savedT": "Harita kaydedildi", "noLast": "Önceki harita yok", "loadedT": "{d} haritası yüklendi (geri alınabilir)", "pc": "Haritayı bilgisayarda düzenleyin. Burada sadece görüntüleyebilirsiniz.", "selH": "Taşımak veya düzenlemek için bir öğeye tıklayın. Yeni çizmek için bir araç seçin.", "zoneH": "Nokta eklemek için tıklayın. Bitirmek için ilk noktaya tekrar veya çift tıklayın. (Esc iptal)", "textH": "Metnin gideceği yere tıklayın", "arrowH": "Başlangıçtan sona sürükleyin", "pinH": "İşaretin gideceği yere tıklayın", "dirH": "Pusulanın gideceği yere tıklayın", "more": "Evcil hayvan buff saatleri · duyuru · takım listesi · yayınlama yakında", "newText": "Metin", "svsCh": "FDT tarihi değişti. Sayfayı yenileyin"}, "pt-BR": {"title": "Plano de batalha FDT", "map": "Mapa", "sel": "Selecionar", "zone": "Zona", "text": "Texto", "arrow": "Seta", "pin": "Pino", "dir": "Bússola", "undo": "Desfazer", "del": "Apagar", "list": "Elementos", "listD": "Clique para escolher, arraste para reordenar", "picked": "Selecionado", "txt": "Texto", "size": "Tamanho", "ang": "Ângulo", "angD": "Gira 15° por clique", "bg": "Fundo", "fill": "Preenchimento", "bgS": "Forte", "bgL": "Suave", "bgN": "Nenhum", "hint": "No mapa: arraste ○ para girar · □ para o tamanho", "load": "Carregar mapa anterior", "png": "Salvar PNG", "save": "Salvar mapa", "saved": "Salvo · {t} · {by}", "dirty": "Há alterações não salvas", "savedT": "Mapa salvo", "noLast": "Não há mapa anterior", "loadedT": "Mapa de {d} carregado (dá para desfazer)", "pc": "Edite o mapa no PC. Aqui é só visualização.", "selH": "Clique em um elemento para mover ou editar. Escolha uma ferramenta para desenhar.", "zoneH": "Clique para adicionar pontos. Clique no primeiro ponto de novo ou dê duplo clique para terminar. (Esc cancela)", "textH": "Clique onde vai o texto", "arrowH": "Arraste do início ao fim", "pinH": "Clique onde vai o pino", "dirH": "Clique onde vai a bússola", "more": "Horários de buff de pets · aviso · lista de times · publicar em breve", "newText": "Texto", "svsCh": "A data do FDT mudou. Atualize a página"}, "pt": {"title": "Plano de batalha FDT", "map": "Mapa", "sel": "Selecionar", "zone": "Zona", "text": "Texto", "arrow": "Seta", "pin": "Marcador", "dir": "Bússola", "undo": "Anular", "del": "Apagar", "list": "Elementos", "listD": "Clique para escolher, arraste para reordenar", "picked": "Selecionado", "txt": "Texto", "size": "Tamanho", "ang": "Ângulo", "angD": "Roda 15° por clique", "bg": "Fundo", "fill": "Preenchimento", "bgS": "Forte", "bgL": "Suave", "bgN": "Nenhum", "hint": "No mapa: arraste ○ para rodar · □ para o tamanho", "load": "Carregar mapa anterior", "png": "Guardar PNG", "save": "Guardar mapa", "saved": "Guardado · {t} · {by}", "dirty": "Há alterações por guardar", "savedT": "Mapa guardado", "noLast": "Não há mapa anterior", "loadedT": "Mapa de {d} carregado (pode anular)", "pc": "Edite o mapa no computador. Aqui só pode ver.", "selH": "Clique num elemento para mover ou editar. Escolha uma ferramenta para desenhar.", "zoneH": "Clique para adicionar pontos. Clique de novo no primeiro ponto ou faça duplo clique para terminar. (Esc cancela)", "textH": "Clique onde fica o texto", "arrowH": "Arraste do início ao fim", "pinH": "Clique onde fica o marcador", "dirH": "Clique onde fica a bússola", "more": "Horários de buff de animais · aviso · lista de equipas · publicar em breve", "newText": "Texto", "svsCh": "A data do FDT mudou. Atualize a página"}, "ja": {"title": "FDT 作戦計画", "map": "マップ", "sel": "選択", "zone": "エリア", "text": "文字", "arrow": "矢印", "pin": "ピン", "dir": "方位", "undo": "元に戻す", "del": "削除", "list": "描いたもの", "listD": "クリックで選択、ドラッグで順番を変更", "picked": "選択中", "txt": "文字", "size": "サイズ", "ang": "角度", "angD": "1回で15°回ります", "bg": "背景", "fill": "塗り", "bgS": "濃い", "bgL": "薄い", "bgN": "なし", "hint": "マップ上で ○ を引くと回転 · □ でサイズ", "load": "前回のマップを読み込む", "png": "PNGで保存", "save": "マップを保存", "saved": "保存済み · {t} · {by}", "dirty": "未保存の変更があります", "savedT": "マップを保存しました", "noLast": "前回のマップはありません", "loadedT": "{d} のマップを読み込みました（元に戻せます）", "pc": "マップの編集はPCで行ってください。ここでは表示のみです。", "selH": "描いたものをクリックすると移動・編集できます。ツールを選ぶと新しく描けます。", "zoneH": "クリックで点を追加。最初の点をもう一度クリックするかダブルクリックで完了。（Escで取消）", "textH": "文字を置く場所をクリック", "arrowH": "始点から終点までドラッグ", "pinH": "ピンを置く場所をクリック", "dirH": "方位を置く場所をクリック", "more": "ペットバフ時間 · 告知 · チーム名簿 · 公開は近日追加", "newText": "文字", "svsCh": "FDTの日付が変わりました。再読み込みしてください"}, "it": {"title": "Piano di battaglia FDT", "map": "Mappa", "sel": "Seleziona", "zone": "Zona", "text": "Testo", "arrow": "Freccia", "pin": "Segnaposto", "dir": "Bussola", "undo": "Annulla", "del": "Elimina", "list": "Elementi", "listD": "Clicca per scegliere, trascina per riordinare", "picked": "Selezionato", "txt": "Testo", "size": "Dimensione", "ang": "Angolo", "angD": "Ruota di 15° per clic", "bg": "Sfondo", "fill": "Riempimento", "bgS": "Pieno", "bgL": "Leggero", "bgN": "Nessuno", "hint": "Sulla mappa: trascina ○ per ruotare · □ per la dimensione", "load": "Carica la mappa precedente", "png": "Salva PNG", "save": "Salva mappa", "saved": "Salvato · {t} · {by}", "dirty": "Modifiche non salvate", "savedT": "Mappa salvata", "noLast": "Nessuna mappa precedente", "loadedT": "Mappa del {d} caricata (puoi annullare)", "pc": "Modifica la mappa da PC. Qui puoi solo vederla.", "selH": "Clicca un elemento per spostarlo o modificarlo. Scegli uno strumento per disegnare.", "zoneH": "Clicca per aggiungere punti. Riclicca il primo punto o fai doppio clic per finire. (Esc annulla)", "textH": "Clicca dove va il testo", "arrowH": "Trascina dall'inizio alla fine", "pinH": "Clicca dove va il segnaposto", "dirH": "Clicca dove va la bussola", "more": "Orari buff animali · avviso · elenco squadre · pubblicazione in arrivo", "newText": "Testo", "svsCh": "La data FDT è cambiata. Ricarica la pagina"}, "pl": {"title": "Plan bitwy FDT", "map": "Mapa", "sel": "Zaznacz", "zone": "Strefa", "text": "Tekst", "arrow": "Strzałka", "pin": "Pinezka", "dir": "Kompas", "undo": "Cofnij", "del": "Usuń", "list": "Elementy", "listD": "Kliknij, aby wybrać, przeciągnij, aby zmienić kolejność", "picked": "Wybrane", "txt": "Tekst", "size": "Rozmiar", "ang": "Kąt", "angD": "Obrót o 15° na kliknięcie", "bg": "Tło", "fill": "Wypełnienie", "bgS": "Mocne", "bgL": "Lekkie", "bgN": "Brak", "hint": "Na mapie: ○ obraca · □ zmienia rozmiar", "load": "Wczytaj poprzednią mapę", "png": "Zapisz PNG", "save": "Zapisz mapę", "saved": "Zapisano · {t} · {by}", "dirty": "Masz niezapisane zmiany", "savedT": "Mapa zapisana", "noLast": "Brak poprzedniej mapy", "loadedT": "Wczytano mapę z {d} (można cofnąć)", "pc": "Edytuj mapę na komputerze. Tutaj tylko podgląd.", "selH": "Kliknij element, aby go przesunąć lub zmienić. Wybierz narzędzie, aby rysować.", "zoneH": "Klikaj, aby dodać punkty. Kliknij ponownie pierwszy punkt lub kliknij dwukrotnie, aby zakończyć. (Esc anuluje)", "textH": "Kliknij, gdzie ma być tekst", "arrowH": "Przeciągnij od początku do końca", "pinH": "Kliknij, gdzie ma być pinezka", "dirH": "Kliknij, gdzie ma być kompas", "more": "Czasy buffów zwierzaków · ogłoszenie · skład drużyn · publikacja wkrótce", "newText": "Tekst", "svsCh": "Data FDT się zmieniła. Odśwież stronę"}, "id": {"title": "Rencana tempur FDT", "map": "Peta", "sel": "Pilih", "zone": "Zona", "text": "Teks", "arrow": "Panah", "pin": "Pin", "dir": "Kompas", "undo": "Urungkan", "del": "Hapus", "list": "Elemen", "listD": "Klik untuk memilih, seret untuk mengurutkan", "picked": "Dipilih", "txt": "Teks", "size": "Ukuran", "ang": "Sudut", "angD": "Berputar 15° per klik", "bg": "Latar", "fill": "Isi", "bgS": "Pekat", "bgL": "Tipis", "bgN": "Tidak ada", "hint": "Di peta: seret ○ untuk memutar · □ untuk ukuran", "load": "Muat peta sebelumnya", "png": "Simpan PNG", "save": "Simpan peta", "saved": "Tersimpan · {t} · {by}", "dirty": "Ada perubahan belum disimpan", "savedT": "Peta disimpan", "noLast": "Tidak ada peta sebelumnya", "loadedT": "Peta {d} dimuat (bisa diurungkan)", "pc": "Edit peta di PC. Di sini hanya bisa melihat.", "selH": "Klik elemen untuk memindahkan atau mengubahnya. Pilih alat untuk menggambar.", "zoneH": "Klik untuk menambah titik. Klik titik pertama lagi atau klik dua kali untuk selesai. (Esc batal)", "textH": "Klik tempat teks", "arrowH": "Seret dari awal ke akhir", "pinH": "Klik tempat pin", "dirH": "Klik tempat kompas", "more": "Jadwal buff pet · pengumuman · daftar tim · publikasi segera hadir", "newText": "Teks", "svsCh": "Tanggal FDT berubah. Muat ulang halaman"}};
+for(const k in MP_I18N) if(I18N[k]) I18N[k].mp=MP_I18N[k];
 const t = k=>{ const v=get(I18N[lang],k); return v!==undefined?v:(get(I18N.en,k)??k); };
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
@@ -2248,7 +2293,7 @@ function go(page){
   // 상단에는 홈 버튼만 (홈 화면에서는 없음) — 페이지가 늘어나도 메인 화면 버튼으로 이동
   const nav = document.getElementById("nav");
   nav.innerHTML = page==="home" ? `<button data-page="r5">🔒 R5</button>`
-    : `<button data-page="home" aria-label="${esc(t("nav.home"))}">🏠<span class="navTxt"> ${esc(t("nav.home"))}</span></button>` + (page==="r5sched"||page==="results"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5deapps"||page==="r5deteam"||page==="r5deedit"||page==="r5rew"||page=="r5rewedit"||page=="r5rewpub"||page==="r5fortpub"||page=="r5info"||page==="r5nsvs"||page==="r5nde"||page==="r5ntal"||page==="r5tal"||page==="r5ally"||page==="r5fac" ? `<button data-page="r5" aria-label="${esc(t("nav.r5home"))}">🔒<span class="navTxt"> ${esc(t("nav.r5home"))}</span></button>` : "");
+    : `<button data-page="home" aria-label="${esc(t("nav.home"))}">🏠<span class="navTxt"> ${esc(t("nav.home"))}</span></button>` + (page==="r5sched"||page==="results"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5deapps"||page==="r5deteam"||page==="r5deedit"||page==="r5deplan"||page==="r5rew"||page=="r5rewedit"||page=="r5rewpub"||page==="r5fortpub"||page=="r5info"||page==="r5nsvs"||page==="r5nde"||page==="r5ntal"||page==="r5tal"||page==="r5ally"||page==="r5fac" ? `<button data-page="r5" aria-label="${esc(t("nav.r5home"))}">🔒<span class="navTxt"> ${esc(t("nav.r5home"))}</span></button>` : "");
   nav.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.page));
   if(location.hash.slice(1)!==page && !(page==="ally"&&/^ally-/.test(location.hash.slice(1)))) history.replaceState(null,"","#"+page);
   if(prev && prev!==page){ window.scrollTo(0,0); if(page==="rew") rwvReset("pub"); if(page==="r5rewpub") rwvReset("r5"); }
@@ -3437,6 +3482,7 @@ function r5Fresh(page){
   if(page==="r5plist" && !PL.running && !PL.saving){ PL.data=null; PL.err=false; }
   else if((page==="r5deteam"||page==="r5deedit") && !DT.running && !DT.saving && !Object.keys(DT.mv).length){ DT.data=null; DT.err=false; }
   else if((page==="r5apps"||page==="r5deapps") && !LS[page==="r5apps"?"pos":"de"].busy && !LS[page==="r5apps"?"pos":"de"].running){ const S=LS[page==="r5apps"?"pos":"de"]; S.data=null; S.err=false; }
+  else if(page==="r5deplan" && !MP.dirty && !MP.saving && !MP.loading){ MP.items=null; MP.data=null; MP.err=false; }
   else if(page==="r5prank" && !PR.dirty && !PR.reading && !PR.saving){ PR.data=null; PR.rows=null; PR.err=""; }
   else if(page==="r5rank" && !RK.dirty && !RK.reading && !RK.saving){ RK.data=null; RK.rows=null; RK.err=""; }
   else if((page==="r5fort"||page==="r5plan"||page==="r5pedit") && !FO.saving && !(FO.edit&&(Object.keys(FO.edit.sh||{}).length||Object.keys(FO.edit.ft||{}).length)) && !FO.holdDirty){ FO.data=null; FO.fort=null; FO.err=false; }
@@ -4420,7 +4466,7 @@ function dtEditRender(){
     ${DT.view==="ally"?`<div class="dtAllyPick"><select id="dtAlly" aria-label="${esc(t("dt.vAlly"))}">${keys.map(k=>`<option value="${esc(k)}"${k===DT.ally?" selected":""}>${esc(t("dt.members").replace("{a}",k))} (${G[k].length})</option>`).join("")}</select></div>`:""}
     ${body}
     <div class="dtFoot">${dirty?`<div class="foSaveBar"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="dtSave" ${DT.saving?"disabled":""}>${DT.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${DT.saving?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="dtDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
-      :d.stale?"":ckFoot(d.confirmed,"dtOk2")+(d.confirmed?nextSoon("ls.dePub"):"")}
+      :d.stale?"":ckFoot(d.confirmed,"dtOk2")+(d.confirmed?nextBtn("mp.title","#r5deplan"):"")}
     ${d.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}</div>`;
   DT.flash=null;
   box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ DT.view=b.dataset.view; dtEditRender(); });
@@ -5777,10 +5823,226 @@ function r5EdBind(root){
     tr.addEventListener("focusout",()=>setTimeout(()=>{ if(!tr.contains(document.activeElement)) edMark(tr); },0));
   });
 }
+/* ---------- R5: FDT 전투 계획 · 지도 편집 ---------- */
+const MP={data:null,loading:false,err:false,items:null,sel:-1,tool:"sel",color:"#3182f6",hist:[],fut:[],dirty:false,saving:false,draft:null,drag:null,saved:null};
+const MP_W=1000, MP_H=818, MP_IMG="fdt-map.jpg";
+const MP_COL=["#3182f6","#12a594","#8e4ec6","#f76b15","#f04452","#ffffff","#191f28"];
+const MP_DARK="#0b1a33";
+const MP_ICON={sel:'<path d="M5 3l14 8-6 1.5L10 19z"/>',zone:'<path d="M4 9l5-5h8l3 6-5 9H7z"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',arrow:'<path d="M5 19L19 5M10 5h9v9"/>',pin:'<path d="M12 21s-6-6-6-11a6 6 0 0112 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',dir:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',open:'<path d="M3 7h6l2 2h10v10H3z"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',minus:'<path d="M6 12h12"/>',plus:'<path d="M6 12h12M12 6v12"/>',ccw:'<path d="M4 4v6h6"/><path d="M5 10a8 8 0 1 1 2 6"/>',cw:'<path d="M20 4v6h-6"/><path d="M19 10a8 8 0 1 0-2 6"/>',grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>'};
+const mpIc=(k,s)=>`<svg class="mpI" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:""}>${MP_ICON[k]}</svg>`;
+const mpWide=()=>window.innerWidth>=820;
+const mpClone=o=>JSON.parse(JSON.stringify(o));
+const mpFont=()=>getComputedStyle(document.body).fontFamily;
+let mpCtx=null;
+function mpTW(s,fs){ if(!mpCtx) mpCtx=document.createElement("canvas").getContext("2d"); mpCtx.font=`800 ${fs}px ${mpFont()}`; return mpCtx.measureText(String(s||" ")).width; }
+const mpEsc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mpTxtCol=c=>c==="#ffffff"?"#191f28":"#fff";
+function mpDefDir(){ return {t:"dir",x:16,y:16,w:150,px:.3,py:.38}; }
+
+async function mpLoad(){ MP.loading=true; MP.err=false;
+  try{ const j=await r5Call({type:"r5_mp",token:R5.token,kind:"de"});
+    if(j.ok){ MP.data=j; const m=j.parts&&j.parts.map; MP.saved=m?{at:m.at,by:m.by}:null;
+      if(!MP.dirty){ MP.items=m&&m.data&&Array.isArray(m.data.items)?m.data.items:[mpDefDir()]; MP.sel=-1; MP.hist=[]; MP.fut=[]; } }
+    else if(j.error==="r5_auth"){ r5Clear(); MP.loading=false; renderR5(); return; } else MP.err=true; }
+  catch(e){ MP.err=true; }
+  MP.loading=false; mpRender(); }
+
+function mpSnap(){ MP.hist.push(JSON.stringify(MP.items)); if(MP.hist.length>80) MP.hist.shift(); MP.fut=[]; }
+function mpChanged(){ MP.dirty=true; }
+function mpUndo(){ if(!MP.hist.length) return; MP.fut.push(JSON.stringify(MP.items)); MP.items=JSON.parse(MP.hist.pop()); MP.sel=-1; MP.draft=null; mpChanged(); mpRender(); }
+function mpRedo(){ if(!MP.fut.length) return; MP.hist.push(JSON.stringify(MP.items)); MP.items=JSON.parse(MP.fut.pop()); MP.sel=-1; mpChanged(); mpRender(); }
+
+/* 그리기: 한 개 → SVG 조각 */
+function mpLabelBox(x,y,s,fs,c,bg,anchorLeft){
+  const tw=mpTW(s,fs), w=tw+fs*0.9, h=fs*1.55, x0=anchorLeft?x:x-w/2, tx=x0+w/2;
+  let r="";
+  if(bg==="s") r=`<rect x="${x0}" y="${y-h/2}" width="${w}" height="${h}" rx="${fs*0.35}" fill="${c}"/>`;
+  else if(bg==="l") r=`<rect x="${x0}" y="${y-h/2}" width="${w}" height="${h}" rx="${fs*0.35}" fill="${c}" fill-opacity=".38"/>`;
+  const fill=bg==="s"?mpTxtCol(c):bg==="l"?"#fff":c, stroke=bg==="s"?"":` stroke="${c==="#191f28"&&bg==="n"?"#fff":MP_DARK}" stroke-width="${fs*0.16}" paint-order="stroke" stroke-linejoin="round"`;
+  return {svg:r+`<text x="${tx}" y="${y}" font-size="${fs}" font-weight="800" fill="${fill}"${stroke} text-anchor="middle" dominant-baseline="central">${mpEsc(s)}</text>`, w, h, x0};
+}
+function mpCentroid(p){ let x=0,y=0; p.forEach(q=>{x+=q[0];y+=q[1];}); return [x/p.length,y/p.length]; }
+function mpItemSvg(o,i){
+  const di=i==null?"":` data-i="${i}"`;
+  if(o.t==="zone"){ const a=o.fill==="s"?.45:o.fill==="l"?.2:0, pts=o.pts.map(p=>p.join(",")).join(" "), c=mpCentroid(o.pts);
+    return `<g${di}><polygon points="${pts}" fill="${o.c}" fill-opacity="${a}" stroke="${o.c}" stroke-width="4" stroke-linejoin="round"${i==null?"":` style="cursor:move"`}/>${o.s?`<text x="${c[0]}" y="${c[1]}" font-size="${o.fs}" font-weight="900" fill="#fff" stroke="${MP_DARK}" stroke-width="${o.fs*0.08}" paint-order="stroke" text-anchor="middle" dominant-baseline="central" style="pointer-events:none">${mpEsc(o.s)}</text>`:""}</g>`; }
+  if(o.t==="text"){ const L=mpLabelBox(o.x,o.y,o.s,o.fs,o.c,o.bg);
+    return `<g${di} transform="rotate(${o.r||0} ${o.x} ${o.y})" style="cursor:move"><rect x="${L.x0-4}" y="${o.y-L.h/2-4}" width="${L.w+8}" height="${L.h+8}" fill="transparent"/>${L.svg}</g>`; }
+  if(o.t==="arrow"){ const dx=o.x2-o.x1, dy=o.y2-o.y1, len=Math.hypot(dx,dy)||1, ux=dx/len, uy=dy/len, hl=o.w*3.2, hw=o.w*2.1, bx=o.x2-ux*hl, by=o.y2-uy*hl;
+    const head=`${o.x2},${o.y2} ${bx-uy*hw},${by+ux*hw} ${bx+uy*hw},${by-ux*hw}`;
+    return `<g${di} style="cursor:move"><line x1="${o.x1}" y1="${o.y1}" x2="${bx}" y2="${by}" stroke="transparent" stroke-width="${o.w+16}"/><line x1="${o.x1}" y1="${o.y1}" x2="${bx}" y2="${by}" stroke="${MP_DARK}" stroke-opacity=".35" stroke-width="${o.w+3}" stroke-linecap="round"/><polygon points="${head}" fill="${MP_DARK}" fill-opacity=".35" transform="translate(1.5 1.5)"/><line x1="${o.x1}" y1="${o.y1}" x2="${bx}" y2="${by}" stroke="${o.c}" stroke-width="${o.w}" stroke-linecap="round"/><polygon points="${head}" fill="${o.c}"/></g>`; }
+  if(o.t==="pin"){ const r=o.fs*0.95, ch=(String(o.s||"").trim()[0]||"").toUpperCase(); let lab="";
+    if(String(o.s||"").trim()){ const fs=o.fs*0.85, tw=mpTW(o.s,fs), w=tw+fs*0.9, h=fs*1.5, x0=o.x+r+5, a=o.bg==="s"?.82:o.bg==="l"?.4:0;
+      lab=(a?`<rect x="${x0}" y="${o.y-h/2}" width="${w}" height="${h}" rx="${fs*0.3}" fill="#191f28" fill-opacity="${a}"/>`:"")+`<text x="${x0+w/2}" y="${o.y}" font-size="${fs}" font-weight="800" fill="#fff"${o.bg==="s"?"":` stroke="${MP_DARK}" stroke-width="${fs*0.16}" paint-order="stroke" stroke-linejoin="round"`} text-anchor="middle" dominant-baseline="central">${mpEsc(o.s)}</text>`; }
+    return `<g${di} style="cursor:move">${lab}<circle cx="${o.x}" cy="${o.y}" r="${r}" fill="${o.c}" stroke="#fff" stroke-width="3"/><text x="${o.x}" y="${o.y}" font-size="${o.fs*0.9}" font-weight="900" fill="${mpTxtCol(o.c)}" text-anchor="middle" dominant-baseline="central">${mpEsc(ch)}</text></g>`; }
+  if(o.t==="dir"){ const w=o.w, h=w*0.75, f=w*0.11, x=o.x, y=o.y;
+    return `<g${di} style="cursor:move"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*0.07}" fill="rgba(25,31,40,.75)"/><g font-size="${f}" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central"><text x="${x+w/2}" y="${y+h*0.17}">N</text><text x="${x+w/2}" y="${y+h*0.83}">S</text><text x="${x+w*0.12}" y="${y+h/2}">W</text><text x="${x+w*0.88}" y="${y+h/2}">E</text></g>${mpCastle(x+w/2,y+h/2,w*0.16)}<circle cx="${x+o.px*w}" cy="${y+o.py*h}" r="${w*0.04}" fill="#3182f6" stroke="#fff" stroke-width="${w*0.012}"${i==null?"":` data-h="dot" data-i="${i}" style="cursor:grab"`}/></g>`; }
+  return "";
+}
+function mpCastle(cx,cy,s){ const u=s/10; // 작은 성 모양
+  return `<g fill="#c9d3e0" stroke="${MP_DARK}" stroke-width="${u*0.6}"><path d="M${cx-5*u} ${cy+4*u}V${cy-2*u}h${2*u}v${-2*u}h${2*u}v${2*u}h${2*u}v${-2*u}h${2*u}v${2*u}h${2*u}V${cy+4*u}z"/><path d="M${cx-u} ${cy+4*u}v${-3*u}h${2*u}v${3*u}" fill="${MP_DARK}"/></g>`; }
+
+/* 고른 것 표시 (손잡이) */
+function mpSelSvg(k){
+  const o=MP.items[MP.sel]; if(!o) return ""; const i=MP.sel, hr=7*k, hs=12*k, sw=2*k;
+  const H=(x,y,h,shape,cur)=>shape==="c"?`<circle cx="${x}" cy="${y}" r="${hr}" fill="#fff" stroke="#3182f6" stroke-width="${sw*1.4}" data-h="${h}" data-i="${i}" style="cursor:${cur}"/>`:`<rect x="${x-hs/2}" y="${y-hs/2}" width="${hs}" height="${hs}" fill="#fff" stroke="#3182f6" stroke-width="${sw*1.4}" data-h="${h}" data-i="${i}" style="cursor:${cur}"/>`;
+  if(o.t==="text"){ const tw=mpTW(o.s,o.fs), w=tw+o.fs*0.9+10*k, h=o.fs*1.55+10*k, x0=o.x-w/2, y0=o.y-h/2;
+    return `<g transform="rotate(${o.r||0} ${o.x} ${o.y})"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#3182f6" stroke-width="${sw}" stroke-dasharray="${6*k} ${4*k}" pointer-events="none"/><line x1="${o.x}" y1="${y0}" x2="${o.x}" y2="${y0-22*k}" stroke="#3182f6" stroke-width="${sw}"/>${H(o.x,y0-22*k,"rot","c","grab")}${H(x0+w,y0+h,"size","s","nwse-resize")}</g>`; }
+  if(o.t==="pin"){ const r=o.fs*0.95+5*k; return `<circle cx="${o.x}" cy="${o.y}" r="${r}" fill="none" stroke="#3182f6" stroke-width="${sw}" stroke-dasharray="${5*k} ${3*k}" pointer-events="none"/>${H(o.x+r*0.72,o.y+r*0.72,"size","s","nwse-resize")}`; }
+  if(o.t==="zone") return `<polygon points="${o.pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#3182f6" stroke-width="${sw}" stroke-dasharray="${6*k} ${4*k}" pointer-events="none"/>`+o.pts.map((p,j)=>H(p[0],p[1],"v"+j,"c","move")).join("");
+  if(o.t==="arrow") return H(o.x1,o.y1,"a1","c","move")+H(o.x2,o.y2,"a2","c","move");
+  if(o.t==="dir"){ const h=o.w*0.75; return `<rect x="${o.x-3*k}" y="${o.y-3*k}" width="${o.w+6*k}" height="${h+6*k}" rx="${o.w*0.08}" fill="none" stroke="#3182f6" stroke-width="${sw}" stroke-dasharray="${6*k} ${4*k}" pointer-events="none"/>${H(o.x+o.w,o.y+h,"dsize","s","nwse-resize")}`; }
+  return "";
+}
+function mpDraftSvg(k){ const d=MP.draft; if(!d) return "";
+  if(d.t==="zone"){ const p=d.pts.concat(d.cur?[d.cur]:[]);
+    return `<polyline points="${p.map(q=>q.join(",")).join(" ")}" fill="${MP.color}" fill-opacity=".15" stroke="${MP.color}" stroke-width="3" stroke-dasharray="${8*k} ${5*k}" pointer-events="none"/>`+d.pts.map((q,j)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${(j?5:8)*k}" fill="${j?"#fff":MP.color}" stroke="${j?MP.color:"#fff"}" stroke-width="${2*k}" pointer-events="none"/>`).join(""); }
+  if(d.t==="arrow") return mpItemSvg({t:"arrow",x1:d.x1,y1:d.y1,x2:d.x2,y2:d.y2,c:MP.color,w:6});
+  return "";
+}
+function mpScale(){ const s=document.getElementById("mpSvg"); return s&&s.clientWidth?MP_W/s.clientWidth:1; }
+function mpDraw(){ const s=document.getElementById("mpSvg"); if(!s) return; const k=mpScale();
+  s.innerHTML=`<image href="${MP_IMG}" x="0" y="0" width="${MP_W}" height="${MP_H}" preserveAspectRatio="none"/>`+MP.items.map((o,i)=>mpItemSvg(o,i)).join("")+(MP.edit?mpSelSvg(k)+mpDraftSvg(k):""); }
+
+/* 화면 */
+function mpLabel(o){ return o.t==="dir"?t("mp.dir"):o.t==="arrow"?t("mp.arrow"):(o.s||"").trim()||t("mp."+o.t); }
+function mpPanel(){
+  const p=document.getElementById("mpSide"); if(!p) return; const o=MP.items[MP.sel];
+  const rows=MP.items.map((x,i)=>i).reverse().map(i=>{ const x=MP.items[i]; return `<div class="mpIt${i===MP.sel?" on":""}" data-li="${i}" draggable="true"><span class="mpG">${mpIc("grip",14)}</span>${mpIc(x.t,16)}<span class="mpN">${esc(mpLabel(x))}</span>${x.c?`<i class="mpDot" style="background:${x.c}"></i>`:""}</div>`; }).join("");
+  let props="";
+  if(o){ const hasTxt=o.t==="text"||o.t==="pin"||o.t==="zone", hasAng=o.t==="text", hasBg=o.t!=="arrow"&&o.t!=="dir", sz=o.t==="arrow"?o.w:o.t==="dir"?Math.round(o.w):o.fs;
+    const stp=(a,v,b,ka,kb)=>`<div class="mpStep"><button type="button" class="mpSb" data-act="${ka}">${mpIc(a,18)}</button><b>${esc(v)}</b><button type="button" class="mpSb" data-act="${kb}">${mpIc(b,18)}</button></div>`;
+    const bgv=o.t==="zone"?o.fill:o.bg;
+    props=`<div class="mpProps"><b class="mpPh">${esc(t("mp.picked"))}: ${esc(mpLabel(o))}</b>
+      ${hasTxt?`<label class="mpL">${esc(t("mp.txt"))}</label><input type="text" id="mpTxt" maxlength="40" value="${esc(o.s||"")}" autocomplete="off">`:""}
+      <div class="mpTwo"><div><label class="mpL">${esc(t("mp.size"))}</label>${stp("minus",sz,"plus","sz-","sz+")}</div>${hasAng?`<div><label class="mpL">${esc(t("mp.ang"))}</label>${stp("ccw",(o.r||0)+"°","cw","r-","r+")}</div>`:""}</div>
+      ${hasAng?`<p class="mpHint">${esc(t("mp.angD"))}</p>`:""}
+      ${hasBg?`<label class="mpL">${esc(t(o.t==="zone"?"mp.fill":"mp.bg"))}</label><div class="mpBg">${["s","l","n"].map(k=>`<button type="button" data-bg="${k}" class="${bgv===k?"on":""}">${esc(t("mp.bg"+k.toUpperCase()))}</button>`).join("")}</div>`:""}
+      ${o.t==="text"?`<p class="mpHint">${esc(t("mp.hint"))}</p>`:""}</div>`; }
+  else props=`<p class="mpHint mpToolH">${esc(t("mp."+MP.tool+"H"))}</p>`;
+  p.innerHTML=`<b class="mpPh">${esc(t("mp.list"))} (${MP.items.length})</b><p class="mpHint" style="margin:2px 0 8px">${esc(t("mp.listD"))}</p><div class="mpList">${rows}</div>${props}`;
+  p.querySelectorAll(".mpIt").forEach(el=>{ el.onclick=()=>{ MP.sel=+el.dataset.li; MP.tool="sel"; mpRender(); };
+    el.ondragstart=e=>{ e.dataTransfer.setData("text/plain",el.dataset.li); el.classList.add("drag"); };
+    el.ondragend=()=>el.classList.remove("drag");
+    el.ondragover=e=>{ e.preventDefault(); el.classList.add("over"); }; el.ondragleave=()=>el.classList.remove("over");
+    el.ondrop=e=>{ e.preventDefault(); const from=+e.dataTransfer.getData("text/plain"), to=+el.dataset.li; if(from===to||isNaN(from)) return;
+      mpSnap(); const selO=MP.items[MP.sel], it=MP.items.splice(from,1)[0]; MP.items.splice(to,0,it); MP.sel=selO?MP.items.indexOf(selO):-1; mpChanged(); mpRender(); }; });
+  const ti=p.querySelector("#mpTxt"); if(ti){ let snapped=false; ti.oninput=()=>{ if(!snapped){ mpSnap(); snapped=true; } o.s=ti.value; mpChanged(); mpDraw(); mpBar(); const n=p.querySelector(".mpIt.on .mpN"); if(n) n.textContent=mpLabel(o); const ph=p.querySelector(".mpProps .mpPh"); if(ph) ph.textContent=t("mp.picked")+": "+mpLabel(o); }; }
+  p.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{ const a=b.dataset.act; mpSnap();
+    if(a==="sz+"||a==="sz-"){ const d=a==="sz+"?1:-1; if(o.t==="arrow") o.w=Math.max(2,Math.min(24,o.w+d)); else if(o.t==="dir") o.w=Math.max(80,Math.min(400,o.w+d*10)); else o.fs=Math.max(8,Math.min(120,o.fs+d)); }
+    else { o.r=(((o.r||0)+(a==="r+"?15:-15))+540)%360-180; if(o.r===-180) o.r=180; }
+    mpChanged(); mpRender(); });
+  p.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{ mpSnap(); if(o.t==="zone") o.fill=b.dataset.bg; else o.bg=b.dataset.bg; mpChanged(); mpRender(); });
+}
+function mpBar(){ const b=document.getElementById("mpBar"); if(!b) return;
+  const sv=MP.saved;
+  b.innerHTML=`<button type="button" class="btn ghost small" id="mpLast">${mpIc("open",16)} ${esc(t("mp.load"))}</button><button type="button" class="btn ghost small" id="mpPng">${mpIc("img",16)} ${esc(t("mp.png"))}</button>
+    <span class="mpSt">${MP.dirty?`<span class="rkUnsaved" style="margin:0">${esc(t("mp.dirty"))}</span>`:sv?esc(t("mp.saved").replace("{t}",new Date(sv.at).toLocaleString(LOC(),{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})).replace("{by}",sv.by||"R5")):""}</span>
+    <button type="button" class="btn primary small" id="mpSave" ${MP.saving||!MP.dirty?"disabled":""}>${MP.saving?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`${mpIc("save",16)} ${esc(t("mp.save"))}`}</button>`;
+  b.querySelector("#mpSave").onclick=mpSave; b.querySelector("#mpPng").onclick=mpPng;
+  b.querySelector("#mpLast").onclick=()=>{ const L=MP.data&&MP.data.last&&MP.data.last.map; if(!L||!L.data||!Array.isArray(L.data.items)){ toast(t("mp.noLast")); return; }
+    mpSnap(); MP.items=mpClone(L.data.items); MP.sel=-1; mpChanged(); mpRender(); toast(t("mp.loadedT").replace("{d}",L.svs||"")); };
+}
+function mpTools(){ const b=document.getElementById("mpTools"); if(!b) return;
+  b.innerHTML=`<div class="mpSeg">${["sel","zone","text","arrow","pin","dir"].map(k=>`<button type="button" data-tool="${k}" class="${MP.tool===k?"on":""}">${mpIc(k)}<span>${esc(t("mp."+k))}</span></button>`).join("")}</div>
+    <div class="mpCols">${MP_COL.map(c=>{ const o=MP.items[MP.sel], on=o&&o.c?o.c===c:MP.color===c; return `<button type="button" class="mpSw${on?" on":""}" data-col="${c}" style="background:${c}" aria-label="${c}"></button>`; }).join("")}</div>
+    <div class="mpAct"><button type="button" class="mpTb" id="mpUndo" ${MP.hist.length?"":"disabled"} title="Ctrl+Z">${mpIc("undo")}<span>${esc(t("mp.undo"))}</span></button><button type="button" class="mpTb" id="mpRedo" ${MP.fut.length?"":"disabled"} title="Ctrl+Y">${mpIc("redo")}</button><button type="button" class="mpTb" id="mpDel" ${MP.sel>=0?"":"disabled"} title="Delete">${mpIc("del")}<span>${esc(t("mp.del"))}</span></button></div>`;
+  b.querySelectorAll("[data-tool]").forEach(x=>x.onclick=()=>{ const k=x.dataset.tool; MP.draft=null;
+    if(k==="dir"){ const i=MP.items.findIndex(o=>o.t==="dir"); if(i>=0){ MP.tool="sel"; MP.sel=i; mpRender(); return; } }
+    MP.tool=k; if(k!=="sel") MP.sel=-1; mpRender(); });
+  b.querySelectorAll("[data-col]").forEach(x=>x.onclick=()=>{ MP.color=x.dataset.col; const o=MP.items[MP.sel]; if(o&&o.c!==undefined&&o.c!==MP.color){ mpSnap(); o.c=MP.color; mpChanged(); } mpRender(); });
+  b.querySelector("#mpUndo").onclick=mpUndo; b.querySelector("#mpRedo").onclick=mpRedo;
+  b.querySelector("#mpDel").onclick=mpDelSel;
+}
+function mpDelSel(){ if(MP.sel<0) return; mpSnap(); MP.items.splice(MP.sel,1); MP.sel=-1; mpChanged(); mpRender(); }
+function mpRender(){
+  const box=document.getElementById("r5mpBox"); if(!box) return;
+  if(!MP.items){ box.innerHTML=MP.err?`<div class="card state">${esc(t("ap.fail"))}<div style="margin-top:14px"><button class="btn ghost" id="mpRetry">${esc(t("r5.retry"))}</button></div></div>`:`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`;
+    const rb=box.querySelector("#mpRetry"); if(rb) rb.onclick=()=>{ MP.err=false; mpRender(); mpLoad(); }; return; }
+  MP.edit=mpWide();
+  const dt=MP.data&&MP.data.svs?fmtDay(Date.parse(MP.data.svs+"T00:00:00Z"),{month:"long",day:"numeric",weekday:"short"}):"";
+  if(!box.querySelector("#mpSvg")||box.dataset.mode!==(MP.edit?"e":"v")){
+    box.dataset.mode=MP.edit?"e":"v";
+    box.innerHTML=`<p class="help" style="margin:-4px 0 12px">🐉 FDT · ${esc(dt)}</p>
+      <div class="r5Sec" style="margin-top:0">🗺️ ${esc(t("mp.map"))}</div>
+      <div class="card mpCard">${MP.edit?`<div id="mpTools" class="mpTools"></div>`:`<p class="note" style="margin:0 0 10px">${esc(t("mp.pc"))}</p>`}
+      <div class="mpGrid${MP.edit?"":" view"}"><div class="mpMap"><svg id="mpSvg" viewBox="0 0 ${MP_W} ${MP_H}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit"></svg></div>${MP.edit?`<div id="mpSide" class="mpSide"></div>`:""}</div>
+      ${MP.edit?`<div id="mpBar" class="mpBar"></div>`:""}</div>
+      <p class="help" style="margin:14px 0 0;text-align:center">${esc(t("mp.more"))}</p>`;
+    if(MP.edit) mpBind(box.querySelector("#mpSvg"));
+  }
+  mpDraw(); mpTools(); mpPanel(); mpBar();
+}
+function mpPt(svg,e){ const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse()); return [Math.max(0,Math.min(MP_W,q.x)),Math.max(0,Math.min(MP_H,q.y))]; }
+function mpFinishZone(){ const d=MP.draft; if(!d||d.t!=="zone") return; if(d.pts.length>=3){ mpSnap(); MP.items.push({t:"zone",pts:d.pts.map(p=>p.map(v=>Math.round(v))),c:MP.color,fill:"l",s:"",fs:36}); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); } MP.draft=null; mpRender(); }
+function mpBind(svg){
+  svg.addEventListener("pointerdown",e=>{ if(e.button!==0) return; const [x,y]=mpPt(svg,e), k=mpScale();
+    const h=e.target.closest("[data-h]"), g=e.target.closest("[data-i]");
+    if(MP.tool==="zone"){ const d=MP.draft||(MP.draft={t:"zone",pts:[]});
+      if(d.pts.length>=3&&Math.hypot(x-d.pts[0][0],y-d.pts[0][1])<14*k){ mpFinishZone(); return; }
+      d.pts.push([x,y]); mpDraw(); return; }
+    if(MP.tool==="arrow"){ MP.draft={t:"arrow",x1:x,y1:y,x2:x,y2:y}; MP.drag={m:"new"}; svg.setPointerCapture(e.pointerId); return; }
+    if(MP.tool==="text"||MP.tool==="pin"){ mpSnap(); MP.items.push(MP.tool==="text"?{t:"text",x:Math.round(x),y:Math.round(y),s:t("mp.newText"),c:MP.color,bg:"s",fs:20,r:0}:{t:"pin",x:Math.round(x),y:Math.round(y),s:"",c:MP.color,bg:"s",fs:18});
+      MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); const ti=document.getElementById("mpTxt"); if(ti){ ti.focus(); ti.select(); } return; }
+    if(MP.tool==="dir"){ mpSnap(); const d=mpDefDir(); d.x=Math.round(x); d.y=Math.round(y); MP.items.push(d); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); mpRender(); return; }
+    // 선택
+    if(h){ const i=+h.dataset.i; MP.sel=i; const o=MP.items[i]; MP.drag={m:h.dataset.h,i,x,y,o0:mpClone(o),moved:false}; svg.setPointerCapture(e.pointerId); return; }
+    if(g){ const i=+g.dataset.i; if(MP.sel!==i){ MP.sel=i; mpRender(); } MP.drag={m:"move",i,x,y,o0:mpClone(MP.items[i]),moved:false}; svg.setPointerCapture(e.pointerId); return; }
+    if(MP.sel>=0){ MP.sel=-1; mpRender(); }
+  });
+  svg.addEventListener("pointermove",e=>{ const [x,y]=mpPt(svg,e);
+    if(MP.tool==="zone"&&MP.draft){ MP.draft.cur=[x,y]; mpDraw(); return; }
+    const D=MP.drag; if(!D) return;
+    if(D.m==="new"){ MP.draft.x2=x; MP.draft.y2=y; mpDraw(); return; }
+    const o=MP.items[D.i], o0=D.o0, dx=x-D.x, dy=y-D.y; if(!D.moved){ if(Math.hypot(dx,dy)<1.5) return; D.moved=true; MP.hist.push(JSON.stringify(Object.assign([],MP.items,{[D.i]:o0}))); MP.fut=[]; }
+    const R=v=>Math.round(v*10)/10;
+    if(D.m==="move"){ if(o.t==="zone") o.pts=o0.pts.map(p=>[R(p[0]+dx),R(p[1]+dy)]); else if(o.t==="arrow"){ o.x1=R(o0.x1+dx); o.y1=R(o0.y1+dy); o.x2=R(o0.x2+dx); o.y2=R(o0.y2+dy); } else { o.x=R(o0.x+dx); o.y=R(o0.y+dy); } }
+    else if(D.m==="rot"){ let a=Math.atan2(x-o.x,-(y-o.y))*180/Math.PI; if(e.shiftKey) a=Math.round(a/15)*15; else a=Math.round(a); o.r=a>180?a-360:a; }
+    else if(D.m==="size"){ const d0=Math.hypot(D.x-o0.x,D.y-o0.y)||1, d1=Math.hypot(x-o.x,y-o.y); o.fs=Math.max(8,Math.min(120,Math.round(o0.fs*d1/d0))); }
+    else if(D.m==="dsize"){ o.w=Math.max(80,Math.min(400,Math.round(x-o.x))); }
+    else if(D.m==="dot"){ const h=o.w*0.75; o.px=Math.max(0.05,Math.min(0.95,(x-o.x)/o.w)); o.py=Math.max(0.05,Math.min(0.95,(y-o.y)/h)); }
+    else if(D.m==="a1"){ o.x1=R(x); o.y1=R(y); } else if(D.m==="a2"){ o.x2=R(x); o.y2=R(y); }
+    else if(D.m[0]==="v"){ o.pts[+D.m.slice(1)]=[R(x),R(y)]; }
+    mpDraw(); });
+  const up=e=>{ const D=MP.drag; MP.drag=null; if(!D) return;
+    if(D.m==="new"){ const d=MP.draft; MP.draft=null; if(Math.hypot(d.x2-d.x1,d.y2-d.y1)>12){ mpSnap(); MP.items.push({t:"arrow",x1:Math.round(d.x1),y1:Math.round(d.y1),x2:Math.round(d.x2),y2:Math.round(d.y2),c:MP.color,w:6}); MP.sel=MP.items.length-1; MP.tool="sel"; mpChanged(); } mpRender(); return; }
+    if(D.moved){ mpChanged(); mpRender(); } };
+  svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up);
+  svg.addEventListener("dblclick",e=>{ if(MP.tool==="zone"&&MP.draft){ MP.draft.pts.pop(); mpFinishZone(); } });
+}
+document.addEventListener("keydown",e=>{ if(currentPage()!=="r5deplan"||!MP.edit) return; const tg=e.target, typing=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA");
+  if((e.ctrlKey||e.metaKey)&&!typing&&e.key.toLowerCase()==="z"){ e.preventDefault(); e.shiftKey?mpRedo():mpUndo(); return; }
+  if((e.ctrlKey||e.metaKey)&&!typing&&e.key.toLowerCase()==="y"){ e.preventDefault(); mpRedo(); return; }
+  if(typing) return;
+  if(e.key==="Escape"){ if(MP.draft){ MP.draft=null; } else if(MP.sel>=0) MP.sel=-1; else MP.tool="sel"; mpRender(); }
+  else if(e.key==="Enter"&&MP.draft&&MP.draft.t==="zone") mpFinishZone();
+  else if((e.key==="Delete"||e.key==="Backspace")&&MP.sel>=0){ e.preventDefault(); mpDelSel(); }
+  else if(MP.sel>=0&&/^Arrow/.test(e.key)){ e.preventDefault(); const o=MP.items[MP.sel], s=e.shiftKey?10:1, dx=e.key==="ArrowLeft"?-s:e.key==="ArrowRight"?s:0, dy=e.key==="ArrowUp"?-s:e.key==="ArrowDown"?s:0; mpSnap();
+    if(o.t==="zone") o.pts=o.pts.map(p=>[p[0]+dx,p[1]+dy]); else if(o.t==="arrow"){ o.x1+=dx; o.x2+=dx; o.y1+=dy; o.y2+=dy; } else { o.x+=dx; o.y+=dy; } mpChanged(); mpDraw(); mpBar(); }
+});
+window.addEventListener("resize",()=>{ if(currentPage()==="r5deplan"&&MP.items&&MP.edit!==mpWide()) mpRender(); else if(currentPage()==="r5deplan"&&MP.items) mpDraw(); });
+window.addEventListener("beforeunload",e=>{ if(MP.dirty&&!MP.saving){ e.preventDefault(); e.returnValue=""; } });
+async function mpSave(){ if(MP.saving||!MP.dirty) return; MP.saving=true; mpBar();
+  const items=MP.items;
+  try{ const j=await r5Call({type:"r5_mp_save",token:R5.token,kind:"de",svs:MP.data&&MP.data.svs,part:"map",data:{v:1,items}});
+    if(j.ok){ if(MP.items===items) MP.dirty=false; MP.saved={at:j.at,by:j.by}; if(MP.data){ MP.data.parts=MP.data.parts||{}; MP.data.parts.map={at:j.at,by:j.by,data:{v:1,items:mpClone(items)}}; } toast(t("mp.savedT")); }
+    else if(j.error==="r5_auth"){ r5Clear(); renderR5(); }
+    else toast(j.error==="svs_changed"?t("mp.svsCh"):t("rk.saveFail")); }
+  catch(e){ toast(t("rk.saveFail")); }
+  MP.saving=false; mpBar(); }
+async function mpPng(){
+  try{ const blob=await (await fetch(MP_IMG)).blob(), url=await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(blob); });
+    const W=2000, H=Math.round(W*MP_H/MP_W);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${MP_W} ${MP_H}" style="font-family:${mpEsc(mpFont())}"><image href="${url}" x="0" y="0" width="${MP_W}" height="${MP_H}" preserveAspectRatio="none"/>${MP.items.map(o=>mpItemSvg(o)).join("")}</svg>`;
+    const img=new Image(); img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg); await img.decode();
+    const cv=document.createElement("canvas"); cv.width=W; cv.height=H; cv.getContext("2d").drawImage(img,0,0,W,H);
+    const a=document.createElement("a"); a.download="FDT-"+((MP.data&&MP.data.svs)||"map")+".png"; a.href=cv.toDataURL("image/png"); a.click(); }
+  catch(e){ toast(t("rk.saveFail")); } }
+
 async function renderR5(){
   const box = document.getElementById("r5Box"); if(!box) return;
   if(R5.token && !R5.checked){
-    ({r5sched:document.getElementById("r5sBox"), r5edit:document.getElementById("r5eBox"), r5rank:document.getElementById("r5rBox"), r5prank:document.getElementById("r5prBox"), r5plist:document.getElementById("r5plBox"), r5fort:document.getElementById("r5fBox"), r5plan:document.getElementById("r5pBox"), r5pedit:document.getElementById("r5eFBox"), r5pos:document.getElementById("r5posBox"), r5apps:document.getElementById("r5appsBox"), r5deapps:document.getElementById("r5deBox"), r5deteam:document.getElementById("r5dtBox"), r5deedit:document.getElementById("r5dteBox"), r5info:document.getElementById("r5infoBox"), r5ally:document.getElementById("r5allyBox"), r5fac:document.getElementById("r5facBox")}[currentPage()] || box).innerHTML = `<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`;
+    ({r5sched:document.getElementById("r5sBox"), r5edit:document.getElementById("r5eBox"), r5rank:document.getElementById("r5rBox"), r5prank:document.getElementById("r5prBox"), r5plist:document.getElementById("r5plBox"), r5fort:document.getElementById("r5fBox"), r5plan:document.getElementById("r5pBox"), r5pedit:document.getElementById("r5eFBox"), r5pos:document.getElementById("r5posBox"), r5apps:document.getElementById("r5appsBox"), r5deapps:document.getElementById("r5deBox"), r5deteam:document.getElementById("r5dtBox"), r5deedit:document.getElementById("r5dteBox"), r5deplan:document.getElementById("r5mpBox"), r5info:document.getElementById("r5infoBox"), r5ally:document.getElementById("r5allyBox"), r5fac:document.getElementById("r5facBox")}[currentPage()] || box).innerHTML = `<div class="card state"><div class="spin"></div>${esc(t("r5.checking"))}</div>`;
     // 순위 페이지면 저장된 순위도 로그인 확인과 동시에 불러옴
     if(currentPage()==="r5rank" && !RK.data && !RK.loading) rkLoad();
     if(currentPage()==="r5prank" && !PR.data && !PR.loading) prLoad();
@@ -5791,6 +6053,7 @@ async function renderR5(){
       if((pg==="r5apps"||pg==="r5deapps") && !LS[pg==="r5apps"?"pos":"de"].data && !LS[pg==="r5apps"?"pos":"de"].loading) lsLoad(pg==="r5apps"?"pos":"de");
       if((pg==="r5rew"||pg==="r5rewedit") && !RW.data && !RW.loading) rwLoad();
       if((pg==="r5deteam"||pg==="r5deedit") && !DT.data && !DT.loading) dtLoad();
+      if(pg==="r5deplan" && !MP.items && !MP.loading) mpLoad();
       if(INF_PAGE[pg]){ infUse(pg); if(!INF.data && !INF.loading) infLoad(); }
       if(pg==="r5ally" && !AL.data && !AL.loading) alLoad();
       if(pg==="r5fac" && !FAC.data && !FAC.loading) facLoad();
@@ -5810,6 +6073,7 @@ async function renderR5(){
     if(page==="r5pos"){ posRender(); return; }
     if(page==="r5apps"||page==="r5deapps"){ const k=page==="r5apps"?"pos":"de", S=LS[k]; lsRender(k); if(!S.data && !S.loading && !S.err) lsLoad(k); return; }
     if(page==="r5deteam"||page==="r5deedit"){ dtRender(); if(!DT.data && !DT.loading && !DT.err) dtLoad(); return; }
+    if(page==="r5deplan"){ mpRender(); if(!MP.items && !MP.loading && !MP.err) mpLoad(); return; }
     if(page==="r5fortpub"){ if(!FO.data && !FO.loading && !FO.err) foLoad(); fortR5Render(); return; }
     if(page==="r5fort"||page==="r5plan"||page==="r5pedit"){ foRender(); if(!FO.data && !FO.loading && !FO.err) foLoad(); return; }
     if(page==="r5plist"){ if(!PL.data&&!PL.loading&&!PL.err) plLoad(); plRender(); return; }
@@ -5973,7 +6237,7 @@ async function renderR5(){
     return;
   }
   // 로그인 안 됨: 스케줄 화면으로 바로 오면 R5 로그인 화면으로
-  if(page==="r5sched"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5deapps"||page==="r5deteam"||page==="r5deedit"||page==="r5rew"||page=="r5rewedit"||page=="r5rewpub"||page==="r5fortpub"||page=="r5info"||page==="r5nsvs"||page==="r5nde"||page==="r5ntal"||page==="r5tal"||page==="r5ally"||page==="r5fac"){ location.hash="#r5"; return; }
+  if(page==="r5sched"||page==="r5edit"||page==="r5rank"||page==="r5prank"||page==="r5plist"||page==="r5fort"||page==="r5plan"||page==="r5pedit"||page==="r5pos"||page==="r5apps"||page==="r5deapps"||page==="r5deteam"||page==="r5deedit"||page==="r5deplan"||page==="r5rew"||page=="r5rewedit"||page=="r5rewpub"||page==="r5fortpub"||page=="r5info"||page==="r5nsvs"||page==="r5nde"||page==="r5ntal"||page==="r5tal"||page==="r5ally"||page==="r5fac"){ location.hash="#r5"; return; }
   if(R5.step==="code"){
     box.innerHTML = `<div class="card">
       <p class="help" style="margin:0 0 10px">${esc(t("r5.sent"))}<br><b>${esc(R5.email)}</b></p>
@@ -6181,7 +6445,7 @@ function r5HomeRender(box,noLoad){
   const tab=R5H.tab;
   const body= tab==="info" ? `<div class="card homeList">${row(["#r5info","📝","inf.title",""])}${row(["#r5ally","🤝","soon.alInfo",""])}${row(["#r5fac","🏭","fac.title",""])}</div>`
     : tab==="tal" ? `<div class="card homeList">${row(["#r5tal","🗓️","tal.schedT",""])}${rowSoon("⚔️","r5h.plan","r5h.planD")}${rowSoon("📋","r5h.deApply","r5h.deApplyD")}</div>`
-    : tab==="de" ? `<div class="r5Sec">${esc(t("ls.gDe"))}</div><div class="card homeList">${row(["#r5deapps","📋","ls.deTitle",deSt[0]],1)}${row(["#r5deteam","👥","ls.deTeam",deSt[1]],2)}${row(["#r5deedit","✏️","ls.deEdit",""],3)}${[["📣","ls.dePub"]].map(([ic,k],i)=>`<button type="button" class="hRow r5Row soon" data-soon><span class="stepNo">${i+4}</span><span class="ic">${ic}</span><div><b>${esc(t(k))}<span class="soonTag">${esc(t("soon.badge"))}</span></b></div></button>`).join("")}</div>`
+    : tab==="de" ? `<div class="r5Sec">${esc(t("ls.gDe"))}</div><div class="card homeList">${row(["#r5deapps","📋","ls.deTitle",deSt[0]],1)}${row(["#r5deteam","👥","ls.deTeam",deSt[1]],2)}${row(["#r5deedit","✏️","ls.deEdit",""],3)}${row(["#r5deplan","🗺️","mp.title",""],4)}</div>`
     : `<div class="card homeList">${rowSoon("⚔️","r5h.plan","r5h.planD")}</div>`+grp("soon.gPos","pos")+grp("r5h.gPs","ps")+grp("r5h.gFort","fort");
   const seg=`<div class="homeSeg r5Seg" role="tablist">${[["info","🏰 ",t("r5h.tabInfo"),"",false],["svs","⚔️ ","SvS",t("home.svsFull"),anyTodo("pos")||anyTodo("ps")||anyTodo("fort")],["de","🐉 ","FDT",t("home.deFull"),deTodo],["tal","🛡️ ","TAL",t("home.talFull"),false]].map(([k,ic,sh,fu,dot])=>`<button type="button" role="tab" data-r5tab="${k}" class="${tab===k?"on":""}" aria-selected="${tab===k}"${fu?` title="${esc(fu)}"`:""}>${ic}${fu?`<span class="tSh">${esc(sh)}</span><span class="tFu">${esc(fu)}</span>`:esc(sh)}${dot?`<i class="tDot"></i>`:""}</button>`).join("")}</div>`;
   box.innerHTML=`
@@ -7009,4 +7273,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612110220 -->
+<!-- build 202612110310 -->
