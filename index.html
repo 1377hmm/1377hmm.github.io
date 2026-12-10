@@ -4091,11 +4091,7 @@ function lsPop(kind,key){
   card.querySelector("#lsEx").onclick=async()=>{ const b=card.querySelector("#lsEx"); b.disabled=true; if(await lsSave(kind,{key,ex:!p.ex})) ov.remove(); else b.disabled=false; };
 }
 // 디스코드 등 앱 안 브라우저: 사진 올리기가 잘 안 되므로 바깥 브라우저로 열도록 안내
-function inAppBrowser(){ const u=navigator.userAgent||"";
-  if(/Discord/i.test(u)) return true;
-  if(/Android/i.test(u) && /; wv\)/.test(u)) return true;                  // 안드로이드 앱 웹뷰
-  if(/iPhone|iPad|iPod/i.test(u) && /AppleWebKit/i.test(u) && !/Safari\//i.test(u)) return true; // iOS 앱 웹뷰(사파리 표시 없음)
-  return false; }
+function inAppBrowser(){ return /Discord/i.test(navigator.userAgent||""); } // 디스코드 앱 안 브라우저만 (카톡 등 다른 앱은 그대로)
 function inAppRender(){ const el=document.getElementById("inappPage"); if(!el) return;
   el.innerHTML=`<div class="inApp"><div class="inAppIc">🌐</div><h1>${esc(t("inapp.t"))}</h1><p class="help">${esc(t("inapp.d"))}</p>
     <div class="card"><input class="apQ inAppUrl" value="${esc(location.href)}" readonly><button class="btn primary wide" id="inAppCopy">${esc(t("inapp.copy"))}</button></div></div>`;
@@ -6555,4 +6551,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612101925 -->
+<!-- build 202612101930 -->
