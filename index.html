@@ -4189,7 +4189,7 @@ function lsRender(kind){
     <div class="apTop"><b>${esc(t("ap.count").replace("{n}",all.length).replace("{x}",nEx))}${ckCounts(nF,nC)}</b><span class="lsTopR"><button type="button" class="btn ghost small" id="lsAdd">${esc(t("dt.addBtn"))}</button><input type="search" id="lsQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(S.q)}"></span></div>
     ${all.length?`<div class="apList">${list.map(p=>{ const fl=!p.ex&&p.flags&&p.flags.length;
       return `${p===firstNw?`<div class="lsNewDv">${esc(t("dt.newShort").replace("{n}",d.newN))}</div>`:""}<div class="apRow plRow lsRow${p.ex||p.delPend?" ex":""}${fl&&!p.ck?" flag":""}" data-lk="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${all.indexOf(p)+1}</span>
-      <div class="apWho"><b>${p.edited||p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${p.nw?(kind==="de"?`<span class="lsDot" aria-label="new"></span>`:`<span class="newTag">New!</span>`):""}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:""}${p.added?` <span class="dtTm">✍️ ${esc(t("dt.added"))}</span>`:""}${kind==="de"&&p.ts?` <span class="lsWhen">${esc(lsWhen(p.ts))}</span>`:""}${fl?ckListTag(p.flags,p.ck):""}</span></div>
+      <div class="apWho"><b>${p.edited||p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${p.nw&&kind!=="de"?`<span class="newTag">New!</span>`:""}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:""}${p.added?` <span class="dtTm">✍️ ${esc(t("dt.added"))}</span>`:""}${fl?ckListTag(p.flags,p.ck):""}</span></div>
       ${p.added?`<button class="btn ghost small apBtn" data-ld="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.delPend?"dt.undel":"dt.del"))}</button>`:`<button class="btn ghost small apBtn" data-lx="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.ex?"ap.unex":"ap.ex"))}</button>`}</div>`; }).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("ap.none"))}</div>`}
     ${dirty?`<div class="foSaveBar" style="margin-top:16px"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="lsSave" ${S.busy?"disabled":""}>${S.busy?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${S.busy?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="lsDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
@@ -7009,4 +7009,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612110200 -->
+<!-- build 202612110210 -->
