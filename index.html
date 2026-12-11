@@ -698,6 +698,8 @@
   .dtBar{display:block;height:5px;border-radius:3px;background:var(--surface);margin:7px 0 6px;overflow:hidden}.dtBar i{display:block;height:100%;background:var(--tc)}
   .dtBoxS{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}.dtBoxS b{color:var(--text)}
   .dtCols{display:grid;gap:10px;align-items:stretch;margin-bottom:12px}.dtCol{border-radius:16px;padding:0;border:2px solid transparent;display:flex;flex-direction:column}.dtCol>.dtLC{flex:1}.dtCol .dtBox{margin-bottom:8px}
+  /* PC: 아래로 내려도 팀 박스(이름·인원·통계)가 위에 붙어 있게 */
+  @media (min-width:820px){ .dtCol .dtBox{position:sticky;top:68px;z-index:4;box-shadow:0 -10px 0 var(--bg),0 8px 14px -8px rgba(0,0,0,.22)} }
   .dtCol.drop .dtLC{outline:2px dashed var(--tc,var(--accent));outline-offset:2px}
   .dtCol>.dtLC{display:flex;flex-direction:column}.dtWm{flex:1;min-height:40px;margin-top:8px;border-radius:12px;background-repeat:repeat-y;background-position:center 30px;background-size:100% 260px}
   body.dtDragging .dtWm{background-image:var(--wm)}body.dtDragging .dtCol.drop .dtWm{background-image:var(--wm2)}
@@ -7688,4 +7690,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612111105 -->
+<!-- build 202612111110 -->
