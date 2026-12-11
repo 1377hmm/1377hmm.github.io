@@ -550,7 +550,7 @@
   .ckBox{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px}
   .ckBox .t{font-weight:700}.ckBox .i{color:var(--muted);font-size:13px;margin-top:4px}
   .ckBox .btn{margin-top:10px;width:100%;min-height:38px}
-  .lsTopR{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lsAlSel{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;padding:0 30px 0 12px;max-width:160px}.lsTopR .btn{white-space:nowrap}
+  .lsTopR{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lsAlSel{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;padding:0 30px 0 12px;max-width:160px}.lsTopR .btn{white-space:nowrap}.lsTopR .lsEq{height:40px;min-height:40px;box-sizing:border-box;font-size:14px;margin:0}.lsTopR .btn.lsEq{display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}
 
   .dtSeg{display:flex;gap:6px}.dtSeg button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;color:var(--text2);cursor:pointer}.dtSeg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .dtH{margin:0 0 10px;font-size:16px;font-weight:800;border:0;padding:0;background:none}.dtCfg input.apQ{max-width:none;flex:none;min-width:0;width:100%;box-sizing:border-box}.dtCfg>div{min-width:0}
@@ -3152,7 +3152,7 @@ function psReview(d, via){
         card.querySelectorAll("[data-alt]").forEach(r=>{ const a=d.alts[+r.dataset.alt]; mark(r.querySelector("[data-an]"),!!a.name); mark(r.querySelector("[data-as]"),!!a.score); });
         const rb=card.querySelector("#rvBad"); rb.textContent=t(d.state&&d.state!=="1377"?"photo.otherT":"form.badFix"); rb.style.display=bad?"block":"none"; if(bad) return; }
       const b=card.querySelector("#rvOk"); b.disabled=true; b.innerHTML=`<span class="spin sm"></span>${esc(t("form.sending"))}`;
-      try{ const j=await psCall({type:"pscore",via,lang,alliance:d.alliance.replace(/^\[|\]$/g,""),name:d.name,gameId:d.gameId,score:d.score,alts:d.alts,warn:d.warn||[],ai:d.ai||""}); if(!j.ok) throw new Error(j.error||"fail");
+      try{ const j=await psCall({type:"pscore",via,lang,state:String(d.state||""),alliance:d.alliance.replace(/^\[|\]$/g,""),name:d.name,gameId:d.gameId,score:d.score,alts:d.alts,warn:d.warn||[],ai:d.ai||""}); if(!j.ok) throw new Error(j.error||"fail");
         ov.remove(); psDone(via,d); }
       catch(e){ if(String(e&&e.message)==="closed"){ ov.remove(); apGate(currentPage(),true); window.scrollTo(0,0); return; } b.disabled=false; b.textContent=t(editable?"photo.submit":"confirm.ok"); const m=card.querySelector("#rvBad"); m.textContent=t("form.fail"); m.style.display="block"; }
     };
@@ -3248,7 +3248,7 @@ function deRallyWire(f){ if(!f) return; const w=f.querySelector(".deRally"); if(
   const up=()=>{ const on=!!f.querySelector('input[name="role"][value="leader"]:checked'); w.classList.toggle("hidden",!on); if(!on) w.querySelector(".q").classList.remove("bad"); };
   f.querySelectorAll('input[name="role"]').forEach(i=>i.addEventListener("change",up)); up(); }
 function deHtml(){
-  if(configLoaded && !OCR_ON) return `<div class="card state">${esc(t("photo.off"))}</div>`;
+  if(configLoaded && !OCR_ON) return `<div class="card state">${esc(t("photo.off"))}<div style="margin-top:12px"><a class="btn primary" href="#deapplyman">${esc(t("photo.toManual"))}</a></div></div>`;
   const ex=[["ex-profile-cap.jpg",t("de.ex1"),t("de.ex1s"),1],["ex-de-nav-troops.jpg?v=10",t("de.exNav"),t("de.exNavS"),0],["ex-de-troops-all.jpg?v=10",t("de.ex2"),t("de.ex2s"),1]];
   const slot=(i,k)=>{ const f=DEC.main[i], bad=(i===0?!!DEC.warnProf||deScr("not_profile"):!!DEC.warnTroops||deScr("troops_tab")||deScr("troops_not"))||(DEC.fileErr&&!f); return `<label class="slot${f?" has":""}${bad?" bad":""}" data-deslot="${i}">${f?`<img src="${f.url}" alt="">`:""}<input type="file" accept="image/*" data-demain="${i}"><b>${esc(t(k))}</b><small>${esc(t(f?"photo.picked":"photo.pick"))}</small></label>`; };
   const tw=DEC.warnTroops?deWarn(t(DEC.warnTroops==="troops_tab"?"de.wTab":"de.wTroops")):"";
@@ -3465,7 +3465,7 @@ function deReview(d,via,o){
       card.querySelectorAll("select:not([data-opt])").forEach(el=>{ const ok=el.value!==""; el.parentElement.classList.toggle("missing",!ok); if(!ok) bad=true; });
       const db=card.querySelector("#deBad"); db.textContent=t(d.state&&d.state!=="1377"?"photo.otherT":"form.badFix"); db.style.display=bad?"block":"none"; if(bad) return;
       const b=card.querySelector("#deOk"); b.disabled=true; b.innerHTML=`<span class="spin sm"></span>${esc(t("form.sending"))}`;
-      try{ const j=await psCall({type:"de_apply",lang,via:via==="manual"?"manual":"photo",alliance:d.alliance,name:d.name,gameId:d.gameId,power:String(powParse(d.power)||""),troops:d.troops,time:d.time,voice:d.voice,role:d.role,rally:(d.role||[]).includes("leader")?String(d.rally||"0"):"",gems:d.gems,heal:d.heal,comments:d.comments||"",warn:(o&&o.warn)||[],skipFlame:!!(o&&o.skip),ai:via==="manual"?"":(DEC.ai||"")}); if(!j.ok) throw new Error(j.error||"fail");
+      try{ const j=await psCall({type:"de_apply",lang,via:via==="manual"?"manual":"photo",state:String(d.state||""),alliance:d.alliance,name:d.name,gameId:d.gameId,power:String(powParse(d.power)||""),troops:d.troops,time:d.time,voice:d.voice,role:d.role,rally:(d.role||[]).includes("leader")?String(d.rally||"0"):"",gems:d.gems,heal:d.heal,comments:d.comments||"",warn:(o&&o.warn)||[],skipFlame:!!(o&&o.skip),ai:via==="manual"?"":(DEC.ai||"")}); if(!j.ok) throw new Error(j.error||"fail");
         ov.remove(); deProgClear(); deDone(d,via); }
       catch(e){ if(String(e&&e.message)==="closed"){ ov.remove(); apGate(currentPage(),true); window.scrollTo(0,0); return; } b.disabled=false; b.textContent=t("photo.submit"); const m=card.querySelector("#deBad"); m.textContent=t("form.fail"); m.style.display="block"; }
     };
@@ -4354,7 +4354,7 @@ function lsRender(kind){
   const list=all.filter(p=>(!S.al||String(p.alliance||"").trim()===S.al)&&(!q||[p.name,p.alliance,p.id].some(v=>String(v||"").toLowerCase().includes(q))));
   const nEx=all.filter(p=>p.ex||p.delPend).length, nF=all.filter(p=>!p.ex&&p.flags&&p.flags.length&&!p.ck).length, nC=all.filter(p=>!p.ex&&p.flags&&p.flags.length&&p.ck).length;
   box.innerHTML=head+`<div class="card">
-    <div class="apTop"><b>${esc(t("ap.count").replace("{n}",all.length).replace("{x}",nEx))}${ckCounts(nF,nC)}</b><span class="lsTopR"><button type="button" class="btn ghost small" id="lsAdd">${esc(t("dt.addMan"))}</button><select id="lsAl" class="lsAlSel" aria-label="${esc(t("mp.grpT"))}"><option value="">${esc(t("home.rwAllAl"))} (${all.length})</option>${alK.map(a=>`<option value="${esc(a)}"${S.al===a?" selected":""}>${esc(a)} (${alC[a]})</option>`).join("")}</select><input type="search" id="lsQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(S.q)}"></span></div>
+    <div class="apTop"><b>${esc(t("ap.count").replace("{n}",all.length).replace("{x}",nEx))}${ckCounts(nF,nC)}</b><span class="lsTopR"><button type="button" class="btn ghost small lsEq" id="lsAdd">${esc(t("dt.addBtn"))}</button><select id="lsAl" class="lsAlSel lsEq" aria-label="${esc(t("mp.grpT"))}"><option value="">${esc(t("home.rwAllAl"))} (${all.length})</option>${alK.map(a=>`<option value="${esc(a)}"${S.al===a?" selected":""}>${esc(a)} (${alC[a]})</option>`).join("")}</select><input type="search" id="lsQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(S.q)}"></span></div>
     ${all.length?`<div class="apList">${list.map(p=>{ const fl=!p.ex&&p.flags&&p.flags.length;
       return `${p===firstNw?`<div class="lsNewDv">${esc(t("dt.newShort").replace("{n}",d.newN))}</div>`:""}<div class="apRow plRow lsRow${p.ex||p.delPend?" ex":""}${fl&&!p.ck?" flag":""}" data-lk="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${all.indexOf(p)+1}</span>
       <div class="apWho"><b>${p.edited||p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${p.nw&&kind!=="de"?`<span class="newTag">New!</span>`:""}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:""}${p.added?` <span class="dtTm">✍️ ${esc(t("dt.added"))}</span>`:""}${fl?ckListTag(p.flags,p.ck):""}</span></div>
@@ -5410,7 +5410,7 @@ async function prSave(manual){
   PR.saving=false; renderR5();
 }
 /* ---------- R5: 통합 순위 확인 (개인 점수 신청 + Top 200 → List 탭) ---------- */
-const PL={data:null, loading:false, running:false, saving:false, err:false, q:"", busy:{}};
+const PL={data:null, loading:false, running:false, saving:false, err:false, q:"", al:"", busy:{}};
 function plKeep(j){ PL.data=j; }
 async function plLoad(){
   PL.loading=true; PL.err=false;
@@ -5521,11 +5521,14 @@ function plRender(){
   if(!d.list){ box.innerHTML=head; wireRun(); return; }
   plPendLoad(d.svs||"");
   const all=(d.list||[]).map(plView).concat(plAddRows()), q=PL.q.trim().toLowerCase(), dirty=plDirty();
-  const list=all.filter(p=>!q||[p.name,p.topName,p.alliance,p.id].some(v=>String(v||"").toLowerCase().includes(q)));
+  // 연맹별 필터 (메모리에만 → 새로고침하면 항상 전체)
+  const alC={}; all.forEach(p=>{ const a=String(p.alliance||"").trim(); if(a) alC[a]=(alC[a]||0)+1; });
+  const alK=Object.keys(alC).sort((a,b)=>alC[b]-alC[a]||a.localeCompare(b)); if(PL.al&&!alC[PL.al]) PL.al="";
+  const list=all.filter(p=>(!PL.al||String(p.alliance||"").trim()===PL.al)&&(!q||[p.name,p.topName,p.alliance,p.id].some(v=>String(v||"").toLowerCase().includes(q))));
   const CK={}; (d.list||[]).forEach(p=>{ const c=plCk(p.key); if(c) CK[p.key]=c; }); const nEx=all.filter(p=>p.ex).length, nF=all.filter(p=>p.flags&&p.flags.length&&!CK[p.key]).length, nC=all.filter(p=>p.flags&&p.flags.length&&CK[p.key]).length, rg=d.range||{};
   box.innerHTML=head+`
   <div class="card">
-    <div class="apTop"><b>${esc(t("pl.count").replace("{n}",all.length).replace("{x}",nEx))}${ckCounts(nF,nC)}</b><span class="lsTopR"><button type="button" class="btn ghost small" id="plAdd">${esc(t("dt.addBtn"))}</button><input type="search" id="plQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(PL.q)}"></span></div>
+    <div class="apTop"><b>${esc(t("pl.count").replace("{n}",all.length).replace("{x}",nEx))}${ckCounts(nF,nC)}</b><span class="lsTopR"><button type="button" class="btn ghost small lsEq" id="plAdd">${esc(t("dt.addBtn"))}</button><select id="plAl" class="lsAlSel lsEq" aria-label="${esc(t("mp.grpT"))}"><option value="">${esc(t("home.rwAllAl"))} (${all.length})</option>${alK.map(a=>`<option value="${esc(a)}"${PL.al===a?" selected":""}>${esc(a)} (${alC[a]})</option>`).join("")}</select><input type="search" id="plQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(PL.q)}"></span></div>
     ${all.length?`<div class="apList">${list.map(p=>`<div class="apRow plRow${p.ex||p.delPend?" ex":""}${p.flags&&p.flags.length&&!CK[p.key]?" flag":""}${p.pend?" pend":""}" data-open="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${p.rank}</span>
       <div class="apWho"><b>${p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}</b><span>[${esc(p.alliance||"-")}]${p.added?` <span class="dtTm">✍️ ${esc(t("dt.added"))}</span>`:p.src!=="top"?` <span class="plSrc">${esc(t("pl.badge"))}</span>`:""}${ckListTag(p.flags,CK[p.key])}</span></div>
       <b class="plTot">${rkFmt(p.total)}</b>
@@ -5535,6 +5538,7 @@ function plRender(){
       :stale?`<p class="help" style="margin:14px 0 0">${esc(t("pl.okAfterRun"))}</p>`:ckFoot(d.confirmed,"plOk")+(d.confirmed?nextBtn("soon.rewRun","#r5rew"):"")}
     ${d.url?`<div class="btnRow left" style="margin-top:12px"><a class="btn ghost small" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(t("r5.edSheet"))} ↗</a></div>`:""}</div>`;
   wireRun();
+  const plAs=box.querySelector("#plAl"); if(plAs) plAs.onchange=()=>{ PL.al=plAs.value; plRender(); };
   const qi=box.querySelector("#plQ"); if(qi){ qi.oninput=()=>{ PL.q=qi.value; const pos=qi.selectionStart; plRender(); const n=document.getElementById("plQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }; }
   box.querySelectorAll(".apBtn").forEach(b=>b.onclick=e=>{ e.stopPropagation(); plToggleEx(b.dataset.key, b.dataset.ex==="1"); });
   box.querySelectorAll("[data-pd]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); const k=b.dataset.pd; if(k.indexOf("new:")===0) delete PLP.add[k.slice(4)]; else if(PLP.del[k]) delete PLP.del[k]; else PLP.del[k]=true; plPendPut(); plRender(); });
@@ -6815,7 +6819,7 @@ function lvPie(arr,R){ const tot=arr.reduce((a,b)=>a+b[1],0)||1, c=R+2; let a=-M
 function r5LiveH(k,v,two){ const now=Date.now(), D=DAY_MS, left=Math.max(0,v.end-now), dd=Math.floor(left/D), hh=Math.floor(left%D/3600e3), mm=Math.floor(left%3600e3/60000);
   const nu=(key,n)=>t("r5h."+key).replace("{n}",n), lt=dd?nu("lvD",dd)+(hh?" "+nu("lvH",hh):""):hh?nu("lvH",hh)+(mm?" "+nu("lvM",mm):""):nu("lvM",Math.max(1,mm));
   const tot=v.n||0, al=(v.al||[]).slice(0,5); if((v.al||[]).length>5) al.push([t("r5h.lvEtc"),(v.al||[]).slice(5).reduce((a,b)=>a+b[1],0)]);
-  const title=k==="de"?`🐉 ${t("home.deTab")} ${t("ph.join")}`:`🏛️ ${t("r5h.posAp")}`, href=k==="de"?"#r5deapps":"#r5apps", btn=k==="de"?"ls.deTitle":"ap.title2";
+  const title=k==="de"?`🐉 ${t("home.deTab")} ${t("ph.join")}`:k==="ps"?`📝 ${t("soon.p200")}`:`🏛️ ${t("r5h.posAp")}`, href=k==="de"?"#r5deapps":k==="ps"?"#r5plist":"#r5apps", btn=k==="de"?"ls.deTitle":k==="ps"?"soon.ra":"ap.title2";
   const leg=`<div class="lvLeg">${al.map(([a,n],i)=>`<div><i style="background:${a===t("r5h.lvEtc")?LV_PAL[6]:LV_PAL[i%6]}"></i><b>${esc(a)} (${n})</b><span>${Math.round(n/(tot||1)*100)}%</span></div>`).join("")}</div>`;
   return `<div class="lvP"><div class="lvH"><b>${esc(title)}</b></div>
     <div class="lvSub">${v.closed||left<=0?`<span class="lvCl">${esc(t("r5h.lvClosed"))}</span>`:`<span class="lvDl">⏰ ${esc(t("r5h.lvLeft").replace("{t}",lt))}</span>`}</div>
@@ -6868,7 +6872,7 @@ function r5HomeRender(box,noLoad){
   const row=([href,ic,tk,st],n)=>`<a class="hRow r5Row" href="${href}">${n?`<span class="stepNo">${n}</span>`:""}<span class="ic">${ic}</span><div><b>${esc(t(tk))}</b></div><span class="r5St ${st}">${st==="ok"?esc(t("r5h.done")):st==="todo"?esc(t("r5h.todo")):st==="re"?esc(t("r5h.redo")):""}</span><span class="arr">›</span></a>`;
   const grp=(titleK,k)=>`<div class="r5Sec">${esc(t(titleK))}</div><div class="card homeList">${G[k].map((r,i)=>row(r,i+1)).join("")}</div>`;
   // 신청 기간: 일정 옆(모바일은 위)에 연맹별 신청자 그래프
-  const LV=(S&&S.live)||{}, lvs=[["de",LV.de],["pos",LV.pos]].filter(x=>x[1]);
+  const LV=(S&&S.live)||{}, lvs=[["de",LV.de],["pos",LV.pos],["ps",LV.ps]].filter(x=>x[1]);
   const liveH=lvs.length?`<div class="r5Live${lvs.length>1?" two":""}">${lvs.map(([k,v])=>r5LiveH(k,v,lvs.length>1)).join("")}</div>`:"";
   const tab=R5H.tab;
   const body= tab==="info" ? `<div class="card homeList">${row(["#r5info","📝","inf.title",""])}${row(["#r5ally","🤝","soon.alInfo",""])}${row(["#r5fac","🏭","fac.title",""])}</div>`
@@ -7722,4 +7726,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612111445 -->
+<!-- build 202612111515 -->
