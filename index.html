@@ -2802,7 +2802,7 @@ function polLive(box){
   const k=++POL.k, files=phoFiles.slice();
   Object.assign(POL,{st:"reading",j:null,errKey:""}); polUpdate(box);
   POL.p=(async()=>{ let j=null;
-    let bl=false, ex=null; try{ const images=await Promise.all(files.map(fileToB64)); j=await psCall({type:"ocr",images}); }catch(e){ j=null; ex=e; bl=e&&e.message==="blank"; }
+    let bl=false, ex=null; try{ const images=await Promise.all(files.map(fileToB64)); j=await psCall({type:"ocr",images},90000); }catch(e){ j=null; ex=e; bl=e&&e.message==="blank"; }
     if(k!==POL.k) return;
     POL.j=j;
     if(!j){ POL.st="err"; POL.errKey=phKey(ex,bl); }
@@ -3053,7 +3053,8 @@ function psRenderPhoto(){
 // 시간 제한 있는 호출: 너무 오래 걸리면 null (다시 시도할 수 있게)
 async function psCallT(body,ms){ const c=new AbortController(), tm=setTimeout(()=>c.abort(),ms);
   try{ const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:c.signal}); return await r.json(); }catch(e){ return null; } finally{ clearTimeout(tm); } }
-async function psCall(body){ if(updOld()){ updShow(); throw new Error("old_page"); } const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({build:myBuild()},body))}); const j=await r.json(); if(j&&j.error==="old_page"){ updShow(); throw new Error("old_page"); } return j; }
+// ms: 이 시간 안에 답이 없으면 멈춤 (AbortError → 화면에 "다시 읽기" + client:timeout 기록)
+async function psCall(body,ms){ if(updOld()){ updShow(); throw new Error("old_page"); } const ac=ms&&typeof AbortController==="function"?new AbortController():null, tm=ac?setTimeout(()=>ac.abort(),ms):0; let r; try{ r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({build:myBuild()},body)),signal:ac?ac.signal:undefined}); }finally{ clearTimeout(tm); } const j=await r.json(); if(j&&j.error==="old_page"){ updShow(); throw new Error("old_page"); } return j; }
 // ---- 준비전: 바로 읽기 (①·③이 다 올라오면 본계정을, 부계정 캡처는 올리는 대로 한 장씩 읽음) ----
 const PSL={k:0, st:"idle", p:null, m:null, errKey:""};
 const psScr=c=>PSL.st==="done"&&!PSC.busy&&PSL.m&&Array.isArray(PSL.m.warn)&&PSL.m.warn.includes(c);
@@ -3073,7 +3074,7 @@ function psLiveMain(){
   const k=++PSL.k, files=PSC.main.slice();
   Object.assign(PSL,{st:"reading",m:null,errKey:""}); PSC.warnProf=null; psRenderPhoto();
   PSL.p=(async()=>{ let m=null;
-    let bl=false, ex=null; try{ const images=await Promise.all(files.map(f=>fileToB64(f.file))); m=await psCall({type:"pscore_ocr",mode:"main",images}); }catch(e){ m=null; ex=e; bl=e&&e.message==="blank"; }
+    let bl=false, ex=null; try{ const images=await Promise.all(files.map(f=>fileToB64(f.file))); m=await psCall({type:"pscore_ocr",mode:"main",images},90000); }catch(e){ m=null; ex=e; bl=e&&e.message==="blank"; }
     if(k!==PSL.k) return;
     PSL.m=m;
     if(!m){ PSL.st="err"; PSL.errKey=phKey(ex,bl); }
@@ -3343,7 +3344,7 @@ function deLiveMain(){
   deLiveUpdate();
   const files=DEC.main.slice();
   DEL.p=(async()=>{ let j=null;
-    let bl=false, ex=null; try{ const images=await Promise.all(files.map(x=>fileToB64(x.file))); j=await psCall({type:"de_ocr",images}); }catch(e){ j=null; ex=e; bl=e&&e.message==="blank"; }
+    let bl=false, ex=null; try{ const images=await Promise.all(files.map(x=>fileToB64(x.file))); j=await psCall({type:"de_ocr",images},90000); }catch(e){ j=null; ex=e; bl=e&&e.message==="blank"; }
     if(k!==DEL.k) return;
     let full=false;
     if(!j){ DEL.st="err"; DEL.errKey=phKey(ex,bl); }
@@ -7726,4 +7727,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612112130 -->
+<!-- build 202612112145 -->
