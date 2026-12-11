@@ -4491,6 +4491,7 @@ function dtRunRender(){
   const subs=[...Array(c.n-1).keys()].map(i=>`<div><label>${esc(t("dt.sub").replace("{n}",c.n>2?i+1:"").trim())}</label><input class="apQ" data-sub="${i}" value="${esc(c.subs[i]||"")}" maxlength="20"></div>`).join("");
   const order=["dt.o1","dt.o2","dt.o3","dt.o4","dt.o5"].map(k=>`<li>${esc(t(k))}</li>`).join("");
   if(!Array.isArray(c.grp)) c.grp=[];
+  if(c.n===3&&c.subs[1]==null) c.subs[1]="M90"; // 연맹 3개인데 서브 2가 비어 있으면 기본 M90
   const U_=x=>String(x||"").trim().toUpperCase(), used=[c.main].concat(c.subs.slice(0,c.n-1)).map(U_);
   const AL=d.als||dtAlsLS(), cand=[...new Set(Object.keys(AL).sort((a,b)=>AL[b]-AL[a]||a.localeCompare(b)).concat(c.grp[0]||[],c.grp[1]||[]))].filter(a=>a&&used.indexOf(U_(a))<0);
   const inG=(i,a)=>(c.grp[i]||[]).some(g=>U_(g)===U_(a));
@@ -4511,7 +4512,7 @@ function dtRunRender(){
       <button class="btn primary wide" id="dtRun" style="min-height:50px;margin-top:14px" ${DT.running||!d.listRun||d.listNew||!d.listOk?"disabled":""}>${DT.running?`<span class="spin sm"></span>${esc(t("dt.running"))}`:`▶ ${esc(t(lr?"r5.rerun":"r5.run"))}`}</button>
 `}</div>
     ${lr&&!DT.running&&!d.stale&&!gate?nextBtn("ls.deEdit","#r5deedit")+`<p class="help" style="margin:8px 0 0;text-align:center">${esc(t("dt.made"))}</p>`:""}`;
-  box.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ c.n=+b.dataset.n; c.subs=c.subs.slice(0,c.n-1); dtRunRender(); });
+  box.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{ c.n=+b.dataset.n; c.subs=c.subs.slice(0,c.n-1); if(c.n===3){ if(!c.subs[0]) c.subs[0]="SSS"; if(!c.subs[1]) c.subs[1]="M90"; } dtRunRender(); });
   const mi=box.querySelector("#dtMain"); if(mi) mi.oninput=e=>{ c.main=e.target.value.trim(); };
   box.querySelectorAll("[data-sub]").forEach(i=>{ i.oninput=e=>{ c.subs[+i.dataset.sub]=e.target.value.trim(); }; i.onchange=()=>dtRunRender(); });
   box.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{ const a=b.dataset.gs, k=+b.dataset.gk; for(const x of [0,1]) c.grp[x]=(c.grp[x]||[]).filter(g=>U_(g)!==U_(a)); if(k>=0) c.grp[k].push(a); dtRunRender(); });
@@ -7705,4 +7706,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612111130 -->
+<!-- build 202612111140 -->
