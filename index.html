@@ -2380,12 +2380,17 @@ function setLang(code){
   if(typeof NAVS!=="undefined"&&NAVS.length) backPaint(currentPage());
 }
 function currentPage(){ const h=location.hash.slice(1); if(h==="survey"||h==="photo") return "apply"; if(/^ally-[A-Za-z0-9]+$/.test(h)) return "ally"; if(/^notice-[A-Za-z0-9]{4,24}$/.test(h)) return "notice"; return ALL_PAGES.includes(h)&&h!=="ally"?h:"home"; }
+/* 화면 정보 불러오기: 서버 요청이 멈추면(구글 쪽 문제) 15초 뒤 끊고 한 번 다시 요청 */
+function getJ(q,ms){ ms=ms||15000; const one=()=>{ const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),ms);
+    return fetch(CONFIG.endpoint+"?action="+q,{signal:ac.signal}).then(r=>r.json()).finally(()=>clearTimeout(tm)); };
+  return one().catch(e=>{ const to=e&&e.name==="AbortError"; clog_("other",to?"get_timeout":"get_fail",String(q).split("&")[0]+(to?"":": "+String(e&&e.message||e).slice(0,40)));
+    return new Promise(r=>setTimeout(r,800)).then(one).then(j=>{ if(to) clog_("other","get_retry_ok",String(q).split("&")[0]); return j; }); }); }
 /* 일반 탭 공개 데이터: 홈에서 미리 받아 두고, 3분 안에 들어가면 그대로 씀 */
 const PF={}, PF_TTL=180000;
 function pubGet(q){
   const e=PF[q]; if(e && (e.busy || Date.now()-e.at<PF_TTL)) return e.p;
   const n={at:Date.now(), busy:true};
-  n.p=fetch(CONFIG.endpoint+"?action="+q).then(r=>r.json()).then(j=>{ n.busy=false; n.at=Date.now(); return j; }, err=>{ if(PF[q]===n) delete PF[q]; throw err; });
+  n.p=getJ(q).then(j=>{ n.busy=false; n.at=Date.now(); return j; }, err=>{ if(PF[q]===n) delete PF[q]; throw err; });
   PF[q]=n; return n.p;
 }
 function pubPrefetch(){
@@ -3684,7 +3689,7 @@ async function foGateRefresh(){
 async function foLoad(){
   FO.loading=true; FO.err=false;
   try{
-    const j=await (await fetch(CONFIG.endpoint+"?action=arank&t="+Date.now())).json();
+    const j=await getJ("arank&t="+Date.now());
     if(j&&j.ok){ FO.data=j;
       if(j.svs && R5.token){ const f=await r5Call({type:"r5_fort", token:R5.token, svs:j.svs});
         if(f&&f.ok) FO.fort=f; else if(f&&f.error==="r5_auth"){ r5Clear(); } }
@@ -7180,7 +7185,7 @@ const IMGC={}, IMGP={};
 function imgLoad(id){
   if(IMGC[id]) return Promise.resolve(IMGC[id]);
   try{ const v=localStorage.getItem("img_"+id); if(v){ IMGC[id]=v; return Promise.resolve(v); } }catch(e){}
-  if(!IMGP[id]) IMGP[id]=fetch(CONFIG.endpoint+"?action=img&id="+encodeURIComponent(id)).then(r=>r.json()).then(j=>{ if(!j||!j.ok) return ""; const u="data:"+j.mime+";base64,"+j.data; IMGC[id]=u; try{ localStorage.setItem("img_"+id,u); }catch(e){} return u; }).catch(()=>"").finally(()=>{ delete IMGP[id]; });
+  if(!IMGP[id]) IMGP[id]=getJ("img&id="+encodeURIComponent(id),30000).then(j=>{ if(!j||!j.ok) return ""; const u="data:"+j.mime+";base64,"+j.data; IMGC[id]=u; try{ localStorage.setItem("img_"+id,u); }catch(e){} return u; }).catch(()=>"").finally(()=>{ delete IMGP[id]; });
   return IMGP[id];
 }
 const IMGB={};
@@ -7721,17 +7726,17 @@ function updShow(){ if(UPD_ON) return; UPD_ON=true;
 function updCheck(){ if(updOld()) updShow(); }
 let UPD_AT=0;
 async function updPoll(){ if(document.hidden||Date.now()-UPD_AT<60000) return; UPD_AT=Date.now();
-  try{ const j=await (await fetch(CONFIG.endpoint+"?action=config")).json(); if(j&&j.minBuild!=null){ MIN_BUILD=+j.minBuild||0; updCheck(); } }catch(e){} }
+  try{ const j=await getJ("config"); if(j&&j.minBuild!=null){ MIN_BUILD=+j.minBuild||0; updCheck(); } }catch(e){} }
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) updPoll(); });
 async function loadConfig(){
   try{
-    const j = await (await fetch(CONFIG.endpoint+"?action=config")).json();
+    const j = await getJ("config");
     if(j.ok && j.days) POSDAY = {...POSDAY, ...Object.fromEntries(Object.entries(j.days).filter(([k,v])=>v))};
     OCR_ON = !!(j && j.ok && j.ocr);
     if(j && j.svsNext) CFG_SVS = j.svsNext;
     if(j && j.news) CFG_NEWS = j.news;
     if(j && j.minBuild!=null){ MIN_BUILD=+j.minBuild||0; UPD_AT=Date.now(); }
-  }catch(e){ OCR_ON = false; }
+  }catch(e){ OCR_ON = true; }
   configLoaded = true;
   updCheck();
   renderPosDays(); renderManual(false); renderPhoto(false); renderHome(); psRender(); deRender(); apGate(currentPage());
@@ -7783,4 +7788,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612120130 -->
+<!-- build 202612121915 -->
