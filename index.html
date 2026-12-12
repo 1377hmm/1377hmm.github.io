@@ -1186,6 +1186,7 @@ tr.rwHit td{background:var(--accentSoft)}
 
   /* 신청자 명단 · 앱 안 브라우저 안내 */
   .apRow.lsRow .apWho>span{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
+  .lsDay{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:12px;line-height:1.5;font-weight:600;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)} .lsDay+.lsDay{margin-inline-start:4px} .lsDay.off{background:none;color:var(--muted);opacity:.6;font-weight:400;text-decoration:line-through}
   .lsTr{display:inline-flex;align-items:center;gap:2px;margin-inline-start:6px;font-size:12.5px;line-height:1;color:var(--text2);white-space:nowrap}
   .lsTr img{width:14px;height:14px;display:block}.lsIc{width:15px;height:16px;vertical-align:-3px;margin-inline-end:3px}
   .lsQ{color:var(--err)}
@@ -4387,6 +4388,9 @@ async function lsSaveAll(kind){ const S=LS[kind], P=lsPend(kind); S.busy=true; l
 const LS_TK=[["inf","infEx","de-flame-inf"],["lan","lanEx","de-flame-lan"],["mar","marEx","de-flame-mar"]];
 const lsTier=s=>{ const m=/T\s*(\d+)/i.exec(String(s||"")); return m?+m[1]:0; }, lsFc=s=>{ const m=/FC\s*(\d+)/i.exec(String(s||"")); return m?+m[1]:0; };
 function lsTierText(f,k,ek){ const tr=lsTier(f[k]); if(!tr) return `<b class="lsQ">?</b>`; const ex=f[ek]; return `T${tr}${tr===12&&ex!==""&&ex!=null?`(${esc(ex)})`:""}`; }
+// 관직: 신청한 관직 (건설·연구·훈련 = 월·화·목) — 안 한 관직은 흐리게
+function lsDays(f){ const on=v=>/^(yes|y|true|1|o|✓)$/i.test(String(v||"").trim()), K={construction:"r5.pc",research:"r5.pr",training:"r5.pt"};
+  return ["mon","tue","thu"].map(k=>`<span class="lsDay${on(f[k])?"":" off"}">${esc(t(K[posOfDay(k)]||""))}</span>`).join(""); }
 function lsTroops(f){ return LS_TK.map(([k,ek])=>`<span class="lsTr"><img src="${LS_IC[k]}" alt="">${lsTierText(f,k,ek)}</span>`).join(""); }
 function lsRender(kind){
   const box=document.getElementById(LS_BOX[kind]); if(!box) return; const S=LS[kind];
@@ -4426,7 +4430,7 @@ function lsRender(kind){
     <div class="apTop"><b>${esc(t("ap.count").replace("{n}",all.length).replace("{x}",nEx))}${ckCounts(nF,nC)}</b><span class="lsTopR"><button type="button" class="btn ghost small lsEq" id="lsAdd">${esc(t("dt.addBtn"))}</button><select id="lsAl" class="lsAlSel lsEq" aria-label="${esc(t("mp.grpT"))}"><option value="">${esc(t("home.rwAllAl"))} (${all.length})</option>${alK.map(a=>`<option value="${esc(a)}"${S.al===a?" selected":""}>${esc(a)} (${alC[a]})</option>`).join("")}</select><input type="search" id="lsQ" class="apQ" placeholder="${esc(t("ap.search"))}" value="${esc(S.q)}"></span></div>
     ${all.length?`<div class="apList">${list.map(p=>{ const fl=!p.ex&&p.flags&&p.flags.length;
       return `${p===firstNw?`<div class="lsNewDv">${esc(t("dt.newShort").replace("{n}",d.newN))}</div>`:""}<div class="apRow plRow lsRow${p.ex||p.delPend?" ex":""}${fl&&!p.ck?" flag":""}" data-lk="${esc(p.key)}" role="button" tabindex="0"><span class="plNo">${all.indexOf(p)+1}</span>
-      <div class="apWho"><b>${p.edited||p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${p.nw&&kind!=="de"?`<span class="newTag">New!</span>`:""}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:""}${p.added?` <span class="dtTm">✍️ ${esc(t("dt.added"))}</span>`:""}${fl?ckListTag(p.flags,p.ck):""}</span></div>
+      <div class="apWho"><b>${p.edited||p.pend?`<span class="plPend">✏️</span> `:""}${esc(p.name||"-")}${p.nw&&kind!=="de"?`<span class="newTag">New!</span>`:""}${kind==="de"&&/Rally Leader/i.test(p.f.role||"")?`<span class="lsLead">🚩 ${esc(t("de.role_leader"))}${String(p.f.rally||"").trim()!==""?` · ${esc(p.f.rally)}`:""}</span>`:""}</b><span>[${esc(p.alliance||"-")}]${kind==="de"?` ${lsTroops(p.f)}`:` ${lsDays(p.f)}`}${p.added?` <span class="dtTm">✍️ ${esc(t("dt.added"))}</span>`:""}${fl?ckListTag(p.flags,p.ck):""}</span></div>
       ${p.added?`<button class="btn ghost small apBtn" data-ld="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.delPend?"dt.undel":"dt.del"))}</button>`:`<button class="btn ghost small apBtn" data-lx="${esc(p.key)}" ${S.busy?"disabled":""}>${esc(t(p.ex?"ap.unex":"ap.ex"))}</button>`}</div>`; }).join("")}</div>`
       :`<div class="state" style="padding:18px 6px">${esc(t("ap.none"))}</div>`}
     ${dirty?`<div class="foSaveBar" style="margin-top:16px"><div class="rkUnsaved">${esc(t("rk.unsaved"))}</div><button class="btn primary wide" id="lsSave" ${S.busy?"disabled":""}>${S.busy?`<span class="spin sm"></span>${esc(t("rk.saving"))}`:`💾 ${esc(t("ck.save"))}`}</button>${S.busy?"":`<div class="btnRow left" style="margin-top:12px"><button class="btn ghost small" id="lsDiscard">${esc(t("inf.discard"))}</button></div>`}</div>`
@@ -7788,4 +7792,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612121915 -->
+<!-- build 202612121920 -->
