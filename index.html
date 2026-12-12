@@ -3620,6 +3620,10 @@ async function copyText(txt){
 }
 /* ---------- 홈: 준비전 연맹 순위 (본맹 + 부맹 합산, 공개) ---------- */
 const AR = { data:null, state:"idle", showPrev:false };
+// 일반 탭 공개 화면을 못 불러왔을 때: 안내 + 다시 시도 버튼
+function failCard(k,what,pre){ return (pre||"")+`<div class="card state">${esc(t(k))}<div style="margin-top:14px"><button type="button" class="btn ghost" data-retry="${what}">${esc(t("r5.retry"))}</button></div></div>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-retry]"); if(!b) return; const w=b.dataset.retry;
+  if(w==="ar"){ AR.state="idle"; arLoad(); } else if(w==="fp"){ FP.state="idle"; fortRender(); } else if(w==="sti"){ STI.state="idle"; stiLoad(); } });
 async function arLoad(){
   if(AR.state==="loading") return;
   if(AR.data){ arRender(); }
@@ -3641,7 +3645,7 @@ function arPaint(id,limit){
     const pb=box.querySelector("[data-afprev]"); if(pb) pb.onclick=()=>{ AR.showPrev=true; FP.showPrev=true; arRender(); fortRender(); };
     return; }
   if(AR.state==="loading"||AR.state==="idle"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
-  if(AR.state==="error"){ box.innerHTML=`<div class="card state">${esc(t("ar.fail"))}</div>`; return; }
+  if(AR.state==="error"){ box.innerHTML=failCard("ar.fail","ar"); return; }
   const d=AR.data||{}, g=d.groups||[];
   // 이번 SvS 순위가 아직 없으면 관직 결과처럼 '아직' + 이전 순위 보기
   if(d.current && (!d.svs || d.svs!==d.current) && !AR.showPrev){
@@ -4275,6 +4279,7 @@ const FPV={rw:false};
 function fortRender(R){
   const box=R?R.box:document.getElementById("fortBox"); if(!box) return;
   if(!R&&FP.state==="idle"){ fortLoad(); return; }
+  if(!R&&FP.state==="error"){ box.innerHTML=failCard("ap.fail","fp"); return; }
   const fpv=!R&&FP.showPrev&&FP.data&&FP.data.notYet&&FP.data.prev, sc=R?R.sc:fpv?fpv.sched:FP.data&&FP.data.sched, fsvs=R?R.svs:fpv?fpv.svs:FP.data&&FP.data.svs;
   const rwMode=false, r5Cell=(b,w)=>`<span class="fpRwW">${foRwI(sc,b,w)}${foCell(sc,b,w)}</span>`;
   const rwCell=(b,w)=>{ const wk=sc.weeks[w], k=wk?(b[0]==="S"?shRew(b,wk.phase):ftRew(b,wk.phase)):"", bc=foBuffCls(sc,b,w); return k?`<span class="plBox fpRwC${bc?" "+bc:""}">${rwIcon(k)}<small>${esc(rwName(k))}</small></span>`:`<span class="plEmpty">—</span>`; };
@@ -7514,6 +7519,7 @@ function renderState(){
   const box = document.getElementById("stateBox"); if(!box) return;
   if(STI.state==="idle"){ if(currentPage()==="state") stiLoad(); else box.innerHTML=""; return; }
   if(STI.state==="loading"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
+  if(STI.state==="error"&&!STI.data){ box.innerHTML=failCard("ap.fail","sti"); return; }
   const d=STI.data||{}, c=d.cur;
   const rich = h => rteEmpty(h) ? `<p class="help cs">Coming soon</p>` : `<div class="rich">${rteClean(h)}</div>`;
   const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
@@ -7532,6 +7538,7 @@ function renderContact(){
   const lead=`<p class="lead">${esc(t("mig.contactLead"))}</p>`;
   if(STI.state==="idle"){ if(currentPage()==="contact") stiLoad(); else box.innerHTML=lead; return; }
   if(STI.state==="loading"){ box.innerHTML=lead+`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
+  if(STI.state==="error"&&!STI.data){ box.innerHTML=failCard("ap.fail","sti",lead); return; }
   const d=STI.data||{}, al=d.al||{};
   const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
   let anyEv=false;
@@ -7550,6 +7557,7 @@ function renderNotice(doc){
   const box=document.getElementById("nBox-"+doc); if(!box) return;
   if(STI.state==="idle"){ stiLoad(); return; }
   if(STI.state==="loading"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
+  if(STI.state==="error"&&!STI.data){ box.innerHTML=failCard("ap.fail","sti"); return; }
   const d=STI.data||{}, n=(d.ns||{})[doc];
   const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
   box.innerHTML=trRow+noticeCard(n&&!rteEmpty(n.about)?rteClean(n.about):"",doc,n)+(d.tr&&n?`<p class="help" style="text-align:center;margin-top:6px">${esc(t("al.trNote"))}</p>`:"");
@@ -7561,6 +7569,7 @@ function renderAlly(){
   document.getElementById("allyT").textContent=tg;
   if(STI.state==="idle"){ if(currentPage()==="ally") stiLoad(); return; }
   if(STI.state==="loading"){ box.innerHTML=`<div class="card state"><div class="spin"></div>${esc(t("res.loading"))}</div>`; return; }
+  if(STI.state==="error"&&!STI.data){ box.innerHTML=failCard("ap.fail","sti"); return; }
   const d=STI.data||{}, a=(d.al||{})[tg], ev=a?alEvLines(a,alTzLocal()):"";
   const trRow = STI.trBusy&&d.miss ? `<div class="stiTr"><span class="help"><span class="spin sm"></span> ${esc(t("inf.trLoading"))}</span></div>` : "";
   box.innerHTML = trRow + (a&&a.name?`<p class="allyNameBig">${esc(a.name)}</p>`:"") + `<div class="card infoCard"><h3>${esc(t("al.introL"))}</h3>${a&&a.line?`<p class="allyLineIn">${esc(a.line)}</p>`:""}${a&&a.line&&a.intro?`<div class="allyDiv"></div>`:""}${a&&a.intro?`<p class="alIntro">${esc(a.intro)}</p>`:a&&a.line?"":`<p class="help cs">Coming soon</p>`}</div>`
@@ -7792,4 +7801,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612121920 -->
+<!-- build 202612121925 -->
