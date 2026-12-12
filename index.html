@@ -558,7 +558,13 @@
   .wrap:has(#p-r5deedit.on),.wrap:has(#p-r5deplan.on),.wrap:has(#p-r5demap.on),.wrap:has(#p-r5depet.on){max-width:1240px}
   /* 참가 팀 수정하기: 아주 넓은 화면에서는 페이지를 넓히고 사람 칸을 3줄로 (이름·전투력·ID / 병종 / 상태) */
   @media(min-width:1600px){
-    .wrap:has(#p-r5deedit.on){max-width:min(2400px,96vw)}
+    /* 팀 칸 하나가 600px 넘게 늘어나지 않게: 팀 칸 수에 맞춰 페이지 폭 상한 */
+    .wrap:has(#p-r5deedit.on){max-width:min(96vw,1852px)}
+    .wrap:has(#p-r5deedit.on .dtCols>.dtCol:nth-child(4)){max-width:min(96vw,2462px)}
+    .wrap:has(#p-r5deedit.on .dtCols>.dtCol:nth-child(5)){max-width:min(96vw,3072px)}
+    .wrap:has(#p-r5deedit.on .dtCols>.dtCol:last-child:nth-child(2)){max-width:1240px}
+    #p-r5deedit .dtTr small{display:inline;margin-inline-start:5px}
+    #p-r5deedit .dtTr>span{padding:4px 2px}
     #p-r5deedit .dtP .apWho{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
     #p-r5deedit .dtP .apWho>b{grid-column:1}
     #p-r5deedit .dtP .apWho>span.dtL2{grid-column:2;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -7809,4 +7815,4 @@ loadConfig();
 </html>
 
 
-<!-- build 202612121930 -->
+<!-- build 202612121940 -->
